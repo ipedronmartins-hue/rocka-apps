@@ -1,0 +1,48 @@
+club	club
+clubs	clubes
+matches	partidos
+match	partido
+sport	deportes
+news	noticias
+News	Noticias
+FT	fin
+postponed	aplazado
+cancelled	cancelado
+half-time	descanso
+today	hoy
+tomorrow	mañana
+yesterday	ayer
+now	ahora
+opens in the browser	se abre en el navegador
+open in the browser	abrir en el navegador
+Champions League	Liga de Campeones
+Europa League	Liga Europa
+Conference League	Liga Conferencia
+country of the news	país de las noticias
+followed clubs	clubes seguidos
+calendar (.ics), optional	calendario (.ics), opcional
+follow another club (name)	seguir otro club (nombre)
+follow	seguir
+look: theme and background	aspecto: tema y fondo
+settings	ajustes
+refresh	actualizar
+updating…	actualizando…
+loading the text…	cargando el texto…
+Loading the news…	Cargando las noticias…
+NEXT	A CONTINUACIÓN
+smaller	menor
+bigger	mayor
+colours	colores
+share	compartir
+No network, or the sites did not answer. Showing what was kept.	Sin red o los sitios no respondieron. Muestro lo que tenía.
+No network, or the match service did not answer. Showing what was kept.	Sin red o el servicio de partidos no respondió. Muestro lo que tenía.
+No network, or the papers did not answer. Showing what was kept.	Sin red o los periódicos no respondieron. Muestro lo que tenía.
+Could not update. Showing what was kept.	No pude actualizar. Muestro lo que tenía.
+Could not open the link.	No pude abrir el enlace.
+You do not follow a club yet. Pick one in the settings ⚙.	Aún no sigues ningún club. Elige uno en los ajustes ⚙.
+No matches today in this country's competitions.	Hoy no hay partidos en las competiciones de este país.
+To see the matches, add the club's calendar (.ics) in the settings ⚙.	Para ver los partidos, añade el calendario del club (.ics) en los ajustes ⚙.
+No matches in the last and the next weeks.	Sin partidos en las últimas ni en las próximas semanas.
+This page does not let its text be read here (it may be for subscribers, a video or a podcast).	Esta página no deja leer el texto aquí (puede ser solo para suscriptores, un vídeo o un pódcast).
+Could not load the text: 	No pude cargar el texto: 
+Nothing to share.	Nada que compartir.

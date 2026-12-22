@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One Google account for all the apps (ContaGoogle.cs) and the window that signs in with a QR code. The app also imports Ui\Rocka.Ui.targets,
+     links Common\Falhas.cs and Common\Links.cs, and declares the shared folder "resumos" and the capability internetClient. -->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)ContaGoogle.cs"><Link>Google\ContaGoogle.cs</Link></Compile>
+    <Compile Include="$(MSBuildThisFileDirectory)EntrarGoogle.cs"><Link>Google\EntrarGoogle.cs</Link></Compile>
+    <Compile Include="$(MSBuildThisFileDirectory)QrView.cs"><Link>Google\QrView.cs</Link></Compile>
+    <Compile Include="$(MSBuildThisFileDirectory)..\Zap\QrMatrix.cs"><Link>Google\QrMatrix.cs</Link></Compile>
+    <Compile Include="$(MSBuildThisFileDirectory)..\Zap\QrEncoder.cs"><Link>Google\QrEncoder.cs</Link></Compile>
+  </ItemGroup>
+</Project>

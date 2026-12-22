@@ -1,0 +1,48 @@
+club	Verein
+clubs	Vereine
+matches	Spiele
+match	Spiel
+sport	Sport
+news	Nachrichten
+News	Nachrichten
+FT	Ende
+postponed	verlegt
+cancelled	abgesagt
+half-time	Halbzeit
+today	heute
+tomorrow	morgen
+yesterday	gestern
+now	jetzt
+opens in the browser	öffnet im Browser
+open in the browser	im Browser öffnen
+Champions League	Champions League
+Europa League	Europa League
+Conference League	Conference League
+country of the news	Land der Nachrichten
+followed clubs	verfolgte Vereine
+calendar (.ics), optional	Kalender (.ics), optional
+follow another club (name)	weiterem Verein folgen (Name)
+follow	folgen
+look: theme and background	Aussehen: Design und Hintergrund
+settings	Einstellungen
+refresh	aktualisieren
+updating…	wird aktualisiert…
+loading the text…	Text wird geladen…
+Loading the news…	Nachrichten werden geladen…
+NEXT	ALS NÄCHSTES
+smaller	kleiner
+bigger	größer
+colours	Farben
+share	teilen
+No network, or the sites did not answer. Showing what was kept.	Kein Netz, oder die Seiten haben nicht geantwortet. Es wird das Gespeicherte gezeigt.
+No network, or the match service did not answer. Showing what was kept.	Kein Netz, oder der Spieldienst hat nicht geantwortet. Es wird das Gespeicherte gezeigt.
+No network, or the papers did not answer. Showing what was kept.	Kein Netz, oder die Zeitungen haben nicht geantwortet. Es wird das Gespeicherte gezeigt.
+Could not update. Showing what was kept.	Aktualisieren ging nicht. Es wird das Gespeicherte gezeigt.
+Could not open the link.	Der Link ließ sich nicht öffnen.
+You do not follow a club yet. Pick one in the settings ⚙.	Du folgst noch keinem Verein. Wähle einen in den Einstellungen ⚙.
+No matches today in this country's competitions.	Heute keine Spiele in den Wettbewerben dieses Landes.
+To see the matches, add the club's calendar (.ics) in the settings ⚙.	Für die Spiele den Kalender des Vereins (.ics) in den Einstellungen ⚙ hinzufügen.
+No matches in the last and the next weeks.	Keine Spiele in den letzten und nächsten Wochen.
+This page does not let its text be read here (it may be for subscribers, a video or a podcast).	Diese Seite lässt ihren Text hier nicht lesen (vielleicht nur für Abonnenten, ein Video oder ein Podcast).
+Could not load the text: 	Der Text ließ sich nicht laden: 
+Nothing to share.	Nichts zum Teilen.

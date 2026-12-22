@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -159,7 +159,7 @@ namespace Cortana
                 });
             }
             // other apps by the same hand that are not part of the suite: only where they are installed
-            foreach (var app in new[] { Tuple.Create("Stream", L.T("rádio e música", "radio and music"), "rocka-som:", "#FF00ABA9", "Som"), Tuple.Create("Clipe", L.T("fotos e vídeos editados", "edited photos and videos"), "rocka-clipe:", "#FFA200FF", "Clipe"), Tuple.Create("Metro", L.T("o navegador", "the browser"), "https://duckduckgo.com/", "#FF0A84FF", "Navegador") })
+            foreach (var app in new[] { Tuple.Create("Metro", L.T("o navegador", "the browser"), "https://duckduckgo.com/", "#FF0A84FF", "Navegador") })
                 if (await Rocka.Links.Installed(new Uri(app.Item3), "Rocka." + app.Item5 + "_dq4cmwdyh1fdt"))
                     list.Add(new LinkItem { Name = app.Item1, Line = app.Item2, Time = string.Empty, Open = app.Item3, State = Of(app.Item4) });
             return list;

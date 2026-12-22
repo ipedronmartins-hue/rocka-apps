@@ -5,7 +5,7 @@
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   IgnorableNamespaces="uap mp">
 
-  <Identity Name="Rocka.Loja" Publisher="CN=Rocka" Version="1.0.7.0" />
+  <Identity Name="Rocka.Loja" Publisher="CN=Rocka" Version="1.0.8.0" />
   <mp:PhoneIdentity PhoneProductId="bef98bb0-ec93-4ec9-9320-594c4378c216" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 
   <Properties>
@@ -42,4 +42,7 @@
   <Capabilities>
     <Capability Name="internetClient" />
   </Capabilities>
+  <Extensions>
+    <Extension Category="windows.publisherCacheFolders"><PublisherCacheFolders><Folder Name="Rocka" /><Folder Name="resumos" /></PublisherCacheFolders></Extension>
+  </Extensions>
 </Package>

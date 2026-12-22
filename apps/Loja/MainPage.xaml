@@ -9,7 +9,7 @@
             <AppBarButton Icon="Refresh" Label="atualizar lista" Click="Refresh_Click" />
             <AppBarButton Icon="Link" Label="endereço do catálogo" Click="Address_Click" />
             <CommandBar.SecondaryCommands>
-                <AppBarButton Label="agradecimentos" Click="Thanks_Click" />
+                <AppBarButton Label="aspeto e agradecimentos" Click="Aspeto_Click" />
             </CommandBar.SecondaryCommands>
         </CommandBar>
     </Page.BottomAppBar>

@@ -66,7 +66,7 @@ namespace Noticias
         }
     }
 
-    /// <summary>The clubs followed, kept in the app's settings. At first: FC Porto.</summary>
+    /// <summary>The clubs followed, kept in the app's settings. At first: FC Porto in Portugal, none anywhere else.</summary>
     internal static class Clubes
     {
         private const string Key = "clubes";
@@ -84,7 +84,7 @@ namespace Noticias
                 if (ApplicationData.Current.LocalSettings.Values.TryGetValue(Key, out v) && v is string && JsonArray.TryParse((string)v, out a))
                 {
                     List<Clube> list = a.Where(x => x.ValueType == JsonValueType.Object).Select(x => Clube.FromJson(x.GetObject())).Where(c => c.Name.Length > 0).ToList();
-                    if (list.Count > 0) return list;
+                    return list;   // empty when every club was taken off
                 }
             }
             catch (Exception) { }
@@ -100,6 +100,7 @@ namespace Noticias
 
         private static List<Clube> Defaults()
         {
+            if (Pais.Now.Code != "PT") return new List<Clube>();
             return new List<Clube>
             {
                 new Clube { Name = "FC Porto", Espn = "porto", Not = new[] { "portimon" }, News = "\"FC Porto\"" },
@@ -114,12 +115,13 @@ namespace Noticias
         /// </summary>
         public static async Task<List<Noticia>[]> NewsAsync(List<Clube> clubs, int max)
         {
-            List<Noticia> papers = await Feeds.ReadAsync(Feeds.Desporto, 600, 400);
+            Pais country = Pais.Now;
+            List<Noticia> papers = await Feeds.ReadAsync(country.Sport, 600, 400);
             return await Task.WhenAll(clubs.Select(async c =>
             {
                 List<Noticia> mine = await Task.Run(() => papers.Where(c.In).Take(max).ToList());
                 if (mine.Count >= Few || c.News.Length == 0) return mine;
-                List<Noticia> more = await Feeds.ReadAsync(new[] { new[] { string.Empty, Feeds.Google(c.News) } }, max);
+                List<Noticia> more = await Feeds.ReadAsync(new[] { new[] { string.Empty, country.Google(c.News) } }, max);
                 return mine.Concat(more).Take(max).ToList();
             }));
         }

@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -117,6 +117,10 @@ namespace Tubo
         private async void LoadChannels()
         {
             _channelsLoaded = true;
+#if !DEBUG
+            // signed in or out in another of our apps meanwhile: its channels come or go
+            try { await Api.FollowAccountAsync(); } catch (Exception ex) { Rocka.Falhas.Report(ex); }
+#endif
             if (Api.Channels.Count == 0)
             {
                 ChannelList.ItemsSource = null;
@@ -127,6 +131,10 @@ namespace Tubo
             {
                 List<Video> list = await Api.FollowedAsync();
                 ChannelList.ItemsSource = list;
+                if (list.Count > 0) { System.Threading.Tasks.Task share = Rocka.SocialPost.WriteAsync("tubo", list.Take(20).Select(v => new Rocka.SocialPost
+                {
+                    Who = v.Channel, Text = v.Title, Image = v.ThumbUrl, Link = "rocka-tubo:?v=" + Uri.EscapeDataString(v.Id), Time = v.When.Year > 2000 ? v.When.ToUnixTimeSeconds() : 0
+                }).Where(x => x.Time > 0).ToList()); }   // an empty answer does not wipe what the Cortana shows
                 if (list.Count == 0) ChannelStatus.Text = "Os canais que segues não têm vídeos recentes.";
             }, true);   // a channel just followed, while the list was still coming, counts
             if (!ok) _channelsLoaded = false;
@@ -292,109 +300,23 @@ namespace Tubo
 
         private bool _signing;
 
+        // the account is one for all our apps (Common\ContaGoogle.cs); here it brings the subscriptions
         private async System.Threading.Tasks.Task SignInAsync()
         {
-            if (GoogleAuth.SignedIn)
-            {
-                ContentDialog leave = new ContentDialog { Title = "Conta Google", Content = new TextBlock { Text = "Estás com a tua conta. Sair?", TextWrapping = TextWrapping.Wrap }, PrimaryButtonText = "sair", SecondaryButtonText = "ficar" };
-                if (await leave.ShowAsync() == ContentDialogResult.Primary) { GoogleAuth.SignOut(); System.Threading.Tasks.Task step = Rocka.Passos.MarkAsync("tubo", "tubo.google", false); }
-                return;
-            }
-            if (!GoogleAuth.HasClient)
-            {
-                StackPanel p = new StackPanel();
-                // the whole way, as Google asks for it today (developers.google.com/identity/protocols/oauth2/limited-input-device)
-                string[] guide =
-                {
-                    "Uma vez só, no PC, em console.cloud.google.com, no mesmo projeto da chave:",
-                    "1. APIs e serviços > Biblioteca > \"YouTube Data API v3\" > Ativar.",
-                    "2. Google Auth Platform > Branding: nome (ex. Tubo) e o teu email.",
-                    "3. Google Auth Platform > Audience: \"External\". Junta o teu email em \"Test users\", ou toca em \"Publish app\" (assim a entrada não caduca ao fim de 7 dias; aparece só um aviso de app não verificada, que podes aceitar).",
-                    "4. Google Auth Platform > Clients > Create client > tipo \"TVs and Limited Input devices\" > Create.",
-                    "5. No fim, toca em \"Download JSON\", passa o ficheiro para o telemóvel e abre-o aqui. Ou escreve os dois valores. Ficam só no cofre do telemóvel."
-                };
-                foreach (string line in guide) p.Children.Add(new TextBlock { Text = line, TextWrapping = TextWrapping.Wrap, FontSize = 13, Margin = new Thickness(0, 0, 0, 6) });
-                TextBox id = new TextBox { PlaceholderText = "ID de cliente (...apps.googleusercontent.com)", IsSpellCheckEnabled = false };
-                PasswordBox secret = new PasswordBox { PlaceholderText = "segredo do cliente", Margin = new Thickness(0, 8, 0, 0) };
-                Button file = new Button { Content = "abrir o ficheiro da Google (.json)", HorizontalAlignment = HorizontalAlignment.Stretch, Margin = new Thickness(0, 4, 0, 10) };
-                file.Click += async (s, a) =>
-                {
-                    try
-                    {
-                        var pick = new Windows.Storage.Pickers.FileOpenPicker { SuggestedStartLocation = Windows.Storage.Pickers.PickerLocationId.DocumentsLibrary };
-                        pick.FileTypeFilter.Add(".json");
-                        Windows.Storage.StorageFile f = await pick.PickSingleFileAsync();
-                        if (f == null) return;
-                        string[] client = GoogleAuth.ReadClient(await Windows.Storage.FileIO.ReadTextAsync(f));
-                        if (client == null) { file.Content = "esse ficheiro não é o do cliente. Escolher outro"; return; }
-                        id.Text = client[0];
-                        secret.Password = client[1];
-                        file.Content = "lido: toca em seguinte";
-                    }
-                    catch (Exception ex) { file.Content = Rocka.Falhas.Say(ex); }
-                };
-                p.Children.Add(file); p.Children.Add(id); p.Children.Add(secret);
-                ContentDialog ask = new ContentDialog { Title = "Cliente Google", Content = new ScrollViewer { Content = p, MaxHeight = 420 }, PrimaryButtonText = "seguinte", SecondaryButtonText = "cancelar" };
-                if (await ask.ShowAsync() != ContentDialogResult.Primary || id.Text.Trim().Length == 0 || secret.Password.Trim().Length == 0) return;
-                GoogleAuth.ClientId = id.Text.Trim();
-                GoogleAuth.ClientSecret = secret.Password.Trim();
-            }
-            Windows.Data.Json.JsonObject start;
-            try { start = await GoogleAuth.StartAsync(); }
-            catch (Exception ex)
-            {
-                if (ex.Message.Contains("não reconhece o cliente")) GoogleAuth.ForgetClient();   // written again next time
-                await new Windows.UI.Popups.MessageDialog(Rocka.Falhas.Say(ex), "Entrar com a Google").ShowAsync();
-                return;
-            }
-            string code = start.GetNamedString("user_code", string.Empty), url = start.GetNamedString("verification_url", "google.com/device");
-            StackPanel show = new StackPanel();
-            // another phone, where the person is signed in already, reads it: one tap to accept there. The page may still ask for the code, so it stays below
-            show.Children.Add(new TextBlock { Text = "Lê este QR com a câmara de outro telemóvel e aceita lá.", FontSize = 15, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8) });
-            try { show.Children.Add(Rocka.QrView.Make((url.StartsWith("http") ? url : "https://" + url) + "?user_code=" + Uri.EscapeDataString(code), 180)); }
-            catch (Exception) { }   // the written code below does the same
-            TextBlock state = new TextBlock { Text = "à espera que aceites...", FontSize = 13, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 10) };
-            show.Children.Add(state);
-            show.Children.Add(new TextBlock { Text = "Se a página pedir o código, ou sem câmara, abre:", FontSize = 15, TextWrapping = TextWrapping.Wrap });
-            show.Children.Add(new TextBlock { Text = url.Replace("https://", string.Empty), FontSize = 20, Foreground = (Windows.UI.Xaml.Media.Brush)Application.Current.Resources["Brand"], Margin = new Thickness(0, 4, 0, 10) });
-            show.Children.Add(new TextBlock { Text = "e escreve o código:", FontSize = 15 });
-            show.Children.Add(new TextBlock { Text = code, FontSize = 40, FontWeight = Windows.UI.Text.FontWeights.Light, CharacterSpacing = 120, Margin = new Thickness(0, 4, 0, 10) });
-            // on this same phone: the code is copied and the page opens in the browser; entering there is with your own email and password
-            Button here = new Button { Content = "entrar aqui no telemóvel", HorizontalAlignment = HorizontalAlignment.Stretch, Margin = new Thickness(0, 0, 0, 10) };
-            here.Click += async (s, a) =>
-            {
-                var copy = new Windows.ApplicationModel.DataTransfer.DataPackage();
-                copy.SetText(code);
-                Windows.ApplicationModel.DataTransfer.Clipboard.SetContent(copy);
-                // in our own metro browser (as every link of the set); the phone's browser when it is not installed
-                Uri page = new Uri(url.StartsWith("http") ? url : "https://" + url);
-                if (!await Rocka.Links.OpenAsync(page, false)) await Windows.System.Launcher.LaunchUriAsync(page);
-            };
-            show.Children.Add(here);
-            show.Children.Add(new TextBlock { Text = "O código fica copiado: na página, entra com o teu email e palavra-passe da Google, cola o código e aceita. Depois volta aqui.", FontSize = 13, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8) });
-            bool closed = false, ours = false;   // ours: closed by the app, not by the person
-            ContentDialog wait = new ContentDialog { Title = "Entrar com a Google", Content = new ScrollViewer { Content = show, MaxHeight = 460 }, SecondaryButtonText = "cancelar" };
-            wait.Closed += (s, a) => closed = true;
-            // the person is looking at the other phone: this one must not go to sleep and lose the wait
-            Windows.System.Display.DisplayRequest awake = new Windows.System.Display.DisplayRequest();
-            try { awake.RequestActive(); } catch (Exception) { awake = null; }
-            bool ok = false;
-            string failed = null;
-            try { Windows.Foundation.IAsyncOperation<ContentDialogResult> shown = wait.ShowAsync(); ok = await GoogleAuth.WaitAsync(start, () => closed); } catch (Exception ex) { failed = Rocka.Falhas.Say(ex); }
-            if (awake != null) try { awake.RequestRelease(); } catch (Exception) { }
-            if (!closed) { ours = true; wait.Hide(); }
-            if (!ok) { if (ours) await new Windows.UI.Popups.MessageDialog(failed ?? GoogleAuth.LastError ?? "O código expirou. Toca de novo em \"entrar com QR\".", "Entrar com a Google").ShowAsync(); return; }
-            System.Threading.Tasks.Task done = Rocka.Passos.MarkAsync("tubo", "tubo.google", true);
+            await Rocka.ContaGoogle.ReadAsync();
+            bool there = await Rocka.EntrarGoogle.AbrirAsync(Rocka.ContaGoogle.YouTube);
             try
             {
-                int n = await Api.ImportSubscriptionsAsync();
+                int n = await Api.FollowAccountAsync();
+                if (n < 0) return;
                 _channelsLoaded = false;
+                if (!there) { if (Tabs.SelectedIndex == 2) LoadChannels(); return; }
                 await new Windows.UI.Popups.MessageDialog("Entraste. " + n + " subscrições passaram para \"canais\"; o gosto no vídeo vai para a tua conta.").ShowAsync();
                 if (Tabs.SelectedIndex == 2) LoadChannels();
             }
             catch (Exception ex) { await new Windows.UI.Popups.MessageDialog("Entraste, mas as subscrições não vieram: " + Rocka.Falhas.Say(ex)).ShowAsync(); }
         }
-    
+
         /// <summary>The look every app shares: theme and background picture (docs/design-w10m-plano.md 3).</summary>
         private void Aspeto_Click(object sender, RoutedEventArgs e) { Rocka.Ui.Definicoes.MostrarAspeto(); }
     }

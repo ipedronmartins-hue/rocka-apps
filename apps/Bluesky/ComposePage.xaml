@@ -20,18 +20,12 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
         <Grid Height="48" VerticalAlignment="Top">
-            <Grid.Background>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                    <GradientStop Color="#FF0085FF" Offset="0" />
-                    <GradientStop Color="#FF0062BD" Offset="1" />
-                </LinearGradientBrush>
-            </Grid.Background>
-            <TextBlock x:Name="TitleText" Text="escrever" Margin="16,0,16,0" VerticalAlignment="Center" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="20" Foreground="White" IsHitTestVisible="False" />
+            <TextBlock x:Name="TitleText" Text="escrever" Style="{StaticResource RkTitle}" Margin="12,0" VerticalAlignment="Center" MaxLines="1" TextTrimming="CharacterEllipsis" IsHitTestVisible="False" />
         </Grid>
         <StackPanel Grid.Row="1" Margin="16,12,16,12">
-            <TextBlock x:Name="ReplyText" FontFamily="Segoe UI" FontSize="13" Foreground="#FF9A9A9A" TextWrapping="Wrap" MaxLines="3" TextTrimming="WordEllipsis" Margin="0,0,0,8" Visibility="Collapsed" />
+            <TextBlock x:Name="ReplyText" FontFamily="Segoe UI" FontSize="13" Foreground="{ThemeResource RkMuted}" TextWrapping="Wrap" MaxLines="3" TextTrimming="WordEllipsis" Margin="0,0,0,8" Visibility="Collapsed" />
             <TextBox x:Name="Editor" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="160" MaxHeight="300" FontFamily="Segoe UI" FontSize="18" TextChanged="TextBox_TextChanged" />
-            <TextBlock x:Name="CountText" FontFamily="Segoe UI Semibold" FontSize="13" Foreground="#FF9A9A9A" HorizontalAlignment="Right" Margin="0,4,0,0" />
+            <TextBlock x:Name="CountText" FontFamily="Segoe UI Semibold" FontSize="13" Foreground="{ThemeResource RkMuted}" HorizontalAlignment="Right" Margin="0,4,0,0" />
             <TextBlock IsHitTestVisible="False" x:Name="StatusText" FontFamily="Segoe UI" FontSize="14" TextWrapping="Wrap" Margin="0,10,0,0" />
         </StackPanel>
     </Grid>

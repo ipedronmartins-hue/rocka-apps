@@ -1,21 +1,34 @@
 """Pictures of the apps on this PC (Debug x64 builds, invented data), in light and dark, 720 px wide.
 Usage: python tools/shots.py App [App ...] [--theme 1|2]  (1 dark, 2 light) [--lang en|pt]   Output: dist/shots/<App>/<light|dark>/*.png
 The script each app follows is in TOURS; the words of the invented Portuguese rows are swapped with tools/shots_words.txt."""
-import os, sys, time, subprocess, shutil, json, math
+import re, os, sys, time, subprocess, shutil, json, math
 from PIL import Image, ImageDraw, ImageFilter
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 LOCAL = os.environ['LOCALAPPDATA']
 TOURS = {
  'Cortana': ['wait=5000', 'shot=1-today', 'panel=1', 'wait=2500', 'shot=2-social', 'panel=2', 'wait=4000', 'shot=3-read', 'panel=3', 'wait=2000', 'shot=4-weather', 'panel=0', 'wait=1200', 'scroll=430', 'wait=1200', 'shot=5-suite', 'scroll=-2000', 'wait=600', 'tap=LinksLink', 'wait=2000', 'shot=6-apps',
-  'tap=MeLink', 'wait=1500', 'shot=7-me', 'tap=cópia de segurança', 'tap=backup', 'wait=1000', 'shot=8-backup', 'tap=guardar agora', 'tap=keep now', 'wait=800', 'shot=9-password', 'tap=MeLink', 'wait=600', 'tap=testar ligações', 'tap=test connections', 'wait=600', 'tap=testar', 'tap=test', 'wait=9000', 'shot=10-connections'],
+  'tap=MeLink', 'wait=1500', 'shot=7-me', 'tap=cópia de segurança', 'tap=backup', 'wait=1000', 'shot=8-backup', 'tap=guardar agora', 'tap=keep now', 'wait=800', 'shot=9-password', 'tap=MeLink', 'wait=600', 'tap=testar ligações', 'tap=test connections', 'wait=600', 'tap=testar', 'tap=test', 'wait=9000', 'shot=10-connections', 'tap=DayWaiting', 'wait=1500', 'shot=z-unread'],
  'Zap5': ['wait=4000', 'shot=1-home', 'panel=1', 'wait=1500', 'shot=2-chats', 'panel=2', 'wait=1500', 'shot=3-groups', 'page=Zap.StatusPage', 'wait=2500', 'shot=5-status', 'page=Zap.SettingsPage', 'wait=2000', 'shot=6-settings'],
  'Xis': ['wait=4000', 'panel=0', 'wait=1500', 'shot=1-home', 'panel=1', 'wait=1800', 'shot=2-timeline', 'panel=2', 'wait=1800', 'shot=3-trends', 'panel=3', 'wait=1800', 'shot=4-more', 'page=Xis.TweetPage,demo', 'wait=2500', 'shot=7-post', 'scroll=900', 'wait=800', 'shot=8-replies', 'back', 'wait=600', 'page=Xis.TweetPage,sozinho', 'wait=2500', 'shot=9-unsent', 'back', 'wait=600', 'page=Xis.ProfilePage,demo', 'wait=2000', 'shot=6-profile', 'page=Xis.SettingsPage', 'wait=2000', 'shot=5-settings'],
  'Gram': ['wait=5000', 'shot=1-home', 'panel=1', 'wait=2000', 'shot=2', 'panel=2', 'wait=2000', 'shot=3', 'panel=3', 'wait=2000', 'shot=4', 'page=Gram.SettingsPage', 'wait=2000', 'shot=5-settings'],
  'GramDirect': ['wait=4000', 'shot=1-inbox', 'panel=0', 'wait=300', 'page=Gram.NewPage', 'wait=2500', 'shot=2-new'],
  'Reddit': ['wait=4000', 'shot=1-home', 'page=Reddit.PostPage,demo3', 'wait=3000', 'shot=2-post', 'back', 'wait=800', 'page=Reddit.CommunitiesPage', 'wait=2000', 'shot=3-communities', 'page=Reddit.InboxPage', 'wait=2000', 'shot=4-inbox', 'page=Reddit.SettingsPage', 'wait=2000', 'shot=5-settings'],
  'Notas': ['wait=3500', 'shot=1-notes', 'panel=1', 'wait=1500', 'shot=2-reminders', 'tap=aspeto', 'wait=1500', 'shot=3-look', 'scroll=99999', 'wait=800', 'shot=4-thanks'],
- 'Noticias': ['wait=2000', 'tap=atualizar', 'wait=8000', 'shot=1-clube', 'panel=2', 'wait=500', 'tap=atualizar', 'wait=7000', 'shot=2-desporto', 'panel=3', 'wait=500', 'tap=atualizar', 'wait=7000', 'shot=3-noticias', 'row=NewsList', 'wait=6000', 'shot=4-ler', 'scroll=99999', 'wait=1200', 'shot=5-fim', 'back', 'wait=800', 'tap=definições', 'wait=1500', 'tap=aspeto: tema e fundo', 'wait=1500', 'shot=8-aspeto'],
+ 'Noticias': ['wait=2000', 'tap=atualizar', 'tap=refresh', 'wait=8000', 'shot=1-clube', 'panel=1', 'wait=5000', 'shot=1b-jogos', 'panel=2', 'wait=6000', 'shot=2-desporto', 'panel=3', 'wait=5000', 'shot=3-noticias', 'row=NewsList', 'wait=6000', 'shot=4-ler', 'scroll=99999', 'wait=1200', 'shot=5-fim', 'back', 'wait=800', 'tap=definições', 'tap=settings', 'wait=1500', 'shot=6-definicoes', 'tap=aspeto: tema e fundo', 'tap=look: theme and background', 'wait=1500', 'shot=8-aspeto'],
  'Agenda': ['wait=3500', 'shot=1-agenda', 'panel=1', 'wait=1500', 'shot=2-month'],
+ 'Camara': ['wait=3500', 'tap=WayNormal', 'wait=5000', 'shot=1-normal', 'tap=Shutter', 'wait=12000', 'tap=WayHdr', 'wait=500', 'shot=2-hdr', 'tap=WayNight', 'wait=500', 'tap=Shutter', 'wait=1500', 'shot=3-night', 'wait=20000', 'tap=Shutter', 'wait=700', 'tap=LastButton', 'wait=900', 'shot=4-see', 'wait=9000', 'shot=5-see-after', 'back', 'wait=2500', 'shot=6-back', 'page=Camara.ProvaPage', 'wait=1200', 'shot=7-test', 'back', 'wait=2000', 'shot=8-back'],
+ 'Bluesky': ['wait=6000', 'shot=1', 'panel=1', 'wait=2500', 'shot=2', 'panel=2', 'wait=2500', 'shot=3', 'panel=3', 'wait=2500', 'shot=4', 'panel=4', 'wait=2500', 'shot=5', 'panel=5', 'wait=2500', 'shot=6'],
+ 'Mastodon': ['wait=6000', 'shot=1', 'panel=1', 'wait=2500', 'shot=2', 'panel=2', 'wait=2500', 'shot=3', 'panel=3', 'wait=2500', 'shot=4'],
+ 'Fotos': ['wait=6000', 'shot=1', 'panel=1', 'wait=2500', 'shot=2', 'panel=2', 'wait=2500', 'shot=3', 'panel=3', 'wait=2500', 'shot=4'],
+ 'Tempo': ['wait=9000', 'shot=1', 'scroll=900', 'wait=1000', 'shot=2'],
+ 'Som': ['wait=6000', 'shot=1', 'panel=1', 'wait=2500', 'shot=2', 'panel=2', 'wait=2500', 'shot=3', 'panel=3', 'wait=2500', 'shot=4', 'panel=4', 'wait=2500', 'shot=5'],
+ 'Clipe': ['wait=6000', 'shot=1', 'panel=1', 'wait=2500', 'shot=2'],
+ 'Mapas': ['wait=8000', 'shot=1'],
+ 'Loja': ['wait=5000', 'shot=1'],
+ 'Nuvem': ['wait=3500', 'shot=1-files', 'tap=aspeto', 'wait=1500', 'shot=2-look'],
+ 'Gmail': ['wait=6000', 'shot=1'],
+ 'TuboPlay': ['wait=3000', 'page=Tubo.PlayerPage,aqz-KE-bpKQ', 'wait=22000', 'back', 'wait=1500', 'page=Tubo.PlayerPage,jNQXAC9IVRw', 'wait=14000'],
+ 'RedditWeb': ['wait=2500', 'page=Reddit.WebLoginPage', 'wait=24000'],
  'Tubo': ['wait=4000', 'shot=1-popular', 'panel=1', 'wait=1500', 'shot=2', 'panel=2', 'wait=1500', 'shot=3', 'panel=3', 'wait=1500', 'shot=4'],
 }
 
@@ -68,6 +81,10 @@ def main():
         fam = 'Rocka.%s_dq4cmwdyh1fdt' % app
         ps("Get-Process '%s' -ErrorAction SilentlyContinue | Where-Object { $_.Path -like '%s*' } | Stop-Process -Force" % (app, os.path.join(ROOT, 'apps', app)))
         home = layout(app)
+        # Win2D's native part needs the C++ runtime, which the Debug manifest does not ask for (the phone's package does)
+        mf = os.path.join(home, 'AppxManifest.xml'); x = open(mf, encoding='utf-8-sig').read()
+        if os.path.exists(os.path.join(home, 'Microsoft.Graphics.Canvas.dll')) and 'PackageDependency' not in x:
+            open(mf, 'w', encoding='utf-8').write(re.sub(r'(<Identity [^>]*Version="\d+\.\d+\.\d+)\.\d+', r'\1.1', x).replace('</Dependencies>', '<PackageDependency Name="Microsoft.VCLibs.140.00" MinVersion="14.0.22929.0" Publisher="CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US" /></Dependencies>', 1))
         said = ps("$ErrorActionPreference='Stop'; Add-AppxPackage -Register '%s\\AppxManifest.xml' -ForceApplicationShutdown; $m=[xml](Get-Content '%s\\AppxManifest.xml'); 'ID=' + $m.Package.Applications.Application.Id + '|' + $m.Package.Applications.Application.Executable" % (home, home))
         if 'ID=' not in said: print('FAIL', app, said[:400]); continue
         aid, exe = said.split('ID=')[1].split()[0].split('|')

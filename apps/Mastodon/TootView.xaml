@@ -4,7 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     HorizontalContentAlignment="Stretch">
     <StackPanel Margin="12,0,12,8" Padding="12,10" Background="{ThemeResource W11Card}" BorderBrush="{ThemeResource W11Stroke}" BorderThickness="1" CornerRadius="0" x:Name="Root">
-                <TextBlock Text="{Binding BoostLine}" Visibility="{Binding BoostVisibility}" FontFamily="Segoe UI" FontSize="13" Foreground="#FF63DC8C" Margin="52,0,0,4" />
+                <TextBlock Text="{Binding BoostLine}" Visibility="{Binding BoostVisibility}" FontFamily="Segoe UI" FontSize="13" Foreground="#FF2E9E5B" Margin="52,0,0,4" />
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
@@ -21,16 +21,16 @@
                         <Ellipse Stroke="{StaticResource Brand}" StrokeThickness="2" />
                     </Grid>
                     <StackPanel Grid.Column="1" Margin="10,0,0,0">
-                        <TextBlock Text="{Binding Header}" FontFamily="Segoe UI" FontSize="13" Foreground="{StaticResource MutedText}" TextTrimming="CharacterEllipsis" MaxLines="1" />
-                        <TextBlock Text="{Binding Spoiler}" Visibility="{Binding SpoilerVisibility}" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="15" Foreground="#FFFFB347" TextWrapping="Wrap" Margin="0,2,0,0" />
+                        <TextBlock Text="{Binding Header}" FontFamily="Segoe UI" FontSize="13" Foreground="{ThemeResource RkMuted}" TextTrimming="CharacterEllipsis" MaxLines="1" />
+                        <TextBlock Text="{Binding Spoiler}" Visibility="{Binding SpoilerVisibility}" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="15" Foreground="#FFC77700" TextWrapping="Wrap" Margin="0,2,0,0" />
                         <TextBlock Text="{Binding Text}" FontFamily="Segoe UI" FontSize="16" TextWrapping="Wrap" MaxLines="14" TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
                         <Image Source="{Binding ImageUrl}" Visibility="{Binding ImageVisibility}" MaxHeight="260" Stretch="UniformToFill" Margin="0,8,0,0" />
-                        <TextBlock Text="{Binding MediaNote}" Visibility="{Binding NoteVisibility}" FontFamily="Segoe UI" FontSize="13" Foreground="{StaticResource MutedText}" Margin="0,6,0,0" />
+                        <TextBlock Text="{Binding MediaNote}" Visibility="{Binding NoteVisibility}" FontFamily="Segoe UI" FontSize="13" Foreground="{ThemeResource RkMuted}" Margin="0,6,0,0" />
                         <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
                             <Button Style="{StaticResource ActionButton}" Click="Reply_Click" Margin="0,0,28,0" MinHeight="44">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE90A;" FontFamily="Segoe MDL2 Assets" FontSize="18" Foreground="{StaticResource MutedText}" />
-                                    <TextBlock Text="{Binding ReplyText}" FontFamily="Segoe UI" FontSize="13" Foreground="{StaticResource MutedText}" Margin="6,0,0,0" />
+                                    <TextBlock Text="&#xE90A;" FontFamily="Segoe MDL2 Assets" FontSize="18" Foreground="{ThemeResource RkMuted}" />
+                                    <TextBlock Text="{Binding ReplyText}" FontFamily="Segoe UI" FontSize="13" Foreground="{ThemeResource RkMuted}" Margin="6,0,0,0" />
                                 </StackPanel>
                             </Button>
                             <Button Style="{StaticResource ActionButton}" Click="Boost_Click" Margin="0,0,28,0" MinHeight="44">

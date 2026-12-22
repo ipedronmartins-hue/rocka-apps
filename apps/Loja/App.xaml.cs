@@ -11,6 +11,9 @@ namespace Loja
         public App()
         {
             this.InitializeComponent();
+            // the 1709 look: the theme and the picture every app shares (docs/design-w10m-plano.md); set here, before the first window
+            Rocka.Ui.Aparencia.Arrancar(this, null);
+            this.Resuming += (s, e) => Rocka.Ui.Aparencia.Retomar();
             Rocka.Falhas.Hook(this, () => typeof(MainPage));
         }
 
@@ -21,6 +24,7 @@ namespace Loja
             {
                 root = new Frame();
                 Window.Current.Content = root;
+                Rocka.Ui.Aparencia.Ligar(root);
                 SystemNavigationManager.GetForCurrentView().BackRequested += (s, a) =>
                 {
                     if (root.CanGoBack) { root.GoBack(); a.Handled = true; }

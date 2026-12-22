@@ -176,10 +176,22 @@ namespace Navegador
             Log.Write("navegador: arranque " + w + "x" + h + (Browser.IsLowRam ? " (pouca memória)" : string.Empty) + " " + (switches.Length > 600 ? switches.Substring(0, 600) + "..." : switches));
             _started = Engine.Start(Package.Current.InstalledLocation.Path, profile, System.IO.Path.Combine(data.LocalCacheFolder.Path, "Cache"), data.TemporaryFolder.Path, w, h, _raw, jit, switches, url);
             if (!_started) { ShowNotice("O motor não arrancou."); return; }
+            _slow = !jit;
             PushSize();
             DispatcherTimer t = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(80) };
             t.Tick += (s, a) => { if (_stopped) t.Stop(); else Tick(); };
             t.Start();
+        }
+
+        // without interop unlock the phone refuses the engine its fast JavaScript, and pages move much slower: said, or it looks like a fault
+        private bool _slow;
+
+        private void SayWhySlow()
+        {
+            var kept = ApplicationData.Current.LocalSettings.Values;
+            if (kept["slowSaid"] is bool) return;
+            kept["slowSaid"] = true;
+            ShowNotice("Este telemóvel não tem interop unlock: o JavaScript rápido está desligado e as páginas andam mais devagar.");
         }
 
         private void WireEvents()
@@ -213,6 +225,7 @@ namespace Navegador
                     if (!Browser.IsSite) { SetUpMedia(); WatchDownloads(); SaveUnsaved(); }   // once the page is there: nothing of it slows the start
                     Log.Write("navegador: primeira imagem, a apresentar " + Engine.venetium_w10m_presenting());
                 }
+                if (_slow && _firstFrame && Splash.Visibility != Visibility.Visible) { _slow = false; SayWhySlow(); }
                 if (Splash.Visibility == Visibility.Visible && _firstFrame && _current != null && !_current.IsBlank && !_loading) Splash.Visibility = Visibility.Collapsed;
                 if (TextInputChanged(Engine.venetium_w10m_text_input_state())) FollowTextInput();
             }

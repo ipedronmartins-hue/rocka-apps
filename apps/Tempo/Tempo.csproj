@@ -53,6 +53,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Shots.cs" />
+    <Compile Include="..\Common\Links.cs"><Link>Common\Links.cs</Link></Compile>
     <Compile Include="..\Common\Falhas.cs"><Link>Shared\Falhas.cs</Link></Compile>
     <Compile Include="MinhaCopia.cs" />
     <Compile Include="App.xaml.cs"><DependentUpon>App.xaml</DependentUpon></Compile>
@@ -89,6 +90,6 @@
     <VisualStudioVersion>14.0</VisualStudioVersion>
   </PropertyGroup>
   <Import Project="..\Common\Copia.targets" />
-  <Import Project="..\Common\Obrigado.targets" />
+  <Import Project="..\Common\Ui\Rocka.Ui.targets" />
   <Import Project="$(MSBuildExtensionsPath)\Microsoft\WindowsXaml\v$(VisualStudioVersion)\Microsoft.Windows.UI.Xaml.CSharp.targets" />
 </Project>

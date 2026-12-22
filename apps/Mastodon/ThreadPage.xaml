@@ -12,8 +12,8 @@
 
     <Page.BottomAppBar>
         <CommandBar ClosedDisplayMode="Minimal">
-            <AppBarButton Icon="Back" Label="responder" Click="Reply_Click" />
-            <AppBarButton Icon="Globe" Label="abrir no site" Click="Open_Click" />
+            <AppBarButton x:Name="ReplyButton" Icon="Back" Label="responder" Click="Reply_Click" />
+            <AppBarButton x:Name="SiteButton" Icon="Globe" Label="abrir no site" Click="Open_Click" />
         </CommandBar>
     </Page.BottomAppBar>
 
@@ -23,15 +23,9 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
         <Grid Height="48" VerticalAlignment="Top">
-            <Grid.Background>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                    <GradientStop Color="#FF6364FF" Offset="0" />
-                    <GradientStop Color="#FF4A4BD0" Offset="1" />
-                </LinearGradientBrush>
-            </Grid.Background>
-            <TextBlock Text="conversa" Margin="16,0,16,0" VerticalAlignment="Center" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="20" Foreground="White" IsHitTestVisible="False" />
+            <TextBlock Text="conversa" Style="{StaticResource RkTitle}" Margin="12,0" VerticalAlignment="Center" MaxLines="1" TextTrimming="CharacterEllipsis" IsHitTestVisible="False" />
         </Grid>
         <ListView x:Name="List" Grid.Row="1" Padding="0,8,0,0" ItemTemplate="{StaticResource TootItem}" ItemContainerStyle="{StaticResource RowContainer}" SelectionMode="None" />
-        <TextBlock x:Name="StatusText" Grid.Row="1" IsHitTestVisible="False" Margin="16,16,16,0" VerticalAlignment="Top" FontFamily="Segoe UI" FontSize="15" Foreground="{StaticResource MutedText}" TextWrapping="Wrap" />
+        <TextBlock x:Name="StatusText" Grid.Row="1" IsHitTestVisible="False" Margin="16,16,16,0" VerticalAlignment="Top" FontFamily="Segoe UI" FontSize="15" Foreground="{ThemeResource RkMuted}" TextWrapping="Wrap" />
     </Grid>
 </Page>

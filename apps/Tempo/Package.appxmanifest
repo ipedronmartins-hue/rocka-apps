@@ -5,7 +5,7 @@
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   IgnorableNamespaces="uap mp">
 
-  <Identity Name="Rocka.Tempo" Publisher="CN=Rocka" Version="3.3.7.0" />
+  <Identity Name="Rocka.Tempo" Publisher="CN=Rocka" Version="3.3.8.0" />
   <mp:PhoneIdentity PhoneProductId="6f1c3d2a-8b47-4e90-a5d6-1b2c3e4f5a60" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 
   <Properties>
@@ -37,6 +37,7 @@
         </uap:InitialRotationPreference>
       </uap:VisualElements>
       <Extensions>
+        <uap:Extension Category="windows.protocol"><uap:Protocol Name="rocka-tempo"><uap:DisplayName>Tempo</uap:DisplayName></uap:Protocol></uap:Extension>
         <!-- the backup made by the Cortana (docs/futuro-plano.md); only it is answered -->
         <uap:Extension Category="windows.appService"><uap:AppService Name="rocka.copia" /></uap:Extension>
       </Extensions>

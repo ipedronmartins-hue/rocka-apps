@@ -5,7 +5,7 @@
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   IgnorableNamespaces="uap mp">
 
-  <Identity Name="Rocka.Fotos" Publisher="CN=Rocka" Version="3.6.7.0" />
+  <Identity Name="Rocka.Fotos" Publisher="CN=Rocka" Version="3.6.8.0" />
   <mp:PhoneIdentity PhoneProductId="c554c8b0-46c1-4208-aea6-a8c1bd03bb39" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 
   <Properties>
@@ -34,6 +34,7 @@
         <uap:SplashScreen Image="Assets\SplashScreen.png" BackgroundColor="#8E24AA" />
       </uap:VisualElements>
       <Extensions>
+        <uap:Extension Category="windows.protocol"><uap:Protocol Name="rocka-fotos"><uap:DisplayName>Fotos</uap:DisplayName></uap:Protocol></uap:Extension>
         <!-- the backup made by the Cortana (docs/futuro-plano.md); only it is answered -->
         <uap:Extension Category="windows.appService"><uap:AppService Name="rocka.copia" /></uap:Extension>
       </Extensions>

@@ -103,3 +103,4 @@ video	vídeo
 ▲ earlier	▲ antes
 ▼ later	▼ después
 thanks	agradecimientos
+look	aspecto

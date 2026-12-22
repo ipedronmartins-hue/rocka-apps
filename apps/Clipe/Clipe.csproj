@@ -64,6 +64,7 @@
     <IlcTargetPlatformSdkLibPath>$(MSBuildThisFileDirectory)..\..\libfix</IlcTargetPlatformSdkLibPath>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="..\Common\Links.cs"><Link>Common\Links.cs</Link></Compile>
     <Compile Include="..\Common\Falhas.cs"><Link>Shared\Falhas.cs</Link></Compile>
     <Compile Include="App.xaml.cs"><DependentUpon>App.xaml</DependentUpon></Compile>
     <Compile Include="MainPage.xaml.cs"><DependentUpon>MainPage.xaml</DependentUpon></Compile>
@@ -111,6 +112,6 @@
   <PropertyGroup Condition=" '$(VisualStudioVersion)' == '' or '$(VisualStudioVersion)' &lt; '14.0' ">
     <VisualStudioVersion>14.0</VisualStudioVersion>
   </PropertyGroup>
-  <Import Project="..\Common\Obrigado.targets" />
+  <Import Project="..\Common\Ui\Rocka.Ui.targets" />
   <Import Project="$(MSBuildExtensionsPath)\Microsoft\WindowsXaml\v$(VisualStudioVersion)\Microsoft.Windows.UI.Xaml.CSharp.targets" />
 </Project>

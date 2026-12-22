@@ -1,4 +1,4 @@
-﻿#if DEBUG
+#if DEBUG
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -65,7 +65,9 @@ namespace Cortana
             return new List<Rocka.Resumo>
             {
                 new Rocka.Resumo { App = "zap", Count = 2, Lines = { "Marta: Então, sábado sempre vais? O comboio das nove ainda tem lugares" } },
-                new Rocka.Resumo { App = "x", Count = 1, Lines = { "Rui respondeu" } }
+                new Rocka.Resumo { App = "x", Count = 1, Lines = { "Rui respondeu" } },
+                new Rocka.Resumo { App = "gmail", Count = 3, Lines = { "Inês Duarte", "Biblioteca Municipal" } },
+                new Rocka.Resumo { App = "bluesky", Count = 1, Lines = { "Joana gostou da tua publicação" } }
             };
         }
 

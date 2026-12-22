@@ -11,7 +11,7 @@
             <CommandBar.SecondaryCommands>
                 <AppBarButton x:Name="AccountButton" Label="entrar" Click="Account_Click" />
                 <AppBarButton x:Name="LangButton" Label="idiomas: pt e en" Click="Lang_Click" />
-                <AppBarButton Label="agradecimentos" Click="Thanks_Click" />
+                <AppBarButton Label="aspeto e agradecimentos" Click="Aspeto_Click" />
             </CommandBar.SecondaryCommands>
         </CommandBar>
     </Page.BottomAppBar>
@@ -29,7 +29,7 @@
 
 <ui:AppHeader AppName="Bluesky" />
 
-        <Pivot x:Name="Tabs" HeaderTemplate="{StaticResource MetroPivotHeader}" Grid.Row="1" SelectionChanged="Tabs_SelectionChanged">
+        <Pivot x:Name="Tabs" Grid.Row="1" SelectionChanged="Tabs_SelectionChanged">
             <!-- 0: o teu inicio (precisa de conta) -->
             <PivotItem Header="início" Margin="0">
                 <Grid>

@@ -12,6 +12,9 @@ namespace Fotos
         public App()
         {
             this.InitializeComponent();
+            // the 1709 look: the theme and the picture every app shares (docs/design-w10m-plano.md); set here, before the first window
+            Rocka.Ui.Aparencia.Arrancar(this, null);
+            this.Resuming += (s, e) => Rocka.Ui.Aparencia.Retomar();
             Rocka.Falhas.Hook(this, () => typeof(MainPage));
         }
 
@@ -21,7 +24,11 @@ namespace Fotos
             Rocka.Copia.Serve(args, MinhaCopia.Make);   // the backup, asked by the Cortana
         }
 
-        protected override void OnLaunched(LaunchActivatedEventArgs e)
+        protected override void OnLaunched(LaunchActivatedEventArgs e) { Show(e.Arguments); }
+
+        protected override void OnActivated(IActivatedEventArgs args) { Show(string.Empty); }   // rocka-fotos:, from the Cortana
+
+        private void Show(string arguments)
         {
             Frame root = Window.Current.Content as Frame;
             if (root == null)
@@ -29,10 +36,11 @@ namespace Fotos
                 root = new Frame();
                 root.ContentTransitions = new TransitionCollection { new NavigationThemeTransition() };
                 Window.Current.Content = root;
+                Rocka.Ui.Aparencia.Ligar(root);
                 SystemNavigationManager.GetForCurrentView().BackRequested += OnBackRequested;
             }
             bool demo = Shots.Wrap(root);
-            if (root.Content == null) root.Navigate(typeof(MainPage), e.Arguments);
+            if (root.Content == null) root.Navigate(typeof(MainPage), arguments);
             Window.Current.Activate();
             if (demo) Tour(root);
         }

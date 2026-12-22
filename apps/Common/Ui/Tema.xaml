@@ -35,6 +35,7 @@
             <!-- the older names some apps still use, made the same as the ones above (and painted with them under a picture) -->
             <SolidColorBrush x:Key="W11Base" Color="#FF000000" />
             <SolidColorBrush x:Key="W11Card" Color="#FF171717" />
+            <SolidColorBrush x:Key="W11Control" Color="#FF2B2B2B" />
             <SolidColorBrush x:Key="CortanaCardBrush" Color="#FF171717" />
             <SolidColorBrush x:Key="CortanaLineBrush" Color="#FF333333" />
             <!-- the 1709 Pivot: 24 SemiLight, the others at BaseMedium (wins over Theme.xaml's 28 Light of Windows Phone 8) -->
@@ -58,6 +59,7 @@
             <SolidColorBrush x:Key="RkFace" Color="#FF8A8A8E" />
             <SolidColorBrush x:Key="W11Base" Color="#FFFFFFFF" />
             <SolidColorBrush x:Key="W11Card" Color="#FFF2F2F2" />
+            <SolidColorBrush x:Key="W11Control" Color="#FFDADADA" />
             <SolidColorBrush x:Key="CortanaCardBrush" Color="#FFF2F2F2" />
             <SolidColorBrush x:Key="CortanaLineBrush" Color="#FFCCCCCC" />
             <x:Double x:Key="PivotHeaderItemFontSize">24</x:Double>

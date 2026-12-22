@@ -18,9 +18,10 @@ namespace Cortana
         private static readonly Dictionary<string, Color> Colours = new Dictionary<string, Color>
         {
             { "x", Color.FromArgb(255, 0x1D, 0x9B, 0xF0) }, { "gram", Color.FromArgb(255, 0xE1, 0x30, 0x6C) },
-            { "reddit", Color.FromArgb(255, 0xFF, 0x45, 0x00) }, { "zap", Color.FromArgb(255, 0x25, 0xD3, 0x66) }, { "tubo", Color.FromArgb(255, 0xFF, 0x00, 0x33) }
+            { "reddit", Color.FromArgb(255, 0xFF, 0x45, 0x00) }, { "zap", Color.FromArgb(255, 0x25, 0xD3, 0x66) }, { "tubo", Color.FromArgb(255, 0xFF, 0x00, 0x33) },
+            { "bluesky", Color.FromArgb(255, 0x00, 0x85, 0xFF) }, { "mastodon", Color.FromArgb(255, 0x63, 0x64, 0xFF) }
         };
-        private static readonly Dictionary<string, string> Names = new Dictionary<string, string> { { "x", "X" }, { "gram", "Instagram" }, { "reddit", "Reddit" }, { "zap", "WhatsApp" }, { "tubo", "YouTube" } };
+        private static readonly Dictionary<string, string> Names = new Dictionary<string, string> { { "x", "X" }, { "gram", "Instagram" }, { "reddit", "Reddit" }, { "zap", "WhatsApp" }, { "tubo", "YouTube" }, { "bluesky", "Bluesky" }, { "mastodon", "Mastodon" } };
         private static readonly Dictionary<string, string> Marks = new Dictionary<string, string> { { "x", "X" }, { "gram", "" }, { "reddit", "r" }, { "zap", "" }, { "tubo", "" } };
         private static readonly Dictionary<string, Brush> Brushes = new Dictionary<string, Brush>();
 

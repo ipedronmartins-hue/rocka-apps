@@ -197,3 +197,7 @@ conta = account
 diagnóstico = diagnostics
 sobre = about
 geral = general
+A página de entrada do Reddit não funciona no motor web deste telemóvel. Volta atrás: podes abrir o Reddit no Metro, ou trazer a sessão de um PC. = Reddit's sign-in page does not work on this phone's web engine. Go back: you can open Reddit in Metro, or bring the session from a PC.
+abrir o Reddit no Metro = open Reddit in Metro
+O Metro é o nosso browser e abre o Reddit por inteiro, com ou sem conta. = Metro is our browser and opens the whole of Reddit, with or without an account.
+Não consegui abrir o browser. = Could not open the browser.

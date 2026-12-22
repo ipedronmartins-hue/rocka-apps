@@ -86,3 +86,4 @@ looking for satellites...	ricerca satelliti...
 The place you received opens when you stop navigating.	Il luogo ricevuto si apre quando fermi la navigazione.
 Your destination is in	La destinazione è a
 thanks	ringraziamenti
+look	aspetto

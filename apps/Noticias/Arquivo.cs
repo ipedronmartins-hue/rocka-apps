@@ -35,6 +35,22 @@ namespace Noticias
             catch (Exception) { return null; }
         }
 
+        /// <summary>Another country was chosen: nothing of the one before stays.</summary>
+        public static void Clear()
+        {
+            // only what this class keeps: the backup leaves its own .json in the same folder
+            try
+            {
+                foreach (string f in Directory.GetFiles(ApplicationData.Current.LocalFolder.Path, "*.json"))
+                {
+                    string n = Path.GetFileNameWithoutExtension(f);
+                    if (n == "jogos" || n == "desporto" || n == "noticias" || n == "clube" || n.StartsWith("clube.", StringComparison.Ordinal)) File.Delete(f);
+                }
+            }
+            catch (Exception) { }
+            foreach (string k in ApplicationData.Current.LocalSettings.Values.Keys.Where(k => k.StartsWith("t.", StringComparison.Ordinal)).ToList()) ApplicationData.Current.LocalSettings.Values.Remove(k);
+        }
+
         /// <summary>Minutes since this answer was kept; a large number when never.</summary>
         public static long Age(string key)
         {
@@ -124,7 +140,7 @@ namespace Noticias
             foreach (string l in clubLines.Take(2))
             {
                 int dot = l.LastIndexOf(" · ", StringComparison.Ordinal);
-                faces.Add(new TileItem { Head = dot > 0 ? l.Substring(dot + 3) : "jogo", Body = dot > 0 ? l.Substring(0, dot) : l });
+                faces.Add(new TileItem { Head = dot > 0 ? l.Substring(dot + 3) : Lang.L("jogo"), Body = dot > 0 ? l.Substring(0, dot) : l });
             }
             foreach (Noticia n in clubNews.Take(3)) faces.Add(new TileItem { Head = n.Source, Body = n.Title, ImageUrl = n.Thumb });
             return LiveTile.ShowAsync(faces);

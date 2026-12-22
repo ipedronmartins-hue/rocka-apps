@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -67,6 +67,9 @@ namespace Mapas
         private bool _sheetPlaces;
 
         private void Thanks_Click(object sender, RoutedEventArgs e) { Rocka.Obrigado.Mostrar(); }
+
+        // the theme, the picture and the thanks, the same sheet in every app
+        private void Aspeto_Click(object sender, RoutedEventArgs e) { Rocka.Ui.Definicoes.MostrarAspeto(); }
 
         public MainPage()
         {

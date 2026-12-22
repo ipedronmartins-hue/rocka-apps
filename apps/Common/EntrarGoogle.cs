@@ -1,0 +1,168 @@
+using System;
+using System.Threading.Tasks;
+using Windows.Data.Json;
+using Windows.UI.Popups;
+using Windows.UI.Xaml;
+using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Media;
+
+namespace Rocka
+{
+    /// <summary>
+    /// Signing in to Google, the same window in every app: the QR code for another phone's camera, the short code below it, and a way to do it
+    /// on this phone. Done once in one app, the others find the account there (<see cref="ContaGoogle"/>).
+    /// </summary>
+    internal static class EntrarGoogle
+    {
+        private static bool _open;   // one window of this at a time: the system allows only one
+
+        /// <summary>Signs in; or, when the account is there already, offers to sign out. True when there is an account at the end.</summary>
+        public static async Task<bool> AbrirAsync(string scope = null)
+        {
+            if (_open) return false;
+            _open = true;
+            try
+            {
+                await ContaGoogle.ReadAsync();
+                if (ContaGoogle.SignedIn && (scope == null || ContaGoogle.Can(scope))) return await LeaveAsync();
+                if (!ContaGoogle.HasClient && !await AskClientAsync()) return false;
+                return await SignInAsync(scope);
+            }
+            catch (Exception ex) { await SayAsync(Falhas.Say(ex)); return false; }
+            finally { _open = false; }
+        }
+
+        private static async Task SayAsync(string text)
+        {
+            try { await new MessageDialog(text, "Google").ShowAsync(); } catch (Exception) { }
+        }
+
+        private static TextBlock Line(string text, double size = 15, double below = 8)
+        {
+            return new TextBlock { Text = text, FontSize = size, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, below) };
+        }
+
+        private static async Task<bool> LeaveAsync()
+        {
+            ContentDialog leave = new ContentDialog
+            {
+                Title = Lingua.T("Conta Google", "Google account"),
+                Content = Line(Lingua.T("Já entraste, em todas as nossas apps. Se saíres aqui, sais de todas.", "You are signed in, in all our apps. Signing out here signs out of all of them.")),
+                PrimaryButtonText = Lingua.T("sair", "sign out"),
+                SecondaryButtonText = Lingua.T("ficar", "stay")
+            };
+            if (await leave.ShowAsync() != ContentDialogResult.Primary) return true;
+            await ContaGoogle.SignOutAsync();
+            await Passos.MarkAsync("tubo", "tubo.google", false);
+            return false;
+        }
+
+        // Google gives accounts only to an app it knows: the person's own project, made once on the PC
+        private static async Task<bool> AskClientAsync()
+        {
+            string[] client = null;
+            StackPanel p = new StackPanel();
+            p.Children.Add(Line(Lingua.T("Só desta vez, a Google pede o teu próprio cliente. Se já tens o ficheiro .json, abre-o aqui.", "Just this once, Google asks for your own client. If you have the .json file, open it here."), 15, 10));
+            Button file = new Button { Content = Lingua.T("abrir o ficheiro da Google (.json)", "open Google's file (.json)"), HorizontalAlignment = HorizontalAlignment.Stretch, MinHeight = 44, Margin = new Thickness(0, 0, 0, 14) };
+            ContentDialog ask = new ContentDialog
+            {
+                Title = Lingua.T("Cliente Google", "Google client"),
+                Content = new ScrollViewer { Content = p, MaxHeight = 420 },
+                PrimaryButtonText = Lingua.T("seguinte", "next"),
+                SecondaryButtonText = Lingua.T("cancelar", "cancel"),
+                IsPrimaryButtonEnabled = false
+            };
+            file.Click += async (s, a) =>
+            {
+                try
+                {
+                    var pick = new Windows.Storage.Pickers.FileOpenPicker { SuggestedStartLocation = Windows.Storage.Pickers.PickerLocationId.DocumentsLibrary };
+                    pick.FileTypeFilter.Add(".json");
+                    Windows.Storage.StorageFile f = await pick.PickSingleFileAsync();
+                    if (f == null) return;
+                    client = ContaGoogle.ReadClient(await Windows.Storage.FileIO.ReadTextAsync(f));
+                    file.Content = client == null ? Lingua.T("esse não é o do cliente. Escolher outro", "that is not the client's. Choose another") : Lingua.T("lido: toca em seguinte", "read: touch next");
+                    ask.IsPrimaryButtonEnabled = client != null;
+                }
+                catch (Exception ex) { file.Content = Falhas.Say(ex); }
+            };
+            p.Children.Add(file);
+            p.Children.Add(Line(Lingua.T("Para o ter, no PC, em console.cloud.google.com:", "To get it, on a PC, at console.cloud.google.com:"), 13, 6));
+            string[] guide =
+            {
+                Lingua.T("1. APIs e serviços > Biblioteca: ativa \"YouTube Data API v3\" e \"Google Drive API\".", "1. APIs & services > Library: enable \"YouTube Data API v3\" and \"Google Drive API\"."),
+                Lingua.T("2. Google Auth Platform > Audience: \"External\", e junta o teu email em \"Test users\". Ou toca em \"Publish app\": assim a entrada não acaba ao fim de 7 dias.", "2. Google Auth Platform > Audience: \"External\", and add your email to \"Test users\". Or touch \"Publish app\": then the sign-in does not end after 7 days."),
+                Lingua.T("3. Google Auth Platform > Clients > Create client, do tipo \"TVs and Limited Input devices\". No fim, \"Download JSON\".", "3. Google Auth Platform > Clients > Create client, of the type \"TVs and Limited Input devices\". At the end, \"Download JSON\".")
+            };
+            foreach (string line in guide) p.Children.Add(Line(line, 13, 6));
+            if (await ask.ShowAsync() != ContentDialogResult.Primary || client == null) return false;
+            await ContaGoogle.SetClientAsync(client[0], client[1]);
+            return true;
+        }
+
+        private static async Task<bool> SignInAsync(string scope)
+        {
+            JsonObject start = await ContaGoogle.StartAsync();
+            string code = start.GetNamedString("user_code", string.Empty), url = start.GetNamedString("verification_url", "https://www.google.com/device");
+            if (!url.StartsWith("http", StringComparison.Ordinal)) url = "https://" + url;
+            StackPanel show = new StackPanel();
+            show.Children.Add(Line(Lingua.T("Lê com a câmara de outro telemóvel e aceita lá.", "Scan it with another phone's camera and accept there.")));
+            try { show.Children.Add(QrView.Make(url + "?user_code=" + Uri.EscapeDataString(code), 200)); }
+            catch (Exception) { }   // the written code below does the same
+            TextBlock number = new TextBlock { Text = code, FontSize = 30, FontWeight = Windows.UI.Text.FontWeights.Light, CharacterSpacing = 80, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 8, 0, 0), IsTextSelectionEnabled = true };
+            show.Children.Add(number);
+            show.Children.Add(new TextBlock { Text = url.Replace("https://", string.Empty).Replace("www.", string.Empty), FontSize = 15, HorizontalAlignment = HorizontalAlignment.Center, Foreground = (Brush)Application.Current.Resources["Brand"], Margin = new Thickness(0, 0, 0, 8) });
+            StackPanel wait = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 0, 0, 12) };
+            wait.Children.Add(new ProgressRing { IsActive = true, Width = 16, Height = 16, Margin = new Thickness(0, 0, 8, 0) });
+            wait.Children.Add(new TextBlock { Text = Lingua.T("à espera que aceites", "waiting for you to accept"), FontSize = 13, VerticalAlignment = VerticalAlignment.Center });
+            show.Children.Add(wait);
+            Button here = new Button { Content = Lingua.T("entrar neste telemóvel", "sign in on this phone"), HorizontalAlignment = HorizontalAlignment.Stretch, MinHeight = 44 };
+            here.Click += async (s, a) =>
+            {
+                try
+                {
+                    var copy = new Windows.ApplicationModel.DataTransfer.DataPackage();
+                    copy.SetText(code);
+                    Windows.ApplicationModel.DataTransfer.Clipboard.SetContent(copy);
+                    Uri page = new Uri(url);
+                    if (!await Links.OpenAsync(page, false)) await Windows.System.Launcher.LaunchUriAsync(page);
+                }
+                catch (Exception ex) { here.Content = Falhas.Say(ex); }
+            };
+            show.Children.Add(here);
+            show.Children.Add(Line(Lingua.T("O código fica copiado: cola-o na página, aceita e volta aqui.", "The code is copied: paste it on the page, accept and come back."), 13, 0));
+
+            bool closed = false;
+            ContentDialog box = new ContentDialog { Title = Lingua.T("Entrar com a Google", "Sign in with Google"), Content = new ScrollViewer { Content = show, MaxHeight = 470 }, SecondaryButtonText = Lingua.T("cancelar", "cancel") };
+            box.Closed += (s, a) => closed = true;
+            // the person is looking at the other phone: this one must not go to sleep and lose the wait
+            var awake = new Windows.System.Display.DisplayRequest();
+            bool held = false;
+            try { awake.RequestActive(); held = true; } catch (Exception) { }
+            bool ok = false;
+            string failed = null;
+            try
+            {
+                var shown = box.ShowAsync();
+                ok = await ContaGoogle.WaitAsync(start, () => closed);
+                if (!ok) failed = ContaGoogle.LastError ?? Lingua.T("O código expirou. Toca de novo em entrar.", "The code expired. Touch sign in again.");
+            }
+            catch (Exception ex) { failed = Falhas.Say(ex); }
+            finally { if (held) try { awake.RequestRelease(); } catch (Exception) { } }
+            bool person = closed;
+            if (!closed) box.Hide();
+            if (!ok)
+            {
+                if (!person) await SayAsync(failed);
+                return false;
+            }
+            await Passos.MarkAsync("tubo", "tubo.google", true);
+            if (scope != null && !ContaGoogle.Can(scope))
+            {
+                await SayAsync(Lingua.T("Entraste, mas sem a permissão que esta app precisa. Entra outra vez e deixa tudo marcado na página da Google.", "You are in, but without the permission this app needs. Sign in again and leave everything ticked on Google's page."));
+                return false;
+            }
+            return true;
+        }
+    }
+}

@@ -52,6 +52,7 @@ namespace Noticias
                 };
                 Window.Current.Content = root;
                 Rocka.Ui.Aparencia.Ligar(root);
+                Rocka.Lang.Attach(root);
             }
             MainPage page = root.Content as MainPage;
             // opened again over a story: the story stays, unless a list was asked for

@@ -58,6 +58,7 @@ namespace Bluesky
                 if (last != DateTimeOffset.MinValue && On) foreach (Notif n in fresh.Skip(Math.Max(0, fresh.Count - 3))) Toast(n);
                 PostPage home = await Bsky.TimelineAsync(null);
                 Tile(home.Posts, last == DateTimeOffset.MinValue ? 0 : fresh.Count);
+                await ShareAsync(list, home.Posts);
             }
             catch (Exception) { }
             finally { deferral.Complete(); }
@@ -70,8 +71,59 @@ namespace Bluesky
             return ApplicationData.Current.LocalSettings.Values.TryGetValue("lastNotifAt", out v) && DateTimeOffset.TryParse(v as string, CultureInfo.InvariantCulture, DateTimeStyles.None, out d) ? d : DateTimeOffset.MinValue;
         }
 
+        /// <summary>Out of the account: nothing of it stays on the tile, in the notices or in the Cortana.</summary>
+        public static void Forget()
+        {
+            foreach (string k in new[] { SeenKey, "lastNotifAt" }) ApplicationData.Current.LocalSettings.Values.Remove(k);
+            try
+            {
+                Windows.UI.Notifications.TileUpdateManager.CreateTileUpdaterForApplication().Clear();
+                Windows.UI.Notifications.BadgeUpdateManager.CreateBadgeUpdaterForApplication().Clear();
+                Windows.UI.Notifications.ToastNotificationManager.History.Clear();
+            }
+            catch (Exception) { }
+            Task forget = Rocka.Formatos.ForgetAsync("bluesky");
+        }
+
+        private const string SeenKey = "seenNotifAt";
+
+        /// <summary>For the Cortana: the notifications not looked at yet, and the newest posts of the home (null: that part stays as it was).</summary>
+        public static async Task ShareAsync(List<Notif> notifs, IEnumerable<Post> posts)
+        {
+            try
+            {
+                if (!Bsky.LoggedIn) return;   // signed out while this was on its way
+                // the posts first: the summary may wait for the lock screen
+                if (posts != null)
+                    await Rocka.SocialPost.WriteAsync("bluesky", posts.Take(40).Select(p => new Rocka.SocialPost
+                    {
+                        Who = p.Name, Handle = "@" + p.Handle, Face = p.AvatarUrl, Text = p.Text, Image = p.ImageUrl, Link = "rocka-bluesky:?post=" + Uri.EscapeDataString(p.Uri ?? string.Empty), Time = p.When.ToUnixTimeSeconds()
+                    }).ToList());
+                if (notifs != null && Bsky.LoggedIn)
+                {
+                    var settings = ApplicationData.Current.LocalSettings.Values;
+                    object v;
+                    DateTimeOffset seen;
+                    if (!settings.TryGetValue(SeenKey, out v) || !DateTimeOffset.TryParse(v as string, CultureInfo.InvariantCulture, DateTimeStyles.None, out seen))
+                    {
+                        // the first time: only what comes from now on is new
+                        seen = notifs.Count > 0 ? notifs.Max(n => n.When) : DateTimeOffset.UtcNow;
+                        settings[SeenKey] = seen.ToString("o", CultureInfo.InvariantCulture);
+                    }
+                    List<Notif> waiting = notifs.Where(n => n.When > seen).OrderByDescending(n => n.When).ToList();
+                    Rocka.Resumo r = new Rocka.Resumo { App = "bluesky", Title = "Bluesky", Count = waiting.Count };
+                    foreach (Notif n in waiting.Take(5)) { r.Lines.Add(string.IsNullOrEmpty(n.Text) ? n.Line : n.Line + ": " + n.Text); r.Private.Add(n.Line); }
+                    await r.WriteAsync();
+                }
+                if (!Bsky.LoggedIn) await Rocka.Formatos.ForgetAsync("bluesky");   // signed out while it was being written
+            }
+            catch (Exception) { }
+        }
+
         public static void MarkSeen(List<Notif> list)
         {
+            ApplicationData.Current.LocalSettings.Values[SeenKey] = (list.Count > 0 ? list.Max(n => n.When) : DateTimeOffset.UtcNow).ToString("o", CultureInfo.InvariantCulture);
+            Task share = ShareAsync(list, null);
             if (list.Count > 0) ApplicationData.Current.LocalSettings.Values["lastNotifAt"] = list.Max(n => n.When).ToString("o", CultureInfo.InvariantCulture);
             try { BadgeUpdateManager.CreateBadgeUpdaterForApplication().Clear(); } catch (Exception) { }
         }

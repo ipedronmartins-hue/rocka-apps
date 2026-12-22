@@ -103,3 +103,4 @@ video	Video
 ▲ earlier	▲ früher
 ▼ later	▼ später
 thanks	danke
+look	Aussehen

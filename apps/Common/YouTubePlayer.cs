@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Threading.Tasks;
 using Windows.UI.Xaml.Controls;
 using Windows.Web.Http;
@@ -19,8 +19,17 @@ namespace Rocka
             web.ContentLoading += async (s, a) =>
             {
                 if (a.Uri == null || !a.Uri.Host.EndsWith("youtube.com", StringComparison.OrdinalIgnoreCase)) return;
-                try { await s.InvokeScriptAsync("eval", new[] { Missing }); } catch (Exception) { }
+                try { await s.InvokeScriptAsync("eval", new[] { Script() }); } catch (Exception) { }
             };
+        }
+
+        private static string Script()
+        {
+#if DEBUG
+            // a test on the PC: how the density of the screen changes the picture YouTube sends
+            try { string f = Windows.Storage.ApplicationData.Current.LocalFolder.Path + "\\dpr.txt"; if (System.IO.File.Exists(f)) return Missing.Replace("/*dpr*/", "try{Object.defineProperty(window,'devicePixelRatio',{configurable:true,get:function(){return " + System.IO.File.ReadAllText(f).Trim() + "}})}catch(x){}"); } catch (Exception) { }
+#endif
+            return Missing;
         }
 
         /// <param name="mark">Put in the address, for SongAsync to know this page from the one before of the same song.</param>
@@ -29,6 +38,32 @@ namespace Rocka
             HttpRequestMessage go = new HttpRequestMessage(HttpMethod.Get, new Uri("https://www.youtube.com/embed/" + Uri.EscapeDataString(id) + "?autoplay=1&playsinline=1&rel=0" + (mark == null ? string.Empty : "&rk=" + mark)));
             go.Headers.Referer = new Uri("https://" + app + "/");
             web.NavigateWithHttpRequestMessage(go);
+        }
+
+        /// <summary>
+        /// Another video in the player that is already there: its two megabytes of script are not read again, which on the phone is most of
+        /// the wait. False when there is no player that can be asked (then Open).
+        /// </summary>
+        public static async Task<bool> NextAsync(WebView web, string id)
+        {
+            try
+            {
+                return await web.InvokeScriptAsync("eval", new[] { "(function(){var m=document.getElementById('movie_player');if(location.pathname.indexOf('/embed/')!==0||!m||!m.loadVideoById||!document.querySelector('video'))return '';" +
+                    "var d=m.getVideoData&&m.getVideoData();if(d&&d.errorCode)return '';m.loadVideoById('" + Uri.EscapeDataString(id).Replace("'", "%27") + "');return 'ok'})()" }) == "ok";
+            }
+            catch (Exception) { return false; }
+        }
+
+        /// <summary>As StateAsync, but "loading" while the player still has the video before this one.</summary>
+        public static async Task<string> StateAsync(WebView web, string id)
+        {
+            try
+            {
+                string has = await web.InvokeScriptAsync("eval", new[] { "(function(){var m=document.getElementById('movie_player'),d=m&&m.getVideoData&&m.getVideoData();return d&&d.video_id||''})()" });
+                if (!string.IsNullOrEmpty(has) && has != id) return "loading";
+            }
+            catch (Exception) { return null; }
+            return await StateAsync(web);
         }
 
         /// <summary>
@@ -75,7 +110,7 @@ namespace Rocka
 
         // what newer engines have and this one may not; each is added only where it is missing (no double quotes inside)
         private const string Missing = @"
-window.addEventListener('error',function(e){if(e.message&&!window.__rkerr&&e.message.indexOf('writeEmbed')<0)window.__rkerr=String(e.message).slice(0,120)},true);
+/*dpr*/try{if(window.devicePixelRatio>2)Object.defineProperty(window,'devicePixelRatio',{configurable:true,get:function(){return 2}})}catch(x){}window.addEventListener('error',function(e){if(e.message&&!window.__rkerr&&e.message.indexOf('writeEmbed')<0)window.__rkerr=String(e.message).slice(0,120)},true);
 (function(w){if(w.__rk)return;w.__rk=1;
 function def(o,n,v){if(o&&!o[n])try{Object.defineProperty(o,n,{value:v,writable:true,configurable:true})}catch(e){o[n]=v}}
 def(w,'globalThis',w);

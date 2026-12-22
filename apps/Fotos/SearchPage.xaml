@@ -5,7 +5,7 @@
 
     <Page.Resources>
         <DataTemplate x:Key="ThumbTemplate">
-            <Grid Background="#FF26262C">
+            <Grid Background="{ThemeResource RkCard2}">
                 <Image Source="{Binding Thumb}" Stretch="UniformToFill" />
                 <Border Visibility="{Binding VideoVisibility}" Background="#B0000000" CornerRadius="0" Padding="6,1,6,2" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="4">
                     <TextBlock Text="&#xE768;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="White" />
@@ -21,13 +21,13 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <Grid Height="30">
-            <TextBlock Text="Procurar" Style="{StaticResource BandTitle}" Margin="16,0" />
+        <Grid Height="48">
+            <TextBlock Text="Procurar" Style="{StaticResource BandTitle}" Margin="12,0" />
         </Grid>
 
         <StackPanel Grid.Row="1" Margin="12,8,12,6">
             <TextBox x:Name="QueryBox" PlaceholderText="nome, mês e ano, ou 202610" InputScope="Search" IsSpellCheckEnabled="False" TextChanged="Query_Changed" />
-            <TextBlock x:Name="Hint" FontFamily="Segoe UI" FontSize="13" Foreground="#FF9A9A9A" TextWrapping="Wrap" Margin="0,4,0,0"
+            <TextBlock x:Name="Hint" FontFamily="Segoe UI" FontSize="13" Foreground="{ThemeResource RkMuted}" TextWrapping="Wrap" Margin="0,4,0,0"
                        Text="Procura no nome do ficheiro e na data: &quot;outubro 2026&quot;, &quot;2026-10-13&quot; ou &quot;202610&quot;." />
         </StackPanel>
 

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Text.RegularExpressions;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
@@ -27,7 +27,7 @@ namespace Reddit
 
         private async void ReadAll_Click(object sender, RoutedEventArgs e)
         {
-            try { await RApi.ReadAllAsync(); Status.Text = "Tudo marcado como lido."; }
+            try { await RApi.ReadAllAsync(); System.Threading.Tasks.Task told = new Rocka.Resumo { App = "reddit", Title = "Reddit", Count = 0 }.WriteAsync(); Status.Text = "Tudo marcado como lido."; }
             catch (Exception ex) { Status.Text = Rocka.Falhas.Say(ex); }
         }
 

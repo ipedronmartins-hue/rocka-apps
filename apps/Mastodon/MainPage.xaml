@@ -18,7 +18,7 @@
             <CommandBar.SecondaryCommands>
                 <AppBarButton x:Name="AlertsButton" Label="avisos" Click="Alerts_Click" />
                 <AppBarButton Label="terminar sessão" Click="SignOut_Click" />
-                <AppBarButton Label="agradecimentos" Click="Thanks_Click" />
+                <AppBarButton Label="aspeto e agradecimentos" Click="Aspeto_Click" />
             </CommandBar.SecondaryCommands>
         </CommandBar>
     </Page.BottomAppBar>
@@ -29,7 +29,7 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
         <ui:AppHeader AppName="Mastodon" />
-        <Pivot x:Name="Tabs" HeaderTemplate="{StaticResource MetroPivotHeader}" Grid.Row="1" SelectionChanged="Tabs_SelectionChanged">
+        <Pivot x:Name="Tabs" Grid.Row="1" SelectionChanged="Tabs_SelectionChanged">
             <PivotItem Header="início" Margin="0">
                 <Grid>
                     <ListView x:Name="HomeList" ItemTemplate="{StaticResource TootItem}" ItemContainerStyle="{StaticResource RowContainer}" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Toot_Click" ContainerContentChanging="Home_Changing">
@@ -39,7 +39,7 @@
                             </TransitionCollection>
                         </ListView.ItemContainerTransitions>
                     </ListView>
-                    <TextBlock x:Name="HomeStatus" IsHitTestVisible="False" Margin="16,16,16,0" VerticalAlignment="Top" FontFamily="Segoe UI" FontSize="15" Foreground="{StaticResource MutedText}" TextWrapping="Wrap" />
+                    <TextBlock x:Name="HomeStatus" IsHitTestVisible="False" Margin="16,16,16,0" VerticalAlignment="Top" FontFamily="Segoe UI" FontSize="15" Foreground="{ThemeResource RkMuted}" TextWrapping="Wrap" />
                 </Grid>
             </PivotItem>
             <PivotItem Header="notificações" Margin="0">
@@ -51,19 +51,19 @@
                             </TransitionCollection>
                         </ListView.ItemContainerTransitions>
                     </ListView>
-                    <TextBlock x:Name="NotifStatus" IsHitTestVisible="False" Margin="16,16,16,0" VerticalAlignment="Top" FontFamily="Segoe UI" FontSize="15" Foreground="{StaticResource MutedText}" TextWrapping="Wrap" />
+                    <TextBlock x:Name="NotifStatus" IsHitTestVisible="False" Margin="16,16,16,0" VerticalAlignment="Top" FontFamily="Segoe UI" FontSize="15" Foreground="{ThemeResource RkMuted}" TextWrapping="Wrap" />
                 </Grid>
             </PivotItem>
             <PivotItem Header="local" Margin="0">
                 <Grid>
                     <ListView x:Name="LocalList" ItemTemplate="{StaticResource TootItem}" ItemContainerStyle="{StaticResource RowContainer}" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Toot_Click" ContainerContentChanging="Local_Changing" />
-                    <TextBlock x:Name="LocalStatus" IsHitTestVisible="False" Margin="16,16,16,0" VerticalAlignment="Top" FontFamily="Segoe UI" FontSize="15" Foreground="{StaticResource MutedText}" TextWrapping="Wrap" />
+                    <TextBlock x:Name="LocalStatus" IsHitTestVisible="False" Margin="16,16,16,0" VerticalAlignment="Top" FontFamily="Segoe UI" FontSize="15" Foreground="{ThemeResource RkMuted}" TextWrapping="Wrap" />
                 </Grid>
             </PivotItem>
             <PivotItem Header="federado" Margin="0">
                 <Grid>
                     <ListView x:Name="FedList" ItemTemplate="{StaticResource TootItem}" ItemContainerStyle="{StaticResource RowContainer}" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Toot_Click" ContainerContentChanging="Fed_Changing" />
-                    <TextBlock x:Name="FedStatus" IsHitTestVisible="False" Margin="16,16,16,0" VerticalAlignment="Top" FontFamily="Segoe UI" FontSize="15" Foreground="{StaticResource MutedText}" TextWrapping="Wrap" />
+                    <TextBlock x:Name="FedStatus" IsHitTestVisible="False" Margin="16,16,16,0" VerticalAlignment="Top" FontFamily="Segoe UI" FontSize="15" Foreground="{ThemeResource RkMuted}" TextWrapping="Wrap" />
                 </Grid>
             </PivotItem>
         </Pivot>

@@ -105,3 +105,4 @@ vídeo = video
 O microfone falhou:  = The microphone failed: 
 A gravação parou porque a app saiu do ecrã. = Recording stopped because the app left the screen.
 agradecimentos = thanks
+aspeto = look

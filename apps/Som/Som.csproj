@@ -64,18 +64,18 @@
     <IlcTargetPlatformSdkLibPath>$(MSBuildThisFileDirectory)..\..\libfix</IlcTargetPlatformSdkLibPath>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="..\Common\Links.cs"><Link>Common\Links.cs</Link></Compile>
     <Compile Include="..\Common\Falhas.cs"><Link>Shared\Falhas.cs</Link></Compile>
     <Compile Include="MinhaCopia.cs" />
     <Compile Include="App.xaml.cs"><DependentUpon>App.xaml</DependentUpon></Compile>
     <Compile Include="MainPage.xaml.cs"><DependentUpon>MainPage.xaml</DependentUpon></Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Player.cs" />
-    <Compile Include="Sources.cs" />
+    <Compile Include="Sources.cs" /><Compile Include="ContaTube.cs" />
     <Compile Include="..\Common\YouTubeWeb.cs"><Link>Common\YouTubeWeb.cs</Link></Compile>
     <Compile Include="..\Common\YouTubePlayer.cs"><Link>Common\YouTubePlayer.cs</Link></Compile>
     <Compile Include="..\Common\Lang.cs"><Link>Common\Lang.cs</Link></Compile>
     <Compile Include="..\Common\Resumo.cs"><Link>Common\Resumo.cs</Link></Compile>
-    <Compile Include="..\Common\Formatos.cs"><Link>Common\Formatos.cs</Link></Compile>
     <EmbeddedResource Include="Properties\Som.rd.xml" />
   </ItemGroup>
   <ItemGroup>
@@ -111,6 +111,7 @@
     <VisualStudioVersion>14.0</VisualStudioVersion>
   </PropertyGroup>
   <Import Project="..\Common\Copia.targets" />
-  <Import Project="..\Common\Obrigado.targets" />
+  <Import Project="..\Common\Ui\Rocka.Ui.targets" />
+  <Import Project="..\Common\Google.targets" />
   <Import Project="$(MSBuildExtensionsPath)\Microsoft\WindowsXaml\v$(VisualStudioVersion)\Microsoft.Windows.UI.Xaml.CSharp.targets" />
 </Project>

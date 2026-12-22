@@ -108,3 +108,4 @@ sound goes on with the screen off. Pause on the lock screen stops it and saves b
 sound stops with the screen off.	le son s'arrête écran verrouillé.
 The log was not copied.	Le journal n'a pas été copié.
 thanks	remerciements
+This phone has no interop unlock: the fast JavaScript is off and pages are slower.	Ce téléphone n'a pas d'interop unlock : le JavaScript rapide est désactivé et les pages sont plus lentes.

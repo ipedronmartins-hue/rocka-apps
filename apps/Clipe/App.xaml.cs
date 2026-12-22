@@ -11,6 +11,9 @@ namespace Clipe
         public App()
         {
             this.InitializeComponent();
+            // the 1709 look: the theme and the picture every app shares (docs/design-w10m-plano.md); set here, before the first window
+            Rocka.Ui.Aparencia.Arrancar(this, null);
+            this.Resuming += (s, e) => Rocka.Ui.Aparencia.Retomar();
             Suspending += (s, e) => ((Window.Current.Content as Frame)?.Content as MainPage)?.Suspending();
             Rocka.Falhas.Hook(this, () => typeof(MainPage));
         }
@@ -45,6 +48,7 @@ namespace Clipe
             {
                 root = new Frame();
                 Window.Current.Content = root;
+                Rocka.Ui.Aparencia.Ligar(root);
                 Rocka.Lang.Attach(root);
                 SystemNavigationManager.GetForCurrentView().BackRequested += (s, a) =>
                 {

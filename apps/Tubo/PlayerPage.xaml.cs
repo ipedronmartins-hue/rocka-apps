@@ -18,9 +18,11 @@ namespace Tubo
         private async void Like_Click(object sender, RoutedEventArgs e)
         {
             if (_video == null || string.IsNullOrEmpty(_video.Id)) return;
+            int turn = _turn;
             try
             {
                 await Api.RateAsync(_video.Id, !_liked);
+                if (turn != _turn) return;   // another video is on the page by now
                 _liked = !_liked;
                 LikeButton.Label = _liked ? "gostei" : "gosto";
                 LikeButton.Foreground = _liked ? (Windows.UI.Xaml.Media.Brush)Application.Current.Resources["Brand"] : null;
@@ -32,6 +34,7 @@ namespace Tubo
         public PlayerPage()
         {
             this.InitializeComponent();
+            NavigationCacheMode = NavigationCacheMode.Required;   // the player stays for the next video (YouTubePlayer.NextAsync)
             Rocka.YouTubePlayer.Attach(Web);
             // 16:9 at the width of the screen, whichever way the phone is held
             SizeChanged += (s, e) => Fit();
@@ -72,13 +75,24 @@ namespace Tubo
 
             _id = id;
             _handedOff = false;
-            Rocka.YouTubePlayer.Open(Web, id, "rocka.tubo");
+            int turn = ++_turn;
+            // the page is the one of the video before: nothing of it stays
+            Note.Text = string.Empty;
+            DescCard.Visibility = Visibility.Collapsed;
+            _descOpen = false; DescText.MaxLines = 8; DescMore.Text = Rocka.Lang.L("mais");
+            _liked = false; LikeButton.Label = Rocka.Lang.L("gosto"); LikeButton.ClearValue(Control.ForegroundProperty);
+            Loading.IsActive = true;
+            bool had = _warm;
+            _warm = false;   // until this video plays: leaving before that lets the player go, or it could start with nobody on the page
+            bool kept = had && await Rocka.YouTubePlayer.NextAsync(Web, id);
+            if (turn != _turn) return;
+            if (kept) Watch(id, turn, true); else Rocka.YouTubePlayer.Open(Web, id, "rocka.tubo");
 
             // the details, from the official API when the person has a key: one unit
             try
             {
                 Video full = await Api.DetailsAsync(id);
-                if (full != null)
+                if (full != null && turn == _turn)
                 {
                     _video = full;
                     TitleText.Text = full.Title;
@@ -92,19 +106,26 @@ namespace Tubo
                     RefreshFollow();
                 }
             }
-            catch (ApiException ex) { if (ex.NoKey) Note.Text = "Sem a chave da Google não há título nem descrição; o vídeo toca na mesma."; else Note.Text = ex.Message; }
+            catch (ApiException ex) { if (turn != _turn) return; if (ex.NoKey) Note.Text = "Sem a chave da Google não há título nem descrição; o vídeo toca na mesma."; else Note.Text = ex.Message; }
             catch (Exception) { }
-            await Api.AddToHistoryAsync(_video);   // into "vistos", with whatever is known about it
+            if (turn == _turn) await Api.AddToHistoryAsync(_video);   // into "vistos", with whatever is known about it
         }
 
         protected override void OnNavigatedFrom(NavigationEventArgs e)
         {
-            if (Web.ContainsFullScreenElement) Whole(false);
-            // leaving stops the sound: the page and its player go away together
+            bool whole = Web.ContainsFullScreenElement;
+            if (whole) Whole(false);
+            _turn++;
+            // leaving stops the sound. The player waits, paused, for the next video; a phone short of memory lets it go
+            bool tight = Windows.System.MemoryManager.AppMemoryUsageLevel >= Windows.System.AppMemoryUsageLevel.High;
+            if (_warm && !tight && !whole) { var stop = Rocka.YouTubePlayer.PlayAsync(Web, false); return; }
+            _warm = false;
             try { Web.NavigateToString("<html><body style=\"background:#000\"></body></html>"); } catch (Exception) { }
         }
 
         private string _id;
+        private int _turn;      // each video opened, and each leaving: what was being waited for before no longer counts
+        private bool _warm;     // the player has played once and can take another video
 
         private const string Metro = "Rocka.Navegador_dq4cmwdyh1fdt";
         private bool _handedOff;
@@ -136,24 +157,35 @@ namespace Tubo
 
         // the player is asked how it is until the video moves: on the phone reading its two megabytes of script takes a while. When it
         // says no, or does not start in 45 seconds, Metro gets the video if it is installed; if not, the reason stays under the player.
-        private async void Web_NavigationCompleted(WebView sender, WebViewNavigationCompletedEventArgs args)
+        private void Web_NavigationCompleted(WebView sender, WebViewNavigationCompletedEventArgs args)
         {
             if (args.Uri == null || !args.Uri.AbsolutePath.StartsWith("/embed/", StringComparison.Ordinal)) return;   // the empty page left behind on leaving
             if (!args.IsSuccess) return;   // told by Web_NavigationFailed
-            string id = _id, state = null;
+            Watch(_id, _turn, false);
+        }
+
+        private async void Watch(string id, int turn, bool kept)
+        {
+            string state = null;
             for (int i = 0; i < 45 && !_handedOff; i++)
             {
                 await System.Threading.Tasks.Task.Delay(1000);
-                if (Frame == null || Frame.Content != this || id != _id) return;
-                state = await Rocka.YouTubePlayer.StateAsync(Web) ?? state;
+                if (Frame == null || Frame.Content != this || turn != _turn) return;
+                state = await Rocka.YouTubePlayer.StateAsync(Web, id) ?? state;
+                if (turn != _turn) return;
 #if DEBUG
                 // on the PC: silent, and how it went is written down for the tests
                 try { string t = await Web.InvokeScriptAsync("eval", new[] { "(function(){var v=document.querySelector('video');if(!v)return '-';v.muted=true;return v.currentTime.toFixed(1)+' '+v.videoWidth+'x'+v.videoHeight})()" }); System.IO.File.AppendAllText(Windows.Storage.ApplicationData.Current.LocalFolder.Path + "\\player.txt", id + " " + i + "s " + state + " | " + t + "\n"); } catch (Exception) { }
+                if (turn != _turn) return;
 #endif
-                if (state == "playing" || (state == "ready" && i > 4)) { Loading.IsActive = false; return; }
+                if (state == "playing" || (state == "ready" && i > 4)) { _warm = true; Loading.IsActive = false; return; }
+                // the kept player did not take it: the whole page again, once
+                if (kept && (i >= 10 || state != null && state.StartsWith("error", StringComparison.Ordinal))) { _warm = false; Rocka.YouTubePlayer.Open(Web, id, "rocka.tubo"); return; }
                 if (state != null && state.StartsWith("error", StringComparison.Ordinal)) break;
             }
+            if (turn != _turn) return;
             Loading.IsActive = false;
+            _warm = false;
             if (_handedOff || Frame == null || Frame.Content != this) return;
             int colon = state == null ? -1 : state.IndexOf(": ", StringComparison.Ordinal);
             string why = colon > 0 ? state.Substring(colon + 2) : string.Empty;

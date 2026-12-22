@@ -1,4 +1,5 @@
-﻿using System;
+using System;
+using System.Linq;
 using Windows.Storage;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
@@ -61,6 +62,11 @@ namespace Reddit
                 RApi.Me me = await RApi.MeAsync(true);
                 InboxCount.Text = me.Inbox > 99 ? "99+" : me.Inbox.ToString();
                 InboxBadge.Visibility = me.Inbox > 0 ? Visibility.Visible : Visibility.Collapsed;
+                // the Cortana's "por ler": how many, and the newest of them
+                Rocka.Resumo r = new Rocka.Resumo { App = "reddit", Title = "Reddit", Count = me.Inbox };
+                if (me.Inbox > 0)
+                    foreach (RMsg m in (await RApi.InboxAsync()).Where(x => x.New).Take(5)) { r.Lines.Add("u/" + m.Author + ": " + (string.IsNullOrEmpty(m.Body) ? m.Subject : m.Body)); r.Private.Add("u/" + m.Author); }
+                await r.WriteAsync();
             }
             catch (Exception ex) { RedditException r = ex as RedditException; if (r != null && r.NeedsLogin) Failed(ex); }
         }

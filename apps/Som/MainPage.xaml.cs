@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -24,6 +24,9 @@ namespace Som
         private bool _youPlaying, _mineLoaded, _radioLoaded;
 
         private void Thanks_Click(object sender, RoutedEventArgs e) { Rocka.Obrigado.Mostrar(); }
+
+        // the theme, the picture and the thanks, the same sheet in every app
+        private void Aspeto_Click(object sender, RoutedEventArgs e) { Rocka.Ui.Definicoes.MostrarAspeto(); }
 
         public MainPage()
         {
@@ -95,6 +98,7 @@ namespace Som
         {
             if (Tabs.SelectedItem == MineTab && !_mineLoaded) LoadMine();
             else if (Tabs.SelectedItem == FavTab) LoadFav();
+            else if (Tabs.SelectedItem == YouTab) { Task show = ShowAccountAsync(); }
             else if (Tabs.SelectedItem == ArchiveTab && ArchiveList.ItemsSource == null) LoadArchive(string.Empty);
         }
 
@@ -198,6 +202,61 @@ namespace Som
         public void TestCommand(string c) { if (c.StartsWith("id")) { Track t = new Track { Kind = Kind.YouTube, Id = c.Substring(2), Title = c }; PlayTube(new List<Track> { t }, t); } else if (c == "next") Next_Click(null, null); else Play_Click(null, null); }
 #endif
 
+        // ---- the person's own YouTube, with the Google account every app of ours shares ----
+
+        private async Task ShowAccountAsync()
+        {
+            try { await Rocka.ContaGoogle.ReadAsync(); } catch (Exception) { }
+            bool there = Rocka.ContaGoogle.Can(Rocka.ContaGoogle.YouTube);
+            if (_mineOf != null && _mineOf != Rocka.ContaGoogle.Which) { YouList.ItemsSource = null; YouStatus.Text = string.Empty; _mineOf = null; }   // out of that account: its music is not left on the page
+            LikedButton.Visibility = ListsButton.Visibility = there ? Visibility.Visible : Visibility.Collapsed;
+            GoogleButton.Content = there ? Rocka.Lang.L("conta") : Rocka.Lang.L("entrar com a Google");
+        }
+
+        private async void Google_Click(object sender, RoutedEventArgs e)
+        {
+            bool before = Rocka.ContaGoogle.SignedIn;
+            bool there = await Rocka.EntrarGoogle.AbrirAsync(Rocka.ContaGoogle.YouTube);
+            await ShowAccountAsync();
+            if (there && !before) Liked_Click(null, null);
+        }
+
+        private async void Liked_Click(object sender, RoutedEventArgs e)
+        {
+            await RunAsync(YouStatus, async () => ShowMine(await ContaTube.LikedAsync()));
+            await ShowAccountAsync();   // the sign-in may have ended meanwhile
+        }
+
+        private string _mineOf;   // the account whose music is in the list, or null
+
+        private void ShowMine(List<Track> list)
+        {
+            string of = Rocka.ContaGoogle.Which;
+            if (of.Length == 0) { YouList.ItemsSource = null; YouStatus.Text = string.Empty; _mineOf = null; return; }   // signed out while it was coming
+            _mineOf = of;
+            YouList.ItemsSource = list;
+            YouStatus.Text = list.Count == 0 ? Rocka.Lang.L("Não há músicas aqui.") : string.Empty;
+        }
+
+        private async void Lists_Click(object sender, RoutedEventArgs e)
+        {
+            await RunAsync(YouStatus, async () =>
+            {
+                List<KeyValuePair<string, string>> lists = await ContaTube.ListsAsync();
+                if (lists.Count == 0) { YouStatus.Text = Rocka.Lang.L("A tua conta não tem listas."); return; }
+                MenuFlyout menu = new MenuFlyout();
+                foreach (KeyValuePair<string, string> one in lists)
+                {
+                    string id = one.Key;
+                    MenuFlyoutItem item = new MenuFlyoutItem { Text = one.Value };
+                    item.Click += async (s, a) => await RunAsync(YouStatus, async () => ShowMine(await ContaTube.SongsAsync(id)));
+                    menu.Items.Add(item);
+                }
+                menu.ShowAt(ListsButton);
+            });
+            await ShowAccountAsync();
+        }
+
         private void YouBox_KeyDown(object sender, KeyRoutedEventArgs e)
         {
             if (e.Key != VirtualKey.Enter || string.IsNullOrWhiteSpace(YouBox.Text)) return;
@@ -212,6 +271,7 @@ namespace Som
             {
                 List<Track> list = (await Rocka.YouTubeWeb.SongsAsync(words)).Select(Of).ToList();
                 YouList.ItemsSource = list;
+                _mineOf = null;
                 YouStatus.Text = list.Count == 0 ? Rocka.Lang.L("O YouTube Music não devolveu músicas.") : string.Empty;
             }, true);
         }

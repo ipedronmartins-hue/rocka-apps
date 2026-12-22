@@ -52,6 +52,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="..\Common\Links.cs"><Link>Common\Links.cs</Link></Compile>
+    <Compile Include="..\Common\Resumo.cs"><Link>Common\Resumo.cs</Link></Compile><Compile Include="..\Common\Partilha.cs"><Link>Common\Partilha.cs</Link></Compile>
     <Compile Include="..\Common\Falhas.cs"><Link>Shared\Falhas.cs</Link></Compile>
     <Compile Include="App.xaml.cs"><DependentUpon>App.xaml</DependentUpon></Compile>
     <Compile Include="Auth.cs" />

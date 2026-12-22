@@ -14,7 +14,7 @@ namespace Cortana
     {
         internal static string NetName(string app)
         {
-            switch (app) { case "zap": return "WhatsApp"; case "gram": return "Instagram"; case "x": return "X"; case "reddit": return "Reddit"; case "tubo": return "YouTube"; default: return app; }
+            switch (app) { case "zap": return "WhatsApp"; case "gram": return "Instagram"; case "x": return "X"; case "reddit": return "Reddit"; case "tubo": return "YouTube"; case "bluesky": return "Bluesky"; case "mastodon": return "Mastodon"; case "gmail": return "Gmail"; default: return app; }
         }
 
         public static async Task<string> UnreadAsync()

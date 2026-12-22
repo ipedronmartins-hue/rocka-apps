@@ -2,6 +2,7 @@
     x:Class="Som.MainPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="using:Rocka.Ui"
     Background="{ThemeResource W11Base}">
     <Page.Resources>
         <DataTemplate x:Key="TrackTemplate">
@@ -33,7 +34,17 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <Pivot x:Name="Tabs" Title="STREAM" SelectionChanged="Tabs_SelectionChanged">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <ui:AppHeader AppName="Stream">
+                <ui:AppHeader.Actions>
+                    <Button Style="{StaticResource RkAction}" Content="&#xE712;" AutomationProperties.Name="aspeto" Click="Aspeto_Click" />
+                </ui:AppHeader.Actions>
+            </ui:AppHeader>
+            <Pivot x:Name="Tabs" Grid.Row="1" Margin="0,-4,0,0" SelectionChanged="Tabs_SelectionChanged">
             <PivotItem x:Name="RadioTab" Header="rádio" Margin="0">
                 <Grid>
                     <Grid.RowDefinitions>
@@ -68,25 +79,28 @@
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
                     <TextBox x:Name="YouBox" PlaceholderText="procurar no YouTube Music" InputScope="Search" Margin="12,4" KeyDown="YouBox_KeyDown" />
-                    <ListView x:Name="YouList" Grid.Row="1" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Track_Click" ItemTemplate="{StaticResource TrackTemplate}" ItemContainerStyle="{StaticResource Row}" />
-                    <TextBlock x:Name="YouStatus" Grid.Row="1" Style="{StaticResource Caption}" FontSize="15" Margin="16,16" TextWrapping="Wrap" IsHitTestVisible="False" />
+                    <!-- the person's own: the Google account every app of ours shares -->
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,4">
+                        <Button x:Name="LikedButton" Style="{StaticResource RkAction}" FontFamily="Segoe UI" FontSize="15" Foreground="{StaticResource Brand}" Content="gostei" Click="Liked_Click" Visibility="Collapsed" />
+                        <Button x:Name="ListsButton" Style="{StaticResource RkAction}" FontFamily="Segoe UI" FontSize="15" Foreground="{StaticResource Brand}" Content="as minhas listas" Click="Lists_Click" Visibility="Collapsed" />
+                        <Button x:Name="GoogleButton" Style="{StaticResource RkAction}" FontFamily="Segoe UI" FontSize="15" Foreground="{StaticResource Brand}" Content="entrar com a Google" Click="Google_Click" />
+                    </StackPanel>
+                    <ListView x:Name="YouList" Grid.Row="2" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Track_Click" ItemTemplate="{StaticResource TrackTemplate}" ItemContainerStyle="{StaticResource Row}" />
+                    <TextBlock x:Name="YouStatus" Grid.Row="2" Style="{StaticResource Caption}" FontSize="15" Margin="16,16" TextWrapping="Wrap" IsHitTestVisible="False" />
                 </Grid>
             </PivotItem>
             <PivotItem x:Name="FavTab" Header="guardadas" Margin="0">
                 <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="*" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-                    <Button Grid.Row="1" Content="agradecimentos" Click="Thanks_Click" Background="Transparent" BorderThickness="0" Padding="16,10" MinHeight="44" FontFamily="Segoe UI" FontSize="14" Opacity="0.7" HorizontalAlignment="Right" />
                     <ListView x:Name="FavList" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Track_Click" ItemTemplate="{StaticResource TrackTemplate}" ItemContainerStyle="{StaticResource Row}" />
                     <TextBlock x:Name="FavStatus" Style="{StaticResource Caption}" FontSize="15" Margin="16,16" TextWrapping="Wrap" IsHitTestVisible="False" />
                 </Grid>
             </PivotItem>
         </Pivot>
+        </Grid>
 
         <!-- what plays -->
         <Grid x:Name="NowBar" Grid.Row="1" Background="{ThemeResource W11Card}" Padding="8" Visibility="Collapsed">

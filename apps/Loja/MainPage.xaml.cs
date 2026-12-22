@@ -9,7 +9,8 @@ namespace Loja
     {
         private bool _loading;
 
-        private void Thanks_Click(object sender, RoutedEventArgs e) { Rocka.Obrigado.Mostrar(); }
+        // the theme, the picture and the thanks, the same sheet in every app
+        private void Aspeto_Click(object sender, RoutedEventArgs e) { Rocka.Ui.Definicoes.MostrarAspeto(); }
 
         public MainPage()
         {
@@ -32,7 +33,7 @@ namespace Loja
             }
             catch (Exception ex)
             {
-                Say(Rocka.Falhas.Say(ex) + (Store.CatalogUrl.Length == 0 ? " Toca em \"endereço do catálogo\" na barra de baixo." : string.Empty));
+                Say(Rocka.Falhas.Say(ex) + (Store.CatalogUrl.Length == 0 ? " Toca em \"endereço do catálogo\" no menu \"...\" em baixo." : string.Empty));
             }
             Busy.Visibility = Visibility.Collapsed;
             _loading = false;

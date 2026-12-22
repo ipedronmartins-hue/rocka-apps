@@ -5,7 +5,7 @@
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   IgnorableNamespaces="uap mp">
 
-  <Identity Name="Rocka.Mastodon" Publisher="CN=Rocka" Version="1.1.6.0" />
+  <Identity Name="Rocka.Mastodon" Publisher="CN=Rocka" Version="1.1.8.0" />
   <mp:PhoneIdentity PhoneProductId="4f5b2e67-70e6-43d3-84f8-fee8cdc2fd48" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 
   <Properties>
@@ -33,10 +33,16 @@
         </uap:DefaultTile>
         <uap:SplashScreen Image="Assets\SplashScreen.png" BackgroundColor="#6364FF" />
       </uap:VisualElements>
+      <Extensions>
+        <uap:Extension Category="windows.protocol"><uap:Protocol Name="rocka-mastodon"><uap:DisplayName>Mastodon</uap:DisplayName></uap:Protocol></uap:Extension>
+      </Extensions>
     </Application>
   </Applications>
 
   <Capabilities>
     <Capability Name="internetClient" />
   </Capabilities>
+  <Extensions>
+    <Extension Category="windows.publisherCacheFolders"><PublisherCacheFolders><Folder Name="Rocka" /><Folder Name="resumos" /></PublisherCacheFolders></Extension>
+  </Extensions>
 </Package>

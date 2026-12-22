@@ -23,7 +23,8 @@ namespace Mastodon
         private readonly ObservableCollection<Notif> _notifs = new ObservableCollection<Notif>();
         private bool _notifsLoaded;
 
-        private void Thanks_Click(object sender, RoutedEventArgs e) { Rocka.Obrigado.Mostrar(); }
+        // the theme, the picture and the thanks, the same sheet in every app
+        private void Aspeto_Click(object sender, RoutedEventArgs e) { Rocka.Ui.Definicoes.MostrarAspeto(); }
 
         public MainPage()
         {
@@ -41,6 +42,7 @@ namespace Mastodon
             GoToPending();
             if (Shots.On) { LoadDemo(); return; }
             if (!Api.SignedIn) { Frame.Navigate(typeof(LoginPage)); return; }
+            if (Tabs.SelectedIndex == 1 && !_notifsLoaded) { Task alerts = LoadNotifsAsync(); }   // signed in with this tab open
             if (!_home.Loaded) await LoadAsync(_home, true);
         }
 
@@ -48,7 +50,9 @@ namespace Mastodon
         {
             string tab = App.PendingTab;
             App.PendingTab = null;
-            if (tab == "notifs") Tabs.SelectedIndex = 1;
+            if (tab != "notifs") return;
+            if (Tabs.SelectedIndex != 1) Tabs.SelectedIndex = 1;
+            else if (Api.SignedIn) { Task again = LoadNotifsAsync(); }
         }
 
         private TextBlock StatusFor(Stream s) { return s == _home ? HomeStatus : s == _local ? LocalStatus : FedStatus; }
@@ -62,7 +66,14 @@ namespace Mastodon
             TextBlock status = StatusFor(s);
             try
             {
+                int session = _session;
                 List<Toot> page = await Api.TimelineAsync(s.Kind, fresh || s.Items.Count == 0 ? null : s.Items[s.Items.Count - 1].Id);
+                if (session != _session)
+                {
+                    s.Loading = false;   // asked for by the account that left
+                    if (Api.SignedIn) await LoadAsync(s, true); else { Progress.IsIndeterminate = false; Progress.Visibility = Visibility.Collapsed; }
+                    return;
+                }
                 if (fresh)
                 {
                     // the new page replaces the rows one by one only where they differ, so the list does not jump
@@ -77,11 +88,11 @@ namespace Mastodon
                 s.More = page.Count >= 20;
                 s.Loaded = true;
                 status.Text = s.Items.Count == 0 ? "Ainda não há publicações aqui." : string.Empty;
-                if (s == _home && fresh) Live.Tile(s.Items.ToList(), 0);
+                if (s == _home && fresh) { Live.Tile(s.Items.ToList(), 0); Task share = Live.ShareAsync(null, s.Items.ToList()); }
             }
             catch (Exception ex)
             {
-                if (ex is MastodonException && ex.Message.Contains("401")) { Api.SignOut(); Frame.Navigate(typeof(LoginPage)); }
+                if (ex is MastodonException && ex.Message.Contains("401")) { s.Loading = false; Leave(); return; }
                 status.Text = s.Items.Count == 0 ? "Não foi possível carregar: " + Rocka.Falhas.Say(ex) : string.Empty;
             }
             Progress.IsIndeterminate = false;
@@ -93,12 +104,15 @@ namespace Mastodon
         {
             Progress.Visibility = Visibility.Visible;
             Progress.IsIndeterminate = true;
+            int session = _session;
             try
             {
                 List<Notif> list = await Api.NotificationsAsync(null, null);
+                if (session != _session) { Progress.IsIndeterminate = false; Progress.Visibility = Visibility.Collapsed; return; }
                 _notifs.Clear();
                 foreach (Notif n in list) _notifs.Add(n);
                 _notifsLoaded = true;
+                Task seen = Live.SeenAsync(list);
                 NotifStatus.Text = _notifs.Count == 0 ? "Sem notificações." : string.Empty;
                 if (list.Count > 0) Windows.Storage.ApplicationData.Current.LocalSettings.Values["lastNotif"] = list.Max(n => long.Parse(n.Id)).ToString();
                 Windows.UI.Notifications.BadgeUpdateManager.CreateBadgeUpdaterForApplication().Clear();
@@ -147,16 +161,14 @@ namespace Mastodon
         {
             Toot t = e.ClickedItem as Toot;
             if (t == null) return;
-            ThreadPage.Current = t;
-            Frame.Navigate(typeof(ThreadPage));
+            ThreadPage.Open(Frame, t);
         }
 
         private void Notif_Click(object sender, ItemClickEventArgs e)
         {
             Notif n = e.ClickedItem as Notif;
             if (n == null || n.Status == null) return;
-            ThreadPage.Current = n.Status;
-            Frame.Navigate(typeof(ThreadPage));
+            ThreadPage.Open(Frame, n.Status);
         }
 
         private void Alerts_Click(object sender, RoutedEventArgs e)
@@ -165,9 +177,17 @@ namespace Mastodon
             AlertsButton.Label = Live.On ? "avisos: ligados" : "avisos: desligados";
         }
 
-        private void SignOut_Click(object sender, RoutedEventArgs e)
+        private int _session;   // counts the sign-outs: an answer asked for before one is not shown after it
+
+        private void SignOut_Click(object sender, RoutedEventArgs e) { Leave(); }
+
+        private void Leave()
         {
+            _session++;
             Api.SignOut();
+            Live.Forget();
+            Progress.IsIndeterminate = false;
+            Progress.Visibility = Visibility.Collapsed;
             _home.Items.Clear(); _local.Items.Clear(); _fed.Items.Clear(); _notifs.Clear();
             _home.Loaded = _local.Loaded = _fed.Loaded = _notifsLoaded = false;
             Frame.Navigate(typeof(LoginPage));

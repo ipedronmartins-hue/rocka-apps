@@ -60,8 +60,8 @@ namespace Mastodon
         public string BoostText { get { return _boosts > 0 ? _boosts.ToString() : string.Empty; } }
         public string FavText { get { return _favs > 0 ? _favs.ToString() : string.Empty; } }
         public string FavGlyph { get { return _fav ? "" : ""; } }
-        public Brush FavBrush { get { return new SolidColorBrush(_fav ? Color.FromArgb(255, 255, 90, 110) : Color.FromArgb(255, 154, 154, 160)); } }
-        public Brush BoostBrush { get { return new SolidColorBrush(_boost ? Color.FromArgb(255, 99, 220, 140) : Color.FromArgb(255, 154, 154, 160)); } }
+        public Brush FavBrush { get { return _fav ? new SolidColorBrush(Color.FromArgb(255, 255, 90, 110)) : (Brush)Windows.UI.Xaml.Application.Current.Resources["RkMuted"]; } }
+        public Brush BoostBrush { get { return _boost ? new SolidColorBrush(Color.FromArgb(255, 99, 220, 140)) : (Brush)Windows.UI.Xaml.Application.Current.Resources["RkMuted"]; } }
 
         public event PropertyChangedEventHandler PropertyChanged;
         private void Changed(string n) { PropertyChangedEventHandler h = PropertyChanged; if (h != null) h(this, new PropertyChangedEventArgs(n)); }
@@ -120,7 +120,7 @@ namespace Mastodon
                     case "favourite": return new SolidColorBrush(Color.FromArgb(255, 255, 90, 110));
                     case "reblog": return new SolidColorBrush(Color.FromArgb(255, 99, 220, 140));
                     case "follow": case "follow_request": return new SolidColorBrush(Color.FromArgb(255, 99, 100, 255));
-                    default: return new SolidColorBrush(Color.FromArgb(255, 154, 154, 160));
+                    default: return (Brush)Windows.UI.Xaml.Application.Current.Resources["RkMuted"];
                 }
             }
         }
@@ -438,6 +438,8 @@ namespace Mastodon
         }
 
         // a post with what came before it and what came after: the conversation
+        public static async Task<Toot> OneAsync(string id) { return ParseToot(JsonObject.Parse(await GetAsync("/api/v1/statuses/" + id))); }
+
         public static async Task<List<Toot>> ThreadAsync(Toot t)
         {
             List<Toot> list = new List<Toot>();

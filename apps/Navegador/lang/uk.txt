@@ -108,3 +108,4 @@ sound goes on with the screen off. Pause on the lock screen stops it and saves b
 sound stops with the screen off.	звук зупиняється із вимкненим екраном.
 The log was not copied.	Журнал не скопійовано.
 thanks	подяки
+This phone has no interop unlock: the fast JavaScript is off and pages are slower.	На цьому телефоні немає interop unlock: швидкий JavaScript вимкнено, тому сторінки повільніші.

@@ -1,0 +1,48 @@
+club	club
+clubs	clubs
+matches	matchs
+match	match
+sport	sport
+news	actualités
+News	Actualités
+FT	fin
+postponed	reporté
+cancelled	annulé
+half-time	mi-temps
+today	aujourd'hui
+tomorrow	demain
+yesterday	hier
+now	maintenant
+opens in the browser	s'ouvre dans le navigateur
+open in the browser	ouvrir dans le navigateur
+Champions League	Ligue des champions
+Europa League	Ligue Europa
+Conference League	Ligue Conférence
+country of the news	pays des actualités
+followed clubs	clubs suivis
+calendar (.ics), optional	calendrier (.ics), facultatif
+follow another club (name)	suivre un autre club (nom)
+follow	suivre
+look: theme and background	apparence : thème et fond
+settings	réglages
+refresh	actualiser
+updating…	actualisation…
+loading the text…	chargement du texte…
+Loading the news…	Chargement des actualités…
+NEXT	À SUIVRE
+smaller	plus petit
+bigger	plus grand
+colours	couleurs
+share	partager
+No network, or the sites did not answer. Showing what was kept.	Pas de réseau, ou les sites n'ont pas répondu. Voici ce qui était gardé.
+No network, or the match service did not answer. Showing what was kept.	Pas de réseau, ou le service des matchs n'a pas répondu. Voici ce qui était gardé.
+No network, or the papers did not answer. Showing what was kept.	Pas de réseau, ou les journaux n'ont pas répondu. Voici ce qui était gardé.
+Could not update. Showing what was kept.	Mise à jour impossible. Voici ce qui était gardé.
+Could not open the link.	Impossible d'ouvrir le lien.
+You do not follow a club yet. Pick one in the settings ⚙.	Tu ne suis encore aucun club. Choisis-en un dans les réglages ⚙.
+No matches today in this country's competitions.	Pas de match aujourd'hui dans les compétitions de ce pays.
+To see the matches, add the club's calendar (.ics) in the settings ⚙.	Pour voir les matchs, ajoute le calendrier du club (.ics) dans les réglages ⚙.
+No matches in the last and the next weeks.	Pas de match ces dernières ni ces prochaines semaines.
+This page does not let its text be read here (it may be for subscribers, a video or a podcast).	Cette page ne laisse pas lire son texte ici (peut-être réservée aux abonnés, une vidéo ou un podcast).
+Could not load the text: 	Impossible de charger le texte : 
+Nothing to share.	Rien à partager.

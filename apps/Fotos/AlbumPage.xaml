@@ -5,7 +5,7 @@
 
     <Page.Resources>
         <DataTemplate x:Key="ThumbTemplate">
-            <Grid Background="#FF26262C" Holding="Cell_Holding" RightTapped="Cell_RightTapped">
+            <Grid Background="{ThemeResource RkCard2}" Holding="Cell_Holding" RightTapped="Cell_RightTapped">
                 <Image Source="{Binding Thumb}" Stretch="UniformToFill" />
                 <Border Visibility="{Binding VideoVisibility}" Background="#B0000000" CornerRadius="0" Padding="6,1,6,2" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="4">
                     <TextBlock Text="&#xE768;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="White" />
@@ -26,14 +26,14 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <Grid Height="30">
-            <TextBlock x:Name="TitleText" Style="{StaticResource BandTitle}" Margin="16,0" />
+        <Grid Height="48">
+            <TextBlock x:Name="TitleText" Style="{StaticResource BandTitle}" Margin="12,0" />
         </Grid>
 
         <Grid Grid.Row="1" Margin="0,2,0,0">
             <GridView x:Name="Grid" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Grid_Click"
                       ItemTemplate="{StaticResource ThumbTemplate}" ContainerContentChanging="Grid_Changing" />
-            <TextBlock IsHitTestVisible="False" x:Name="StatusText" FontFamily="Segoe UI" FontSize="15" Foreground="#FF9A9A9A" TextWrapping="Wrap" Margin="16,16" />
+            <TextBlock IsHitTestVisible="False" x:Name="StatusText" FontFamily="Segoe UI" FontSize="15" Foreground="{ThemeResource RkMuted}" TextWrapping="Wrap" Margin="16,16" />
         </Grid>
     </Grid>
 </Page>

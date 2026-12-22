@@ -6,7 +6,7 @@
 
     <Page.Resources>
         <DataTemplate x:Key="ThumbTemplate">
-            <Grid Background="#FF26262C">
+            <Grid Background="{ThemeResource RkCard2}">
                 <Image Source="{Binding Thumb}" Stretch="UniformToFill" />
                 <Border Visibility="{Binding VideoVisibility}" Background="#B0000000" CornerRadius="0" Padding="6,1,6,2" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="4">
                     <TextBlock Text="&#xE768;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="White" />
@@ -15,7 +15,7 @@
         </DataTemplate>
         <!-- album / folder card: cover photo with a coloured label over the bottom edge -->
         <DataTemplate x:Key="CoverCard">
-            <Border Margin="12,0,12,8" Height="116" CornerRadius="0" BorderBrush="{ThemeResource W11Stroke}" BorderThickness="1" Background="#FF26262C">
+            <Border Margin="12,0,12,8" Height="116" CornerRadius="0" BorderBrush="{ThemeResource W11Stroke}" BorderThickness="1" Background="{ThemeResource RkCard2}">
                 <Grid>
                     <Border CornerRadius="0">
                         <Border.Background>
@@ -44,7 +44,7 @@
             <AppBarButton Icon="Video" Label="clipe" Click="Clip_Click" />
             <CommandBar.SecondaryCommands>
                 <AppBarButton Label="atualizar" Click="Refresh_Click" />
-                <AppBarButton Label="agradecimentos" Click="Thanks_Click" />
+                <AppBarButton Label="aspeto e agradecimentos" Click="Aspeto_Click" />
             </CommandBar.SecondaryCommands>
         </CommandBar>
     </Page.BottomAppBar>
@@ -62,7 +62,7 @@
 
         <ui:AppHeader AppName="Fotos" />
 
-        <Pivot x:Name="Tabs" HeaderTemplate="{StaticResource MetroPivotHeader}" Grid.Row="1">
+        <Pivot x:Name="Tabs" Grid.Row="1">
             <PivotItem Header="recentes" Margin="0">
                 <Grid>
                     <GridView x:Name="RecentGrid" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Recent_Click"
@@ -79,7 +79,7 @@
                     </Grid.RowDefinitions>
                     <Button Style="{StaticResource BrandButton}" Content="novo álbum" HorizontalAlignment="Stretch" Margin="12,4,12,10" Click="NewAlbum_Click" />
                     <ListView x:Name="AlbumList" Grid.Row="1" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Album_Click"
-                              ItemTemplate="{StaticResource CoverCard}" />
+                              ItemContainerStyle="{StaticResource RkRow}" ItemTemplate="{StaticResource CoverCard}" />
                     <TextBlock IsHitTestVisible="False" Grid.Row="1" x:Name="AlbumStatus" FontFamily="Segoe UI" FontSize="15" Foreground="{ThemeResource W11Text2}" TextWrapping="Wrap" Margin="16,16" />
                 </Grid>
             </PivotItem>
@@ -87,7 +87,7 @@
             <PivotItem Header="pastas" Margin="0">
                 <Grid>
                     <ListView x:Name="FolderList" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Folder_Click"
-                              ItemTemplate="{StaticResource CoverCard}" />
+                              ItemContainerStyle="{StaticResource RkRow}" ItemTemplate="{StaticResource CoverCard}" />
                     <TextBlock IsHitTestVisible="False" x:Name="FolderStatus" FontFamily="Segoe UI" FontSize="15" Foreground="{ThemeResource W11Text2}" TextWrapping="Wrap" Margin="16,16" />
                 </Grid>
             </PivotItem>

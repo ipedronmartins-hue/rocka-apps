@@ -72,12 +72,12 @@ namespace Bluesky
                 TitleText.Text = p.Name.ToLowerInvariant();
 
                 StackPanel box = new StackPanel { Margin = new Thickness(0, 0, 0, 22) };
-                TextBlock handle = new TextBlock { Text = "@" + p.Handle, FontFamily = new FontFamily("Segoe UI Semibold"), FontSize = 16, Foreground = new SolidColorBrush(Color.FromArgb(255, 111, 177, 255)) };
+                TextBlock handle = new TextBlock { Text = "@" + p.Handle, FontFamily = new FontFamily("Segoe UI Semibold"), FontSize = 15, Foreground = (Brush)Application.Current.Resources["Brand"] };
                 box.Children.Add(handle);
                 if (!string.IsNullOrEmpty(p.Description))
-                    box.Children.Add(new TextBlock { Text = p.Description, FontFamily = new FontFamily("Segoe UI Semilight"), FontSize = 18, TextWrapping = TextWrapping.Wrap, MaxLines = 6, Margin = new Thickness(0, 8, 0, 0), Foreground = new SolidColorBrush(Color.FromArgb(255, 220, 220, 220)) });
+                    box.Children.Add(new TextBlock { Text = p.Description, FontFamily = new FontFamily("Segoe UI"), FontSize = 15, TextWrapping = TextWrapping.Wrap, MaxLines = 6, Margin = new Thickness(0, 8, 0, 0), Foreground = (Brush)Application.Current.Resources["RkInk"] });
                 if (!string.IsNullOrEmpty(p.Stats))
-                    box.Children.Add(new TextBlock { Text = p.Stats, FontFamily = new FontFamily("Segoe UI"), FontSize = 14, Margin = new Thickness(0, 8, 0, 0), Foreground = new SolidColorBrush(Color.FromArgb(255, 150, 150, 160)) });
+                    box.Children.Add(new TextBlock { Text = p.Stats, FontFamily = new FontFamily("Segoe UI"), FontSize = 14, Margin = new Thickness(0, 8, 0, 0), Foreground = (Brush)Application.Current.Resources["RkMuted"] });
                 PostsList.Header = box;
             }
             catch (Exception)

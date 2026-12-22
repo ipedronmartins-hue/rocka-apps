@@ -13,6 +13,9 @@ namespace Bluesky
         public App()
         {
             this.InitializeComponent();
+            // the 1709 look: the theme and the picture every app shares (docs/design-w10m-plano.md); set here, before the first window
+            Rocka.Ui.Aparencia.Arrancar(this, null);
+            this.Resuming += (s, e) => Rocka.Ui.Aparencia.Retomar();
             Rocka.Falhas.Hook(this, () => typeof(MainPage));
         }
 
@@ -27,16 +30,25 @@ namespace Bluesky
         {
             ToastNotificationActivatedEventArgs toast = args as ToastNotificationActivatedEventArgs;
             if (toast != null && toast.Argument == "tab:notifs") PendingTab = "notifs";
+            // from the Cortana: rocka-bluesky:?avisos=1 (what is new) or ?post=<its at:// address>
+            ProtocolActivatedEventArgs link = args as ProtocolActivatedEventArgs;
+            string query = link != null ? link.Uri.Query ?? string.Empty : string.Empty, post = null;
+            if (query.StartsWith("?avisos", StringComparison.Ordinal)) PendingTab = "notifs";
+            else if (query.StartsWith("?post=", StringComparison.Ordinal)) post = Uri.UnescapeDataString(query.Substring(6));
             Frame root = Window.Current.Content as Frame;
             if (root == null)
             {
                 root = new Frame();
                 root.ContentTransitions = new TransitionCollection { new NavigationThemeTransition() };
                 Window.Current.Content = root;
+                Rocka.Ui.Aparencia.Ligar(root);
                 SystemNavigationManager.GetForCurrentView().BackRequested += OnBackRequested;
             }
+            // over a post or a profile: back to the lists first (a text being written stays; the news wait for the way back)
+            if (PendingTab != null && root.Content != null && !(root.Content is ComposePage)) while (root.CanGoBack && !(root.Content is MainPage)) root.GoBack();
             if (root.Content == null) root.Navigate(typeof(MainPage));
             else (root.Content as MainPage)?.GoToPending();
+            if (post != null && post.StartsWith("at://", StringComparison.Ordinal) && !(root.Content is ComposePage)) root.Navigate(typeof(ThreadPage), post);
             Window.Current.Activate();
         }
 
@@ -48,6 +60,7 @@ namespace Bluesky
                 root = new Frame();
                 root.ContentTransitions = new TransitionCollection { new NavigationThemeTransition() };
                 Window.Current.Content = root;
+                Rocka.Ui.Aparencia.Ligar(root);
                 SystemNavigationManager.GetForCurrentView().BackRequested += OnBackRequested;
             }
             bool demo = Shots.Wrap(root);

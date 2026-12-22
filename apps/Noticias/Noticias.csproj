@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -72,6 +72,8 @@
     <Compile Include="..\Navegador\Reader.cs"><Link>Reader.cs</Link></Compile>
     <Compile Include="..\Common\Letras.cs"><Link>Common\Letras.cs</Link></Compile>
     <Compile Include="..\Navegador\ArticleView.cs"><Link>ArticleView.cs</Link></Compile>
+    <Compile Include="Pais.cs" />
+    <Compile Include="..\Common\Lang.cs"><Link>Common\Lang.cs</Link></Compile>
     <Compile Include="Jogos.cs" />
     <Compile Include="Clubes.cs" />
     <Compile Include="Linhas.cs" />
@@ -94,6 +96,7 @@
     <Content Include="Assets\Wide310x150Logo.scale-400.png" />
     <Content Include="Assets\SplashScreen.scale-200.png" />
     <Content Include="Assets\SplashScreen.scale-400.png" />
+    <Content Include="en.txt" /><Content Include="lang\es.txt" /><Content Include="lang\fr.txt" /><Content Include="lang\de.txt" /><Content Include="lang\it.txt" /><Content Include="lang\uk.txt" />
     <Content Include="Assets\StoreLogo.png" />
     <Content Include="Assets\SplashGlyph.png" />
   </ItemGroup>

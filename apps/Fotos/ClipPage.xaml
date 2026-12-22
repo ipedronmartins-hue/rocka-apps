@@ -47,8 +47,8 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <Grid Height="30">
-            <TextBlock Text="Clipe" Style="{StaticResource BandTitle}" Margin="16,0" />
+        <Grid Height="48">
+            <TextBlock Text="Clipe" Style="{StaticResource BandTitle}" Margin="12,0" />
         </Grid>
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
             <StackPanel Margin="12,10,12,24">

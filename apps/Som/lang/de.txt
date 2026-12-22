@@ -32,3 +32,14 @@ YouTube didn't play here; opened in Metro.	YouTube spielte hier nicht; in Metro 
 YouTube didn't play here. Install Metro to hear it there.	YouTube spielte hier nicht. Installiere Metro, um es dort zu hören.
 YouTube didn't play here.	YouTube spielte hier nicht.
 thanks	danke
+The Google sign-in ended. Sign in again.	Die Google-Anmeldung ist abgelaufen. Melde dich neu an.
+Your Google project's daily limit is used up. Come back tomorrow.	Das Tageslimit deines Google-Projekts ist erreicht. Komm morgen wieder.
+The YouTube Data API v3 is not enabled in your Google project.	Die YouTube Data API v3 ist in deinem Google-Projekt nicht aktiviert.
+Google refused the request.	Google hat die Anfrage abgelehnt.
+liked	gefällt mir
+my playlists	meine Playlists
+sign in with Google	mit Google anmelden
+account	Konto
+No songs here.	Hier gibt es keine Musik.
+Your account has no playlists.	Dein Konto hat keine Playlists.
+look	Aussehen

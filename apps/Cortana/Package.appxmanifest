@@ -5,7 +5,7 @@
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   IgnorableNamespaces="uap mp">
 
-  <Identity Name="Rocka.Cortana" Publisher="CN=Rocka" Version="1.6.82.0" />
+  <Identity Name="Rocka.Cortana" Publisher="CN=Rocka" Version="1.6.84.0" />
   <mp:PhoneIdentity PhoneProductId="ab469b19-9932-4ae4-b0a9-87bbf8863777" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 
   <Properties>

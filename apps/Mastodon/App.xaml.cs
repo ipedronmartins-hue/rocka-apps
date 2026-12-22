@@ -15,6 +15,9 @@ namespace Mastodon
         public App()
         {
             this.InitializeComponent();
+            // the 1709 look: the theme and the picture every app shares (docs/design-w10m-plano.md); set here, before the first window
+            Rocka.Ui.Aparencia.Arrancar(this, null);
+            this.Resuming += (s, e) => Rocka.Ui.Aparencia.Retomar();
             Rocka.Falhas.Hook(this, () => Api.Load() ? typeof(MainPage) : typeof(LoginPage));
         }
 
@@ -28,7 +31,16 @@ namespace Mastodon
         protected override void OnActivated(IActivatedEventArgs args)
         {
             ToastNotificationActivatedEventArgs toast = args as ToastNotificationActivatedEventArgs;
-            Open(toast != null ? toast.Argument : null);
+            // from the Cortana: rocka-mastodon:?avisos=1 (straight to what is new) or ?post=<id>
+            ProtocolActivatedEventArgs link = args as ProtocolActivatedEventArgs;
+            string query = link != null ? link.Uri.Query ?? string.Empty : string.Empty;
+            string post = query.StartsWith("?post=", StringComparison.Ordinal) ? query.Substring(6) : null;
+            Open(toast != null ? toast.Argument : query.StartsWith("?avisos", StringComparison.Ordinal) ? "tab:notifs" : null);
+            ulong id;
+            if (ulong.TryParse(post, out id) && Api.SignedIn && !((Window.Current.Content as Frame).Content is ComposePage))
+            {
+                ThreadPage.Open(Window.Current.Content as Frame, new Toot { Id = post });   // the page reads the rest
+            }
         }
 
         private void Open(string arguments)
@@ -40,9 +52,12 @@ namespace Mastodon
                 root = new Frame();
                 root.ContentTransitions = new TransitionCollection { new NavigationThemeTransition() };
                 Window.Current.Content = root;
+                Rocka.Ui.Aparencia.Ligar(root);
                 SystemNavigationManager.GetForCurrentView().BackRequested += OnBackRequested;
             }
             bool demo = Shots.Wrap(root);
+            // over a post or a profile: back to the lists first (a text being written stays; the news wait for the way back)
+            if (PendingTab != null && Api.SignedIn && root.Content != null && !(root.Content is ComposePage)) while (root.CanGoBack && !(root.Content is MainPage)) root.GoBack();
             if (root.Content == null) root.Navigate(Api.Load() || demo ? typeof(MainPage) : typeof(LoginPage));
             else (root.Content as MainPage)?.GoToPending();
             Window.Current.Activate();

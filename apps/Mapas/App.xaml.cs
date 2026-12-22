@@ -11,6 +11,9 @@ namespace Mapas
         public App()
         {
             this.InitializeComponent();
+            // the 1709 look: the theme and the picture every app shares (docs/design-w10m-plano.md); set here, before the first window
+            Rocka.Ui.Aparencia.Arrancar(this, null);
+            this.Resuming += (s, e) => Rocka.Ui.Aparencia.Retomar();
             Rocka.Falhas.Hook(this, () => typeof(MainPage));
         }
 
@@ -27,6 +30,7 @@ namespace Mapas
             {
                 root = new Frame();
                 Window.Current.Content = root;
+                Rocka.Ui.Aparencia.Ligar(root);
                 Rocka.Lang.Attach(root);
                 SystemNavigationManager.GetForCurrentView().BackRequested += (s, a) =>
                 {
@@ -46,9 +50,10 @@ namespace Mapas
             {
                 root = new Frame();
                 Window.Current.Content = root;
+                Rocka.Ui.Aparencia.Ligar(root);
                 Rocka.Lang.Attach(root);
             }
-            string link = p != null ? p.Uri.OriginalString : string.Empty;
+            string link = p != null && p.Uri.Scheme != "rocka-mapas" ? p.Uri.OriginalString : string.Empty;
             if (root.Content == null) root.Navigate(typeof(MainPage), link);
             else if (!string.IsNullOrEmpty(link)) (root.Content as MainPage)?.OpenLink(link);
             Window.Current.Activate();

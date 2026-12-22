@@ -51,7 +51,7 @@ namespace Mastodon
         {
             int left = Limit - (TextBox.Text ?? string.Empty).Length;
             Counter.Text = left.ToString();
-            Counter.Foreground = new Windows.UI.Xaml.Media.SolidColorBrush(left < 0 ? Windows.UI.Colors.OrangeRed : Windows.UI.Color.FromArgb(255, 154, 154, 160));
+            Counter.Foreground = (Windows.UI.Xaml.Media.Brush)Windows.UI.Xaml.Application.Current.Resources[left < 0 ? "RkError" : "RkMuted"];
         }
 
         private async void Post_Click(object sender, RoutedEventArgs e)

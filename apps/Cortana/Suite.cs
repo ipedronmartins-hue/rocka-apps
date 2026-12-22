@@ -17,7 +17,7 @@ namespace Cortana
         private const string Search = "https://www.metrostore.my.id/search?q=";
 
         public string Package, Name, Open, Color, Summary;
-        public string Pt, En;
+        public string Pt, En, News = string.Empty;
         /// <summary>False: shown only where it is already installed, never offered.</summary>
         public bool Offered;
         public bool Installed;
@@ -39,8 +39,28 @@ namespace Cortana
             new SuiteApp { Package = "Reddit", Name = "Reddit", Pt = "comunidades e comentários", En = "communities and comments", Open = "rocka-reddit:", Color = "#D13A00", Summary = "reddit", Offered = true },
             new SuiteApp { Package = "Tubo", Name = "Short", Pt = "vídeos do YouTube", En = "YouTube videos", Open = "rocka-tubo:", Color = "#A20025", Offered = true },
             new SuiteApp { Package = "Notas", Name = "Notas", Pt = "notas e lembretes", En = "notes and reminders", Open = "rocka-notas:", Color = "#A66A00", Offered = true },
-            new SuiteApp { Package = "Agenda", Name = "Agenda", Pt = "eventos e calendário", En = "events and calendar", Open = "rocka-agenda:", Color = "#C43501", Offered = true }
+            new SuiteApp { Package = "Agenda", Name = "Agenda", Pt = "eventos e calendário", En = "events and calendar", Open = "rocka-agenda:", Color = "#C43501", Offered = true },
+            // the rest of the set, shown where it is installed
+            new SuiteApp { Package = "Gmail", Name = "Gmail", Pt = "o teu correio", En = "your mail", Open = "rocka-gmail:", Color = "#C5221F", Summary = "gmail" },
+            new SuiteApp { Package = "Bluesky", Name = "Bluesky", Pt = "Bluesky", En = "Bluesky", Open = "rocka-bluesky:", Color = "#0063B1", Summary = "bluesky", News = "?avisos=1" },
+            new SuiteApp { Package = "Mastodon", Name = "Mastodon", Pt = "Mastodon", En = "Mastodon", Open = "rocka-mastodon:", Color = "#5B4BD6", Summary = "mastodon", News = "?avisos=1" },
+            new SuiteApp { Package = "Noticias", Name = "Notícias", Pt = "jogos, desporto e notícias", En = "games, sport and news", Open = "rocka-noticias:", Color = "#C50F1F" },
+            new SuiteApp { Package = "Som", Name = "Stream", Pt = "rádio e música", En = "radio and music", Open = "rocka-som:", Color = "#00767A" },
+            new SuiteApp { Package = "Fotos", Name = "Fotos", Pt = "as fotografias do telemóvel", En = "the phone's photos", Open = "rocka-fotos:", Color = "#881798" },
+            new SuiteApp { Package = "Clipe", Name = "Clipe", Pt = "fotos e vídeos editados", En = "edited photos and videos", Open = "rocka-clipe:", Color = "#B24A09" },
+            new SuiteApp { Package = "Nuvem", Name = "Nuvem", Pt = "ficheiros no Google Drive", En = "files in Google Drive", Open = "rocka-nuvem:", Color = "#0063B1" },
+            new SuiteApp { Package = "Tempo", Name = "Tempo", Pt = "a previsão", En = "the forecast", Open = "rocka-tempo:", Color = "#2D7D9A" },
+            new SuiteApp { Package = "Mapas", Name = "Mapas", Pt = "mapas e caminhos", En = "maps and routes", Open = "rocka-mapas:", Color = "#0B6E3F" }
         };
+
+        /// <summary>The app that left a summary; null when it is not one of the set.</summary>
+        public static SuiteApp Of(string summary) { return All.FirstOrDefault(a => a.Summary != null && a.Summary == summary); }
+
+        /// <summary>Opened at what is new, when the app has a place for it.</summary>
+        public async Task GoNewsAsync()
+        {
+            try { await Windows.System.Launcher.LaunchUriAsync(new Uri(Open + News)); } catch (Exception) { }
+        }
 
         /// <summary>Installed ones first, in the order above; then the ones that can be had.</summary>
         public static async Task<List<SuiteApp>> LoadAsync()

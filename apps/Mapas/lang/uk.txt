@@ -86,3 +86,4 @@ looking for satellites...	пошук супутників...
 The place you received opens when you stop navigating.	Отримане місце відкриється, коли зупиниш навігацію.
 Your destination is in	Пункт призначення за
 thanks	подяки
+look	вигляд

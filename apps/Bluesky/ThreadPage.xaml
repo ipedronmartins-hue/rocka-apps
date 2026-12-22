@@ -27,19 +27,13 @@
         </Grid.RowDefinitions>
 
         <Grid Height="48" VerticalAlignment="Top">
-            <Grid.Background>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                    <GradientStop Color="#FF0085FF" Offset="0" />
-                    <GradientStop Color="#FF0062BD" Offset="1" />
-                </LinearGradientBrush>
-            </Grid.Background>
-            <TextBlock Text="conversa" Margin="16,0,16,0" VerticalAlignment="Center" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="20" Foreground="White" IsHitTestVisible="False" />
+            <TextBlock Text="conversa" Style="{StaticResource RkTitle}" Margin="12,0" VerticalAlignment="Center" MaxLines="1" TextTrimming="CharacterEllipsis" IsHitTestVisible="False" />
         </Grid>
 
         <Grid Grid.Row="1" Margin="12,8,12,0">
             <ListView x:Name="ThreadList" SelectionMode="None" IsItemClickEnabled="False"
                       ItemTemplate="{StaticResource PostTemplate}" ItemContainerStyle="{StaticResource RowContainer}" />
-            <TextBlock IsHitTestVisible="False" x:Name="StatusText" FontFamily="Segoe UI" FontSize="14" Foreground="#FF9A9A9A" TextWrapping="Wrap" VerticalAlignment="Top" />
+            <TextBlock IsHitTestVisible="False" x:Name="StatusText" FontFamily="Segoe UI" FontSize="14" Foreground="{ThemeResource RkMuted}" TextWrapping="Wrap" VerticalAlignment="Top" />
         </Grid>
 
         <ProgressBar x:Name="Progress" Grid.RowSpan="2" IsIndeterminate="True" VerticalAlignment="Top" Foreground="{StaticResource Brand}" Visibility="Collapsed" />

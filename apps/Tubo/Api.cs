@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -85,11 +85,13 @@ namespace Tubo
             }
         }
 
-        private static async Task<JsonObject> GetAsync(string pathAndQuery, HttpMethod method = null)
+        private static async Task<JsonObject> GetAsync(string pathAndQuery, HttpMethod method = null, bool again = false)
         {
             // signed in: the person's own token (their subscriptions and likes); otherwise the plain key, as before
-            string token = GoogleAuth.SignedIn ? await GoogleAuth.TokenAsync() : null;
+            bool mine = method != null || pathAndQuery.Contains("mine=true");   // only the account can do these
+            string token = mine || !_off ? await TokenAsync() : null;
             string key = Key;
+            if (token == null && mine) throw new ApiException("Entra primeiro com a Google e deixa a permissão do YouTube marcada.");
             if (token == null && string.IsNullOrEmpty(key)) throw new ApiException("Falta a chave da Google. Toca em \"...\" e em \"chave da Google\".", true);
             Uri uri = new Uri(Root + pathAndQuery + (token == null ? "&key=" + Uri.EscapeDataString(key) : string.Empty));
             HttpRequestMessage request = new HttpRequestMessage(method ?? HttpMethod.Get, uri);
@@ -101,6 +103,11 @@ namespace Tubo
                     response = await Http.SendRequestAsync(request).AsTask(limit.Token);
             }
             catch (TaskCanceledException) { throw new ApiException("A Google demorou demasiado a responder. Tenta outra vez."); }
+            if (response.StatusCode == HttpStatusCode.Unauthorized && token != null && !again)
+            {
+                Rocka.ContaGoogle.Stale();   // ended before its time: a new one, once
+                return await GetAsync(pathAndQuery, method, true);
+            }
             if (response.StatusCode == HttpStatusCode.NoContent) return new JsonObject();   // a like answers with nothing
             string body = await response.Content.ReadAsStringAsync();
             JsonObject root;
@@ -111,6 +118,12 @@ namespace Tubo
                 string low = why.ToLowerInvariant();
                 if (low.Contains("quota")) throw new ApiException("O limite diário da tua chave acabou. Volta amanhã (o contador repõe-se às 8h de Lisboa).");
                 if (low.Contains("api key not valid") || low.Contains("api_key_invalid")) throw new ApiException("A chave não é válida. Confirma-a em \"chave da Google\".", true);
+                if (token != null && (low.Contains("has not been used") || low.Contains("disabled")))
+                {
+                    _off = true;   // the person's project has no YouTube API: from here on as without an account
+                    if (!mine && !string.IsNullOrEmpty(key)) return await GetAsync(pathAndQuery, method, true);
+                    throw new ApiException("Falta ativar a \"YouTube Data API v3\" no teu projeto da Google. Até lá, toca em atualizar: mostro o que o YouTube dá sem conta.");
+                }
                 if (low.Contains("has not been used") || low.Contains("disabled")) throw new ApiException("A \"YouTube Data API v3\" não está ativada no projeto dessa chave. Ativa-a na consola da Google Cloud.");
                 throw new ApiException("A Google recusou o pedido (" + (int)response.StatusCode + "): " + (why.Length > 160 ? why.Substring(0, 160) : why));
             }
@@ -147,7 +160,22 @@ namespace Tubo
         }
 
         /// <summary>With a key or the account the Google API is used; with neither, what the site gives to anyone (YouTubeWeb).</summary>
-        public static bool Official { get { return GoogleAuth.SignedIn || !string.IsNullOrEmpty(Key); } }
+        // the account may have come or gone in another of our apps since: it is looked at each time
+        private static async Task<bool> OfficialAsync()
+        {
+            if (!string.IsNullOrEmpty(Key)) return true;
+            try { return !_off && await TokenAsync() != null; }
+            catch (Exception) { return false; }   // no token now: the site still answers
+        }
+
+        private static bool _off;
+
+        // null when nobody is signed in, or the YouTube permission was left out
+        private static async Task<string> TokenAsync()
+        {
+            await Rocka.ContaGoogle.ReadAsync();
+            return Rocka.ContaGoogle.Can(Rocka.ContaGoogle.YouTube) ? await Rocka.ContaGoogle.TokenAsync() : null;
+        }
 
         private static Video Of(Rocka.YtItem y)
         {
@@ -182,8 +210,8 @@ namespace Tubo
 #if DEBUG
             return await System.Threading.Tasks.Task.FromResult(Demo());
 #else
-            if (!Official) return await WebAsync(() => Rocka.YouTubeWeb.PopularAsync());
-            JsonObject root = await GetAsync("videos?part=snippet,contentDetails,statistics&chart=mostPopular&regionCode=PT&hl=pt&maxResults=25");
+            if (!await OfficialAsync()) return await WebAsync(() => Rocka.YouTubeWeb.PopularAsync());
+            JsonObject root = await GetAsync("videos?part=snippet,contentDetails,statistics&chart=mostPopular&regionCode=" + Rocka.YouTubeWeb.Region + "&maxResults=25");
             List<Video> list = new List<Video>();
             foreach (IJsonValue v in root.GetNamedArray("items", new JsonArray()))
             {
@@ -201,7 +229,7 @@ namespace Tubo
         /// <summary>One video's title, channel, picture, views and description. One unit.</summary>
         public static async Task<Video> DetailsAsync(string id)
         {
-            if (!Official) { try { return Of(await Rocka.YouTubeWeb.AboutAsync(id)); } catch (Exception) { return null; } }
+            if (!await OfficialAsync()) { try { return Of(await Rocka.YouTubeWeb.AboutAsync(id)); } catch (Exception) { return null; } }
             JsonObject root = await GetAsync("videos?part=snippet,statistics&id=" + Uri.EscapeDataString(id));
             foreach (IJsonValue v in root.GetNamedArray("items", new JsonArray()))
             {
@@ -222,8 +250,8 @@ namespace Tubo
 #if DEBUG
             return await System.Threading.Tasks.Task.FromResult(Demo());
 #else
-            if (!Official) return await WebAsync(() => Rocka.YouTubeWeb.SearchAsync(text));
-            JsonObject root = await GetAsync("search?part=snippet&type=video&maxResults=20&regionCode=PT&relevanceLanguage=pt&safeSearch=none&q=" + Uri.EscapeDataString(text));
+            if (!await OfficialAsync()) return await WebAsync(() => Rocka.YouTubeWeb.SearchAsync(text));
+            JsonObject root = await GetAsync("search?part=snippet&type=video&maxResults=20&regionCode=" + Rocka.YouTubeWeb.Region + "&safeSearch=none&q=" + Uri.EscapeDataString(text));
             List<Video> list = new List<Video>();
             foreach (IJsonValue v in root.GetNamedArray("items", new JsonArray()))
             {
@@ -242,7 +270,7 @@ namespace Tubo
             return await System.Threading.Tasks.Task.FromResult(Demo());
 #else
             List<Video> all = new List<Video>();
-            if (!Official)
+            if (!await OfficialAsync())
             {
                 // the public feeds, six at a time (a few hundred channels from Takeout must not take minutes)
                 System.Threading.SemaphoreSlim six = new System.Threading.SemaphoreSlim(6);
@@ -256,14 +284,11 @@ namespace Tubo
                 foreach (List<Rocka.YtItem> got in await Task.WhenAll(asks)) all.AddRange(got.Take(6).Select(Of));
                 return all.OrderByDescending(v => v.When).Take(150).ToList();
             }
-            foreach (string channel in Channels.Keys.ToList())
+            // six at a time here too: an account may follow two hundred
+            System.Threading.SemaphoreSlim turn = new System.Threading.SemaphoreSlim(6);
+            await Task.WhenAll(Channels.Keys.Where(c => c.StartsWith("UC", StringComparison.Ordinal)).ToList().Select(async channel =>
             {
-                if (!channel.StartsWith("UC", StringComparison.Ordinal)) continue;
-                if (!Official)
-                {
-                    try { all.AddRange((await Rocka.YouTubeWeb.ChannelFeedAsync(channel)).Take(6).Select(Of)); } catch (Exception) { }
-                    continue;
-                }
+                await turn.WaitAsync();
                 try
                 {
                     JsonObject root = await GetAsync("playlistItems?part=snippet&maxResults=6&playlistId=UU" + Uri.EscapeDataString(channel.Substring(2)));
@@ -271,21 +296,61 @@ namespace Tubo
                     {
                         JsonObject snippet = Obj(v.GetObject(), "snippet");
                         Video video = FromSnippet(Str(Obj(snippet, "resourceId"), "videoId"), snippet);
-                        if (!string.IsNullOrEmpty(video.Id)) all.Add(video);
+                        if (!string.IsNullOrEmpty(video.Id)) lock (all) all.Add(video);
                     }
                 }
                 catch (ApiException ex) { if (ex.NoKey) throw; }   // one channel that fails does not take the others with it
-            }
+                finally { turn.Release(); }
+            }));
             return all.OrderByDescending(v => v.When).ToList();
 #endif
         }
 
         // ---- with the account ----
 
-        /// <summary>The channels the account subscribes to become the followed channels here (a unit a page of 50). Returns how many.</summary>
-        public static async Task<int> ImportSubscriptionsAsync()
+        private const string AccountFile = "canais-da-conta.json";
+
+        /// <summary>
+        /// The account may have come, gone or changed in another of our apps: the channels it brought go with it, and those of a new one come.
+        /// Returns how many came, or -1 when nothing changed.
+        /// </summary>
+        public static async Task<int> FollowAccountAsync()
         {
-            int n = 0;
+            await _following.WaitAsync();
+            try { return await FollowOnceAsync(); }
+            finally { _following.Release(); }
+        }
+
+        private static readonly System.Threading.SemaphoreSlim _following = new System.Threading.SemaphoreSlim(1, 1);
+
+        private static async Task<int> FollowOnceAsync()
+        {
+            await Rocka.ContaGoogle.ReadAsync();
+            string now = Rocka.ContaGoogle.Can(Rocka.ContaGoogle.YouTube) ? Rocka.ContaGoogle.Which : string.Empty;
+            var settings = Windows.Storage.ApplicationData.Current.LocalSettings.Values;
+            string was = settings.ContainsKey("conta") ? settings["conta"] as string ?? string.Empty : string.Empty;
+            if (now == was) return -1;
+            Windows.Storage.StorageFolder home = Windows.Storage.ApplicationData.Current.LocalFolder;
+            Windows.Storage.StorageFile kept = await home.TryGetItemAsync(AccountFile) as Windows.Storage.StorageFile;
+            JsonArray old;
+            if (kept != null && JsonArray.TryParse(await Windows.Storage.FileIO.ReadTextAsync(kept), out old))
+                ChangeChannels(new KeyValuePair<string, string>[0], old.Select(v => v.GetString()).ToList());
+            if (kept != null) await kept.DeleteAsync();
+            if (was.Length > 0) { settings["conta"] = string.Empty; await Rocka.Formatos.ForgetAsync("tubo"); }
+            if (now.Length == 0) return 0;
+            List<KeyValuePair<string, string>> subs = await SubscriptionsAsync();
+            JsonArray brought = new JsonArray();
+            foreach (var s in subs.Where(s => !Follows(s.Key))) brought.Add(JsonValue.CreateStringValue(s.Key));
+            await Windows.Storage.FileIO.WriteTextAsync(await home.CreateFileAsync(AccountFile, Windows.Storage.CreationCollisionOption.ReplaceExisting), brought.Stringify());
+            foreach (var s in subs.Where(s => !Follows(s.Key)).ToList()) SetFollow(s.Key, s.Value, true);
+            settings["conta"] = now;
+            return subs.Count;
+        }
+
+        /// <summary>The channels the account subscribes to, id and name (a unit a page of 50).</summary>
+        private static async Task<List<KeyValuePair<string, string>>> SubscriptionsAsync()
+        {
+            var all = new List<KeyValuePair<string, string>>();
             string page = string.Empty;
             do
             {
@@ -295,12 +360,11 @@ namespace Tubo
                     JsonObject snippet = Obj(v.GetObject(), "snippet");
                     string id = Str(Obj(snippet, "resourceId"), "channelId");
                     if (id.Length == 0) continue;
-                    if (!Follows(id)) SetFollow(id, System.Net.WebUtility.HtmlDecode(Str(snippet, "title")), true);
-                    n++;
+                    if (!all.Any(a => a.Key == id)) all.Add(new KeyValuePair<string, string>(id, System.Net.WebUtility.HtmlDecode(Str(snippet, "title"))));
                 }
                 page = Str(root, "nextPageToken");
-            } while (page.Length > 0 && n < 200);
-            return n;
+            } while (page.Length > 0 && all.Count < 200);
+            return all;
         }
 
         /// <summary>
@@ -341,7 +405,8 @@ namespace Tubo
         /// <summary>A like (or taking it back) on the account. Fifty units.</summary>
         public static async Task RateAsync(string videoId, bool like)
         {
-            if (!GoogleAuth.SignedIn) throw new ApiException("Para dar gosto, entra com a conta Google (\"...\" > entrar com QR).");
+            await Rocka.ContaGoogle.ReadAsync();
+            if (!Rocka.ContaGoogle.SignedIn) throw new ApiException("Para dar gosto, entra com a conta Google (\"...\" > entrar com QR).");
             await GetAsync("videos/rate?id=" + Uri.EscapeDataString(videoId) + "&rating=" + (like ? "like" : "none"), HttpMethod.Post);
         }
 

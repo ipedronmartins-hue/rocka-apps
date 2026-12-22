@@ -33,7 +33,7 @@ namespace Noticias
         {
             string who = Home.Length > 0 && Away.Length > 0 ? Home + " – " + Away : Title;
             if (State == "in") return Home + " " + HomeScore + "–" + AwayScore + " " + Away + " · " + (Note.Length > 0 ? Note : Clock);
-            if (State == "post" && HomeScore.Length > 0) return Home + " " + HomeScore + "–" + AwayScore + " " + Away + " · " + (Start.LocalDateTime.Date == now.Date ? "fim" : When(now));
+            if (State == "post" && HomeScore.Length > 0) return Home + " " + HomeScore + "–" + AwayScore + " " + Away + " · " + (Start.LocalDateTime.Date == now.Date ? Lang.L("fim") : When(now));
             return who + " · " + (Note.Length > 0 ? Note : When(now));
         }
 
@@ -42,10 +42,10 @@ namespace Noticias
         {
             DateTime t = Start.LocalDateTime;
             string hm = t.ToString("HH:mm", CultureInfo.InvariantCulture);
-            if (t.Date == now.Date) return "hoje " + hm;
-            if (t.Date == now.Date.AddDays(1)) return "amanhã " + hm;
-            if (t.Date == now.Date.AddDays(-1)) return "ontem " + hm;
-            return t.ToString("ddd d MMM", new CultureInfo("pt-PT")).Replace(".", string.Empty).ToLowerInvariant() + " " + hm;
+            if (t.Date == now.Date) return Lang.L("hoje") + " " + hm;
+            if (t.Date == now.Date.AddDays(1)) return Lang.L("amanhã") + " " + hm;
+            if (t.Date == now.Date.AddDays(-1)) return Lang.L("ontem") + " " + hm;
+            return t.ToString("ddd d MMM", Lang.Dates).Replace(".", string.Empty).ToLowerInvariant() + " " + hm;
         }
     }
 
@@ -55,26 +55,20 @@ namespace Noticias
     /// </summary>
     internal static class Jogos
     {
-        // slug on ESPN and the name shown (22/12/2026: ESPN no longer has Liga 2 nor the Taça da Liga)
-        public static readonly string[][] Competitions =
-        {
-            new[] { "por.1", "Liga Portugal" },
-            new[] { "por.taca.portugal", "Taça de Portugal" },
-            new[] { "uefa.champions", "Liga dos Campeões" },
-            new[] { "uefa.europa", "Liga Europa" },
-            new[] { "uefa.europa.conf", "Liga Conferência" },
-        };
+        // slug on ESPN and the name shown, of the country chosen (22/12/2026: ESPN no longer has Liga 2 nor the Taça da Liga)
+        public static string[][] Competitions { get { return Pais.Now.Leagues; } }
 
-        /// <summary>Today's matches of the Portuguese competitions and the UEFA ones, live first. A competition that did not answer
+        /// <summary>Today's matches of the country's competitions and the UEFA ones, live first. A competition that did not answer
         /// keeps its matches of today; null when nobody answered, or when what is missing could be all there is.</summary>
         public static async Task<List<Jogo>> TodayAsync(List<Jogo> kept)
         {
             string day = DateTime.Now.ToString("yyyyMMdd", CultureInfo.InvariantCulture);
-            List<Jogo>[] all = await Task.WhenAll(Competitions.Select(c => BoardAsync(c[0], c[1], day)));
+            string[][] cups = Competitions;
+            List<Jogo>[] all = await Task.WhenAll(cups.Select(c => BoardAsync(c[0], c[1], day)));
             if (all.All(l => l == null)) return null;   // nobody answered: that is not "no matches"
             List<Jogo> list = new List<Jogo>();
             for (int i = 0; i < all.Length; i++)
-                list.AddRange(all[i] ?? StillGood(kept, Competitions[i][1]).Where(j => j.Start.LocalDateTime.Date == DateTime.Today).ToList());
+                list.AddRange(all[i] ?? StillGood(kept, cups[i][1]).Where(j => j.Start.LocalDateTime.Date == DateTime.Today).ToList());
             if (list.Count == 0 && all.Any(l => l == null)) return null;
             return list.OrderBy(j => j.State == "in" ? 0 : j.State == "pre" ? 1 : 2).ThenBy(j => j.Start).ToList();
         }
@@ -97,11 +91,12 @@ namespace Noticias
                 DateTime from = DateTime.Now.AddDays(-14), to = DateTime.Now.AddDays(21);
                 string[] months = new[] { from, DateTime.Now, to }.Select(d => d.ToString("yyyyMM", CultureInfo.InvariantCulture)).Distinct().ToArray();
                 asked = true;
-                List<Jogo>[][] boards = await Task.WhenAll(Competitions.Select(c => Task.WhenAll(months.Select(m => MonthAsync(c[0], c[1], m)))));
-                for (int i = 0; i < Competitions.Length; i++)
+                string[][] cups = Competitions;
+                List<Jogo>[][] boards = await Task.WhenAll(cups.Select(c => Task.WhenAll(months.Select(m => MonthAsync(c[0], c[1], m)))));
+                for (int i = 0; i < cups.Length; i++)
                 {
                     List<Jogo>[] all = boards[i];
-                    if (all.Any(l => l == null)) { list.AddRange(StillGood(kept, Competitions[i][1]).Where(j => j.Start > from && j.Start < to)); continue; }
+                    if (all.Any(l => l == null)) { list.AddRange(StillGood(kept, cups[i][1]).Where(j => j.Start > from && j.Start < to)); continue; }
                     answered = true;
                     list.AddRange(all.SelectMany(l => l).Where(j => j.Start > from && j.Start < to && (club.Plays(j.Home) || club.Plays(j.Away))));
                 }
@@ -153,9 +148,9 @@ namespace Noticias
                     DateTimeOffset when;
                     if (DateTimeOffset.TryParse(e.GetNamedString("date", string.Empty), CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out when)) j.Start = when;
                     string typeName = type.GetNamedString("name", string.Empty), shortDetail = type.GetNamedString("shortDetail", string.Empty);
-                    if (typeName.Contains("POSTPONED")) j.Note = "adiado";
-                    else if (typeName.Contains("CANCEL")) j.Note = "cancelado";
-                    else if (typeName.Contains("HALFTIME") || shortDetail == "HT") j.Note = "intervalo";
+                    if (typeName.Contains("POSTPONED")) j.Note = Lang.L("adiado");
+                    else if (typeName.Contains("CANCEL")) j.Note = Lang.L("cancelado");
+                    else if (typeName.Contains("HALFTIME") || shortDetail == "HT") j.Note = Lang.L("intervalo");
                     JsonObject comp = e.GetNamedArray("competitions").GetObjectAt(0);
                     foreach (IJsonValue cv in comp.GetNamedArray("competitors", new JsonArray()))
                     {

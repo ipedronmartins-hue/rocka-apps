@@ -27,10 +27,10 @@ namespace Noticias
             this.InitializeComponent();
             Clubes.PutBack += async () => await Dispatcher.RunAsync(Windows.UI.Core.CoreDispatcherPriority.High, () => { _clubs = Clubes.All(); _clubsChanged = true; });
             NavigationCacheMode = NavigationCacheMode.Required;
-            ClubTab.Header = "clube";
-            GamesTab.Header = "jogos";
-            SportTab.Header = "desporto";
-            NewsTab.Header = "notícias";
+            ClubTab.Header = Lang.L("clube");
+            GamesTab.Header = Lang.L("jogos");
+            SportTab.Header = Lang.L("desporto");
+            NewsTab.Header = Lang.L("notícias");
             // back to the app a while later: the tab on screen is read again if it is old
             Window.Current.VisibilityChanged += (s, e) => { if (e.Visible) Load(Tabs.SelectedIndex, false); };
         }
@@ -39,11 +39,12 @@ namespace Noticias
         {
             base.OnNavigatedTo(e);
             if (e.NavigationMode == NavigationMode.Back) return;   // back from a story: the lists stay where they were
+            Pais.CheckKept();
             for (int i = 0; i < 4; i++) ShowKept(i);
             string open = e.Parameter as string;
             if (open == "jogos") Tabs.SelectedIndex = 1;
             else if (open == "desporto") Tabs.SelectedIndex = 2;
-            else if (open == "noticias") Tabs.SelectedIndex = 3;
+            else if (open == "noticias" || _clubs.Count == 0 && string.IsNullOrEmpty(open)) Tabs.SelectedIndex = 3;   // no club followed: the news first
             Load(0, false);   // the clubs always: the tile and the lock screen live on them
             if (Tabs.SelectedIndex != 0) Load(Tabs.SelectedIndex, false);
         }
@@ -90,34 +91,60 @@ namespace Noticias
         private async void Load(int tab, bool force)
         {
             if (tab < 0 || tab > 3 || _loading[tab]) return;
+            Pais.CheckKept();
             if (!force && Arquivo.Age(KeyOf(tab)) < FreshMinutes && !(tab == 0 && _clubsChanged)) return;
             _loading[tab] = true;
+            Pais country = Pais.Now;
             Say("a atualizar…");
             try
             {
                 DateTime now = DateTime.Now;
                 if (tab == 0)
                 {
-                    if (!await LoadClubsAsync()) { Say("Sem rede ou os sites não responderam. Mostro o que tinha."); _loading[tab] = false; return; }
+                    if (!await LoadClubsAsync()) { Say("Sem rede ou os sites não responderam. Mostro o que tinha."); Done(tab, country); return; }
                 }
                 else if (tab == 1)
                 {
                     List<Jogo> today = await Jogos.TodayAsync(Arquivo.UnpackGames(Arquivo.Kept("jogos")));
-                    if (today == null) { Say("Sem rede ou o serviço dos jogos não respondeu. Mostro o que tinha."); _loading[tab] = false; return; }
+                    if (Again(tab, country)) return;
+                    if (today == null) { Say("Sem rede ou o serviço dos jogos não respondeu. Mostro o que tinha."); Done(tab, country); return; }
                     Arquivo.Keep("jogos", Arquivo.PackGames(today));
                     GamesList.ItemsSource = GameRows(today, now);
                 }
                 else
                 {
-                    List<Noticia> list = await Feeds.ReadAsync(tab == 2 ? Feeds.Desporto : Feeds.Portugal, 40);
+                    List<Noticia> list = await Feeds.ReadAsync(tab == 2 ? country.Sport : country.News, 40);
+                    if (Again(tab, country)) return;
                     if (list.Count > 0) Arquivo.Keep(KeyOf(tab), Feeds.Pack(list));
                     ListOf(tab).ItemsSource = NewsRows(list.Count > 0 ? list : Feeds.Unpack(Arquivo.Kept(KeyOf(tab))), now);
-                    if (list.Count == 0) { Say("Sem rede ou os jornais não responderam. Mostro o que tinha."); _loading[tab] = false; return; }
+                    if (tab == 3 && _clubs.Count == 0 && list.Count > 0)
+                    {
+                        // no club: the tile, the lock screen and the Cortana get the news itself
+                        await Arquivo.ShareAsync(new List<string>(), list);
+                        await Arquivo.TileAsync(new List<string>(), list);
+                    }
+                    if (list.Count == 0) { Say("Sem rede ou os jornais não responderam. Mostro o que tinha."); Done(tab, country); return; }
                 }
                 Say(null);
             }
             catch (Exception) { Say("Não consegui atualizar. Mostro o que tinha."); }
+            Done(tab, country);
+        }
+
+        // and once more when the country was changed while the tile or the summary was being written
+        private void Done(int tab, Pais asked)
+        {
             _loading[tab] = false;
+            if (asked != Pais.Now) Load(tab, true);
+        }
+
+        // the country was changed while this was coming: it is not shown nor kept, and the new one is asked for
+        private bool Again(int tab, Pais asked)
+        {
+            if (asked == Pais.Now) return false;
+            _loading[tab] = false;
+            Load(tab, true);
+            return true;
         }
 
         // false when neither matches nor news came
@@ -125,9 +152,12 @@ namespace Noticias
         {
             _clubsChanged = false;
             List<Clube> clubs = _clubs.ToList();
+            Pais country = Pais.Now;
+            if (clubs.Count == 0) { ClubList.ItemsSource = ClubRows(new Dictionary<string, List<Jogo>>(), new Dictionary<string, List<Noticia>>(), DateTime.Now); Arquivo.Keep("clube", "1"); return true; }
             Task<List<Jogo>>[] games = clubs.Select(c => Jogos.ClubAsync(c, Arquivo.UnpackGames(Arquivo.Kept("clube.j." + Safe(c.Name))))).ToArray();
             Task<List<Noticia>[]> news = Clubes.NewsAsync(clubs, 6);
             await Task.WhenAll(games.Cast<Task>().Concat(new Task[] { news }));
+            if (country != Pais.Now) return await LoadClubsAsync();
             Dictionary<string, List<Jogo>> g = new Dictionary<string, List<Jogo>>();
             Dictionary<string, List<Noticia>> n = new Dictionary<string, List<Noticia>>();
             bool came = false;
@@ -164,6 +194,7 @@ namespace Noticias
         private List<Linha> ClubRows(Dictionary<string, List<Jogo>> games, Dictionary<string, List<Noticia>> news, DateTime now)
         {
             List<Linha> rows = new List<Linha>();
+            if (_clubs.Count == 0) rows.Add(Linha.Nothing("Ainda não segues nenhum clube. Escolhe um nas definições ⚙."));
             foreach (Clube c in _clubs)
             {
                 rows.Add(Linha.Heading(c.Name.ToUpperInvariant()));
@@ -193,7 +224,7 @@ namespace Noticias
                 rows.Add(Linha.Heading(g.Key.ToUpperInvariant()));
                 foreach (Jogo j in g) rows.Add(Linha.FromGame(j, now, null));
             }
-            if (rows.Count == 0) rows.Add(Linha.Nothing("Hoje não há jogos nas competições portuguesas nem nas europeias."));
+            if (rows.Count == 0) rows.Add(Linha.Nothing("Hoje não há jogos nas competições deste país."));
             return rows;
         }
 
@@ -229,6 +260,12 @@ namespace Noticias
         private void Clubs_Click(object sender, RoutedEventArgs e)
         {
             ClubsPanel.Children.Clear();
+            ClubsPanel.Children.Add(new TextBlock { Text = Lang.L("PAÍS DAS NOTÍCIAS"), Style = (Style)Application.Current.Resources["RkMeta"], Margin = new Thickness(0, 0, 0, 8) });
+            ComboBox country = new ComboBox { HorizontalAlignment = HorizontalAlignment.Stretch, Margin = new Thickness(0, 0, 0, 20) };
+            foreach (Pais p in Pais.All) country.Items.Add(p.Name);
+            country.SelectedIndex = Array.IndexOf(Pais.All, Pais.Now);
+            country.SelectionChanged += (s, a) => { if (country.SelectedIndex >= 0 && Pais.All[country.SelectedIndex] != Pais.Now) { Pais.Now = Pais.All[country.SelectedIndex]; _countryChanged = true; } };
+            ClubsPanel.Children.Add(country);
             ClubsPanel.Children.Add(new TextBlock { Text = "CLUBES SEGUIDOS", Style = (Style)Application.Current.Resources["RkMeta"], Margin = new Thickness(0, 0, 0, 8) });
             foreach (Clube c in _clubs.ToList())
             {
@@ -270,6 +307,7 @@ namespace Noticias
             ClubsPanel.Children.Add(look);
             ClubsPanel.Children.Add(new TextBlock { Text = Obrigado.Titulo.ToUpperInvariant(), Style = (Style)Application.Current.Resources["RkMeta"], Margin = new Thickness(0, 24, 0, 8) });
             ClubsPanel.Children.Add(Obrigado.Painel());
+            Lang.Apply(ClubsPanel);   // made again while it is open, and Lang only looks at a flyout once
             if (sender != null) FlyoutBase.ShowAttachedFlyout(ClubsButton);
         }
 
@@ -280,8 +318,21 @@ namespace Noticias
             return s;
         }
 
+        private bool _countryChanged;
+
         private void ClubsFlyout_Closed(object sender, object e)
         {
+            if (_countryChanged)
+            {
+                _countryChanged = false;
+                if (_clubsChanged) Clubes.Save(_clubs); else _clubs = Clubes.All();   // a list never touched follows the country
+                Arquivo.Clear();
+                for (int i = 0; i < 4; i++) ShowKept(i);
+                Load(0, true);
+                if (Tabs.SelectedIndex > 0) Load(Tabs.SelectedIndex, true);
+                if (_clubs.Count == 0 && Tabs.SelectedIndex != 3) Load(3, true);   // the tile is made of the news
+                return;
+            }
             if (!_clubsChanged) return;
             Clubes.Save(_clubs);
             ShowKept(0);

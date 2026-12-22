@@ -87,3 +87,4 @@ voz: ligada = voice: on
 O lugar recebido abre quando parares a navegação. = The place you received opens when you stop navigating.
 O destino fica a = Your destination is in
 agradecimentos = thanks
+aspeto = look

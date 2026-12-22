@@ -32,3 +32,14 @@ YouTube didn't play here; opened in Metro.	YouTube тут не відтвори�
 YouTube didn't play here. Install Metro to hear it there.	YouTube тут не відтворив. Встановіть Metro, щоб слухати там.
 YouTube didn't play here.	YouTube тут не відтворив.
 thanks	подяки
+The Google sign-in ended. Sign in again.	Сеанс Google завершився. Увійди ще раз.
+Your Google project's daily limit is used up. Come back tomorrow.	Денний ліміт твого проєкту Google вичерпано. Повертайся завтра.
+The YouTube Data API v3 is not enabled in your Google project.	YouTube Data API v3 не ввімкнено у твоєму проєкті Google.
+Google refused the request.	Google відхилив запит.
+liked	вподобане
+my playlists	мої списки
+sign in with Google	увійти через Google
+account	обліковий запис
+No songs here.	Тут немає музики.
+Your account has no playlists.	У твоєму обліковому записі немає списків.
+look	вигляд

@@ -3,6 +3,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:canvas="using:Microsoft.Graphics.Canvas.UI.Xaml"
+    xmlns:ui="using:Rocka.Ui"
     Background="{ThemeResource W11Base}">
     <Page.Resources>
         <Style x:Key="Card" TargetType="Border">
@@ -30,7 +31,17 @@
     </Page.Resources>
 
     <Grid>
-        <Pivot x:Name="Tabs" Title="CLIPE">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <ui:AppHeader AppName="Clipe">
+                <ui:AppHeader.Actions>
+                    <Button Style="{StaticResource RkAction}" Content="&#xE712;" AutomationProperties.Name="aspeto" Click="Aspeto_Click" />
+                </ui:AppHeader.Actions>
+            </ui:AppHeader>
+            <Pivot x:Name="Tabs" Grid.Row="1" Margin="0,-4,0,0">
             <!-- ======================= photo ======================= -->
             <PivotItem x:Name="PhotoTab" Header="foto" Margin="0">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
@@ -224,5 +235,6 @@
                 </ScrollViewer>
             </PivotItem>
         </Pivot>
+        </Grid>
     </Grid>
 </Page>

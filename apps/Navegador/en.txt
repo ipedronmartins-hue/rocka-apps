@@ -114,3 +114,4 @@ o som para com o ecrã bloqueado. = sound stops with the screen off.
 A transferir = Downloading
 Não consegui ler esta lista agora. Ficou como estava; tenta outra vez. = This list could not be read now. It was left as it was; try again.
 agradecimentos = thanks
+Este telemóvel não tem interop unlock: o JavaScript rápido está desligado e as páginas andam mais devagar. = This phone has no interop unlock: the fast JavaScript is off and pages are slower.

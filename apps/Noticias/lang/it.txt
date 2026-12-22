@@ -1,0 +1,48 @@
+club	squadra
+clubs	squadre
+matches	partite
+match	partita
+sport	sport
+news	notizie
+News	Notizie
+FT	fine
+postponed	rinviata
+cancelled	annullata
+half-time	intervallo
+today	oggi
+tomorrow	domani
+yesterday	ieri
+now	ora
+opens in the browser	si apre nel browser
+open in the browser	apri nel browser
+Champions League	Champions League
+Europa League	Europa League
+Conference League	Conference League
+country of the news	paese delle notizie
+followed clubs	squadre seguite
+calendar (.ics), optional	calendario (.ics), facoltativo
+follow another club (name)	segui un'altra squadra (nome)
+follow	segui
+look: theme and background	aspetto: tema e sfondo
+settings	impostazioni
+refresh	aggiorna
+updating…	aggiornamento…
+loading the text…	caricamento del testo…
+Loading the news…	Caricamento delle notizie…
+NEXT	A SEGUIRE
+smaller	più piccolo
+bigger	più grande
+colours	colori
+share	condividi
+No network, or the sites did not answer. Showing what was kept.	Nessuna rete, o i siti non hanno risposto. Mostro quello che c'era.
+No network, or the match service did not answer. Showing what was kept.	Nessuna rete, o il servizio delle partite non ha risposto. Mostro quello che c'era.
+No network, or the papers did not answer. Showing what was kept.	Nessuna rete, o i giornali non hanno risposto. Mostro quello che c'era.
+Could not update. Showing what was kept.	Non sono riuscito ad aggiornare. Mostro quello che c'era.
+Could not open the link.	Non sono riuscito ad aprire il link.
+You do not follow a club yet. Pick one in the settings ⚙.	Non segui ancora nessuna squadra. Scegline una nelle impostazioni ⚙.
+No matches today in this country's competitions.	Oggi nessuna partita nelle competizioni di questo paese.
+To see the matches, add the club's calendar (.ics) in the settings ⚙.	Per vedere le partite, aggiungi il calendario della squadra (.ics) nelle impostazioni ⚙.
+No matches in the last and the next weeks.	Nessuna partita nelle ultime e nelle prossime settimane.
+This page does not let its text be read here (it may be for subscribers, a video or a podcast).	Questa pagina non lascia leggere il testo qui (forse è per abbonati, un video o un podcast).
+Could not load the text: 	Non sono riuscito a caricare il testo: 
+Nothing to share.	Niente da condividere.

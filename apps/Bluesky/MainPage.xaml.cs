@@ -23,7 +23,8 @@ namespace Bluesky
         private int _busy;
         private string _followSig = string.Empty;
 
-        private void Thanks_Click(object sender, RoutedEventArgs e) { Rocka.Obrigado.Mostrar(); }
+        // the theme, the picture and the thanks, the same sheet in every app
+        private void Aspeto_Click(object sender, RoutedEventArgs e) { Rocka.Ui.Definicoes.MostrarAspeto(); }
 
         public MainPage()
         {
@@ -42,7 +43,9 @@ namespace Bluesky
         {
             string tab = App.PendingTab;
             App.PendingTab = null;
-            if (tab == "notifs") Tabs.SelectedIndex = 5;
+            if (tab != "notifs") return;
+            _notifLoaded = false;   // asked for what is new: read again, not the list of before
+            if (Tabs.SelectedIndex != 5) Tabs.SelectedIndex = 5; else LoadSelected();
         }
         public string FirstDiscoverUri() { return _discover.Count > 0 ? _discover[0].Uri : null; }
 
@@ -145,6 +148,8 @@ namespace Bluesky
             if (Bsky.LoggedIn)
             {
                 Bsky.Logout();
+                _session++;
+                Live.Forget();
                 _homeLoaded = false;
                 _notifLoaded = false;
                 RefreshAccountUi();
@@ -171,8 +176,12 @@ namespace Bluesky
 
         // ---------- inicio: a tua linha cronologica ----------
 
+        private int _session;   // counts the sign-outs: an answer asked for before one is not shown after it
+        private bool _notifBusy;
+
         private async Task LoadHomeAsync(bool more)
         {
+            int session = _session;
             Busy(true);
             string error = null;
             PostPage page = null;
@@ -180,9 +189,11 @@ namespace Bluesky
             catch (Exception ex) { error = Describe(ex); }
             Busy(false);
 
+            if (session != _session) return;
             if (error != null) { HomeGate.Visibility = Visibility.Visible; HomeLogin.Visibility = Visibility.Collapsed; HomeStatus.Text = "Não consegui ler o início: " + error; return; }
             if (!more) _home.Clear();
             foreach (Post p in page.Posts) _home.Add(p);
+            if (!more) { Task share = Live.ShareAsync(null, page.Posts); }
             _homeCursor = page.Cursor;
             _homeLoaded = true;
             HomeGate.Visibility = _home.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -202,6 +213,9 @@ namespace Bluesky
 
         private async Task LoadNotifsAsync()
         {
+            if (_notifBusy) return;
+            _notifBusy = true;
+            int session = _session;
             Busy(true);
             NotifStatus.Text = "a ler os avisos...";
             string error = null;
@@ -209,6 +223,8 @@ namespace Bluesky
             try { list = await Bsky.NotificationsAsync(); }
             catch (Exception ex) { error = Describe(ex); }
             Busy(false);
+            _notifBusy = false;
+            if (session != _session) { LoadSelected(); return; }
 
             if (error != null) { NotifStatus.Text = "Não consegui ler os avisos: " + error; return; }
             NotifList.ItemsSource = list;

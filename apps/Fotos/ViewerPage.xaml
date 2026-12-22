@@ -1,7 +1,8 @@
 <Page
     x:Class="Fotos.ViewerPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    RequestedTheme="Dark">
 
     <Page.BottomAppBar>
         <CommandBar ClosedDisplayMode="Minimal">

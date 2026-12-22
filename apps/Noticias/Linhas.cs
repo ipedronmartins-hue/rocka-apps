@@ -63,14 +63,14 @@ namespace Noticias
 
         public static Linha Heading(string text) { return new Linha { Type = Kind.Head, Head = text }; }
 
-        public static Linha Nothing(string text) { return new Linha { Type = Kind.Empty, Title = text }; }
+        public static Linha Nothing(string text) { return new Linha { Type = Kind.Empty, Title = Lang.L(text) }; }
 
         public static Linha FromGame(Jogo j, DateTime now, Clube club)
         {
             string time;
             if (j.Note.Length > 0 && j.State != "in") time = j.Note;
             else if (j.State == "in") time = j.Note.Length > 0 ? j.Note : j.Clock;
-            else if (j.State == "post") time = j.Start.LocalDateTime.Date == now.Date ? "fim" : j.Start.LocalDateTime.ToString("d/M", CultureInfo.InvariantCulture);
+            else if (j.State == "post") time = j.Start.LocalDateTime.Date == now.Date ? Lang.L("fim") : j.Start.LocalDateTime.ToString("d/M", CultureInfo.InvariantCulture);
             else time = j.Start.LocalDateTime.Date == now.Date ? j.Start.LocalDateTime.ToString("HH:mm", CultureInfo.InvariantCulture) : j.Start.LocalDateTime.ToString("d/M", CultureInfo.InvariantCulture);
             bool teams = j.Home.Length > 0 && j.Away.Length > 0;
             string note = j.State == "pre" && j.Start.LocalDateTime.Date != now.Date ? j.When(now) : string.Empty;
@@ -96,7 +96,7 @@ namespace Noticias
 
         public static Linha FromNews(Noticia n, DateTime now)
         {
-            return new Linha { Type = Kind.News, Story = n, Link = n.Link, Title = n.Title, Thumb = n.Thumb, Meta = n.Source + " · " + Ago(n.Date, now) + (n.Outside ? " · abre no browser" : string.Empty) };
+            return new Linha { Type = Kind.News, Story = n, Link = n.Link, Title = n.Title, Thumb = n.Thumb, Meta = n.Source + " · " + Ago(n.Date, now) + (n.Outside ? " · " + Lang.L("abre no browser") : string.Empty) };
         }
 
         // "agora", "12 min", "3 h", "ontem", "27 nov" (docs/design.md 10)
@@ -104,11 +104,11 @@ namespace Noticias
         {
             DateTime t = when.LocalDateTime;
             TimeSpan d = now - t;
-            if (d.TotalMinutes < 1) return "agora";
+            if (d.TotalMinutes < 1) return Lang.L("agora");
             if (d.TotalHours < 1) return (int)d.TotalMinutes + " min";
             if (t.Date == now.Date) return (int)d.TotalHours + " h";
-            if (t.Date == now.Date.AddDays(-1)) return "ontem";
-            return t.ToString("d MMM", new CultureInfo("pt-PT")).Replace(".", string.Empty).ToLowerInvariant();
+            if (t.Date == now.Date.AddDays(-1)) return Lang.L("ontem");
+            return t.ToString("d MMM", Lang.Dates).Replace(".", string.Empty).ToLowerInvariant();
         }
     }
 }

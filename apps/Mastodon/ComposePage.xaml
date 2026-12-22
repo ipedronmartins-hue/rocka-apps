@@ -15,29 +15,23 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
         <Grid Height="48" VerticalAlignment="Top">
-            <Grid.Background>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                    <GradientStop Color="#FF6364FF" Offset="0" />
-                    <GradientStop Color="#FF4A4BD0" Offset="1" />
-                </LinearGradientBrush>
-            </Grid.Background>
-            <TextBlock x:Name="TitleText" Text="nova publicação" Margin="16,0,16,0" VerticalAlignment="Center" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="20" Foreground="White" IsHitTestVisible="False" />
+            <TextBlock x:Name="TitleText" Text="nova publicação" Style="{StaticResource RkTitle}" Margin="12,0" VerticalAlignment="Center" MaxLines="1" TextTrimming="CharacterEllipsis" IsHitTestVisible="False" />
         </Grid>
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Hidden">
             <StackPanel Margin="16,12,16,12">
                 <Border x:Name="ReplyBox" Visibility="Collapsed" BorderBrush="{StaticResource Accent}" BorderThickness="3,0,0,0" Padding="10,2,0,2" Margin="0,0,0,10">
-                    <TextBlock x:Name="ReplyText" FontFamily="Segoe UI" FontSize="14" Foreground="{StaticResource MutedText}" TextWrapping="Wrap" MaxLines="4" TextTrimming="CharacterEllipsis" />
+                    <TextBlock x:Name="ReplyText" FontFamily="Segoe UI" FontSize="14" Foreground="{ThemeResource RkMuted}" TextWrapping="Wrap" MaxLines="4" TextTrimming="CharacterEllipsis" />
                 </Border>
                 <TextBox x:Name="SpoilerBox" PlaceholderText="aviso de conteúdo (opcional)" Margin="0,0,0,8" />
                 <TextBox x:Name="TextBox" PlaceholderText="o que se passa?" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="150" TextChanged="Text_Changed" />
-                <TextBlock x:Name="Counter" HorizontalAlignment="Right" FontFamily="Segoe UI" FontSize="13" Foreground="{StaticResource MutedText}" Margin="0,4,0,10" />
+                <TextBlock x:Name="Counter" HorizontalAlignment="Right" FontFamily="Segoe UI" FontSize="13" Foreground="{ThemeResource RkMuted}" Margin="0,4,0,10" />
                 <ComboBox x:Name="AudienceBox" Header="quem vê" HorizontalAlignment="Stretch" SelectedIndex="0">
                     <ComboBoxItem Content="pública" Tag="public" />
                     <ComboBoxItem Content="não listada" Tag="unlisted" />
                     <ComboBoxItem Content="só seguidores" Tag="private" />
                     <ComboBoxItem Content="só mencionados" Tag="direct" />
                 </ComboBox>
-                <TextBlock x:Name="StatusText" IsHitTestVisible="False" TextWrapping="Wrap" FontFamily="Segoe UI" FontSize="15" Foreground="#FFFF8A5C" Margin="0,12,0,0" />
+                <TextBlock x:Name="StatusText" IsHitTestVisible="False" TextWrapping="Wrap" FontFamily="Segoe UI" FontSize="15" Foreground="{ThemeResource RkError}" Margin="0,12,0,0" />
             </StackPanel>
         </ScrollViewer>
     </Grid>

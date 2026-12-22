@@ -1,0 +1,48 @@
+club	клуб
+clubs	клуби
+matches	матчі
+match	матч
+sport	спорт
+news	новини
+News	Новини
+FT	кінець
+postponed	перенесено
+cancelled	скасовано
+half-time	перерва
+today	сьогодні
+tomorrow	завтра
+yesterday	вчора
+now	зараз
+opens in the browser	відкриється у браузері
+open in the browser	відкрити у браузері
+Champions League	Ліга чемпіонів
+Europa League	Ліга Європи
+Conference League	Ліга конференцій
+country of the news	країна новин
+followed clubs	клуби, за якими стежиш
+calendar (.ics), optional	календар (.ics), необов'язково
+follow another club (name)	стежити за іншим клубом (назва)
+follow	стежити
+look: theme and background	вигляд: тема і тло
+settings	налаштування
+refresh	оновити
+updating…	оновлення…
+loading the text…	завантаження тексту…
+Loading the news…	Завантаження новин…
+NEXT	ДАЛІ
+smaller	менше
+bigger	більше
+colours	кольори
+share	поділитися
+No network, or the sites did not answer. Showing what was kept.	Немає мережі або сайти не відповіли. Показую збережене.
+No network, or the match service did not answer. Showing what was kept.	Немає мережі або сервіс матчів не відповів. Показую збережене.
+No network, or the papers did not answer. Showing what was kept.	Немає мережі або газети не відповіли. Показую збережене.
+Could not update. Showing what was kept.	Не вдалося оновити. Показую збережене.
+Could not open the link.	Не вдалося відкрити посилання.
+You do not follow a club yet. Pick one in the settings ⚙.	Ти ще не стежиш за жодним клубом. Обери його в налаштуваннях ⚙.
+No matches today in this country's competitions.	Сьогодні немає матчів у турнірах цієї країни.
+To see the matches, add the club's calendar (.ics) in the settings ⚙.	Щоб бачити матчі, додай календар клубу (.ics) у налаштуваннях ⚙.
+No matches in the last and the next weeks.	Немає матчів за останні та наступні тижні.
+This page does not let its text be read here (it may be for subscribers, a video or a podcast).	Ця сторінка не дає прочитати текст тут (можливо, лише для передплатників, відео або подкаст).
+Could not load the text: 	Не вдалося завантажити текст: 
+Nothing to share.	Немає чим ділитися.

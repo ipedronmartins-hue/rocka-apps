@@ -11,6 +11,9 @@ namespace Som
         public App()
         {
             this.InitializeComponent();
+            // the 1709 look: the theme and the picture every app shares (docs/design-w10m-plano.md); set here, before the first window
+            Rocka.Ui.Aparencia.Arrancar(this, null);
+            this.Resuming += (s, e) => Rocka.Ui.Aparencia.Retomar();
             Rocka.Falhas.Hook(this, () => typeof(MainPage));
             // in the background only the music goes on: the page (lists of pictures, YouTube's player) is let go so the system keeps the
             // app alive on a 1 GB phone, and it is made again when the app comes back
@@ -25,6 +28,7 @@ namespace Som
                 if (Window.Current.Content != null) return;
                 Frame root = new Frame();
                 Window.Current.Content = root;
+                Rocka.Ui.Aparencia.Ligar(root);
                 Rocka.Lang.Attach(root);
                 root.Navigate(typeof(MainPage));
             };
@@ -73,6 +77,7 @@ namespace Som
             {
                 root = new Frame();
                 Window.Current.Content = root;
+                Rocka.Ui.Aparencia.Ligar(root);
                 Rocka.Lang.Attach(root);
                 SystemNavigationManager.GetForCurrentView().BackRequested += (s, a) =>
                 {

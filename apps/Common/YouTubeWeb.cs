@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Threading.Tasks;
@@ -26,13 +26,29 @@ namespace Rocka
         private const string WebVersion = "2.20250101.00.00";
         private const string MusicVersion = "1.20250101.01.00";
 
+        /// <summary>The phone's first language, two letters. Not the current culture: the apps only declare Portuguese, so that is always "pt".</summary>
+        private static string Language
+        {
+            get
+            {
+                try { string l = Windows.System.UserProfile.GlobalizationPreferences.Languages[0]; return l.Length >= 2 ? l.Substring(0, 2).ToLowerInvariant() : "en"; }
+                catch (Exception) { return "pt"; }
+            }
+        }
+
+        /// <summary>The country the phone says it is in, two letters.</summary>
+        public static string Region
+        {
+            get { try { string r = new Windows.Globalization.GeographicRegion().CodeTwoLetter; return r.Length == 2 ? r : "PT"; } catch (Exception) { return "PT"; } }
+        }
+
         private static async Task<JsonObject> PostAsync(bool music, string call, JsonObject extra)
         {
             JsonObject client = new JsonObject();
             client["clientName"] = JsonValue.CreateStringValue(music ? "WEB_REMIX" : "WEB");
             client["clientVersion"] = JsonValue.CreateStringValue(music ? MusicVersion : WebVersion);
-            client["hl"] = JsonValue.CreateStringValue(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "pt" ? "pt" : "en");
-            client["gl"] = JsonValue.CreateStringValue("PT");
+            client["hl"] = JsonValue.CreateStringValue(music ? (Language == "pt" ? "pt" : "en") : Language);
+            client["gl"] = JsonValue.CreateStringValue(Region);
             JsonObject context = new JsonObject();
             context["client"] = client;
             extra["context"] = context;
@@ -135,10 +151,12 @@ namespace Rocka
             return Videos(await PostAsync(false, "search", body), 30);
         }
 
-        /// <summary>The most watched of this week in Portugal (a search sorted by views, uploaded this week).</summary>
+        /// <summary>The most watched of this week in the phone's country (a search sorted by views, uploaded this week).</summary>
         public static Task<List<YtItem>> PopularAsync()
         {
-            return SearchAsync("portugal", "CAMSBAgDEAE=");
+            string country = "portugal";
+            if (Region != "PT") try { country = new Windows.Globalization.GeographicRegion().NativeName; } catch (Exception) { }
+            return SearchAsync(country, "CAMSBAgDEAE=");
         }
 
         /// <summary>A channel's newest videos, from its public feed (no key, 15 at most).</summary>

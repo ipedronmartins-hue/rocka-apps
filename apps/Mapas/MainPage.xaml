@@ -20,6 +20,7 @@
                 <AppBarButton x:Name="TilesButton" Label="usar os mapas do telemóvel" Click="Tiles_Click" />
                 <AppBarButton Label="mapas offline do telemóvel" Click="Offline_Click" />
                 <AppBarButton x:Name="VoiceButton" Label="voz: ligada" Click="Voice_Click" />
+                <AppBarButton Label="aspeto" Click="Aspeto_Click" />
                 <AppBarButton Label="agradecimentos" Click="Thanks_Click" />
             </CommandBar.SecondaryCommands>
         </CommandBar>

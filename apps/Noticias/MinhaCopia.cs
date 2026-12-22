@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -18,7 +18,8 @@ namespace Noticias
                 Name = "noticias",
                 Sections = new List<CopiaSeccao>
                 {
-                    Copia.SettingObjects("clubes", "clubes", o => o.GetNamedString("name", string.Empty).ToLowerInvariant(), Clubes.TellPutBack)
+                    Copia.SettingObjects("clubes", "clubes", o => o.GetNamedString("name", string.Empty).ToLowerInvariant(), Clubes.TellPutBack),
+                    Copia.Settings("pais")
                 }
             };
         }

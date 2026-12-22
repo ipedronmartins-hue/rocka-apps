@@ -15,6 +15,8 @@ namespace Reddit
 
         private void Web_Click(object sender, RoutedEventArgs e) { Frame.Navigate(typeof(WebLoginPage)); }
 
+        private async void Metro_Click(object sender, RoutedEventArgs e) { if (!await Rocka.Links.OpenAsync("https://www.reddit.com/")) Hint.Text = "Não consegui abrir o browser."; }
+
         private static string Read(string text)
         {
             Match m = Regex.Match(text ?? string.Empty, @"reddit_session[\s=:""]+([^\s;""]{20,})");

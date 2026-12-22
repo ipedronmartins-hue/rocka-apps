@@ -1,7 +1,8 @@
 <Page
     x:Class="Tempo.MainPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    RequestedTheme="Dark">
 
     <Page.Resources>
         <Style x:Key="RowContainer" TargetType="ListViewItem">
@@ -16,6 +17,7 @@
             <AppBarButton Icon="Map" Label="cidade" Click="City_Click" />
             <AppBarButton Icon="Refresh" Label="atualizar" Click="Refresh_Click" />
             <CommandBar.SecondaryCommands>
+                <AppBarButton Label="aspeto" Click="Aspeto_Click" />
                 <AppBarButton Label="agradecimentos" Click="Thanks_Click" />
             </CommandBar.SecondaryCommands>
         </CommandBar>
@@ -35,10 +37,10 @@
 
         <!-- white: the page's blue changes with the sky, and the app's own colour could not be read on it -->
         <Grid Height="48">
-            <TextBlock Text="TEMPO" Style="{StaticResource BandTitle}" Foreground="White" Margin="16,0" />
+            <TextBlock Text="TEMPO" Style="{StaticResource RkAppName}" Foreground="White" Margin="16,0" />
         </Grid>
 
-        <Pivot x:Name="Tabs" Grid.Row="1" HeaderTemplate="{StaticResource MetroPivotHeader}">
+        <Pivot x:Name="Tabs" Grid.Row="1">
 
             <PivotItem Header="hoje" Margin="16,0">
                 <ScrollViewer>

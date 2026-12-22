@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -108,6 +108,7 @@ namespace Cortana
                 if (!open.StartsWith("rocka-", StringComparison.Ordinal)) { Select(open); return; }
                 try { await Windows.System.Launcher.LaunchUriAsync(new Uri(open)); } catch (Exception) { }
             };
+            if (open == "por ler") tile.Name = "DayWaiting";
             (wide ? (Panel)WideTiles : DayTiles).Children.Add(tile);
         }
 
@@ -138,7 +139,7 @@ namespace Cortana
                 string where = string.Join(", ", _waiting.Select(r => L.F("{0} no {1}", "{0} on {1}", r.Count, Brain.NetName(r.App))));
                 Rocka.Resumo first = _waiting.FirstOrDefault(r => r.Lines.Count > 0 && r.Lines[0].Length > 0);
                 string head = L.F("{0} por ler", "{0} unread", total);
-                DayTile(first != null ? head + ": " + where : head, Words(first != null ? first.Lines[0] : where, 22, true, 2), true, "HubTileBack", "social");
+                DayTile(first != null ? head + ": " + where : head, Words(first != null ? first.Lines[0] : where, 22, true, 2), true, "HubTileBack", "por ler");
             }
             if (_playing != null)
                 DayTile(L.T("a tocar no Stream", "playing in Stream"), Words(_playing.Lines[0] + (_playing.Lines.Count > 1 && _playing.Lines[1].Length > 0 ? ", " + _playing.Lines[1] : string.Empty), 22, true, 2), true, "HubTileBack", "rocka-som:");
@@ -448,6 +449,37 @@ namespace Cortana
             _detail.Visibility = Visibility.Visible;
         }
 
+        // ---- everything that waits, from every app, on one page: a touch opens the app where it is ----
+
+        private void OpenWaiting()
+        {
+            StackPanel all = new StackPanel { Margin = new Thickness(0, 0, 0, 24) };
+            foreach (Rocka.Resumo r in _waiting)
+            {
+                SuiteApp app = SuiteApp.Of(r.App);
+                Grid row = new Grid { Padding = new Thickness(14, 10, 14, 10), Background = new SolidColorBrush(Windows.UI.Colors.Transparent) };
+                row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(48) });
+                row.ColumnDefinitions.Add(new ColumnDefinition());
+                Grid sign = new Grid { Width = 48, Height = 48, VerticalAlignment = VerticalAlignment.Top, Background = app != null ? app.Back : (Brush)Application.Current.Resources["Brand"] };
+                if (app != null) sign.Children.Add(new Image { Source = new Windows.UI.Xaml.Media.Imaging.BitmapImage(app.Picture), Width = 30, Height = 30 });
+                row.Children.Add(sign);
+                StackPanel words = new StackPanel { Margin = new Thickness(12, 0, 0, 0) };
+                Grid.SetColumn(words, 1);
+                string name = Brain.NetName(r.App);
+                words.Children.Add(new TextBlock { Text = L.F("{0}: {1} por ler", "{0}: {1} unread", name, r.Count), Style = (Style)Application.Current.Resources["RkName"] });
+                foreach (string line in r.Lines.Where(l => !string.IsNullOrWhiteSpace(l)).Take(5))
+                    words.Children.Add(new TextBlock { Text = line.Replace('\n', ' '), Style = (Style)Application.Current.Resources["RkBody"], TextWrapping = TextWrapping.Wrap, MaxLines = 2, TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(0, 3, 0, 0) });
+                row.Children.Add(words);
+                Button touch = Rocka.Ui.HubTiles.Touchable(row, name + ", " + r.Count);
+                touch.HorizontalAlignment = HorizontalAlignment.Stretch;
+                touch.HorizontalContentAlignment = HorizontalAlignment.Stretch;
+                touch.Click += async (s, e) => { if (app != null) await app.GoNewsAsync(); };
+                all.Children.Add(touch);
+            }
+            if (_waiting.Count == 0) all.Children.Add(new TextBlock { Text = L.T("Não tens nada por ler. Está tudo em dia.", "Nothing unread. You're all caught up."), Style = (Style)Application.Current.Resources["RkBody"], TextWrapping = TextWrapping.Wrap, Margin = new Thickness(14, 8, 14, 0) });
+            OpenCustom(L.T("por ler", "unread"), new ScrollViewer { Content = all, VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
+        }
+
         private async void OpenPerson(Human p)
         {
             UIElement page = await PersonPage.BuildAsync(p, CloseDetail);   // a correction changes the joins: asked again, the person comes right
@@ -458,6 +490,7 @@ namespace Cortana
         private async void Select(string header)
         {
             if (DetailTitles.ContainsKey(header)) { OpenDetail(header); return; }
+            if (header == "por ler") { OpenWaiting(); return; }
             CloseDetail();   // a toast may come with a page open over the hub
             if (header == "notícias" || header == "desporto" || Topics.Find(header) != null)
             {

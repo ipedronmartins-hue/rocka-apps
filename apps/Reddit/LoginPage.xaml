@@ -15,6 +15,9 @@
             <Button Content="entrar na página do Reddit" Style="{StaticResource BrandButton}" HorizontalAlignment="Stretch" Margin="0,16,0,0" Click="Web_Click" />
             <TextBlock FontFamily="Segoe UI" FontSize="13" Foreground="{ThemeResource MutedText}" TextWrapping="Wrap" Margin="0,6,0,0"
                        Text="O mais simples: entras na página do Reddit, dentro da app. A palavra-passe vai só para o Reddit. Se a página não abrir bem neste telemóvel, usa os passos abaixo." />
+            <Button Content="abrir o Reddit no Metro" HorizontalAlignment="Stretch" MinHeight="44" Margin="0,16,0,0" Click="Metro_Click" />
+            <TextBlock FontFamily="Segoe UI" FontSize="13" Foreground="{ThemeResource MutedText}" TextWrapping="Wrap" Margin="0,6,0,0"
+                       Text="O Metro é o nosso browser e abre o Reddit por inteiro, com ou sem conta." />
             <TextBlock Text="Ou, com um PC" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="16" Margin="0,24,0,0" />
             <TextBlock Text="1. No PC" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="16" Margin="0,10,0,0" />
             <TextBlock FontFamily="Segoe UI" FontSize="14" TextWrapping="Wrap" Margin="0,4,0,0"
