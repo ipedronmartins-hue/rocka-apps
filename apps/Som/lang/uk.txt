@@ -1,0 +1,34 @@
+Could not: 	Не вдалося: 
+No station with that name.	Немає станції з такою назвою.
+Nothing found. Try a genre (jazz, fado, rock) or an artist.	Нічого не знайдено. Спробуй жанр (джаз, фаду, рок) або виконавця.
+There are no songs in the phone's Music folder. Copy them from the PC by cable, or download from the "archive" tab.	У папці Музика немає пісень. Скопіюй їх із ПК кабелем або завантаж у вкладці "архів".
+Hold a station or song and choose "save". It stays on this phone only.	Утримуй станцію чи пісню й обери "зберегти". Лише на цьому телефоні.
+YouTube Music returned no songs.	YouTube Music не повернув пісень.
+This album has no MP3 to play.	У цьому альбомі немає MP3.
+Does not play: 	Не грає: 
+YouTube, screen on only	YouTube, лише з увімкненим екраном
+remove from saved	прибрати зі збережених
+save	зберегти
+download to play offline	завантажити для прослуховування офлайн
+Downloading...	Завантаження...
+Downloading... 	Завантаження... 
+Saved in Music > Som. It is in "mine".	Збережено в Музика > Som. Вона в "мої".
+Not downloaded: 	Не завантажено: 
+play this song's mix	грати мікс цієї пісні
+radio	радіо
+archive	архів
+mine	мої
+saved	збережені
+search a station	шукати станцію
+free music on the Internet Archive	вільна музика в Internet Archive
+‹ back to albums	‹ назад до альбомів
+search YouTube Music	шукати в YouTube Music
+previous	попередня
+play	грати
+next	наступна
+starting YouTube's player…	запуск програвача YouTube…
+Tap the player to start.	Торкніться програвача, щоб почати.
+YouTube didn't play here; opened in Metro.	YouTube тут не відтворив; відкрито в Metro.
+YouTube didn't play here. Install Metro to hear it there.	YouTube тут не відтворив. Встановіть Metro, щоб слухати там.
+YouTube didn't play here.	YouTube тут не відтворив.
+thanks	подяки

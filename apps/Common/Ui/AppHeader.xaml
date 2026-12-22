@@ -1,0 +1,22 @@
+<UserControl
+    x:Class="Rocka.Ui.AppHeader"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- one row, 48 high, black: the app's name small in capitals and in its colour (a touch opens the steps), and its actions on the right.
+         Under it, the 2 px line of the ecosystem's steps, gone when all are done (docs/design.md 14). -->
+    <Grid Height="48" Background="{ThemeResource RkPage}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Grid Background="Transparent" MinWidth="44" Tapped="Name_Tapped">
+            <TextBlock x:Name="NameText" Style="{ThemeResource RkAppName}" />
+        </Grid>
+        <ContentPresenter x:Name="ActionsHost" Grid.Column="2" Margin="0,0,4,0" VerticalAlignment="Center" />
+        <Grid x:Name="StepsLine" Grid.ColumnSpan="3" Height="2" VerticalAlignment="Bottom" Visibility="Collapsed">
+            <Rectangle Fill="{ThemeResource RkLine}" />
+            <Rectangle x:Name="StepsFill" HorizontalAlignment="Left" Width="0" />
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,88 @@
+(without traffic)	(senza traffico)
+onto	in
+along	per
+exit	uscita
+The app has no access to location. Turn it on in Settings > Privacy > Location.	L'app non ha accesso alla posizione. Attivalo in Impostazioni > Privacy > Posizione.
+Recording the track. Keep the app open: closed, recording stops.	Registrazione del percorso. Tieni l'app aperta: chiusa, la registrazione si ferma.
+The phone's location is off.	La posizione del telefono è disattivata.
+Search failed:	Ricerca non riuscita:
+On foot	A piedi
+Recalculating the route.	Ricalcolo del percorso.
+Following you. The screen stays on while the map is open.	Ti seguo. Lo schermo resta acceso finché la mappa è aperta.
+No tracks recorded yet. Tap "record" in the bar.	Nessun percorso registrato. Tocca «registra» nella barra.
+No saved places yet. Pick a place and tap the star.	Nessun luogo salvato. Scegli un posto e tocca la stella.
+You have arrived	Sei arrivato
+You have arrived.	Sei arrivato.
+Continue straight	Prosegui dritto
+In	Tra
+By bike	In bici
+By car	In auto
+This phone has no compass.	Questo telefono non ha la bussola.
+I'm here	Sono qui
+Make a U-turn	Fai inversione
+Saved to Downloads:	Salvato in Download:
+Save place	Salva luogo
+Place saved.	Luogo salvato.
+Place removed.	Luogo rimosso.
+Keep right	Tieni la destra
+Keep left	Tieni la sinistra
+OpenStreetMap map: needs internet.	Mappa OpenStreetMap: serve internet.
+Phone maps: work offline in regions downloaded in Settings > System > Offline maps.	Mappe del telefono: funzionano offline nelle regioni scaricate in Impostazioni > Sistema > Mappe offline.
+At the roundabout, take exit	Alla rotonda, prendi l'uscita
+Nothing found with that name.	Nessun risultato con quel nome.
+Couldn't find where you are:	Non riesco a sapere dove sei:
+Not exported:	Non esportato:
+Track not saved:	Percorso non salvato:
+No route there this way.	Nessun percorso fin lì in questo modo.
+I didn't understand that map link.	Non ho capito quel link di mappa.
+Route failed:	Percorso non riuscito:
+Track too short: not saved.	Percorso troppo corto: non salvato.
+Track saved:	Percorso salvato:
+Point on the map	Punto sulla mappa
+Shared point	Punto condiviso
+I need to know where you are to plan the route.	Devo sapere dove sei per tracciare il percorso.
+Head on	Prosegui
+Tap to see on the map; hold to delete.	Tocca per vedere sulla mappa; tieni premuto per eliminare.
+Tap to see on the map; hold to export or delete.	Tocca per vedere sulla mappa; tieni premuto per esportare o eliminare.
+Turn sharp right	Svolta stretta a destra
+Turn sharp left	Svolta stretta a sinistra
+Turn right	Svolta a destra
+Turn left	Svolta a sinistra
+in	a
+recording	registrazione
+searching...	ricerca...
+walk	a piedi
+planning the route...	calcolo del percorso...
+altitude	altitudine
+delete	elimina
+bike	bici
+cancel	annulla
+car	auto
+arriving at	arrivo alle
+you are here	sei qui
+export GPX to Downloads	esporta GPX in Download
+record	registra
+save	salva
+go	vai
+clear the map	pulisci la mappa
+places	luoghi
+north up	nord in alto
+phone offline maps	mappe offline del telefono
+under 1 min	meno di 1 min
+address, place or town	indirizzo, luogo o città
+name (home, work...)	nome (casa, lavoro...)
+stop	ferma
+share where I am	condividi dove sono
+tracks	percorsi
+recorded tracks	percorsi registrati
+search	cerca
+rotate map with compass	ruota la mappa con la bussola
+follow me	seguimi
+use OpenStreetMap	usa OpenStreetMap
+use the phone's maps	usa le mappe del telefono
+voice: off	voce: disattivata
+voice: on	voce: attivata
+looking for satellites...	ricerca satelliti...
+The place you received opens when you stop navigating.	Il luogo ricevuto si apre quando fermi la navigazione.
+Your destination is in	La destinazione è a
+thanks	ringraziamenti

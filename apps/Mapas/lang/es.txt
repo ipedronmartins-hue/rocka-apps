@@ -1,0 +1,88 @@
+(without traffic)	(sin contar el tráfico)
+onto	hacia
+along	por
+exit	salida
+The app has no access to location. Turn it on in Settings > Privacy > Location.	La app no tiene acceso a la ubicación. Actívalo en Configuración > Privacidad > Ubicación.
+Recording the track. Keep the app open: closed, recording stops.	Grabando el recorrido. Mantén la app abierta: cerrada, la grabación se detiene.
+The phone's location is off.	La ubicación del móvil está desactivada.
+Search failed:	La búsqueda falló:
+On foot	A pie
+Recalculating the route.	Recalculando la ruta.
+Following you. The screen stays on while the map is open.	Siguiéndote. La pantalla queda encendida mientras el mapa esté abierto.
+No tracks recorded yet. Tap "record" in the bar.	Aún no has grabado recorridos. Toca «grabar» en la barra.
+No saved places yet. Pick a place and tap the star.	Aún no has guardado lugares. Elige un sitio y toca la estrella.
+You have arrived	Has llegado a tu destino
+You have arrived.	Has llegado a tu destino.
+Continue straight	Sigue recto
+In	En
+By bike	En bicicleta
+By car	En coche
+This phone has no compass.	Este móvil no tiene brújula.
+I'm here	Estoy aquí
+Make a U-turn	Da la vuelta
+Saved to Downloads:	Guardado en Descargas:
+Save place	Guardar lugar
+Place saved.	Lugar guardado.
+Place removed.	Lugar quitado.
+Keep right	Mantente a la derecha
+Keep left	Mantente a la izquierda
+OpenStreetMap map: needs internet.	Mapa de OpenStreetMap: necesita internet.
+Phone maps: work offline in regions downloaded in Settings > System > Offline maps.	Mapas del móvil: funcionan sin internet en las regiones descargadas en Configuración > Sistema > Mapas sin conexión.
+At the roundabout, take exit	En la rotonda, toma la salida
+Nothing found with that name.	No se encontró nada con ese nombre.
+Couldn't find where you are:	No pude saber dónde estás:
+Not exported:	No exportado:
+Track not saved:	No se guardó el recorrido:
+No route there this way.	No hay ruta hasta allí así.
+I didn't understand that map link.	No entendí ese enlace de mapa.
+Route failed:	La ruta falló:
+Track too short: not saved.	Recorrido demasiado corto: no se guardó.
+Track saved:	Recorrido guardado:
+Point on the map	Punto en el mapa
+Shared point	Punto compartido
+I need to know where you are to plan the route.	Necesito saber dónde estás para trazar la ruta.
+Head on	Sigue
+Tap to see on the map; hold to delete.	Toca para ver en el mapa; mantén pulsado para borrar.
+Tap to see on the map; hold to export or delete.	Toca para ver en el mapa; mantén pulsado para exportar o borrar.
+Turn sharp right	Gira cerrado a la derecha
+Turn sharp left	Gira cerrado a la izquierda
+Turn right	Gira a la derecha
+Turn left	Gira a la izquierda
+in	a
+recording	grabando
+searching...	buscando...
+walk	a pie
+planning the route...	trazando la ruta...
+altitude	altitud
+delete	borrar
+bike	bici
+cancel	cancelar
+car	coche
+arriving at	llegada a las
+you are here	estás aquí
+export GPX to Downloads	exportar GPX a Descargas
+record	grabar
+save	guardar
+go	ir
+clear the map	limpiar el mapa
+places	lugares
+north up	norte arriba
+phone offline maps	mapas sin conexión del móvil
+under 1 min	menos de 1 min
+address, place or town	dirección, sitio o localidad
+name (home, work...)	nombre (casa, trabajo...)
+stop	parar
+share where I am	compartir dónde estoy
+tracks	recorridos
+recorded tracks	recorridos grabados
+search	buscar
+rotate map with compass	girar el mapa con la brújula
+follow me	seguirme
+use OpenStreetMap	usar OpenStreetMap
+use the phone's maps	usar los mapas del móvil
+voice: off	voz: desactivada
+voice: on	voz: activada
+looking for satellites...	buscando satélites...
+The place you received opens when you stop navigating.	El lugar recibido se abre al parar la navegación.
+Your destination is in	El destino está a
+thanks	agradecimientos

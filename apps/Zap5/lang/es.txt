@@ -1,0 +1,197 @@
+Keep WhatsApp connected to get messages instantly	Mantener WhatsApp conectado para recibir mensajes al instante
+the system refused (battery saver on?)	el sistema lo rechazó (¿ahorro de batería activado?)
+active: messages arrive instantly	activo: los mensajes llegan al instante
+stopped by the system (battery saver?): resumes when you open the app	detenido por el sistema (¿ahorro de batería?): vuelve al abrir la app
+stopped: resumes when you open the app	detenido: vuelve al abrir la app
+characters	caracteres
+Always connected	Siempre conectado
+not now	ahora no
+Always connected:	Siempre conectado:
+No account connected.	Ninguna cuenta conectada.
+Contact names haven't arrived yet. Open Relay while online and try again shortly.	Los nombres de los contactos aún no han llegado. Abre Relay con conexión y vuelve a intentarlo en un rato.
+The phone didn't grant access to contacts.	El teléfono no dio acceso a los contactos.
+updated,	actualizados,
+new,	nuevos,
+message deleted	mensaje eliminado
+voice message	mensaje de voz
+not sent · tap to retry	no enviado · toca para reintentar
+edited	editado
+the file is no longer available on WhatsApp	el archivo ya no está disponible en WhatsApp
+the file is	el archivo tiene
+the file came empty	el archivo llegó vacío
+Test alert: if you see this, alerts work.	Aviso de prueba: si ves esto, los avisos funcionan.
+Background task wasn't registered:	La tarea en segundo plano no se registró:
+only Rocka apps can request this	solo las apps Rocka pueden pedir esto
+incomplete request	petición incompleta
+Relay isn't connected to any account	Relay no está conectado a ninguna cuenta
+saved in the chat, not yet confirmed	guardado en el chat, aún sin confirmar
+reply sent by Aura	respuesta enviada por Aura
+Relay didn't start	Relay no arrancó
+not confirmed	sin confirmar
+The reply wasn't confirmed. Open the chat to check:	La respuesta no se confirmó. Abre el chat para comprobarlo:
+The reply wasn't sent:	La respuesta no se envió:
+messages ·	mensajes ·
+a photo	una foto
+and the text	y el texto
+send	enviar
+to:	a:
+This can't be sent via WhatsApp.	Esto no se puede enviar por WhatsApp.
+opening chats...	abriendo los chats...
+Didn't open:	No se abrió:
+Open Relay once with your account.	Abre Relay una vez con tu cuenta.
+Send to	Enviar a
+sending to	enviando a
+Not sent:	No enviado:
+search	buscar
+more options	más opciones
+search this chat	buscar en este chat
+earlier messages	mensajes anteriores
+close	cerrar
+delete	eliminar
+recording	grabando
+attach	adjuntar
+message	mensaje
+microphone	micrófono
+save	guardar
+editing...	editando...
+No connection to WhatsApp: the message is in the outbox.	Sin conexión a WhatsApp: el mensaje está en la bandeja de salida.
+No connection to WhatsApp.	Sin conexión a WhatsApp.
+Didn't work:	No funcionó:
+editing	editando
+try again	reintentar
+reacting...	reaccionando...
+remove reaction	quitar reacción
+removing reaction...	quitando la reacción...
+open	abrir
+save to phone	guardar en el teléfono
+show in chat	ver en el chat
+delete for everyone	eliminar para todos
+Delete for everyone?	¿Eliminar para todos?
+The message disappears for you and for whoever received it.	El mensaje desaparece para ti y para quien lo recibió.
+deleting...	eliminando...
+Forward to	Reenviar a
+forwarding to	reenviando a
+File too big to forward (max 24 MB).	Archivo demasiado grande para reenviar (máx. 24 MB).
+Didn't forward:	No se reenvió:
+This poll arrived without its key: vote on your main phone.	Esta encuesta llegó sin su clave: vota en tu teléfono principal.
+remove vote	quitar voto
+voting...	votando...
+removing vote...	quitando el voto...
+downloading...	descargando...
+preparing...	preparando...
+playing · tap to stop	reproduciendo · toca para parar
+playing ·	reproduciendo ·
+% · tap to stop	% · toca para parar
+Didn't save:	No se guardó:
+Saved:	Guardado:
+Couldn't open photos:	No se pudieron abrir las fotos:
+Couldn't open the camera:	No se pudo abrir la cámara:
+caption (optional)	pie de foto (opcional)
+Send this photo?	¿Enviar esta foto?
+Couldn't show the preview; try again.	No se pudo mostrar la vista previa; vuelve a intentarlo.
+sending photo... (waits for a connection if needed)	enviando foto... (espera conexión si hace falta)
+File too big (max 24 MB).	Archivo demasiado grande (máx. 24 MB).
+sending	enviando
+The file wasn't sent:	El archivo no se envió:
+Allow microphone access in Settings > Privacy > Microphone.	Permite el micrófono en Configuración > Privacidad > Micrófono.
+The microphone didn't start:	El micrófono no arrancó:
+preparing voice note...	preparando nota de voz...
+No connection to WhatsApp: the voice note wasn't sent.	Sin conexión a WhatsApp: la nota de voz no se envió.
+sending voice note...	enviando nota de voz...
+The voice note wasn't sent:	La nota de voz no se envió:
+pin to top	fijar arriba
+copy number	copiar número
+delete chat	eliminar chat
+Delete chat?	¿Eliminar el chat?
+The chat is deleted from this phone. Your main WhatsApp isn't affected.	El chat se elimina de este teléfono. Tu WhatsApp principal no cambia.
+new	nuevo
+settings	ajustes
+mark all as read	marcar todo como leído
+reconnect	reconectar
+search chats or messages	buscar chats o mensajes
+unread	sin leer
+opening...	abriendo...
+Nothing found.	No se encontró nada.
+Nothing here.	Aquí no hay nada.
+Receiving chats...	Recibiendo chats...
+No chats yet. New messages will appear here.	Aún no hay chats. Los mensajes nuevos aparecerán aquí.
+unmute	activar sonido
+mute (no alerts)	silenciar (sin avisos)
+mark as read	marcar como leído
+The chat with	El chat con
+is deleted from this phone. Your main WhatsApp isn't affected.	se elimina de este teléfono. Tu WhatsApp principal no cambia.
+from contacts	de los contactos
+type a number	escribir un número
+No usable number	Ningún número válido
+number, with country code	número, con prefijo del país
+New chat	Nuevo chat
+Incomplete number	Número incompleto
+link to WhatsApp	vincular a WhatsApp
+On your main phone: WhatsApp > Linked devices > Link a device. Then scan this code.	En tu teléfono principal: WhatsApp > Dispositivos vinculados > Vincular un dispositivo. Luego escanea este código.
+tap the code to enlarge it	toca el código para ampliarlo
+no camera at hand	sin cámara a mano
+request code	pedir código
+Couldn't connect to the server:	No se pudo conectar al servidor:
+Couldn't draw the code:	No se pudo dibujar el código:
+Type the full number, with the country code.	Escribe el número completo, con prefijo del país.
+requesting code...	pidiendo código...
+Type this code on your main phone.	Escribe este código en tu teléfono principal.
+Couldn't get the code:	No se pudo obtener el código:
+instant messages	mensajes al instante
+off	desactivado
+Enter key sends	Intro envía
+Text size	Tamaño del texto
+This is how a message looks.	Así se ve un mensaje.
+receiving and chats	recepción y chats
+The app checks for messages every 15 minutes.	La app busca mensajes cada 15 minutos.
+The app no longer connects when closed.	La app ya no se conecta cuando está cerrada.
+Requested:	Pedido:
+Connected as	Conectado como
+unlink this phone from WhatsApp	desvincular este teléfono de WhatsApp
+Unlink this phone?	¿Desvincular este teléfono?
+The session ends and chats saved here are deleted. To come back, scan the code again on your main phone.	La sesión termina y se eliminan los chats guardados aquí. Para volver, escanea de nuevo el código en tu teléfono principal.
+Didn't unlink:	No se desvinculó:
+WhatsApp contacts in the People app	Contactos de WhatsApp en la app Contactos
+Couldn't:	No se pudo:
+bring pinned and archived chats	traer chats fijados y archivados
+delete saved media	eliminar archivos guardados
+Delete saved media?	¿Eliminar los archivos guardados?
+Photos, audio and files already opened are deleted from this phone. While WhatsApp still has them, they download again when you open them.	Las fotos, audios y archivos ya abiertos se eliminan de este teléfono. Mientras WhatsApp los tenga, se vuelven a descargar al abrirlos.
+Media deleted.	Archivos eliminados.
+Didn't delete:	No se eliminó:
+requesting...	pidiendo...
+Didn't start:	No arrancó:
+unknown error	error desconocido
+today	hoy
+tomorrow	mañana
+yesterday	ayer
+copy link	copiar enlace
+Link copied.	Enlace copiado.
+Alerts with the app closed	Avisos con la app cerrada
+changing...	cambiando...
+Not changed:	No cambiado:
+send a test alert	enviar un aviso de prueba
+Test alert sent. If it didn't show up, this app's alerts are off in Windows settings.	Aviso de prueba enviado. Si no apareció, los avisos de esta app están desactivados en la configuración de Windows.
+check now	comprobar ahora
+alerts in Windows settings	avisos en la configuración de Windows
+The theme changes the next time you open the app.	El tema cambia la próxima vez que abras la app.
+The language follows the phone's.	El idioma sigue al del teléfono.
+checking...	comprobando...
+working...	trabajando...
+view log	ver registro
+copy log	copiar registro
+gathering log...	reuniendo el registro...
+Log copied.	Registro copiado.
+Private tile (message count only)	Tile privado (solo el número de mensajes)
+sticker	sticker
+chats	chats
+new chat	nuevo chat
+groups	grupos
+No groups yet.	Todavía no hay grupos.
+see all groups	ver todos los grupos
+more	más
+archived	archivados
+{0} unread in groups	{0} sin leer en grupos
+Not connected.	Sin conexión.
+Connected.	Conectado.
+Connected. Last message: {0}.	Conectado. Último mensaje: {0}.

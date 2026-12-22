@@ -1,0 +1,100 @@
+Open X once with your account.	Apri X una volta con il tuo account.
+Posted on X.	Pubblicato su X.
+Didn't post:	Non pubblicato:
+Something went wrong	Qualcosa è andato storto
+following	seguiti
+Sign in to X	Accedi a X
+open the session file	apri il file di sessione
+sign in	accedi
+for you	per te
+home	home
+search	cerca
+alerts	avvisi
+more options	altre opzioni
+getting started	primi passi
+Alerts on: X is checked every 15 minutes.	Avvisi attivi: X viene controllato ogni 15 minuti.
+Alerts off.	Avvisi disattivati.
+Sign out?	Uscire?
+The X session is deleted from this phone.	La sessione di X viene eliminata da questo telefono.
+What's happening?	Che succede?
+Reply to @	Rispondi a @
+Reply sent.	Risposta inviata.
+Notifications	Notifiche
+No notifications.	Nessuna notifica.
+Didn't load:	Non caricato:
+search X (or from:user)	cerca su X (o from:utente)
+Nothing found.	Nessun risultato.
+settings	impostazioni
+No alerts.	Nessun avviso.
+reply	rispondi
+open in browser	apri nel browser
+Post	Pubblica
+Post not found.	Post non trovato.
+show more	mostra altro
+share	condividi
+ reposted	 ha ripubblicato
+replying to @	in risposta a @
+Sign in to your account.	Accedi al tuo account.
+The X session ended. Sign in again.	La sessione di X è scaduta. Accedi di nuovo.
+X asked for a break (too many requests). Try again in a few minutes.	X chiede una pausa (troppe richieste). Riprova tra qualche minuto.
+ replied or mentioned you	 ha risposto o ti ha menzionato
+The reply wasn't sent.	La risposta non è stata inviata.
+The like didn't go through.	Il mi piace non è andato a buon fine.
+copy link	copia link
+Link copied.	Link copiato.
+sign out	esci
+Didn't work:	Non ha funzionato:
+Alerts with the app closed	Avvisi con l'app chiusa
+check now	controlla ora
+send a test alert	invia un avviso di prova
+signing out...	uscita in corso...
+view log	vedi registro
+copy log	copia registro
+Log copied.	Registro copiato.
+follows you	ti segue
+followers	follower
+posts	post
+follow	segui
+replies	risposte
+media	media
+Nothing to show.	Niente da mostrare.
+remove from saved	rimuovi dai salvati
+save	salva
+Saved.	Salvato.
+Removed from saved.	Rimosso dai salvati.
+share to another app...	condividi in un'altra app...
+profile of @	profilo di @
+Nothing saved yet.	Non hai ancora salvato nulla.
+saved	salvati
+my profile	il mio profilo
+today	oggi
+yesterday	ieri
+Private tile (no names or posts)	Riquadro privato (senza nomi né post)
+post	pubblica
+refresh	aggiorna
+what's happening	che succede
+trending	di tendenza
+more topics	altri argomenti
+me	io
+X didn't give the current topics.	X non ha dato gli argomenti del momento.
+The topics didn't come:	Gli argomenti non sono arrivati:
+X only allows this on its own site.	X lo permette solo sul proprio sito.
+see it on X's site	vedi sul sito di X
+the most liked in your lists	i più apprezzati delle tue liste
+who are you?	chi sei?
+tap and type your @	tocca e scrivi il tuo @
+your @ on X	il tuo @ su X
+That doesn't look like an X name.	Non sembra un nome di X.
+cancel	annulla
+change my @	cambia il mio @
+No connection to X.	Nessuna connessione a X.
+This account does not exist or is not available.	Questo account non esiste o non è disponibile.
+Posted.	Pubblicato.
+Not refreshed: you are seeing the kept list. 	Non aggiornato: stai vedendo l'elenco salvato. 
+Not sent:	Non inviato:
+loading the replies…	caricamento delle risposte…
+No replies yet.	Ancora nessuna risposta.
+X didn't send this post's replies.	X non ha inviato le risposte di questo post.
+more replies	altre risposte
+see the replies in the browser	vedi le risposte nel browser
+try again	riprova

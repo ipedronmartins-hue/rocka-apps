@@ -1,0 +1,40 @@
+<Page
+    x:Class="Fotos.SearchPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Page.Resources>
+        <DataTemplate x:Key="ThumbTemplate">
+            <Grid Background="#FF26262C">
+                <Image Source="{Binding Thumb}" Stretch="UniformToFill" />
+                <Border Visibility="{Binding VideoVisibility}" Background="#B0000000" CornerRadius="0" Padding="6,1,6,2" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="4">
+                    <TextBlock Text="&#xE768;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="White" />
+                </Border>
+            </Grid>
+        </DataTemplate>
+    </Page.Resources>
+
+    <Grid Background="{ThemeResource W11Base}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Height="30">
+            <TextBlock Text="Procurar" Style="{StaticResource BandTitle}" Margin="16,0" />
+        </Grid>
+
+        <StackPanel Grid.Row="1" Margin="12,8,12,6">
+            <TextBox x:Name="QueryBox" PlaceholderText="nome, mês e ano, ou 202610" InputScope="Search" IsSpellCheckEnabled="False" TextChanged="Query_Changed" />
+            <TextBlock x:Name="Hint" FontFamily="Segoe UI" FontSize="13" Foreground="#FF9A9A9A" TextWrapping="Wrap" Margin="0,4,0,0"
+                       Text="Procura no nome do ficheiro e na data: &quot;outubro 2026&quot;, &quot;2026-10-13&quot; ou &quot;202610&quot;." />
+        </StackPanel>
+
+        <Grid Grid.Row="2" Margin="0">
+            <GridView x:Name="Grid" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Grid_Click"
+                      ItemTemplate="{StaticResource ThumbTemplate}" ContainerContentChanging="Grid_Changing" />
+        </Grid>
+        <ProgressBar x:Name="Busy" Grid.RowSpan="3" Foreground="{StaticResource Brand}" IsIndeterminate="True" Visibility="Collapsed" VerticalAlignment="Top" />
+    </Grid>
+</Page>

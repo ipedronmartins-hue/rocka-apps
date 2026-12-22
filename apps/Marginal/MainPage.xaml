@@ -1,0 +1,9 @@
+<Page
+    x:Class="Marginal.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="#05070F">
+    <Grid x:Name="Root" Background="#05070F">
+        <TextBlock x:Name="Status" Foreground="White" FontSize="16" TextWrapping="Wrap" Margin="24" VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="Collapsed" />
+    </Grid>
+</Page>

@@ -1,0 +1,105 @@
+The camera did not open: 	L'appareil photo ne s'est pas ouvert : 
+The photo was not saved: 	La photo n'a pas été enregistrée : 
+Saving the video... Don't leave the app. It may take a minute or two.	Enregistrement de la vidéo... Ne quitte pas l'app. Cela peut prendre une ou deux minutes.
+Recording... talk over the video and tap stop.	Enregistrement... parle par-dessus la vidéo et touche arrêter.
+Preparing...	Préparation...
+Drag the text with your finger to move it.	Fais glisser le texte avec le doigt pour le déplacer.
+The parts, music and voice leave the video. The phone's files stay.	Les parties, la musique et la voix quittent la vidéo. Les fichiers du téléphone restent.
+Start over?	Recommencer ?
+Choose a photo: crop it to the network's shape, add a filter and text, and save.	Choisis une photo : recadre au format du réseau, ajoute un filtre et un texte, puis enregistre.
+That video is too short or can't be read.	Cette vidéo est trop courte ou illisible.
+Save first.	Enregistre d'abord.
+Saved in Pictures > Clipe: 	Enregistrée dans Images > Clipe : 
+Saved in Videos > Clipe: 	Enregistrée dans Vidéos > Clipe : 
+Could not open the photo: 	Impossible d'ouvrir la photo : 
+Could not open the music: 	Impossible d'ouvrir la musique : 
+Could not open the video: 	Impossible d'ouvrir la vidéo : 
+Could not show it: 	Impossible d'afficher : 
+Could not add it to the video: 	Impossible de l'ajouter à la vidéo : 
+The microphone did not open: 	Le micro ne s'est pas ouvert : 
+The phone can't read one of the parts or the music. Try another file.	Le téléphone ne peut pas lire une partie ou la musique. Essaie un autre fichier.
+The video already has 90 seconds. Shorten or remove a part.	La vidéo fait déjà 90 secondes. Raccourcis ou retire une partie.
+The video was not saved (	La vidéo n'a pas été enregistrée (
+The video was not saved: 	La vidéo n'a pas été enregistrée : 
+The video you were making is back.	La vidéo que tu faisais est revenue.
+Stop the voice recording first.	Arrête d'abord l'enregistrement de la voix.
+No music.	Sans musique.
+A part is no longer on the phone: 	Une partie n'est plus sur le téléphone : 
+Voice recorded.	Voix enregistrée.
+Voice recorded: 	Voix enregistrée : 
+music starts at (s)	la musique commence à (s)
+yellow	jaune
+middle	au milieu
+appears at (s)	apparaît à (s)
+white	blanc
+starts at (s)	commence à (s)
+start over	recommencer
+like the first video	comme la première vidéo
+contrast	contraste
+colour	couleur
+from gallery	de la galerie
+of	sur
+faded	délavé
+lasts (s)	dure (s)
+bottom	en bas
+top	en haut
+choose music	choisir la musique
+write here (optional)	écris ici (facultatif)
+stays (s)	reste (s)
+filter	filtre
+shape	format
+shape and look	format et aspect
+photo	photo
+cool	froid
+fade to black between parts	fondu au noir entre les parties
+record	filmer
+record my voice	enregistrer ma voix
+record my voice again	réenregistrer ma voix
+save	enregistrer
+story 9:16 (stories, reels, status)	story 9:16 (stories, reels, statuts)
+landscape 16:9	paysage 16:9
+strength	intensité
+filter strength	intensité du filtre
+orange	orange
+outlined text	texte contouré
+text with shadow	texte avec ombre
+text on a band	texte sur un bandeau
+light	lumière
+none	aucun
+no	non
+sharp	net
+original	original
+stop recording	arrêter l'enregistrement
+parts	parties
+share the saved photo	partager la photo enregistrée
+share the saved video	partager la vidéo enregistrée
+crop position	position du recadrage
+black	noir
+black and white	noir et blanc
+add to video	mettre dans la vidéo
+square 1:1 (feed)	carré 1:1 (fil)
+warm	chaud
+retro	rétro
+rotate 90°	pivoter 90°
+no music	sans musique
+yes	oui
+sound	son
+videos' sound	son des vidéos
+sepia	sépia
+size	taille
+warmth	température
+text	texte
+text on top (optional)	texte par-dessus (facultatif)
+remove	retirer
+take photo	prendre une photo
+title	titre
+preview	aperçu
+portrait 4:5 (feed)	portrait 4:5 (fil)
+vignette	vignette
+vivid	vif
+music volume	volume de la musique
+voice volume	volume de la voix
+video	vidéo
+▲ earlier	▲ avant
+▼ later	▼ après
+thanks	remerciements

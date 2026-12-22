@@ -1,0 +1,34 @@
+Could not: 	Impossible : 
+No station with that name.	Aucune radio de ce nom.
+Nothing found. Try a genre (jazz, fado, rock) or an artist.	Rien trouvé. Essaie un genre (jazz, fado, rock) ou un artiste.
+There are no songs in the phone's Music folder. Copy them from the PC by cable, or download from the "archive" tab.	Aucune chanson dans le dossier Musique. Copie-les depuis le PC par câble, ou télécharge depuis l'onglet "archive".
+Hold a station or song and choose "save". It stays on this phone only.	Maintiens le doigt sur une radio ou une chanson et choisis "garder". Reste sur ce téléphone.
+YouTube Music returned no songs.	YouTube Music n'a renvoyé aucune chanson.
+This album has no MP3 to play.	Cet album n'a pas de MP3.
+Does not play: 	Ne joue pas : 
+YouTube, screen on only	YouTube, écran allumé seulement
+remove from saved	retirer des gardées
+save	garder
+download to play offline	télécharger pour écouter hors ligne
+Downloading...	Téléchargement...
+Downloading... 	Téléchargement... 
+Saved in Music > Som. It is in "mine".	Gardée dans Musique > Som. Elle est dans "les miennes".
+Not downloaded: 	Non téléchargé : 
+play this song's mix	jouer le mix de cette chanson
+radio	radio
+archive	archive
+mine	les miennes
+saved	gardées
+search a station	chercher une radio
+free music on the Internet Archive	musique libre sur Internet Archive
+‹ back to albums	‹ retour aux albums
+search YouTube Music	chercher dans YouTube Music
+previous	précédent
+play	jouer
+next	suivant
+starting YouTube's player…	démarrage du lecteur YouTube…
+Tap the player to start.	Touchez le lecteur pour commencer.
+YouTube didn't play here; opened in Metro.	YouTube n’a pas joué ici ; ouvert dans Metro.
+YouTube didn't play here. Install Metro to hear it there.	YouTube n’a pas joué ici. Installez Metro pour l’écouter là-bas.
+YouTube didn't play here.	YouTube n’a pas joué ici.
+thanks	remerciements

@@ -1,0 +1,64 @@
+﻿<Page
+    x:Class="Gram.ThreadPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="using:Rocka.Ui"
+    Background="{ThemeResource RkPage}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <!-- the last photo of the conversation, dim, behind everything; nothing when there is none -->
+        <Image x:Name="Wall" Grid.RowSpan="3" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.22" IsHitTestVisible="False" />
+        <StackPanel Padding="14,0,14,6" Background="Transparent" Tapped="Who_Tapped">
+            <TextBlock x:Name="Who" FontFamily="Segoe UI" FontWeight="SemiLight" FontSize="24" LineHeight="32" MaxLines="1" Foreground="{ThemeResource RkInk}" TextTrimming="CharacterEllipsis" />
+            <TextBlock x:Name="Status" Style="{StaticResource Caption}" Foreground="{ThemeResource MutedText}" />
+        </StackPanel>
+        <ListView x:Name="Items" Grid.Row="1" SelectionMode="None" IsItemClickEnabled="False" ItemContainerStyle="{StaticResource RowItem}" Padding="10,6">
+            <ListView.ItemsPanel><ItemsPanelTemplate><ItemsStackPanel ItemsUpdatingScrollMode="KeepLastItemInView" VerticalAlignment="Bottom" /></ItemsPanelTemplate></ListView.ItemsPanel>
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <!-- the shared message of every app that talks (Rocka.Ui.MessageBubble), as in the Zap -->
+                    <ui:MessageBubble Tapped="Bubble_Tapped" DoubleTapped="Bubble_DoubleTapped" Holding="Bubble_Holding" RightTapped="Bubble_RightTapped" />
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+        <StackPanel Grid.Row="2" Background="{ThemeResource RkCard}">
+        <!-- the message being answered, above the box -->
+        <Grid x:Name="ReplyBar" Visibility="Collapsed" Padding="14,6,4,0">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="3" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <Rectangle Fill="{ThemeResource SystemControlHighlightAccentBrush}" />
+            <StackPanel Grid.Column="1" Margin="8,0">
+                <TextBlock x:Name="ReplyWho" Style="{StaticResource Caption}" FontWeight="SemiBold" />
+                <TextBlock x:Name="ReplyLine" FontFamily="Segoe UI" FontSize="14" TextTrimming="CharacterEllipsis" MaxLines="1" />
+            </StackPanel>
+            <Button Grid.Column="2" Style="{StaticResource IconButton}" Content="&#xE711;" FontSize="12" AutomationProperties.Name="cancelar" Click="ReplyCancel_Click" />
+        </Grid>
+        <!-- a voice message being recorded: in place of the box -->
+        <Grid x:Name="RecBar" Visibility="Collapsed" Padding="8,6">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <Button Style="{StaticResource IconButton}" Content="&#xE74D;" AutomationProperties.Name="apagar" Click="RecCancel_Click" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0">
+                <Ellipse Width="10" Height="10" Fill="#FFE81123" VerticalAlignment="Center" />
+                <TextBlock x:Name="RecTime" Text="0:00" FontFamily="Segoe UI" FontSize="17" Margin="10,0,0,0" VerticalAlignment="Center" />
+                <TextBlock Text="a gravar" Style="{StaticResource Caption}" Margin="10,0,0,0" VerticalAlignment="Center" />
+            </StackPanel>
+            <Button Grid.Column="2" Style="{StaticResource IconButton}" Background="{StaticResource Brand}" Foreground="White" Content="&#xE724;" AutomationProperties.Name="enviar" Click="RecSend_Click" />
+        </Grid>
+        <Grid x:Name="WriteBar" Padding="8,6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Button x:Name="Photo" Style="{StaticResource IconButton}" Content="&#xE91B;" AutomationProperties.Name="foto" Margin="0,0,0,0" VerticalAlignment="Bottom" Click="Photo_Click" />
+            <Button x:Name="Camera" Grid.Column="1" Style="{StaticResource IconButton}" Content="&#xE722;" AutomationProperties.Name="câmara" Margin="0,0,6,0" VerticalAlignment="Bottom" Click="Camera_Click" />
+            <TextBox Grid.Column="2" x:Name="Input" PlaceholderText="mensagem" TextWrapping="Wrap" MaxHeight="120" InputScope="Chat" TextChanged="Input_TextChanged" />
+            <Button x:Name="Send" Grid.Column="3" Style="{StaticResource IconButton}" Background="{StaticResource Brand}" Foreground="White" Content="&#xE724;" AutomationProperties.Name="enviar" Margin="6,0,0,0" VerticalAlignment="Bottom" Click="Send_Click" />
+        </Grid>
+        </StackPanel>
+    </Grid>
+</Page>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  IgnorableNamespaces="uap mp">
+
+  <Identity Name="Rocka.Reddit" Publisher="CN=Rocka" Version="4.0.37.0" />
+  <mp:PhoneIdentity PhoneProductId="10d4603c-6014-43f6-9c82-3537944b1389" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
+
+  <Properties>
+    <DisplayName>Reddit</DisplayName>
+    <PublisherDisplayName>Rocka</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Universal" MinVersion="10.0.15063.0" MaxVersionTested="10.0.22621.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="x-generate" />
+  </Resources>
+
+  <Applications>
+    <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="Reddit.App">
+      <uap:VisualElements DisplayName="Reddit" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" Description="Reddit: ler subreddits e comentarios" BackgroundColor="#FA6800">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square71x71Logo="Assets\Square71x71Logo.png" ShortName="Reddit">
+          <uap:ShowNameOnTiles>
+            <uap:ShowOn Tile="square150x150Logo" />
+            <uap:ShowOn Tile="wide310x150Logo" />
+          </uap:ShowNameOnTiles>
+        </uap:DefaultTile>
+        <uap:SplashScreen Image="Assets\SplashScreen.png" BackgroundColor="#FA6800" />
+      </uap:VisualElements>
+      <Extensions>
+        <!-- the backup made by the Cortana (docs/futuro-plano.md); only it is answered -->
+        <uap:Extension Category="windows.appService"><uap:AppService Name="rocka.copia" /></uap:Extension>
+        <uap:Extension Category="windows.protocol"><uap:Protocol Name="rocka-reddit"><uap:DisplayName>Reddit</uap:DisplayName></uap:Protocol></uap:Extension>
+        <uap:Extension Category="windows.shareTarget"><uap:ShareTarget Description="Publicar no Reddit"><uap:DataFormat>Text</uap:DataFormat><uap:DataFormat>URI</uap:DataFormat></uap:ShareTarget></uap:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <Capability Name="internetClient" />
+  </Capabilities>
+  <Extensions>
+    <Extension Category="windows.publisherCacheFolders"><PublisherCacheFolders><Folder Name="Rocka" /><Folder Name="resumos" /></PublisherCacheFolders></Extension>
+  </Extensions>
+</Package>

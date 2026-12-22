@@ -1,0 +1,51 @@
+<Page
+    x:Class="Bluesky.PostListPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Page.BottomAppBar>
+        <CommandBar ClosedDisplayMode="Minimal">
+            <AppBarButton x:Name="FollowButton" Icon="Add" Label="seguir" Click="Follow_Click" Visibility="Collapsed" />
+            <AppBarButton Icon="Refresh" Label="atualizar" Click="Refresh_Click" />
+        </CommandBar>
+    </Page.BottomAppBar>
+
+    <Grid Background="{ThemeResource W11Base}">
+        <Grid.ChildrenTransitions>
+            <TransitionCollection>
+                <EntranceThemeTransition FromHorizontalOffset="60" />
+            </TransitionCollection>
+        </Grid.ChildrenTransitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Height="48" VerticalAlignment="Top">
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#FF0085FF" Offset="0" />
+                    <GradientStop Color="#FF0062BD" Offset="1" />
+                </LinearGradientBrush>
+            </Grid.Background>
+            <TextBlock x:Name="TitleText" Margin="16,0,16,0" VerticalAlignment="Center" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="20" Foreground="White" MaxLines="1" TextTrimming="CharacterEllipsis" />
+        </Grid>
+
+        <Grid Grid.Row="1" Margin="12,8,12,0">
+            <ListView x:Name="PostsList" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Post_Click"
+                      ItemTemplate="{StaticResource PostTemplate}" ItemContainerStyle="{StaticResource RowContainer}">
+                <ListView.ItemContainerTransitions>
+                    <TransitionCollection>
+                        <EntranceThemeTransition FromHorizontalOffset="120" IsStaggeringEnabled="True" />
+                    </TransitionCollection>
+                </ListView.ItemContainerTransitions>
+                <ListView.Footer>
+                    <Button Style="{StaticResource W11Button}" x:Name="MoreButton" Content="mais publicações" HorizontalAlignment="Stretch" Margin="0,0,0,24" Visibility="Collapsed" Click="More_Click" />
+                </ListView.Footer>
+            </ListView>
+            <TextBlock IsHitTestVisible="False" x:Name="StatusText" FontFamily="Segoe UI" FontSize="14" Foreground="#FF9A9A9A" TextWrapping="Wrap" VerticalAlignment="Top" />
+        </Grid>
+
+        <ProgressBar x:Name="Progress" Grid.RowSpan="2" IsIndeterminate="True" VerticalAlignment="Top" Foreground="{StaticResource Brand}" Visibility="Collapsed" />
+    </Grid>
+</Page>

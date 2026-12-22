@@ -1,0 +1,42 @@
+<Page
+    x:Class="Gram.NewPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Gram"
+    xmlns:ui="using:Rocka.Ui"
+    Background="{ThemeResource RkPage}">
+    <!-- a new message: one person opens the conversation, two or more make a group -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <ui:AppHeader AppName="nova mensagem" />
+        <StackPanel Grid.Row="1" Margin="19,4,19,8">
+            <TextBox x:Name="SearchBox" PlaceholderText="nome ou utilizador" IsSpellCheckEnabled="False" TextChanged="SearchBox_TextChanged" />
+            <!-- who is in: a touch takes them out -->
+            <ItemsControl x:Name="Chosen" Margin="0,8,0,0">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="local:User">
+                        <Button Background="{ThemeResource RkCard}" BorderThickness="0" Margin="0,0,0,4" MinHeight="40" Click="Out_Click" AutomationProperties.HelpText="tirar">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{x:Bind Username}" FontFamily="Segoe UI" FontSize="15" MaxWidth="240" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Text="&#xE711;" FontFamily="Segoe MDL2 Assets" FontSize="12" VerticalAlignment="Center" Margin="10,0,0,0" />
+                            </StackPanel>
+                        </Button>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBox x:Name="GroupName" Visibility="Collapsed" PlaceholderText="nome do grupo (opcional)" MaxLength="60" Margin="0,4,0,0" />
+            <Button x:Name="Go" Visibility="Collapsed" Background="{StaticResource Brand}" Foreground="White" MinHeight="44" HorizontalAlignment="Stretch" Margin="0,8,0,0" Click="Go_Click" />
+            <TextBlock x:Name="Status" Visibility="Collapsed" FontFamily="Segoe UI" FontSize="14" Foreground="{ThemeResource RkMuted}" TextWrapping="Wrap" Margin="0,8,0,0" />
+        </StackPanel>
+        <ListView x:Name="Found" Grid.Row="2" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Found_ItemClick" ItemContainerStyle="{StaticResource RowItem}">
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="local:User">
+                    <ui:PersonRow PersonName="{x:Bind Username}" Line="{x:Bind Line}" PhotoUrl="{x:Bind Pic}" />
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+        <ProgressBar x:Name="Busy" Grid.RowSpan="3" IsIndeterminate="True" VerticalAlignment="Top" Visibility="Collapsed" />
+    </Grid>
+</Page>

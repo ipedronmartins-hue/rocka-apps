@@ -1,0 +1,210 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Rocka.Ui, Windows 10 Mobile 1709 (docs/design-w10m-plano.md): the same keys as RockaUi.xaml, now dark and light, and the 1709
+         type ramp. An app moves to it by putting this line in App.xaml IN PLACE OF the RockaUi.xaml one (it never merges
+         RockaUi.xaml: the plain colours there would win over the themes here):
+           <ResourceDictionary Source="ms-appx:///Rocka.Ui/Tema.xaml" />
+         and Rocka.Ui.Aparencia.Arrancar(this, picture) in its constructor. An app that has not moved keeps the old dark look untouched.
+         The page and card brushes are changed in code when a picture is behind (Aparencia): keep them as single SolidColorBrush. -->
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="ms-appx:///Rocka.Ui/Pecas.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Dark">
+            <!-- the page: opaque, or the veil over the picture when there is one (set by Aparencia) -->
+            <SolidColorBrush x:Key="RkPage" Color="#FF000000" />
+            <!-- always opaque: hubs, which draw their own picture -->
+            <SolidColorBrush x:Key="RkSolid" Color="#FF000000" />
+            <!-- SystemChromeLow / SystemChromeMedium of 1709 -->
+            <SolidColorBrush x:Key="RkCard" Color="#FF171717" />
+            <SolidColorBrush x:Key="RkCard2" Color="#FF1F1F1F" />
+            <SolidColorBrush x:Key="RkLine" Color="#FF333333" />
+            <SolidColorBrush x:Key="RkInk" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="RkMuted" Color="#FF999999" />
+            <!-- what went wrong, in words on the page: read on black and, below, on white -->
+            <SolidColorBrush x:Key="RkError" Color="#FFFF8A80" />
+            <!-- SystemBaseLow: the fill of a 1709 button -->
+            <SolidColorBrush x:Key="RkControl" Color="#33FFFFFF" />
+            <SolidColorBrush x:Key="RkControlPressed" Color="#66FFFFFF" />
+            <!-- what comes in, in a conversation (docs/design.md 17) -->
+            <SolidColorBrush x:Key="RkBubbleIn" Color="#FF262628" />
+            <SolidColorBrush x:Key="RkFace" Color="#FF2A2A2E" />
+            <!-- the older names some apps still use, made the same as the ones above (and painted with them under a picture) -->
+            <SolidColorBrush x:Key="W11Base" Color="#FF000000" />
+            <SolidColorBrush x:Key="W11Card" Color="#FF171717" />
+            <SolidColorBrush x:Key="CortanaCardBrush" Color="#FF171717" />
+            <SolidColorBrush x:Key="CortanaLineBrush" Color="#FF333333" />
+            <!-- the 1709 Pivot: 24 SemiLight, the others at BaseMedium (wins over Theme.xaml's 28 Light of Windows Phone 8) -->
+            <x:Double x:Key="PivotHeaderItemFontSize">24</x:Double>
+            <FontWeight x:Key="PivotHeaderItemFontWeight">SemiLight</FontWeight>
+            <SolidColorBrush x:Key="PivotHeaderForegroundUnselectedBrush" Color="#99FFFFFF" />
+            <SolidColorBrush x:Key="PivotHeaderForegroundSelectedBrush" Color="#FFFFFFFF" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="RkPage" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="RkSolid" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="RkCard" Color="#FFF2F2F2" />
+            <SolidColorBrush x:Key="RkCard2" Color="#FFE6E6E6" />
+            <SolidColorBrush x:Key="RkLine" Color="#FFCCCCCC" />
+            <SolidColorBrush x:Key="RkInk" Color="#FF000000" />
+            <SolidColorBrush x:Key="RkMuted" Color="#FF666666" />
+            <SolidColorBrush x:Key="RkError" Color="#FFB3261E" />
+            <SolidColorBrush x:Key="RkControl" Color="#33000000" />
+            <SolidColorBrush x:Key="RkControlPressed" Color="#66000000" />
+            <SolidColorBrush x:Key="RkBubbleIn" Color="#FFE6E6E6" />
+            <SolidColorBrush x:Key="RkFace" Color="#FF8A8A8E" />
+            <SolidColorBrush x:Key="W11Base" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="W11Card" Color="#FFF2F2F2" />
+            <SolidColorBrush x:Key="CortanaCardBrush" Color="#FFF2F2F2" />
+            <SolidColorBrush x:Key="CortanaLineBrush" Color="#FFCCCCCC" />
+            <x:Double x:Key="PivotHeaderItemFontSize">24</x:Double>
+            <FontWeight x:Key="PivotHeaderItemFontWeight">SemiLight</FontWeight>
+            <SolidColorBrush x:Key="PivotHeaderForegroundUnselectedBrush" Color="#99000000" />
+            <SolidColorBrush x:Key="PivotHeaderForegroundSelectedBrush" Color="#FF000000" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <!-- the mark the shared pieces read to know the app has moved -->
+    <x:Boolean x:Key="RkW10">True</x:Boolean>
+
+    <!-- 1709 type ramp: Header 46 Light · Title 24 SemiLight · Subtitle 20 · Base 15 SemiBold · Body 15 · our floor 13 -->
+    <Style x:Key="RkAppName" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="Foreground" Value="{ThemeResource RkInk}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="12,0" />
+    </Style>
+    <Style x:Key="RkTitle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontWeight" Value="SemiLight" />
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="Foreground" Value="{ThemeResource RkInk}" />
+    </Style>
+    <Style x:Key="RkName" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="Foreground" Value="{ThemeResource RkInk}" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="MaxLines" Value="1" />
+    </Style>
+    <Style x:Key="RkBody" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="LineHeight" Value="20" />
+        <Setter Property="Foreground" Value="{ThemeResource RkInk}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="RkMeta" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="{ThemeResource RkMuted}" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="MaxLines" Value="1" />
+    </Style>
+    <Style x:Key="RkTime" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="{ThemeResource RkMuted}" />
+    </Style>
+
+    <!-- an action of a post or a header, as in RockaUi.xaml, with the theme's colours -->
+    <Style x:Key="RkAction" TargetType="Button">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Foreground" Value="{ThemeResource RkMuted}" />
+        <Setter Property="MinWidth" Value="44" />
+        <Setter Property="MinHeight" Value="44" />
+        <Setter Property="Padding" Value="10,0" />
+        <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid x:Name="Root" Background="{TemplateBinding Background}">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="PointerOver" />
+                                <VisualState x:Name="Pressed">
+                                    <VisualState.Setters><Setter Target="Root.Background" Value="{ThemeResource RkControl}" /></VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Disabled">
+                                    <VisualState.Setters><Setter Target="Root.Opacity" Value="0.4" /></VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <ContentPresenter Padding="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- the hub: a panel's name in the Title size, links in the Subtitle size, both in the theme's ink -->
+    <Style x:Key="PanelTitle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontWeight" Value="SemiLight" />
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="LineHeight" Value="30" />
+        <Setter Property="Foreground" Value="{ThemeResource RkInk}" />
+        <Setter Property="Margin" Value="0,0,0,8" />
+    </Style>
+    <Style x:Key="HubLink" TargetType="Button" BasedOn="{StaticResource HubTile}">
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="Foreground" Value="{ThemeResource RkInk}" />
+        <Setter Property="MinHeight" Value="48" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <!-- the great title of a hub: Header of 1709 (46 Light), down from the 74 of Windows Phone 8 -->
+    <Style x:Key="HubTitle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontWeight" Value="Light" />
+        <Setter Property="FontSize" Value="46" />
+        <Setter Property="Foreground" Value="{ThemeResource RkInk}" />
+    </Style>
+
+    <!-- the 1709 button: grey fill of the theme, no corners, a 2 px edge under the pointer, darker when pressed -->
+    <Style x:Key="RkButton" TargetType="Button">
+        <Setter Property="Background" Value="{ThemeResource RkControl}" />
+        <Setter Property="Foreground" Value="{ThemeResource RkInk}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="2" />
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="Padding" Value="12,4" />
+        <Setter Property="MinHeight" Value="44" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid x:Name="Root" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="PointerOver">
+                                    <VisualState.Setters><Setter Target="Root.BorderBrush" Value="{ThemeResource RkMuted}" /></VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Pressed">
+                                    <VisualState.Setters><Setter Target="Root.Background" Value="{ThemeResource RkControlPressed}" /></VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Disabled">
+                                    <VisualState.Setters><Setter Target="Root.Opacity" Value="0.4" /></VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <ContentPresenter Padding="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

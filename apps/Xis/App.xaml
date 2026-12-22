@@ -1,0 +1,52 @@
+﻿<Application
+    x:Class="Xis.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ms-appx:///Theme.xaml" />
+            <ResourceDictionary Source="ms-appx:///Rocka.Ui/Tema.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <!-- the soft words and the quiet grey follow the theme (1709 look): light on dark, dark on light -->
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="HubSoft" Color="#FFB9C4D6" />
+                    <SolidColorBrush x:Key="Muted" Color="#FF999999" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="HubSoft" Color="#FF52627A" />
+                    <SolidColorBrush x:Key="Muted" Color="#FF666666" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+            <!-- X's own colours: its blue for what can be touched, its pink for a like, its green for a repost -->
+            <SolidColorBrush x:Key="Brand" Color="#FF1D9BF0" />
+            <SolidColorBrush x:Key="BrandSoft" Color="#331D9BF0" />
+            <SolidColorBrush x:Key="BrandDeep" Color="#FF1677C4" />
+            <SolidColorBrush x:Key="HubTileBack" Color="#FF173A63" />
+            <SolidColorBrush x:Key="Accent" Color="#FF1D9BF0" />
+            <SolidColorBrush x:Key="LikeBrush" Color="#FFF91880" />
+            <SolidColorBrush x:Key="RepostBrush" Color="#FF00BA7C" />
+            <Style x:Key="BrandButton" TargetType="Button" BasedOn="{StaticResource W11Button}">
+                <Setter Property="Background" Value="{StaticResource Brand}" />
+                <Setter Property="BorderBrush" Value="{StaticResource Brand}" />
+                <Setter Property="Foreground" Value="White" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+            </Style>
+            <Style x:Key="Caption" TargetType="TextBlock" BasedOn="{StaticResource W11Caption}">
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="Foreground" Value="{ThemeResource Muted}" />
+            </Style>
+            <Style x:Key="IconButton" TargetType="Button">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Padding" Value="10,8" />
+                <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="Foreground" Value="{ThemeResource Muted}" />
+                <Setter Property="MinWidth" Value="44" />
+                <Setter Property="MinHeight" Value="44" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

@@ -1,0 +1,88 @@
+(without traffic)	(без урахування заторів)
+onto	на
+along	по
+exit	виїзд
+The app has no access to location. Turn it on in Settings > Privacy > Location.	Застосунок не має доступу до розташування. Увімкни в Настройки > Конфіденційність > Розташування.
+Recording the track. Keep the app open: closed, recording stops.	Запис маршруту. Не закривай застосунок: закритий — запис зупиниться.
+The phone's location is off.	Розташування телефона вимкнено.
+Search failed:	Пошук не вдався:
+On foot	Пішки
+Recalculating the route.	Перераховую маршрут.
+Following you. The screen stays on while the map is open.	Стежу за тобою. Екран не гасне, поки мапа відкрита.
+No tracks recorded yet. Tap "record" in the bar.	Ще немає записаних маршрутів. Торкнись «записати» на панелі.
+No saved places yet. Pick a place and tap the star.	Ще немає збережених місць. Вибери місце й торкнись зірки.
+You have arrived	Ти прибув(ла)
+You have arrived.	Ти прибув(ла).
+Continue straight	Їдь прямо
+In	Через
+By bike	Велосипедом
+By car	Автомобілем
+This phone has no compass.	У цьому телефоні немає компаса.
+I'm here	Я тут
+Make a U-turn	Розвернись
+Saved to Downloads:	Збережено в «Завантаження»:
+Save place	Зберегти місце
+Place saved.	Місце збережено.
+Place removed.	Місце прибрано.
+Keep right	Тримайся праворуч
+Keep left	Тримайся ліворуч
+OpenStreetMap map: needs internet.	Мапа OpenStreetMap: потрібен інтернет.
+Phone maps: work offline in regions downloaded in Settings > System > Offline maps.	Мапи телефона: працюють без інтернету в регіонах, завантажених у Настройки > Система > Автономні мапи.
+At the roundabout, take exit	На кільці з'їжджай на виїзд
+Nothing found with that name.	Нічого не знайдено з такою назвою.
+Couldn't find where you are:	Не вдалося визначити, де ти:
+Not exported:	Не експортовано:
+Track not saved:	Маршрут не збережено:
+No route there this way.	Туди немає маршруту таким способом.
+I didn't understand that map link.	Не зрозумів це посилання на мапу.
+Route failed:	Маршрут не вдався:
+Track too short: not saved.	Маршрут закороткий: не збережено.
+Track saved:	Маршрут збережено:
+Point on the map	Точка на мапі
+Shared point	Спільна точка
+I need to know where you are to plan the route.	Мені треба знати, де ти, щоб прокласти маршрут.
+Head on	Рухайся
+Tap to see on the map; hold to delete.	Торкнись, щоб побачити на мапі; утримуй, щоб видалити.
+Tap to see on the map; hold to export or delete.	Торкнись, щоб побачити на мапі; утримуй, щоб експортувати або видалити.
+Turn sharp right	Різко праворуч
+Turn sharp left	Різко ліворуч
+Turn right	Поверни праворуч
+Turn left	Поверни ліворуч
+in	за
+recording	запис
+searching...	пошук...
+walk	пішки
+planning the route...	прокладаю маршрут...
+altitude	висота
+delete	видалити
+bike	велосипед
+cancel	скасувати
+car	авто
+arriving at	прибуття о
+you are here	ти тут
+export GPX to Downloads	експортувати GPX у «Завантаження»
+record	записати
+save	зберегти
+go	їхати
+clear the map	очистити мапу
+places	місця
+north up	північ угорі
+phone offline maps	автономні мапи телефона
+under 1 min	менше 1 хв
+address, place or town	адреса, місце чи населений пункт
+name (home, work...)	назва (дім, робота...)
+stop	зупинити
+share where I am	поділитися, де я
+tracks	маршрути
+recorded tracks	записані маршрути
+search	пошук
+rotate map with compass	обертати мапу за компасом
+follow me	стежити за мною
+use OpenStreetMap	використовувати OpenStreetMap
+use the phone's maps	використовувати мапи телефона
+voice: off	голос: вимк.
+voice: on	голос: увімк.
+looking for satellites...	пошук супутників...
+The place you received opens when you stop navigating.	Отримане місце відкриється, коли зупиниш навігацію.
+Your destination is in	Пункт призначення за
+thanks	подяки

@@ -1,0 +1,551 @@
+# Ukrainian: english<TAB>translation
+ (sport)	 (спорт)
+ and 	 і 
+ at 	 о 
+ between 	 між 
+ degrees, 	 градусів, 
+ km/h · rain 	 км/год · дощ 
+ percent chance of rain in the next hours.	 відсотків імовірність дощу найближчими годинами.
+ saved.	 збережено.
+% chance in the next 12 hours. Don't forget your umbrella.	% імовірність у наступні 12 годин. Не забудь парасольку.
+% in the next hours	% найближчими годинами
+, rain 	, дощ 
+. Between 	. Від 
+” in your contacts.	” у твоїх контактах.
+° · wind 	° · вітер 
+° and 	° до 
+Ask me anything	Запитай мене про будь-що
+at 	о 
+at 8am, 2pm and 7pm	о 8:00, 14:00 і 19:00
+at most one alert every two hours	не частіше ніж раз на дві години
+Calendar	Календар
+change profile (name, country, club, sources)	змінити профіль (ім'я, країна, клуб, джерела)
+Choose your country.	Обери свою країну.
+city (when location is off)	місто (коли геолокацію вимкнено)
+City not found.	Місто не знайдено.
+city	місто
+clear sky	ясно
+cloudy	хмарно
+Couldn't load this section. Try later.	Не вдалося завантажити цей розділ. Спробуй пізніше.
+Country	Країна
+Don't forget you have 	Не забудь, у тебе 
+drizzle	мряка
+feels like 	відчувається як 
+fog	туман
+Football today	Футбол сьогодні
+for example Arsenal, Real Madrid, Benfica	наприклад Динамо Київ, Шахтар, Арсенал
+freezing rain	крижаний дощ
+Good afternoon	Добрий день
+Good evening	Добрий вечір
+Good morning	Доброго ранку
+Google News (every source in the country)	Google Новини (усі джерела країни)
+heavy rain	сильний дощ
+Hi! I'm Aura.	Привіт! Я Аура.
+I couldn't find “	Я не знайшла «
+I couldn't find that city. Try writing it differently.	Не можу знайти це місто. Спробуй написати інакше.
+I didn't catch that.	Я не розчула.
+It's 	Зараз 
+let's go	почнімо
+listening...	слухаю...
+loading...	завантаження...
+looking up the city...	шукаю місто...
+mostly clear	переважно ясно
+my location	моє місцезнаходження
+near you	поруч із тобою
+News sources	Джерела новин
+News	Новини
+No connection to look up the city.	Немає з'єднання, щоб знайти місто.
+No connection to the news. Try again later.	Немає з'єднання з новинами. Спробуй пізніше.
+No connection.	Немає з'єднання.
+no rain expected	без дощу
+No rain expected.	Дощу не очікується.
+No sport news right now.	Зараз немає спортивних новин.
+now	зараз
+off	вимкнено
+one story at a time, at most one an hour	по одній новині, не частіше ніж раз на годину
+Our club · 	Наш клуб ·
+Our club	Наш клуб
+Our club: 	Наш клуб: 
+partly cloudy	мінлива хмарність
+Rain is coming	Наближається дощ
+rain	дощ
+rain: 	дощ: 
+searching...	шукаю...
+See all	Усі
+snow	сніг
+sport	спорт
+the chosen city	обране місто
+the city I type	місто, яке я введу
+There's a 	Є 
+thunderstorm with hail	гроза з градом
+thunderstorm	гроза
+tmrw	завтра
+To help you better, tell me what to call you, where you are and what you like to follow. It all stays on this phone.	Щоб краще тобі допомагати, скажи, як до тебе звертатися, де ти і що тобі цікаво. Усе залишається на цьому телефоні.
+today	сьогодні
+tomorrow	завтра
+Tomorrow: 	Завтра: 
+Top news	Головні новини
+Try again, closer to the phone.	Спробуй ще раз, ближче до телефона.
+Voice isn't available.	Голос недоступний.
+Weather uses	Погода бере
+Weather	Погода
+weather	погода
+What should I call you?	Як до тебе звертатися?
+Who do you want to call?	Кому зателефонувати?
+Who do you want to text?	Кому написати?
+You have something 	У тебе щось заплановано 
+Your club (optional)	Твій клуб (необов'язково)
+Your country's. Untick the ones you don't want; you can change this later.	Джерела твоєї країни. Зніми позначку з непотрібних; це можна змінити пізніше.
+your name	твоє ім'я
+ play today! Come on!	 грають сьогодні! Уперед!
+ won! That's the way.	 перемогли! Так тримати.
+.	.
+. The weekend is nearly here.	. Вихідні вже близько.
+? Here's the summary.	? Ось підсумок.
+… next time.	… наступного разу.
+A coffee and your daily summary, just how you like it.	Кава і твій підсумок дня, як ти любиш.
+A day off. Just the important bits.	Вихідний. Лише найважливіше.
+A good day to go out.	Гарний день, щоб вийти надвір.
+A proper hot day. Stay hydrated, please.	Справжня спека. Пий воду, будь ласка.
+A quiet night outside.	Тиха ніч надворі.
+A warm day, dress light.	Теплий день, одягайся легко.
+A win for our club!	Перемога нашого клубу!
+At this hour? Check the essentials and get some rest.	О такій порі? Переглянь головне й відпочинь.
+Chilly out there. Don't leave without a coat.	Прохолодно. Не виходь без куртки.
+Day done. Catch up and relax.	День позаду. Наздожени новини й відпочинь.
+Don't forget your umbrella, it's going to rain.	Не забудь парасольку, буде дощ.
+Friday	П'ятниця
+Gusty today, hold on to your things.	Сьогодні пориви вітру, тримай речі міцніше.
+Here's how your afternoon looks.	Ось як виглядає твій день.
+Here's the summary before you rest.	Ось підсумок перед відпочинком.
+Here's what you need for your day.	Ось що тобі знадобиться сьогодні.
+How's it going? Here's what changed.	Як справи? Ось що змінилося.
+It might rain; take a decent jacket.	Може бути дощ; візьми нормальну куртку.
+It's calm out there tonight.	Сьогодні ввечері спокійно.
+It's cold, take a coat.	Холодно, візьми куртку.
+It's freezing out there, wrap up warm.	Морозно, одягнися тепло.
+It's Friday! Almost there.	П'ятниця! Майже вихідні.
+It's going to be very hot. Drink water and find some shade.	Буде дуже спекотно. Пий воду і шукай тінь.
+I've got today's essentials ready.	Я підготувала головне на сьогодні.
+I've looked through everything for you. Shall we?	Я все переглянула для тебе. Почнемо?
+Last push of the week. Here's your day.	Останній ривок тижня. Ось твій день.
+Long night	Довга ніч
+Match day for our club.	Сьогодні грає наш клуб.
+Midday check-in.	Полуденна перевірка.
+Monday again. I'll do the summary, you do the coffee.	Знову понеділок. Я зроблю підсумок, а ти — каву.
+Monday. Easy does it, the week is long.	Понеділок. Не поспішай, тиждень довгий.
+New week, new chances. Here's what you need.	Новий тиждень — нові можливості. Ось що тобі потрібно.
+News about 	Новини про 
+Nice weather today. Enjoy it.	Сьогодні гарна погода. Насолоджуйся.
+No rush today. Here's what's going on.	Сьогодні без поспіху. Ось що відбувається.
+Not our day for 	Не наш день для 
+Nothing to complain about. Good day for a walk.	Скаржитися нема на що. Гарний день для прогулянки.
+Our club is in the news.	Про наш клуб пишуть у новинах.
+Properly cold today. Coat, scarf, the lot.	Сьогодні справді холодно. Куртка, шарф, усе як слід.
+Quick break? I saved you the news.	Коротка перерва? Я зберегла тобі новини.
+Rain ahead. Better be ready.	Попереду дощ. Краще підготуватися.
+Still up? Don't stay up too late.	Ще не спиш? Не засиджуйся допізна.
+The essentials, to close your day.	Головне, щоб завершити день.
+The sky can't decide. Bring something for the rain.	Небо ніяк не визначиться. Візьми щось від дощу.
+Time to slow down. I'll keep an eye on the rest.	Час пригальмувати. Я наглядатиму за рештою.
+Tough day for our club. Heads up.	Важкий день для нашого клубу. Не сумуй.
+T-shirt weather. Enjoy the sun.	Погода для футболки. Насолоджуйся сонцем.
+Umbrella day	День парасольки
+Very windy today. Careful on the road.	Сьогодні дуже вітряно. Обережно на дорозі.
+Weekend! Enjoy it, you've earned it.	Вихідні! Відпочивай, ти це заслужив.
+games	матчі
+news	новини
+world	світ
+business	економіка
+tech	технології
+football	футбол
+markets	ринки
+politics	політика
+iran	іран
+AI	ШІ
+startups	стартапи
+culture	культура
+agenda	календар
+alerts	сповіщення
+Sun	нд
+Mon	пн
+Tue	вт
+Wed	ср
+Thu	чт
+Fri	пт
+Sat	сб
+saving…	зберігаю…
+Only web pages (links) can be saved to read later.	Лише веб-сторінки (посилання) можна зберегти для читання пізніше.
+Not saved: 	Не збережено: 
+Nothing unread. You're all caught up.	Нічого непрочитаного. Ти все встигла прочитати.
+on	о
+You have 1 unread message: 	У тебе 1 непрочитане повідомлення: 
+You have 	У тебе 
+ unread: 	 непрочитаних: 
+The last one: 	Останнє: 
+The latest from 	Останнє від 
+From whom?	Від кого?
+” among your people.	” серед твоїх людей.
+ wrote: 	 написав(ла): 
+No new messages from 	Немає нових повідомлень від 
+. Here is their page.	. Ось його сторінка.
+all day	увесь день
+Portuguese Cup	Кубок Португалії
+Champions League	Ліга чемпіонів
+Europa League	Ліга Європи
+Conference League	Ліга конференцій
+Nations League	Ліга націй
+World Cup qualifiers	кваліфікація чемпіонату світу
+Friendlies	товариські матчі
+postponed	перенесено
+cancelled	скасовано
+half-time	перерва
+suspended	призупинено
+Of what? I opened Notes.	Про що? Я відкрила Нотатки.
+Saved to your notes: 	Збережено у твоїх нотатках: 
+, every day	, щодня
+, every week	, щотижня
+Done. I'll remind you 	Готово. Нагадаю тобі 
+I opened Notes with the reminder written. Tap save.	Я відкрила Нотатки з написаним нагадуванням. Натисни «зберегти».
+Reminders need the Notes app. Install it from the Store app.	Для нагадувань потрібен застосунок Нотатки. Установи його з Магазину.
+You have no reminders.	У тебе немає нагадувань.
+You have one reminder	У тебе одне нагадування
+ reminders	 нагадувань
+. One is overdue: 	. Одне прострочене: 
+ are overdue.	 прострочені.
+overdue	прострочено
+reminder	нагадування
+rain: {0}% in the next hours	дощ: {0}% найближчими годинами
+Sport	Спорт
+all	усе
+your phone	твій телефон
+how each app is doing, and settings	як справи в кожному застосунку, та налаштування
+settings	налаштування
+No games in the main leagues today.	Сьогодні в головних лігах немає матчів.
+Nothing in the next 14 days. The agenda shows the calendars on the phone (Settings, Accounts) and the reminders of Notes.	Нічого на найближчі 14 днів. Календар показує календарі телефону (Налаштування, Облікові записи) і нагадування з Нотаток.
+Nothing to share.	Немає чим ділитися.
+1 unread	1 непрочитане
+ unread	 непрочитаних
+open in the browser	відкрити в браузері
+saved	збережено
+save	зберегти
+open	відкрити
+reply to 	відповісти
+sending…	надсилаю…
+reply sent to 	відповідь надіслано
+not confirmed: it is in the Zap conversation	не підтверджено: вона є в розмові Zap
+not sent: 	не надіслано: 
+Liked.	Вподобано.
+Couldn't: 	Не вдалося: 
+the app is not installed or did not answer	застосунок не встановлено або він не відповів
+the app did not answer	застосунок не відповів
+no answer	немає відповіді
+weather uses	погода використовує
+This contact has no number.	У цього контакту немає номера.
+no word from this app yet: open it once	від цього застосунку ще нічого немає: відкрий його один раз
+connected	підключено
+quiet for a while	давно тихо
+stopped: open it to reconnect	зупинено: відкрий його, щоб підключити знову
+ days	 днів
+I joined these accounts because they have the same name. Is it the same person?	Я об'єднала ці облікові записи, бо в них однакове ім'я. Це та сама людина?
+yes, same person	так, та сама людина
+no, keep apart	ні, тримати окремо
+see posts	дивитися дописи
+message	повідомлення
+POSTS	ДОПИСИ
+not the same person	не та сама людина
+ (overdue)	 (прострочено)
+Don't forget: 	Не забудь: 
+Other country (international)	Інша країна (міжнародна)
+{0} h ago	{0} год тому
+yesterday	учора
+This story is no longer available.	Ця новина вже недоступна.
+I couldn't pull the text out of this page. You can open it in the browser.	Я не змогла дістати текст з цієї сторінки. Можеш відкрити її в браузері.
+I couldn't load the article ({0}). You can open it in the browser.	Я не змогла завантажити статтю ({0}). Можеш відкрити її в браузері.
+Add a source	Додати джерело
+RSS feed address (https://...)	Адреса RSS-стрічки (https://...)
+check and add	перевірити й додати
+That does not look like an address.	Це не схоже на адресу.
+checking...	перевіряю...
+That address is not an RSS feed. Look for the site's RSS or Atom link.	Ця адреса не є RSS-стрічкою. Пошукай на сайті посилання RSS або Atom.
+I could not open that address.	Я не змогла відкрити цю адресу.
+Added: 	Додано: 
+voice did not get ready ({0})	голос не підготувався ({0})
+no access to the microphone: Settings, Privacy, Microphone	немає доступу до мікрофона: Налаштування, Конфіденційність, Мікрофон
+voice needs speech recognition in Settings, Time & language, Speech	для голосу потрібне розпізнавання мовлення в Налаштуваннях, Час і мова, Мовлення
+Only pages (links) can be saved to read later.	Лише сторінки (посилання) можна зберегти для читання пізніше.
+Saved to "read" in Aura.	Збережено в «читати» в Aura.
+Not saved:	Не збережено:
+You have 1 unread message:	У тебе 1 непрочитане повідомлення:
+You have	У тебе
+ unread:	 непрочитаних:
+The last one:	Останнє:
+The latest from	Останнє від
+ wrote:	 написав(ла):
+No new messages from	Немає нових повідомлень від
+Continue reading	Читати далі
+Read more	Докладніше
+Learn more	Дізнатися більше
+Google News	Google News
+ items in	 матеріалів у
+matches	матчі
+ · full time	 · кінець матчу
+Saved to your notes:	Збережено у твоїх нотатках:
+Done. I'll remind you	Готово. Нагадаю тобі
+. One is overdue:	. Одне прострочене:
+Our club:	Наш клуб:
+You have something	У тебе дещо є
+at	о
+rain:	дощ:
+Tomorrow:	Завтра:
+ between	 між
+, rain	, дощ
+Chance of	Імовірність
+today's matches	матчі сьогодні
+read	читати
+browser	браузер
+share	поділитися
+Agenda	Календар
+social	соцмережі
+reply	відповісти
+like	вподобати
+your reply	твоя відповідь
+send	надіслати
+What your networks post shows up here. Each app joins the first time you open it.	Тут з'являється те, що публікують твої мережі. Кожен застосунок підключається, коли ти відкриваєш його вперше.
+see the first steps	перші кроки
+links	посилання
+stocks	акції
+at 8am, 2pm and 7pm, plus IPMA severe weather alerts	о 8:00, 14:00 і 19:00, а також попередження IPMA про суворі погодні умови
+search	пошук
+refresh	оновити
+microphone	мікрофон
+, sport	, спорт
+No matches in the main leagues today.	Сьогодні в головних лігах немає матчів.
+feels like	відчувається як
+° · wind	° · вітер
+ km/h · rain	 км/год · дощ
+Our club ·	Наш клуб ·
+Nothing in the next 14 days. The agenda shows the calendars on the phone (Settings, Accounts) and the reminders from Notes.	Нічого на найближчі 14 днів. Календар показує календарі телефону (Налаштування, Облікові записи) і нагадування з Нотаток.
+Don't forget you have ...	Не забудь, що в тебе ...
+open in browser	відкрити в браузері
+remove from list	видалити зі списку
+reply to	відповісти
+reply sent to	відповідь надіслано
+not confirmed: it is in the Relay conversation	не підтверджено: вона є в розмові Relay
+not sent:	не надіслано:
+Couldn't:	Не вдалося:
+continue in Relay	продовжити в Relay
+It's	Зараз
+ degrees,	 градусів,
+There's a	Буде
+I couldn't find the contact.	Я не знайшла контакт.
+no updates from this app yet: open it once	від цього застосунку ще немає оновлень: відкрий його один раз
+nothing new for a while	давно нічого нового
+Porto won! 💙	Порту виграв! 💙
+A win for Porto. That's the way!	Перемога Порту. Так тримати!
+Three more points for the Dragons.	Ще три очки для Драконів.
+Not Porto's day… we'll get the next one.	Не день Порту… наступний буде наш.
+Tough day for the Dragons. Heads up.	Важкий день для Драконів. Не здавайся.
+Not our day for	Не наш день для
+Porto play today! Come on, Dragons! 💙	Порту грає сьогодні! Давай, Дракони! 💙
+Match day for our club. Come on Porto!	Матч нашого клубу. Давай, Порту!
+Today	Сьогодні
+There's news about Porto.	Є новини про Порту.
+Dragons news for you.	Новини про Драконів для тебе.
+News about	Новини про
+. Between	. Між
+ at	 о
+Don't forget:	Не забудь:
+Don't forget you have	Не забудь, що в тебе
+ from	 від
+Warning	Попередження
+ of	 з
+IPMA issued a warning for your district	IPMA оголосила попередження для твого округу
+I merged these accounts because they share a name. Is it the same person?	Я об'єднала ці облікові записи, бо в них однакове ім'я. Це та сама людина?
+no, split them	ні, розділити
+split	розділити
+smaller	менший
+larger	більший
+colours	кольори
+loading the article...	завантажую статтю...
+I couldn't extract the text of this page. You can open it in the browser.	Я не змогла дістати текст з цієї сторінки. Можеш відкрити її в браузері.
+I couldn't load the article (	Я не змогла завантажити статтю (
+). You can open it in the browser.	). Можеш відкрити її в браузері.
+voice isn't ready (	голос не готовий (
+no microphone access: Settings, Privacy, Microphone	немає доступу до мікрофона: Налаштування, Конфіденційність, Мікрофон
+WhatsApp contacts in People	контакти WhatsApp у Людях
+a message button on each contact card	кнопка повідомлення на кожній картці контакту
+bring them now	додати зараз
+WhatsApp always connected	WhatsApp завжди на зв'язку
+messages arrive instantly, even with the screen locked	повідомлення приходять миттєво, навіть із заблокованим екраном
+the feed in Shutter, messages in Ping and photos in social	стрічка в Shutter, повідомлення в Ping і фото в соцмережах
+posts in social and mention alerts	дописи в соцмережах і сповіщення про згадки
+your communities in social	твої спільноти в соцмережах
+Google account for YouTube	обліковий запис Google для YouTube
+your subscriptions and likes	твої підписки та вподобання
+at 8 ... at night	о 8 ... ввечері
+Friday at 9	У п'ятницю о 9
+ o'clock	 години
+half an hour	пів години
+thirty	тридцять
+a quarter	чверть
+3 messages from Ana	3 повідомлення від Ани
+copy link	копіювати посилання
+Link copied.	Посилання скопійовано.
+sign out	вийти
+Sign out?	Вийти?
+To come back, you'll have to sign in again.	Щоб повернутися, потрібно буде увійти знову.
+It doesn't contain message text.	Тут немає тексту повідомлень.
+this app	цей застосунок
+Alerts with the app closed	Сповіщення при закритому застосунку
+changing...	змінюю...
+Not changed:	Не змінено:
+send a test alert	надіслати тестове сповіщення
+Test alert sent. If it didn't show up, this app's alerts are off in Windows settings.	Тестове сповіщення надіслано. Якщо воно не з'явилося, сповіщення цього застосунку вимкнено в налаштуваннях Windows.
+check now	перевірити зараз
+requesting...	запитую...
+alerts in Windows settings	сповіщення в налаштуваннях Windows
+the phone's	телефону
+The theme changes the next time you open the app.	Тема зміниться, коли ти наступного разу відкриєш застосунок.
+The language follows the phone's.	Мова відповідає мові телефону.
+signing out...	виходжу...
+getting started	початок роботи
+what's left to connect in the ecosystem	що ще залишилося підключити в екосистемі
+working...	працюю...
+view log	переглянути журнал
+copy log	скопіювати журнал
+gathering log...	збираю журнал...
+Log copied.	Журнал скопійовано.
+No account connected.	Жодного облікового запису не підключено.
+Couldn't check the account:	Не вдалося перевірити обліковий запис:
+Everything is connected.	Усе підключено.
+ done · each one brings more into your phone	 готово · кожен приносить у твій телефон більше
+unfollow	не стежити
+topic	тема
+for example: Formula 1, climate, London	наприклад: Формула 1, клімат, Київ
+Follow a topic	Стежити за темою
+A word or phrase. I'll show news about it, in your language.	Слово чи фраза. Я покажу новини про це твоєю мовою.
+follow	стежити
+cancel	скасувати
+science	наука
+health	здоров'я
+No location. Type your city in settings.	Немає розташування. Вкажи своє місто в налаштуваннях.
+FT	кінець
+Ukrainian Premier League	Українська Прем'єр-ліга
+Where are you?	Де ти?
+For the weather and your club's games. Your location stays on the phone.	Для погоди та матчів твого клубу. Розташування залишається на телефоні.
+What do you read?	Що ти читаєш?
+back	назад
+next	далі
+Type your city, or turn location on.	Вкажи місто або увімкни розташування.
+No access to location. Type your city.	Немає доступу до розташування. Вкажи місто.
+playing in Stream	грає у Stream
+checking the weather...	дивлюся погоду...
+nothing planned	нічого не заплановано
+{0} on {1}	{0} у {1}
+{0} unread	{0} непрочитаних
+remove from saved	прибрати зі збережених
+. Is it installed?	. Чи її встановлено?
+Opening Clipe.	Відкриваю Clipe.
+Opening Stream on the radios.	Відкриваю Stream на радіостанціях.
+Opening Stream.	Відкриваю Stream.
+Opening Maps at where you are.	Відкриваю Карти там, де ти зараз.
+Opening Maps: 	Відкриваю Карти: 
+Searching in Tubo.	Шукаю в Tubo.
+I opened Agenda with the event filled in: check it and save.	Я відкрила Agenda із заповненою подією: перевір і збережи.
+I couldn't open the app 	Не вдалося відкрити програму 
+rain 	дощ 
+events and calendar	події та календар
+edited photos and videos	відредаговані фото й відео
+navigation and places	навігація та місця
+notes and reminders	нотатки й нагадування
+the browser	браузер
+radio and music	радіо та музика
+me	я
+today's games	матчі сьогодні
+Nothing saved. Press and hold a story, or share a page from any app to Aura.	Нічого не збережено. Утримуй новину або поділися сторінкою з будь-якої програми з Aura.
+. Not copied because it could not be read: {0}	. Не скопійовано, бо не вдалося прочитати: {0}
+. Pictures that did not come back: {0}. Put it back again to retry	. Зображення, що не повернулися: {0}. Віднови ще раз, щоб спробувати
+Backup from {0}. Nothing was changed yet.	Копія від {0}. Ще нічого не змінено.
+Checks whether this phone can still talk to each service. It does not use your accounts.	Перевіряє, чи телефон ще може зв'язатися з кожною службою. Твої облікові записи не використовуються.
+Choose a password, {0} characters or more.	Обери пароль, щонайменше {0} символів.
+Done. Close and open again the apps that were open, and check that all is as you want.	Готово. Закрий і знову відкрий програми, що були відкриті, і перевір, чи все гаразд.
+It does not take accounts, chats or the gallery's pictures.	Без облікових записів, розмов і фотографій галереї.
+It is all in the file, and checked. Choose where it goes.	Усе у файлі й перевірено. Обери, куди його зберегти.
+It is too short.	Він закороткий.
+It stays this way.	Так і залишиться.
+Kept in {0}.	Збережено в {0}.
+Left out: 	Не увійшла: 
+No app gave its data. No backup was made.	Жодна програма не віддала даних. Копію не зроблено.
+Nothing is ticked.	Нічого не позначено.
+Putting it back. Stay here until it is done.	Відновлення. Не виходь, доки не завершиться.
+Putting it together. Stay here until it is done.	Збираю дані. Не виходь, доки не завершиться.
+The file is made and checked, but it is not complete: {0} things could not be read. See above in which apps. Choose where it goes.	Файл готовий і перевірений, але неповний: не прочитано {0}. Вище видно, у яких програмах. Обери, куди його зберегти.
+The file is made and checked, but {0} apps were left out. Choose where it goes.	Файл готовий і перевірений, але не увійшло програм: {0}. Обери, куди його зберегти.
+The file was not written whole. Choose another place.	Файл записано не повністю. Обери інше місце.
+The phone has no room for this. Free some and try again.	На телефоні бракує місця. Звільни трохи й спробуй ще раз.
+The two are not the same.	Вони не збігаються.
+These apps did not answer. You can try again.	Ці програми не відповіли. Можна спробувати ще раз.
+Undone. What you wrote since is still there.	Скасовано. Написане відтоді залишилося.
+What you have stays. A note changed in both places keeps the newest version.	Те, що є, залишається. Для нотатки, зміненої в обох місцях, береться новіша версія.
+Without it the backup does not open. It is not kept anywhere: write it on paper.	Без нього копію не відкрити. Він ніде не зберігається: запиши його на папері.
+You put a backup back. Check in the apps that all is as you want. Undo takes out only what the backup brought.	Ти відновив копію. Перевір у програмах, чи все гаразд. Скасування прибере лише те, що принесла копія.
+Puts your notes, this phone's events, favourites, lists and settings from every app in one file. Closed with a password of yours.	Збирає в один файл нотатки, події цього телефону, обране, списки й налаштування всіх програм. Закрито твоїм паролем.
+again	ще раз
+albums	альбоми
+also swap the name, city, club and look for the backup's	замінити також ім'я, місто, клуб і вигляд на ті, що в копії
+backup	резервна копія
+certificate out of date: check the phone's date	сертифікат прострочено: перевір дату на телефоні
+channels	канали
+checking the file…	перевіряю файл…
+choices by site	вибір для сайтів
+choose where it goes	обрати місце
+clubs	клуби
+communities	спільноти
+connection good	зв'язок добрий
+corrections to people	виправлення людей
+events	події
+failed	не вдалося
+favourites	обране
+it did not answer in time. Open it once and try again.	вона не відповіла вчасно. Відкрий її раз і спробуй знову.
+it is fine	усе гаразд
+it is not installed.	її не встановлено.
+it refused the request.	вона відхилила запит.
+keep now	зберегти зараз
+last backup today	остання копія сьогодні
+last backup yesterday	остання копія вчора
+last backup {0} days ago	остання копія {0} дн. тому
+look	вигляд
+make the backup	зробити копію
+muted chats	вимкнені розмови
+no answer in 15 seconds	немає відповіді за 15 секунд
+no backup yet	копії ще немає
+no internet, or the server is down	немає інтернету або сервер не працює
+no secure way in common with the server	немає спільного безпечного способу із сервером
+notes	нотатки
+nothing kept	нічого не збережено
+nothing to add	нічого додавати
+nothing to keep	нічого зберігати
+password	пароль
+places	місця
+put back from a file	відновити з файлу
+put back	відновити
+sites	сайти
+sources of yours	твої джерела
+sources turned off	вимкнені джерела
+test	перевірити
+test connections	перевірити зв'язок
+the installed version cannot do backups yet. Update it.	встановлена версія ще не вміє робити копії. Онови її.
+the phone refuses the certificate	телефон відхиляє сертифікат
+this backup's password	пароль цієї копії
+this version does not know it yet. Update Aura.	ця версія її ще не знає. Онови Aura.
+to read later	прочитати пізніше
+to watch later	переглянути пізніше
+topics	теми
+tracks	маршрути
+undo the restore	скасувати відновлення
+{0} in the file, nothing to add	{0} у файлі, нічого додавати
+{0} in the file, {1} pictures missing here	{0} у файлі, тут бракує зображень: {1}
+{0} in the file, {1} to put back	{0} у файлі, відновити: {1}
+{0} pictures put back	відновлено зображень: {0}
+{0} put back	відновлено: {0}

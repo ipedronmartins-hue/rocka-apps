@@ -1,0 +1,550 @@
+# French: english<TAB>translation (drafted by Claude, native review welcome)
+saving…	enregistrement…
+Only web pages (links) can be saved to read later.	Seules les pages web (liens) peuvent être enregistrées pour lire plus tard.
+Not saved: 	Non enregistré : 
+Nothing unread. You're all caught up.	Rien de non lu. Tu es à jour.
+on	activé
+You have 1 unread message: 	Tu as 1 message non lu : 
+You have 	Tu as 
+ unread: 	 non lus : 
+ and 	 et 
+The last one: 	Le dernier : 
+The latest from 	Le dernier message de 
+From whom?	De qui ?
+I couldn't find “	Je n'ai pas trouvé “
+” among your people.	” parmi tes contacts.
+ wrote: 	 a écrit : 
+No new messages from 	Aucun nouveau message de 
+. Here is their page.	. Voici sa page.
+now	maintenant
+clear sky	ciel dégagé
+mostly clear	plutôt dégagé
+partly cloudy	partiellement nuageux
+cloudy	nuageux
+fog	brouillard
+drizzle	bruine
+rain	pluie
+heavy rain	forte pluie
+freezing rain	pluie verglaçante
+snow	neige
+thunderstorm	orage
+thunderstorm with hail	orage avec grêle
+Sun	Dim
+Mon	Lun
+Tue	Mar
+Wed	Mer
+Thu	Jeu
+Fri	Ven
+Sat	Sam
+near you	près de toi
+today	aujourd'hui
+tmrw	dem.
+tomorrow	demain
+all day	toute la journée
+Portuguese Cup	Coupe du Portugal
+Champions League	Ligue des champions
+Europa League	Ligue Europa
+Conference League	Ligue Europa Conférence
+Nations League	Ligue des nations
+World Cup qualifiers	Qualifications Coupe du monde
+Friendlies	Matchs amicaux
+postponed	reporté
+cancelled	annulé
+half-time	mi-temps
+suspended	suspendu
+Of what? I opened Notes.	De quoi ? J'ai ouvert Notes.
+Saved to your notes: 	Enregistré dans tes notes : 
+, every day	, tous les jours
+, every week	, toutes les semaines
+Done. I'll remind you 	C'est fait. Je te le rappellerai 
+I opened Notes with the reminder written. Tap save.	J'ai ouvert Notes avec le rappel écrit. Appuie sur enregistrer.
+Reminders need the Notes app. Install it from the Store app.	Les rappels ont besoin de l'appli Notes. Installe-la depuis le Store.
+You have no reminders.	Tu n'as aucun rappel.
+You have one reminder	Tu as un rappel
+ reminders	 rappels
+. One is overdue: 	. Un est en retard : 
+ are overdue.	 sont en retard.
+overdue	en retard
+reminder	rappel
+Our club: 	Notre club : 
+You have something 	Tu as quelque chose 
+at 	à 
+rain: {0}% in the next hours	pluie : {0}% dans les prochaines heures
+no rain expected	pas de pluie prévue
+weather	météo
+agenda	agenda
+football	football
+games	matchs
+news	actus
+sport	sport
+Tomorrow: 	Demain : 
+ between 	 entre 
+, rain 	, pluie 
+Weather	Météo
+Rain is coming	La pluie arrive
+% chance in the next 12 hours. Don't forget your umbrella.	% de chances dans les 12 prochaines heures. N'oublie pas ton parapluie.
+News	Actus
+Our club	Notre club
+Sport	Sport
+all	tout
+your phone	ton téléphone
+how each app is doing, and settings	l'état de chaque appli, et les paramètres
+settings	paramètres
+No connection to the news. Try again later.	Pas de connexion aux actus. Réessaie plus tard.
+No games in the main leagues today.	Aucun match dans les grands championnats aujourd'hui.
+rain: 	pluie : 
+% in the next hours	% dans les prochaines heures
+feels like 	ressenti 
+° · wind 	° · vent 
+ km/h · rain 	 km/h · pluie 
+Our club · 	Notre club · 
+No sport news right now.	Pas d'actus sportives pour le moment.
+Nothing in the next 14 days. The agenda shows the calendars on the phone (Settings, Accounts) and the reminders of Notes.	Rien dans les 14 prochains jours. L'agenda affiche les calendriers du téléphone (Paramètres, Comptes) et les rappels de Notes.
+Nothing to share.	Rien à partager.
+1 unread	1 non lu
+ unread	 non lus
+open in the browser	ouvrir dans le navigateur
+saved	enregistré
+save	enregistrer
+open	ouvrir
+reply to 	répondre à 
+sending…	envoi…
+reply sent to 	réponse envoyée à 
+not confirmed: it is in the Zap conversation	non confirmé : elle est dans la conversation Zap
+not sent: 	non envoyé : 
+Liked.	Aimé.
+Couldn't: 	Impossible : 
+the app is not installed or did not answer	l'appli n'est pas installée ou n'a pas répondu
+the app did not answer	l'appli n'a pas répondu
+no answer	pas de réponse
+loading...	chargement...
+Couldn't load this section. Try later.	Impossible de charger cette section. Réessaie plus tard.
+searching...	recherche...
+City not found.	Ville introuvable.
+ saved.	 enregistré.
+No connection.	Pas de connexion.
+Top news	À la une
+See all	Tout voir
+Calendar	Calendrier
+Football today	Football aujourd'hui
+Ask me anything	Demande-moi ce que tu veux
+change profile (name, country, club, sources)	modifier le profil (nom, pays, club, sources)
+at 8am, 2pm and 7pm	à 8 h, 14 h et 19 h
+one story at a time, at most one an hour	une actu à la fois, au maximum une par heure
+at most one alert every two hours	au maximum une alerte toutes les deux heures
+off	désactivé
+weather uses	la météo utilise
+my location	ma position
+the chosen city	la ville choisie
+city (when location is off)	ville (si la position est désactivée)
+listening...	j'écoute...
+I didn't catch that.	Je n'ai pas compris.
+Try again, closer to the phone.	Réessaie, plus près du téléphone.
+Voice isn't available.	La voix n'est pas disponible.
+It's 	Il fait 
+ degrees, 	 degrés, 
+There's a 	Il y a 
+ percent chance of rain in the next hours.	 pour cent de chances de pluie dans les prochaines heures.
+No rain expected.	Pas de pluie prévue.
+” in your contacts.	” dans tes contacts.
+Who do you want to text?	À qui veux-tu écrire ?
+Who do you want to call?	Qui veux-tu appeler ?
+This contact has no number.	Ce contact n'a pas de numéro.
+no word from this app yet: open it once	aucune nouvelle de cette appli : ouvre-la une fois
+connected	connecté
+quiet for a while	silencieux depuis un moment
+stopped: open it to reconnect	arrêté : ouvre-la pour te reconnecter
+ days	 jours
+I joined these accounts because they have the same name. Is it the same person?	J'ai réuni ces comptes parce qu'ils portent le même nom. C'est la même personne ?
+yes, same person	oui, même personne
+no, keep apart	non, les séparer
+see posts	voir les posts
+message	message
+POSTS	POSTS
+not the same person	pas la même personne
+Good evening	Bonsoir
+Good morning	Bonjour
+Good afternoon	Bon après-midi
+Still up? Don't stay up too late.	Encore debout ? Ne te couche pas trop tard.
+At this hour? Check the essentials and get some rest.	À cette heure-ci ? Vois l'essentiel et repose-toi.
+Long night	Longue nuit
+? Here's the summary.	? Voici le résumé.
+Monday. Easy does it, the week is long.	Lundi. Vas-y doucement, la semaine est longue.
+New week, new chances. Here's what you need.	Nouvelle semaine, nouvelles chances. Voici ce qu'il te faut.
+Monday again. I'll do the summary, you do the coffee.	Encore lundi. Je fais le résumé, toi le café.
+It's Friday! Almost there.	C'est vendredi ! On y est presque.
+Friday	Vendredi
+. The weekend is nearly here.	. Le week-end approche.
+Last push of the week. Here's your day.	Dernier effort de la semaine. Voici ta journée.
+Weekend! Enjoy it, you've earned it.	C'est le week-end ! Profites-en, tu l'as mérité.
+A day off. Just the important bits.	Un jour de repos. Juste l'important.
+No rush today. Here's what's going on.	Pas de presse aujourd'hui. Voici ce qui se passe.
+Here's what you need for your day.	Voici ce qu'il te faut pour ta journée.
+I've got today's essentials ready.	J'ai préparé l'essentiel du jour.
+I've looked through everything for you. Shall we?	J'ai tout regardé pour toi. On y va ?
+A coffee and your daily summary, just how you like it.	Un café et ton résumé du jour, comme tu l'aimes.
+Here's how your afternoon looks.	Voici à quoi ressemble ton après-midi.
+Midday check-in.	Petit point de la mi-journée.
+How's it going? Here's what changed.	Comment ça va ? Voici ce qui a changé.
+Quick break? I saved you the news.	Une petite pause ? Je t'ai gardé les actus.
+Here's the summary before you rest.	Voici le résumé avant que tu te reposes.
+Day done. Catch up and relax.	Journée terminée. Mets-toi à jour et détends-toi.
+The essentials, to close your day.	L'essentiel, pour clore ta journée.
+Time to slow down. I'll keep an eye on the rest.	Il est temps de ralentir. Je surveille le reste.
+ won! That's the way.	 a gagné ! Bravo !
+A win for our club!	Une victoire pour notre club !
+Not our day for 	Pas notre jour pour 
+… next time.	… ce sera pour la prochaine fois.
+Tough day for our club. Heads up.	Journée difficile pour notre club. Courage.
+ play today! Come on!	 jouent aujourd'hui ! Allez !
+Match day for our club.	Jour de match pour notre club.
+News about 	Actus sur 
+Our club is in the news.	Notre club fait l'actu.
+Don't forget your umbrella, it's going to rain.	N'oublie pas ton parapluie, il va pleuvoir.
+Umbrella day	Jour de parapluie
+Rain ahead. Better be ready.	De la pluie en vue. Mieux vaut s'y préparer.
+It might rain; take a decent jacket.	Il va peut-être pleuvoir ; prends une bonne veste.
+The sky can't decide. Bring something for the rain.	Le ciel n'arrive pas à se décider. Prends de quoi te protéger de la pluie.
+It's going to be very hot. Drink water and find some shade.	Il va faire très chaud. Bois de l'eau et cherche de l'ombre.
+A proper hot day. Stay hydrated, please.	Une vraie journée chaude. Pense à bien boire, s'il te plaît.
+A warm day, dress light.	Une journée chaude, habille-toi léger.
+T-shirt weather. Enjoy the sun.	Temps de t-shirt. Profite du soleil.
+It's freezing out there, wrap up warm.	Il gèle dehors, couvre-toi bien.
+Properly cold today. Coat, scarf, the lot.	Vraiment froid aujourd'hui. Manteau, écharpe, tout le tralala.
+It's cold, take a coat.	Il fait froid, prends un manteau.
+Chilly out there. Don't leave without a coat.	Il fait frisquet dehors. Ne sors pas sans manteau.
+Very windy today. Careful on the road.	Beaucoup de vent aujourd'hui. Fais attention sur la route.
+Gusty today, hold on to your things.	Des rafales aujourd'hui, accroche-toi à tes affaires.
+A quiet night outside.	Une nuit calme dehors.
+It's calm out there tonight.	C'est calme dehors ce soir.
+A good day to go out.	Une bonne journée pour sortir.
+Nice weather today. Enjoy it.	Beau temps aujourd'hui. Profites-en.
+Nothing to complain about. Good day for a walk.	Rien à redire. Belle journée pour une balade.
+. Between 	. Entre 
+° and 	° et 
+ (overdue)	 (en retard)
+ at 	 à 
+Don't forget: 	N'oublie pas : 
+Don't forget you have 	N'oublie pas que tu as 
+Other country (international)	Autre pays (international)
+{0} h ago	il y a {0} h
+yesterday	hier
+This story is no longer available.	Cet article n'est plus disponible.
+I couldn't pull the text out of this page. You can open it in the browser.	Je n'ai pas pu extraire le texte de cette page. Tu peux l'ouvrir dans le navigateur.
+I couldn't load the article ({0}). You can open it in the browser.	Je n'ai pas pu charger l'article ({0}). Tu peux l'ouvrir dans le navigateur.
+Hi! I'm Aura.	Salut ! Moi, c'est Aura.
+To help you better, tell me what to call you, where you are and what you like to follow. It all stays on this phone.	Pour mieux t'aider, dis-moi comment t'appeler, où tu es et ce que tu aimes suivre. Tout reste sur ce téléphone.
+What should I call you?	Comment dois-je t'appeler ?
+your name	ton nom
+Country	Pays
+Weather uses	La météo utilise
+the city I type	la ville que j'écris
+city	ville
+Your club (optional)	Ton club (facultatif)
+for example Arsenal, Real Madrid, Benfica	par exemple Arsenal, Real Madrid, Benfica
+News sources	Sources d'actus
+Your country's. Untick the ones you don't want; you can change this later.	Celles de ton pays. Décoche celles dont tu ne veux pas ; tu pourras changer plus tard.
+let's go	c'est parti
+Add a source	Ajouter une source
+RSS feed address (https://...)	Adresse du flux RSS (https://...)
+check and add	vérifier et ajouter
+Google News (every source in the country)	Google News (toutes les sources du pays)
+ (sport)	 (sport)
+That does not look like an address.	Cela ne ressemble pas à une adresse.
+checking...	vérification...
+That address is not an RSS feed. Look for the site's RSS or Atom link.	Cette adresse n'est pas un flux RSS. Cherche le lien RSS ou Atom du site.
+I could not open that address.	Je n'ai pas pu ouvrir cette adresse.
+Added: 	Ajouté : 
+Choose your country.	Choisis ton pays.
+looking up the city...	recherche de la ville...
+I couldn't find that city. Try writing it differently.	Je n'ai pas trouvé cette ville. Essaie de l'écrire autrement.
+No connection to look up the city.	Pas de connexion pour chercher la ville.
+voice did not get ready ({0})	la voix n'est pas prête ({0})
+no access to the microphone: Settings, Privacy, Microphone	pas d'accès au microphone : Paramètres, Confidentialité, Microphone
+voice needs speech recognition in Settings, Time & language, Speech	la voix a besoin de la reconnaissance vocale dans Paramètres, Heure et langue, Voix
+Only pages (links) can be saved to read later.	Seules les pages (liens) peuvent être enregistrées pour lire plus tard.
+Saved to "read" in Aura.	Enregistré dans « lire » dans Aura.
+Not saved:	Non enregistré :
+You have 1 unread message:	Tu as 1 message non lu :
+You have	Tu as
+ unread:	 non lus :
+The last one:	Le dernier :
+The latest from	Le dernier message de
+ wrote:	 a écrit :
+No new messages from	Aucun nouveau message de
+Continue reading	Continuer la lecture
+Read more	Lire la suite
+Learn more	En savoir plus
+Google News	Google News
+ items in	 articles dans
+matches	matchs
+ · full time	 · terminé
+Saved to your notes:	Enregistré dans tes notes :
+Done. I'll remind you	C'est fait. Je te le rappellerai
+. One is overdue:	. Un est en retard :
+Our club:	Notre club :
+You have something	Tu as quelque chose
+at	à
+rain:	pluie :
+Tomorrow:	Demain :
+ between	 entre
+, rain	, pluie
+Chance of	Probabilité de
+today's matches	matchs d'aujourd'hui
+read	lire
+browser	navigateur
+share	partager
+Agenda	Agenda
+social	social
+reply	répondre
+like	aimer
+your reply	ta réponse
+send	envoyer
+What your networks post shows up here. Each app joins the first time you open it.	Ce que publient tes réseaux apparaît ici. Chaque appli s'ajoute la première fois que tu l'ouvres.
+see the first steps	voir les premières étapes
+links	liens
+world	monde
+business	économie
+tech	tech
+stocks	bourse
+politics	politique
+iran	Iran
+AI	IA
+startups	startups
+culture	culture
+alerts	alertes
+at 8am, 2pm and 7pm, plus IPMA severe weather alerts	à 8 h, 14 h et 19 h, plus les alertes météo sévères de l'IPMA
+search	rechercher
+refresh	actualiser
+microphone	microphone
+, sport	, sport
+No matches in the main leagues today.	Aucun match dans les grands championnats aujourd'hui.
+feels like	ressenti
+° · wind	° · vent
+ km/h · rain	 km/h · pluie
+Our club ·	Notre club ·
+Nothing in the next 14 days. The agenda shows the calendars on the phone (Settings, Accounts) and the reminders from Notes.	Rien dans les 14 prochains jours. L'agenda affiche les calendriers du téléphone (Paramètres, Comptes) et les rappels de Notes.
+Don't forget you have ...	N'oublie pas que tu as ...
+open in browser	ouvrir dans le navigateur
+remove from list	retirer de la liste
+reply to	répondre à
+reply sent to	réponse envoyée à
+not confirmed: it is in the Relay conversation	non confirmé : elle est dans la conversation Relay
+not sent:	non envoyé :
+Couldn't:	Impossible :
+continue in Relay	continuer dans Relay
+It's	Il fait
+ degrees,	 degrés,
+There's a	Il y a
+I couldn't find the contact.	Je n'ai pas trouvé le contact.
+no updates from this app yet: open it once	pas encore de mises à jour de cette appli : ouvre-la une fois
+nothing new for a while	rien de nouveau depuis un moment
+Porto won! 💙	Porto a gagné ! 💙
+A win for Porto. That's the way!	Une victoire pour Porto. Bravo !
+Three more points for the Dragons.	Trois points de plus pour les Dragons.
+Not Porto's day… we'll get the next one.	Pas le jour de Porto… on aura le prochain.
+Tough day for the Dragons. Heads up.	Journée difficile pour les Dragons. Courage.
+Not our day for	Pas notre jour pour
+Porto play today! Come on, Dragons! 💙	Porto joue aujourd'hui ! Allez les Dragons ! 💙
+Match day for our club. Come on Porto!	Jour de match pour notre club. Allez Porto !
+Today	Aujourd'hui
+There's news about Porto.	Il y a des actus sur Porto.
+Dragons news for you.	Des actus des Dragons pour toi.
+News about	Actus sur
+. Between	. Entre
+ at	 à
+Don't forget:	N'oublie pas :
+Don't forget you have	N'oublie pas que tu as
+ from	 de
+Warning	Alerte
+ of	 de
+IPMA issued a warning for your district	L'IPMA a émis une alerte pour ton district
+I merged these accounts because they share a name. Is it the same person?	J'ai fusionné ces comptes parce qu'ils ont le même nom. C'est la même personne ?
+no, split them	non, les séparer
+split	séparer
+smaller	plus petit
+larger	plus grand
+colours	couleurs
+loading the article...	chargement de l'article...
+I couldn't extract the text of this page. You can open it in the browser.	Je n'ai pas pu extraire le texte de cette page. Tu peux l'ouvrir dans le navigateur.
+I couldn't load the article (	Je n'ai pas pu charger l'article (
+). You can open it in the browser.	). Tu peux l'ouvrir dans le navigateur.
+voice isn't ready (	la voix n'est pas prête (
+no microphone access: Settings, Privacy, Microphone	pas d'accès au microphone : Paramètres, Confidentialité, Microphone
+WhatsApp contacts in People	contacts WhatsApp dans Contacts
+a message button on each contact card	un bouton message sur chaque fiche contact
+bring them now	les importer maintenant
+WhatsApp always connected	WhatsApp toujours connecté
+messages arrive instantly, even with the screen locked	les messages arrivent instantanément, même écran verrouillé
+the feed in Shutter, messages in Ping and photos in social	le fil dans Shutter, les messages dans Ping et les photos dans social
+posts in social and mention alerts	posts dans social et alertes de mentions
+your communities in social	tes communautés dans social
+Google account for YouTube	compte Google pour YouTube
+your subscriptions and likes	tes abonnements et tes mentions J'aime
+at 8 ... at night	à 8 h ... la nuit
+Friday at 9	Vendredi à 9 h
+ o'clock	 heures
+half an hour	une demi-heure
+thirty	trente
+a quarter	un quart
+3 messages from Ana	3 messages d'Ana
+copy link	copier le lien
+Link copied.	Lien copié.
+sign out	se déconnecter
+Sign out?	Te déconnecter ?
+To come back, you'll have to sign in again.	Pour revenir, tu devras te reconnecter.
+It doesn't contain message text.	Il ne contient pas de texte de message.
+this app	cette appli
+Alerts with the app closed	Alertes avec l'appli fermée
+changing...	modification...
+Not changed:	Non modifié :
+send a test alert	envoyer une alerte de test
+Test alert sent. If it didn't show up, this app's alerts are off in Windows settings.	Alerte de test envoyée. Si elle n'est pas apparue, les alertes de cette appli sont désactivées dans les paramètres Windows.
+check now	vérifier maintenant
+requesting...	demande en cours...
+alerts in Windows settings	alertes dans les paramètres Windows
+the phone's	du téléphone
+The theme changes the next time you open the app.	Le thème change à la prochaine ouverture de l'appli.
+The language follows the phone's.	La langue suit celle du téléphone.
+signing out...	déconnexion...
+getting started	premiers pas
+what's left to connect in the ecosystem	ce qu'il reste à connecter dans l'écosystème
+working...	en cours...
+view log	voir le journal
+copy log	copier le journal
+gathering log...	collecte du journal...
+Log copied.	Journal copié.
+No account connected.	Aucun compte connecté.
+Couldn't check the account:	Impossible de vérifier le compte :
+Everything is connected.	Tout est connecté.
+ done · each one brings more into your phone	 fait · chacun apporte plus à ton téléphone
+unfollow	ne plus suivre
+topic	sujet
+for example: Formula 1, climate, London	par exemple : Formule 1, climat, Paris
+Follow a topic	Suivre un sujet
+A word or phrase. I'll show news about it, in your language.	Un mot ou une phrase. Je te montrerai l'actualité à ce sujet, dans ta langue.
+follow	suivre
+cancel	annuler
+science	sciences
+health	santé
+No location. Type your city in settings.	Pas de position. Indique ta ville dans les paramètres.
+FT	fin
+Ukrainian Premier League	Championnat d'Ukraine
+Where are you?	Où es-tu ?
+For the weather and your club's games. Your location stays on the phone.	Pour la météo et les matchs de ton club. Ta position reste sur le téléphone.
+What do you read?	Que lis-tu ?
+back	retour
+next	suivant
+Type your city, or turn location on.	Indique ta ville ou active la position.
+No access to location. Type your city.	Pas d'accès à la position. Indique ta ville.
+playing in Stream	en lecture dans Stream
+checking the weather...	je regarde la météo...
+nothing planned	rien de prévu
+{0} on {1}	{0} sur {1}
+{0} unread	{0} non lus
+remove from saved	retirer des enregistrés
+. Is it installed?	. Est-elle installée ?
+Opening Clipe.	J'ouvre Clipe.
+Opening Stream on the radios.	J'ouvre Stream sur les radios.
+Opening Stream.	J'ouvre Stream.
+Opening Maps at where you are.	J'ouvre Cartes à ta position.
+Opening Maps: 	J'ouvre Cartes : 
+Searching in Tubo.	Je cherche dans Tubo.
+I opened Agenda with the event filled in: check it and save.	J'ai ouvert Agenda avec l'événement rempli : vérifie et enregistre.
+I couldn't open the app 	Je n'ai pas pu ouvrir l'app 
+rain 	pluie 
+events and calendar	événements et calendrier
+edited photos and videos	photos et vidéos retouchées
+navigation and places	navigation et lieux
+notes and reminders	notes et rappels
+the browser	le navigateur
+radio and music	radio et musique
+me	moi
+markets	bourse
+today's games	matchs du jour
+Nothing saved. Press and hold a story, or share a page from any app to Aura.	Rien d'enregistré. Appuie longuement sur un article, ou partage une page de n'importe quelle app avec Aura.
+. Not copied because it could not be read: {0}	. Non copié car illisible : {0}
+. Pictures that did not come back: {0}. Put it back again to retry	. Images non revenues : {0}. Restaurez encore pour réessayer
+Backup from {0}. Nothing was changed yet.	Sauvegarde du {0}. Rien n'a encore changé.
+Checks whether this phone can still talk to each service. It does not use your accounts.	Vérifie si ce téléphone peut encore parler à chaque service. N'utilise pas vos comptes.
+Choose a password, {0} characters or more.	Choisissez un mot de passe de {0} caractères ou plus.
+Done. Close and open again the apps that were open, and check that all is as you want.	C'est fait. Fermez et rouvrez les applis ouvertes et vérifiez que tout est comme vous voulez.
+It does not take accounts, chats or the gallery's pictures.	Sans les comptes, les conversations ni les photos de la galerie.
+It is all in the file, and checked. Choose where it goes.	Tout est dans le fichier, et vérifié. Choisissez où le mettre.
+It is too short.	Il est trop court.
+It stays this way.	Cela reste ainsi.
+Kept in {0}.	Enregistrée dans {0}.
+Left out: 	Laissée de côté : 
+No app gave its data. No backup was made.	Aucune appli n'a donné ses données. Pas de sauvegarde.
+Nothing is ticked.	Rien n'est coché.
+Putting it back. Stay here until it is done.	Restauration en cours. Restez ici jusqu'à la fin.
+Putting it together. Stay here until it is done.	Assemblage en cours. Restez ici jusqu'à la fin.
+The file is made and checked, but it is not complete: {0} things could not be read. See above in which apps. Choose where it goes.	Le fichier est fait et vérifié, mais incomplet : {0} éléments illisibles. Voyez plus haut dans quelles applis. Choisissez où le mettre.
+The file is made and checked, but {0} apps were left out. Choose where it goes.	Le fichier est fait et vérifié, mais {0} applis manquent. Choisissez où le mettre.
+The file was not written whole. Choose another place.	Le fichier n'est pas complet. Choisissez un autre endroit.
+The phone has no room for this. Free some and try again.	Pas assez de place sur le téléphone. Libérez-en et réessayez.
+The two are not the same.	Les deux ne sont pas identiques.
+These apps did not answer. You can try again.	Ces applis n'ont pas répondu. Vous pouvez réessayer.
+Undone. What you wrote since is still there.	Annulé. Ce que vous avez écrit depuis est toujours là.
+What you have stays. A note changed in both places keeps the newest version.	Ce que vous avez reste. Une note modifiée des deux côtés garde la version la plus récente.
+Without it the backup does not open. It is not kept anywhere: write it on paper.	Sans lui, la sauvegarde ne s'ouvre pas. Il n'est gardé nulle part : notez-le sur papier.
+You put a backup back. Check in the apps that all is as you want. Undo takes out only what the backup brought.	Vous avez restauré une sauvegarde. Vérifiez dans les applis que tout va bien. Annuler n'enlève que ce qu'elle a apporté.
+Puts your notes, this phone's events, favourites, lists and settings from every app in one file. Closed with a password of yours.	Réunit dans un seul fichier vos notes, les événements de ce téléphone, favoris, listes et réglages de toutes les applis. Fermé par votre mot de passe.
+again	encore une fois
+albums	albums
+also swap the name, city, club and look for the backup's	remplacer aussi le nom, la ville, le club et l'apparence par ceux de la sauvegarde
+backup	sauvegarde
+certificate out of date: check the phone's date	certificat périmé : vérifiez la date du téléphone
+channels	chaînes
+checking the file…	vérification du fichier…
+choices by site	choix par site
+choose where it goes	choisir où le mettre
+clubs	clubs
+communities	communautés
+connection good	connexion bonne
+corrections to people	corrections de personnes
+events	événements
+failed	échec
+favourites	favoris
+it did not answer in time. Open it once and try again.	elle n'a pas répondu à temps. Ouvrez-la une fois et réessayez.
+it is fine	c'est bon
+it is not installed.	elle n'est pas installée.
+it refused the request.	elle a refusé la demande.
+keep now	sauvegarder
+last backup today	dernière sauvegarde aujourd'hui
+last backup yesterday	dernière sauvegarde hier
+last backup {0} days ago	dernière sauvegarde il y a {0} jours
+look	apparence
+make the backup	faire la sauvegarde
+muted chats	conversations muettes
+no answer in 15 seconds	pas de réponse en 15 secondes
+no backup yet	pas encore de sauvegarde
+no internet, or the server is down	pas d'internet, ou serveur arrêté
+no secure way in common with the server	aucun moyen sûr commun avec le serveur
+notes	notes
+nothing kept	rien de gardé
+nothing to add	rien à ajouter
+nothing to keep	rien à garder
+password	mot de passe
+places	lieux
+put back from a file	restaurer depuis un fichier
+put back	restaurer
+sites	sites
+sources of yours	vos sources
+sources turned off	sources désactivées
+test	tester
+test connections	tester les connexions
+the installed version cannot do backups yet. Update it.	la version installée ne sait pas encore sauvegarder. Mettez-la à jour.
+the phone refuses the certificate	le téléphone refuse le certificat
+this backup's password	mot de passe de cette sauvegarde
+this version does not know it yet. Update Aura.	cette version ne la connaît pas encore. Mettez Aura à jour.
+to read later	à lire plus tard
+to watch later	à voir plus tard
+topics	thèmes
+tracks	parcours
+undo the restore	annuler la restauration
+{0} in the file, nothing to add	{0} dans le fichier, rien à ajouter
+{0} in the file, {1} pictures missing here	{0} dans le fichier, {1} images manquent ici
+{0} in the file, {1} to put back	{0} dans le fichier, {1} à restaurer
+{0} pictures put back	{0} images restaurées
+{0} put back	{0} restaurés

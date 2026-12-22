@@ -1,0 +1,110 @@
+min read	Min. Lesezeit
+New tab	Neuer Tab
+new tab	neuer Tab
+loading...	wird geladen...
+home	Startseite
+hello	hallo
+search or enter address	suchen oder Adresse eingeben
+shortcuts	Verknüpfungen
+No shortcuts yet. Open a site and choose "add to shortcuts" from the menu.	Noch keine Verknüpfungen. Öffne eine Seite und wähle „zu Verknüpfungen hinzufügen“ im Menü.
+press and hold a shortcut to remove it	Verknüpfung gedrückt halten zum Entfernen
+recent	Zuletzt
+clear	leeren
+tabs	Tabs
+new	neu
+forward	vorwärts
+refresh page	Seite aktualisieren
+add to shortcuts	zu Verknüpfungen hinzufügen
+pin to Start	an Start anheften
+reading mode	Lesemodus
+view desktop site	Desktop-Seite anzeigen
+view mobile site	mobile Seite anzeigen
+share	teilen
+copy diagnostic log	Diagnoseprotokoll kopieren
+search or address	Suche oder Adresse
+The engine didn't load.	Die Engine wurde nicht geladen.
+The engine didn't start.	Die Engine startete nicht.
+Downloading	Wird heruntergeladen:
+1 open	1 offen
+open	offen
+good morning	guten Morgen
+good afternoon	guten Tag
+good evening	guten Abend
+The download wasn't saved:	Der Download wurde nicht gespeichert:
+Remove	Entfernen:
+text size:	Textgröße:
+Text size	Textgröße
+: close and reopen the app to apply.	: App schließen und neu öffnen.
+Open a page first.	Öffne zuerst eine Seite.
+preparing reading view...	Lesemodus wird vorbereitet...
+No article found on this page. Close it to see the normal page.	Kein Artikel auf dieser Seite. Schließe und sieh die normale Seite.
+Couldn't load the article (	Artikel konnte nicht geladen werden (
+Log copied to Pictures\Navegador logs	Protokoll nach Bilder\Navegador logs kopiert
+favourites	Favoriten
+history	Verlauf
+downloads	Downloads
+add to favourites	zu Favoriten hinzufügen
+remove from favourites	aus Favoriten entfernen
+Added to favourites.	Zu Favoriten hinzugefügt.
+Removed from favourites.	Aus Favoriten entfernt.
+copy address	Adresse kopieren
+paste and go	einfügen und öffnen
+settings	Einstellungen
+clear all	alles löschen
+search	suchen
+delete	löschen
+cancel	abbrechen
+1 item	1 Eintrag
+items	Einträge
+Nothing found.	Nichts gefunden.
+No favourites. Tap the star in the bar to save the open page.	Keine Favoriten. Tippe auf den Stern in der Leiste, um die Seite zu speichern.
+History is empty.	Der Verlauf ist leer.
+Nothing downloaded yet.	Noch nichts heruntergeladen.
+today	heute
+yesterday	gestern
+No app opens this file.	Keine App öffnet diese Datei.
+The file no longer exists.	Die Datei existiert nicht mehr.
+open in a new tab	in neuem Tab öffnen
+Delete everything?	Alles löschen?
+The files stay in the Downloads folder; only the list is cleared.	Die Dateien bleiben im Ordner Downloads; nur die Liste wird geleert.
+This can't be undone.	Kann nicht rückgängig gemacht werden.
+Address copied.	Adresse kopiert.
+Nothing copied.	Nichts kopiert.
+search engine	Suchmaschine
+block ads	Werbung blockieren
+applies the next time you open the app	gilt beim nächsten Öffnen der App
+open on the last site	mit der letzten Seite starten
+always view desktop sites	immer Desktop-Seiten anzeigen
+delete history and recents	Verlauf und Zuletzt löschen
+clear the downloads list	Downloadliste leeren
+delete cookies and site data	Cookies und Websitedaten löschen
+signs you out of every site; done the next time you open the app	meldet dich überall ab; erfolgt beim nächsten Öffnen
+· Venetium engine (Chromium), GPL-3.0	· Venetium-Engine (Chromium), GPL-3.0
+Delete history?	Verlauf löschen?
+History and recent pages will be gone. This can't be undone.	Verlauf und letzte Seiten verschwinden. Nicht rückgängig zu machen.
+History deleted.	Verlauf gelöscht.
+Downloads list cleared. The files stay in the Downloads folder.	Downloadliste geleert. Die Dateien bleiben in Downloads.
+Delete cookies and site data?	Cookies und Websitedaten löschen?
+You'll be signed out of every site. Done when you close and reopen the app.	Du wirst überall abgemeldet. Erfolgt nach Schließen und Öffnen der App.
+Close and reopen the app to delete site data.	Schließe und öffne die App, um die Daten zu löschen.
+Downloaded:	Heruntergeladen:
+· tap to open	· zum Öffnen tippen
+favourite	Favorit
+Takes effect when you open the app again.	Gilt beim nächsten Öffnen der App.
+same as the other apps	wie die anderen Apps
+dark	dunkel
+light	hell
+appearance	Aussehen
+stop	anhalten
+The engine stopped. Close Metro in the recent apps and open it again.	Die Engine hat angehalten. Schließe Metro in den letzten Apps und öffne es wieder.
+That did not work. Try again.	Das hat nicht geklappt. Versuch es noch einmal.
+What failed	Was fehlgeschlagen ist
+The app did not open properly.	Die App wurde nicht richtig geöffnet.
+Page	Seite
+No internet connection.	Keine Internetverbindung.
+sound with the screen off: yes	Ton bei gesperrtem Bildschirm: ja
+sound with the screen off: no	Ton bei gesperrtem Bildschirm: nein
+sound goes on with the screen off. Pause on the lock screen stops it and saves battery.	Der Ton läuft bei gesperrtem Bildschirm weiter. Pause auf dem Sperrbildschirm stoppt ihn und spart Akku.
+sound stops with the screen off.	Der Ton stoppt bei gesperrtem Bildschirm.
+The log was not copied.	Das Protokoll wurde nicht kopiert.
+thanks	danke

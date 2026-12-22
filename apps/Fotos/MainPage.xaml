@@ -1,0 +1,104 @@
+<Page
+    x:Class="Fotos.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="using:Rocka.Ui">
+
+    <Page.Resources>
+        <DataTemplate x:Key="ThumbTemplate">
+            <Grid Background="#FF26262C">
+                <Image Source="{Binding Thumb}" Stretch="UniformToFill" />
+                <Border Visibility="{Binding VideoVisibility}" Background="#B0000000" CornerRadius="0" Padding="6,1,6,2" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="4">
+                    <TextBlock Text="&#xE768;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="White" />
+                </Border>
+            </Grid>
+        </DataTemplate>
+        <!-- album / folder card: cover photo with a coloured label over the bottom edge -->
+        <DataTemplate x:Key="CoverCard">
+            <Border Margin="12,0,12,8" Height="116" CornerRadius="0" BorderBrush="{ThemeResource W11Stroke}" BorderThickness="1" Background="#FF26262C">
+                <Grid>
+                    <Border CornerRadius="0">
+                        <Border.Background>
+                            <ImageBrush ImageSource="{Binding Cover}" Stretch="UniformToFill" />
+                        </Border.Background>
+                    </Border>
+                    <Border VerticalAlignment="Bottom" Background="#CC6A1B7E" CornerRadius="0" Padding="12,6">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{Binding Name}" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="16" Foreground="White" TextTrimming="CharacterEllipsis" MaxLines="1" />
+                            <TextBlock Grid.Column="1" Text="{Binding Count}" FontFamily="Segoe UI" FontSize="13" Foreground="#FFE9D3F0" VerticalAlignment="Center" Margin="8,0,0,0" />
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </Page.Resources>
+
+    <Page.BottomAppBar>
+        <CommandBar ClosedDisplayMode="Minimal">
+            <AppBarButton Icon="Find" Label="procurar" Click="Search_Click" />
+            <AppBarButton Icon="Camera" Label="câmara" Click="Camera_Click" />
+            <AppBarButton Icon="Video" Label="clipe" Click="Clip_Click" />
+            <CommandBar.SecondaryCommands>
+                <AppBarButton Label="atualizar" Click="Refresh_Click" />
+                <AppBarButton Label="agradecimentos" Click="Thanks_Click" />
+            </CommandBar.SecondaryCommands>
+        </CommandBar>
+    </Page.BottomAppBar>
+
+    <Grid Background="{ThemeResource W11Base}">
+        <Grid.ChildrenTransitions>
+            <TransitionCollection>
+                <EntranceThemeTransition FromVerticalOffset="30" />
+            </TransitionCollection>
+        </Grid.ChildrenTransitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <ui:AppHeader AppName="Fotos" />
+
+        <Pivot x:Name="Tabs" HeaderTemplate="{StaticResource MetroPivotHeader}" Grid.Row="1">
+            <PivotItem Header="recentes" Margin="0">
+                <Grid>
+                    <GridView x:Name="RecentGrid" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Recent_Click"
+                              ItemTemplate="{StaticResource ThumbTemplate}" ContainerContentChanging="Recent_Changing" />
+                    <TextBlock IsHitTestVisible="False" x:Name="RecentStatus" FontFamily="Segoe UI" FontSize="15" Foreground="{ThemeResource W11Text2}" TextWrapping="Wrap" Margin="16,16" />
+                </Grid>
+            </PivotItem>
+
+            <PivotItem Header="álbuns" Margin="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Button Style="{StaticResource BrandButton}" Content="novo álbum" HorizontalAlignment="Stretch" Margin="12,4,12,10" Click="NewAlbum_Click" />
+                    <ListView x:Name="AlbumList" Grid.Row="1" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Album_Click"
+                              ItemTemplate="{StaticResource CoverCard}" />
+                    <TextBlock IsHitTestVisible="False" Grid.Row="1" x:Name="AlbumStatus" FontFamily="Segoe UI" FontSize="15" Foreground="{ThemeResource W11Text2}" TextWrapping="Wrap" Margin="16,16" />
+                </Grid>
+            </PivotItem>
+
+            <PivotItem Header="pastas" Margin="0">
+                <Grid>
+                    <ListView x:Name="FolderList" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Folder_Click"
+                              ItemTemplate="{StaticResource CoverCard}" />
+                    <TextBlock IsHitTestVisible="False" x:Name="FolderStatus" FontFamily="Segoe UI" FontSize="15" Foreground="{ThemeResource W11Text2}" TextWrapping="Wrap" Margin="16,16" />
+                </Grid>
+            </PivotItem>
+
+            <PivotItem Header="favoritas" Margin="0">
+                <Grid>
+                    <GridView x:Name="FavGrid" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Fav_Click"
+                              ItemTemplate="{StaticResource ThumbTemplate}" ContainerContentChanging="Fav_Changing" />
+                    <TextBlock IsHitTestVisible="False" x:Name="FavStatus" FontFamily="Segoe UI" FontSize="15" Foreground="{ThemeResource W11Text2}" TextWrapping="Wrap" Margin="16,16" />
+                </Grid>
+            </PivotItem>
+        </Pivot>
+    </Grid>
+</Page>

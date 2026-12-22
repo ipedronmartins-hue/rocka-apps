@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What an app needs to have its part in the backup (docs/futuro-plano.md, phase 1). One line in the csproj:
+       <Import Project="..\Common\Copia.targets" />
+     one service in the manifest (rocka.copia), the "resumos" shared folder, and a MinhaCopia.cs that says what it keeps. -->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)Guarda.cs"><Link>Shared\Guarda.cs</Link></Compile>
+    <Compile Include="$(MSBuildThisFileDirectory)CopiaCifra.cs"><Link>Shared\CopiaCifra.cs</Link></Compile>
+    <Compile Include="$(MSBuildThisFileDirectory)Copia.cs"><Link>Shared\Copia.cs</Link></Compile>
+  </ItemGroup>
+</Project>

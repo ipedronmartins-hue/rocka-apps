@@ -1,0 +1,105 @@
+The camera did not open: 	La cámara no se abrió: 
+The photo was not saved: 	La foto no se guardó: 
+Saving the video... Don't leave the app. It may take a minute or two.	Guardando el vídeo... No salgas de la app. Puede tardar uno o dos minutos.
+Recording... talk over the video and tap stop.	Grabando... habla sobre el vídeo y toca parar.
+Preparing...	Preparando...
+Drag the text with your finger to move it.	Arrastra el texto con el dedo para moverlo.
+The parts, music and voice leave the video. The phone's files stay.	Las partes, la música y la voz salen del vídeo. Los archivos del teléfono se quedan.
+Start over?	¿Empezar de nuevo?
+Choose a photo: crop it to the network's shape, add a filter and text, and save.	Elige una foto: recorta al formato de la red, pon un filtro y un texto, y guarda.
+That video is too short or can't be read.	Ese vídeo es demasiado corto o no se puede leer.
+Save first.	Guarda primero.
+Saved in Pictures > Clipe: 	Guardada en Imágenes > Clipe: 
+Saved in Videos > Clipe: 	Guardado en Vídeos > Clipe: 
+Could not open the photo: 	No pude abrir la foto: 
+Could not open the music: 	No pude abrir la música: 
+Could not open the video: 	No pude abrir el vídeo: 
+Could not show it: 	No pude mostrarlo: 
+Could not add it to the video: 	No pude añadirla al vídeo: 
+The microphone did not open: 	El micrófono no se abrió: 
+The phone can't read one of the parts or the music. Try another file.	El teléfono no puede leer una parte o la música. Prueba otro archivo.
+The video already has 90 seconds. Shorten or remove a part.	El vídeo ya tiene 90 segundos. Acorta o quita una parte.
+The video was not saved (	El vídeo no se guardó (
+The video was not saved: 	El vídeo no se guardó: 
+The video you were making is back.	El vídeo que estabas haciendo ha vuelto.
+Stop the voice recording first.	Para primero la grabación de voz.
+No music.	Sin música.
+A part is no longer on the phone: 	Una parte ya no está en el teléfono: 
+Voice recorded.	Voz grabada.
+Voice recorded: 	Voz grabada: 
+music starts at (s)	la música empieza en (s)
+yellow	amarillo
+middle	en medio
+appears at (s)	aparece a los (s)
+white	blanco
+starts at (s)	empieza en (s)
+start over	empezar de nuevo
+like the first video	como el primer vídeo
+contrast	contraste
+colour	color
+from gallery	de la galería
+of	de
+faded	desvaído
+lasts (s)	dura (s)
+bottom	abajo
+top	arriba
+choose music	elegir música
+write here (optional)	escribe aquí (opcional)
+stays (s)	se queda (s)
+filter	filtro
+shape	formato
+shape and look	formato y aspecto
+photo	foto
+cool	frío
+fade to black between parts	fundido a negro entre partes
+record	grabar
+record my voice	grabar mi voz
+record my voice again	grabar mi voz de nuevo
+save	guardar
+story 9:16 (stories, reels, status)	historia 9:16 (stories, reels, estados)
+landscape 16:9	horizontal 16:9
+strength	intensidad
+filter strength	intensidad del filtro
+orange	naranja
+outlined text	letra con contorno
+text with shadow	letra con sombra
+text on a band	letra en una franja
+light	luz
+none	ninguno
+no	no
+sharp	nítido
+original	original
+stop recording	parar de grabar
+parts	partes
+share the saved photo	compartir la foto guardada
+share the saved video	compartir el vídeo guardado
+crop position	posición del recorte
+black	negro
+black and white	blanco y negro
+add to video	poner en el vídeo
+square 1:1 (feed)	cuadrado 1:1 (feed)
+warm	cálido
+retro	retro
+rotate 90°	girar 90°
+no music	sin música
+yes	sí
+sound	sonido
+videos' sound	sonido de los vídeos
+sepia	sepia
+size	tamaño
+warmth	temperatura
+text	texto
+text on top (optional)	texto encima (opcional)
+remove	quitar
+take photo	hacer foto
+title	título
+preview	ver
+portrait 4:5 (feed)	vertical 4:5 (feed)
+vignette	viñeta
+vivid	vivo
+music volume	volumen de la música
+voice volume	volumen de la voz
+video	vídeo
+▲ earlier	▲ antes
+▼ later	▼ después
+thanks	agradecimientos

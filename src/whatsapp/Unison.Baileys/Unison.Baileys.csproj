@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard1.2</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Unison.Baileys</RootNamespace>
+    <AssemblyName>Unison.Baileys</AssemblyName>
+    <NoWarn>$(NoWarn);CS1591;NU1701;NU1603</NoWarn>
+    <!-- the .NET Native 1.7 compiler (ilc) crashes on Google.Protobuf >= 3.15 (ref structs): use the old API paths of the generated code and runtime 3.11.4 -->
+    <DefineConstants>$(DefineConstants);GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Google.Protobuf" Version="3.11.4" />
+    <PackageReference Include="Newtonsoft.Json" Version="9.0.1" />
+    <PackageReference Include="Portable.BouncyCastle" Version="1.8.5" />
+    <PackageReference Include="System.ValueTuple" Version="4.5.0" />
+  </ItemGroup>
+</Project>
+

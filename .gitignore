@@ -1,0 +1,28 @@
+bin/
+obj/
+.vs/
+*.user
+AppPackages/
+BundleArtifacts/
+*.pfx
+*.appxupload
+
+.signing/
+libfix/
+AppPackages/
+
+apps/_probe/
+dist/
+engine/venetium/
+
+# the store's staging folder (packages are published through releases, not git)
+store/
+
+# the X session (owner's cookies): never in git
+apps/Xis/session.txt
+dist/
+apps/Reddit/session.txt
+
+dist/Rocka_apps_W10M.zip
+dist/comunidade/**/*.appx
+dist/comunidade/source/

@@ -1,0 +1,113 @@
+<Page
+    x:Class="Zap.ChatsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Page.Resources>
+        <!-- one conversation: round avatar, name and preview, time and unread count (Windows 10 Mobile messaging layout) -->
+        <DataTemplate x:Key="ChatRow">
+            <Grid Margin="0,6" Holding="Row_Holding" Background="Transparent">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Grid Width="48" Height="48" VerticalAlignment="Center">
+                    <Ellipse Fill="{Binding AvatarFill}" />
+                    <TextBlock Text="{Binding Initials}" Visibility="{Binding InitialsVisibility}" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="18"
+                               Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    <FontIcon Glyph="&#xE7B8;" FontSize="22" Foreground="White" Visibility="{Binding ArchiveGlyphVisibility}" />
+                </Grid>
+
+                <StackPanel Grid.Column="1" Margin="12,0,8,0" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Name}" FontFamily="Segoe UI" FontWeight="{Binding NameWeight}" FontSize="16" TextTrimming="CharacterEllipsis" MaxLines="1" />
+                    <TextBlock Text="{Binding Preview}" FontFamily="Segoe UI" FontSize="14" Foreground="{Binding PreviewBrush}" TextTrimming="CharacterEllipsis" MaxLines="1" Margin="0,1,0,0" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right">
+                    <TextBlock Text="{Binding TimeText}" FontFamily="Segoe UI" FontSize="12" Foreground="{Binding TimeBrush}" HorizontalAlignment="Right" />
+                    <Border Background="#FF25D366" MinWidth="20" Height="20" CornerRadius="10" Padding="6,0" HorizontalAlignment="Right" Margin="0,4,0,0" Visibility="{Binding UnreadVisibility}">
+                        <TextBlock Text="{Binding UnreadText}" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="12" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <FontIcon Glyph="&#xE718;" FontSize="12" Foreground="#FF8696A0" HorizontalAlignment="Right" Margin="0,4,0,0" Visibility="{Binding PinVisibility}" />
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+
+        <Style x:Key="RowContainer" TargetType="ListViewItem">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="MinHeight" Value="0" />
+        </Style>
+    </Page.Resources>
+
+    <Page.BottomAppBar>
+        <CommandBar>
+            <AppBarButton Icon="Add" Label="nova conversa" Click="New_Click" />
+            <AppBarButton Icon="Find" Label="procurar" Click="Search_Click" />
+            <AppBarButton Icon="Sync" Label="religar" Click="Reconnect_Click" />
+            <AppBarButton Icon="Setting" Label="diagnóstico" Click="Diag_Click" />
+        </CommandBar>
+    </Page.BottomAppBar>
+
+    <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- connection line and search: only take space when they have something to say -->
+        <StackPanel Grid.Row="0">
+            <Grid>
+                <TextBox x:Name="SearchBox" Visibility="Collapsed" PlaceholderText="procurar conversas" TextChanged="SearchBox_TextChanged" Margin="12,8,12,4" />
+                <!-- the traffic light: tap to reconnect; words only when there is something to say besides on and off -->
+                <StackPanel x:Name="StatusRow" Orientation="Horizontal" HorizontalAlignment="Right" Background="Transparent" Padding="12,10,18,2" Tapped="StatusText_Tapped">
+                    <TextBlock x:Name="StatusText" FontFamily="Segoe UI" FontSize="12" Foreground="#FF8696A0" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,9,0" />
+                    <Ellipse x:Name="Light" Width="12" Height="12" VerticalAlignment="Center" />
+                </StackPanel>
+            </Grid>
+            <!-- the bar under the title: green, and it grows each time the page changes -->
+            <Border x:Name="AccentBar" Height="4" Width="76" HorizontalAlignment="Left" Margin="15,2,0,0">
+                <Border.Background>
+                    <SolidColorBrush x:Name="AccentBrush" Color="#FF25D366" />
+                </Border.Background>
+            </Border>
+        </StackPanel>
+
+        <Pivot Grid.Row="1" x:Name="Tabs" Title="WhatsApp" SelectionChanged="Tabs_SelectionChanged">
+            <PivotItem Header="conversas" Margin="0">
+                <Grid>
+                    <ListView x:Name="ChatList" IsItemClickEnabled="True" SelectionMode="None" ItemClick="ChatList_ItemClick"
+                              ItemTemplate="{StaticResource ChatRow}" ItemContainerStyle="{StaticResource RowContainer}">
+                        <ListView.ItemContainerTransitions>
+                            <TransitionCollection>
+                                <EntranceThemeTransition FromHorizontalOffset="120" IsStaggeringEnabled="True" />
+                                <AddDeleteThemeTransition />
+                                <ReorderThemeTransition />
+                            </TransitionCollection>
+                        </ListView.ItemContainerTransitions>
+                    </ListView>
+                    <TextBlock IsHitTestVisible="False" x:Name="EmptyText" Foreground="#FF8696A0" FontFamily="Segoe UI" FontSize="16" TextWrapping="Wrap" Visibility="Collapsed" Margin="12,0"
+                               Text="Ainda não há conversas. Ficam aqui assim que a sincronização com o telemóvel principal chegar." />
+                </Grid>
+            </PivotItem>
+            <PivotItem Header="arquivadas" Margin="0">
+                <Grid>
+                    <ListView x:Name="ArchivedList" IsItemClickEnabled="True" SelectionMode="None" ItemClick="ChatList_ItemClick"
+                              ItemTemplate="{StaticResource ChatRow}" ItemContainerStyle="{StaticResource RowContainer}">
+                        <ListView.ItemContainerTransitions>
+                            <TransitionCollection>
+                                <EntranceThemeTransition FromHorizontalOffset="120" IsStaggeringEnabled="True" />
+                                <AddDeleteThemeTransition />
+                                <ReorderThemeTransition />
+                            </TransitionCollection>
+                        </ListView.ItemContainerTransitions>
+                    </ListView>
+                    <TextBlock IsHitTestVisible="False" x:Name="ArchivedEmptyText" Foreground="#FF8696A0" FontFamily="Segoe UI" FontSize="16" TextWrapping="Wrap" Visibility="Visible" Margin="12,0"
+                               Text="Nada arquivado. Mantém o dedo numa conversa para a arquivar (só neste telemóvel)." />
+                </Grid>
+            </PivotItem>
+        </Pivot>
+    </Grid>
+</Page>

@@ -1,0 +1,135 @@
+﻿<Page
+    x:Class="Agenda.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Agenda"
+    Background="{ThemeResource W11Base}">
+    <Page.BottomAppBar>
+        <CommandBar x:Name="Bar">
+            <AppBarButton Icon="Add" Label="novo" Click="New_Click" />
+            <AppBarButton Icon="GoToToday" Label="hoje" Click="Today_Click" />
+            <AppBarButton Icon="Refresh" Label="atualizar" Click="Refresh_Click" />
+            <CommandBar.SecondaryCommands>
+                <AppBarButton Label="abrir o Calendário do telemóvel" Click="OpenSystem_Click" />
+                <AppBarButton Label="contas e calendários" Click="Accounts_Click" />
+                <AppBarButton Label="aspeto" Click="Aspeto_Click" />
+            </CommandBar.SecondaryCommands>
+        </CommandBar>
+    </Page.BottomAppBar>
+
+    <Grid>
+        <Pivot x:Name="Tabs" Title="AGENDA" SelectionChanged="Tabs_SelectionChanged">
+            <PivotItem Header="próximos">
+                <Grid>
+                    <ListView x:Name="List" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Ev_Click">
+                        <ListView.ItemContainerStyle>
+                            <Style TargetType="ListViewItem">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                <Setter Property="Padding" Value="0" />
+                                <Setter Property="MinHeight" Value="0" />
+                            </Style>
+                        </ListView.ItemContainerStyle>
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid>
+                                    <TextBlock Visibility="{Binding DayVisibility}" Text="{Binding DayTitle}" Style="{StaticResource Section}" Margin="0,16,0,4" />
+                                    <Grid Visibility="{Binding EvVisibility}" Padding="0,8" Background="Transparent">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="4" />
+                                            <ColumnDefinition Width="86" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Rectangle Fill="{Binding Stripe}" />
+                                        <TextBlock Grid.Column="1" Text="{Binding When}" Margin="10,0,0,0" FontFamily="Segoe UI" FontSize="14" Foreground="{ThemeResource W11Text2}" TextWrapping="Wrap" />
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Text="{Binding Title}" FontFamily="Segoe UI" FontSize="17" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{Binding Place}" Visibility="{Binding PlaceVisibility}" Style="{StaticResource Caption}" TextTrimming="CharacterEllipsis" MaxLines="1" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                    <TextBlock x:Name="ListEmpty" Visibility="Collapsed" Style="{StaticResource Caption}" FontSize="15" TextWrapping="Wrap" Margin="0,12" />
+                </Grid>
+            </PivotItem>
+            <PivotItem Header="mês">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Button Style="{StaticResource W11Button}" FontFamily="Segoe MDL2 Assets" Content="&#xE76B;" MinWidth="44" MinHeight="44" Click="PrevMonth_Click" AutomationProperties.Name="mês anterior" />
+                        <TextBlock x:Name="MonthTitle" Grid.Column="1" FontFamily="Segoe UI Light" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <Button Grid.Column="2" Style="{StaticResource W11Button}" FontFamily="Segoe MDL2 Assets" Content="&#xE76C;" MinWidth="44" MinHeight="44" Click="NextMonth_Click" AutomationProperties.Name="mês seguinte" />
+                    </Grid>
+                    <Grid x:Name="WeekNames" Grid.Row="1" Margin="0,8,0,0" />
+                    <Grid x:Name="Month" Grid.Row="2" />
+                    <ListView x:Name="DayList" Grid.Row="3" Margin="0,8,0,0" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Ev_Click">
+                        <ListView.ItemContainerStyle>
+                            <Style TargetType="ListViewItem">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                <Setter Property="Padding" Value="0" />
+                                <Setter Property="MinHeight" Value="0" />
+                            </Style>
+                        </ListView.ItemContainerStyle>
+                    </ListView>
+                </Grid>
+            </PivotItem>
+        </Pivot>
+
+        <!-- one event -->
+        <Grid x:Name="Details" Visibility="Collapsed" Background="{ThemeResource W11Base}">
+            <ScrollViewer VerticalScrollBarVisibility="Hidden">
+                <StackPanel Padding="16,24,16,16">
+                    <Rectangle x:Name="DetStripe" Height="4" Margin="0,0,0,12" />
+                    <TextBlock x:Name="DetTitle" FontFamily="Segoe UI" FontWeight="SemiLight" FontSize="24" TextWrapping="Wrap" />
+                    <TextBlock x:Name="DetWhen" FontFamily="Segoe UI" FontSize="17" Margin="0,8,0,0" TextWrapping="Wrap" />
+                    <TextBlock x:Name="DetPlace" FontFamily="Segoe UI" FontSize="17" Foreground="{StaticResource Brand}" Margin="0,8,0,0" TextWrapping="Wrap" Tapped="DetPlace_Tapped" />
+                    <TextBlock x:Name="DetCal" Style="{StaticResource Caption}" Margin="0,8,0,0" />
+                    <TextBlock x:Name="DetNotes" FontFamily="Segoe UI" FontSize="15" Margin="0,16,0,0" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                    <StackPanel Margin="0,24,0,0">
+                        <Button x:Name="DetEdit" Style="{StaticResource BrandButton}" Content="editar" HorizontalAlignment="Stretch" MinHeight="44" Margin="0,0,0,8" Click="DetEdit_Click" />
+                        <Button x:Name="DetGo" Style="{StaticResource W11Button}" Content="ir para lá (Mapas)" HorizontalAlignment="Stretch" MinHeight="44" Margin="0,0,0,8" Click="DetGo_Click" />
+                        <Button x:Name="DetSystem" Style="{StaticResource W11Button}" Content="abrir no Calendário" HorizontalAlignment="Stretch" MinHeight="44" Margin="0,0,0,8" Click="DetSystem_Click" />
+                        <Button x:Name="DetDelete" Style="{StaticResource W11Button}" Content="apagar" HorizontalAlignment="Stretch" MinHeight="44" Click="DetDelete_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- a new event, or one of the app's changed -->
+        <Grid x:Name="Editor" Visibility="Collapsed" Background="{ThemeResource W11Base}">
+            <ScrollViewer VerticalScrollBarVisibility="Hidden">
+                <StackPanel Padding="16,24,16,16">
+                    <TextBlock x:Name="EdHead" Text="novo evento" FontFamily="Segoe UI" FontWeight="SemiLight" FontSize="24" Margin="0,0,0,12" />
+                    <TextBox x:Name="EdTitle" Header="o quê" PlaceholderText="título" Margin="0,0,0,12" />
+                    <DatePicker x:Name="EdDay" Header="dia" HorizontalAlignment="Stretch" Margin="0,0,0,12" />
+                    <CheckBox x:Name="EdAllDay" Content="todo o dia" Checked="EdAllDay_Changed" Unchecked="EdAllDay_Changed" Margin="0,0,0,8" />
+                    <StackPanel x:Name="EdTimes">
+                        <local:TimeBox x:Name="EdStart" Header="começa" Margin="0,0,0,12" TimeChanged="EdStart_TimeChanged" />
+                        <local:TimeBox x:Name="EdEnd" Header="acaba" Margin="0,0,0,12" />
+                    </StackPanel>
+                    <TextBox x:Name="EdPlace" Header="onde" PlaceholderText="local (opcional)" Margin="0,0,0,12" />
+                    <ComboBox x:Name="EdReminder" Header="lembrar" HorizontalAlignment="Stretch" Margin="0,0,0,12" />
+                    <ComboBox x:Name="EdRepeat" Header="repetir" HorizontalAlignment="Stretch" Margin="0,0,0,12" />
+                    <TextBox x:Name="EdNotes" Header="notas" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="80" Margin="0,0,0,12" />
+                    <ComboBox x:Name="EdWhere" Header="guardar em" HorizontalAlignment="Stretch" Margin="0,0,0,16" />
+                    <TextBlock x:Name="EdStatus" Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,0,0,8" />
+                    <Button Style="{StaticResource BrandButton}" Content="guardar" HorizontalAlignment="Stretch" MinHeight="44" Margin="0,0,0,8" Click="EdSave_Click" />
+                    <Button Style="{StaticResource W11Button}" Content="cancelar" HorizontalAlignment="Stretch" MinHeight="44" Click="EdCancel_Click" />
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <ProgressBar x:Name="Busy" IsIndeterminate="True" Visibility="Collapsed" VerticalAlignment="Top" Foreground="{StaticResource Brand}" />
+    </Grid>
+</Page>

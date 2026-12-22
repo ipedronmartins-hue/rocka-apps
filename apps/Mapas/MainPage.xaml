@@ -1,0 +1,154 @@
+<Page
+    x:Class="Mapas.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:maps="using:Windows.UI.Xaml.Controls.Maps"
+    Background="{ThemeResource W11Base}">
+    <Page.BottomAppBar>
+        <CommandBar x:Name="Bar" ClosedDisplayMode="Compact">
+            <AppBarToggleButton x:Name="FollowButton" Icon="Target" Label="seguir-me" Click="Follow_Click" />
+            <AppBarButton Icon="Find" Label="procurar" Click="Find_Click" />
+            <AppBarButton Icon="Favorite" Label="lugares" Click="Places_Click" />
+            <AppBarToggleButton x:Name="RecordButton" Label="gravar" Click="Record_Click">
+                <AppBarToggleButton.Icon><FontIcon Glyph="&#xE7C8;" /></AppBarToggleButton.Icon>
+            </AppBarToggleButton>
+            <CommandBar.SecondaryCommands>
+                <AppBarButton x:Name="CompassButton" Label="rodar o mapa com a bússola" Click="Compass_Click" />
+                <AppBarButton Label="percursos gravados" Click="Tracks_Click" />
+                <AppBarButton Label="partilhar onde estou" Click="ShareMe_Click" />
+                <AppBarButton Label="limpar o mapa" Click="Clear_Click" />
+                <AppBarButton x:Name="TilesButton" Label="usar os mapas do telemóvel" Click="Tiles_Click" />
+                <AppBarButton Label="mapas offline do telemóvel" Click="Offline_Click" />
+                <AppBarButton x:Name="VoiceButton" Label="voz: ligada" Click="Voice_Click" />
+                <AppBarButton Label="agradecimentos" Click="Thanks_Click" />
+            </CommandBar.SecondaryCommands>
+        </CommandBar>
+    </Page.BottomAppBar>
+
+    <Grid>
+        <maps:MapControl x:Name="Map" MapServiceToken="rocka-osm" ZoomInteractionMode="GestureAndControl" TiltInteractionMode="Disabled" RotateInteractionMode="GestureOnly"
+                         LandmarksVisible="False" PedestrianFeaturesVisible="False" MapHolding="Map_Holding" />
+
+        <TextBlock x:Name="Credit" Text="© OpenStreetMap" FontFamily="Segoe UI" FontSize="13" Foreground="#FF333333" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,6,4" IsHitTestVisible="False" />
+
+        <!-- the next manoeuvre, while guiding -->
+        <Grid x:Name="NavCard" Visibility="Collapsed" VerticalAlignment="Top" Background="{StaticResource Brand}" Padding="12,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
+                <TextBlock x:Name="NavGlyph" FontFamily="Segoe MDL2 Assets" FontSize="36" Foreground="White" HorizontalAlignment="Center" />
+                <TextBlock x:Name="NavIn" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="16" Foreground="White" HorizontalAlignment="Center" />
+            </StackPanel>
+            <TextBlock x:Name="NavText" Grid.Column="1" FontFamily="Segoe UI" FontSize="20" Foreground="White" TextWrapping="Wrap" MaxLines="3" VerticalAlignment="Center" />
+        </Grid>
+
+        <!-- speed, height and accuracy while following -->
+        <Border x:Name="InfoCard" Visibility="Collapsed" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="12,0,0,12" Background="#E6202020" Padding="10,6">
+            <StackPanel>
+                <TextBlock x:Name="SpeedText" FontFamily="Segoe UI Light" FontSize="30" Foreground="White" />
+                <TextBlock x:Name="InfoText" FontFamily="Segoe UI" FontSize="13" Foreground="#FFCCCCCC" />
+            </StackPanel>
+        </Border>
+
+        <!-- search: the box and what was found -->
+        <StackPanel x:Name="SearchPanel" Visibility="Collapsed" VerticalAlignment="Top" Margin="12,12,12,0" Background="{ThemeResource W11Card}" BorderBrush="{StaticResource Brand}" BorderThickness="1" Padding="12,8,12,8">
+            <TextBox x:Name="SearchBox" PlaceholderText="morada, sítio ou localidade" InputScope="Search" IsSpellCheckEnabled="False" KeyDown="Search_KeyDown" />
+            <TextBlock x:Name="SearchStatus" Style="{StaticResource Caption}" Margin="4,4,0,0" />
+            <ListView x:Name="Results" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Result_Click" MaxHeight="260">
+                <ListView.ItemContainerStyle>
+                    <Style TargetType="ListViewItem">
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                        <Setter Property="Padding" Value="0" />
+                    </Style>
+                </ListView.ItemContainerStyle>
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Padding="4,8">
+                            <TextBlock Text="{Binding Name}" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="15" TextTrimming="CharacterEllipsis" MaxLines="1" />
+                            <TextBlock Text="{Binding Where}" Style="{StaticResource Caption}" MaxLines="2" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </StackPanel>
+
+        <!-- the chosen place, and the way there -->
+        <Border x:Name="PlaceBar" Visibility="Collapsed" VerticalAlignment="Bottom" Margin="12,12,12,8" Background="{ThemeResource W11Card}" BorderBrush="{ThemeResource W11Stroke}" BorderThickness="1" Padding="14,10,14,12">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="PlaceName" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="20" TextTrimming="CharacterEllipsis" MaxLines="2" TextWrapping="Wrap" />
+                    <Button x:Name="StarButton" Grid.Column="1" Style="{StaticResource W11Button}" FontFamily="Segoe MDL2 Assets" Content="&#xE734;" MinWidth="44" MinHeight="44" Margin="4,0,0,0" Click="Star_Click" AutomationProperties.Name="guardar lugar" />
+                    <Button Grid.Column="2" Style="{StaticResource W11Button}" FontFamily="Segoe MDL2 Assets" Content="&#xE72D;" MinWidth="44" MinHeight="44" Margin="4,0,0,0" Click="SharePlace_Click" AutomationProperties.Name="partilhar" />
+                </Grid>
+                <TextBlock x:Name="RouteText" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="15" Foreground="{StaticResource Brand}" Margin="0,2,0,0" TextWrapping="Wrap" />
+                <Grid Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="CarButton" Style="{StaticResource W11Button}" Content="carro" Tag="car" HorizontalAlignment="Stretch" MinHeight="44" Margin="0,0,4,0" Click="Route_Click" />
+                    <Button x:Name="FootButton" Style="{StaticResource W11Button}" Grid.Column="1" Content="a pé" Tag="foot" HorizontalAlignment="Stretch" MinHeight="44" Margin="2,0,2,0" Click="Route_Click" />
+                    <Button x:Name="BikeButton" Style="{StaticResource W11Button}" Grid.Column="2" Content="bicicleta" Tag="bike" HorizontalAlignment="Stretch" MinHeight="44" Margin="4,0,0,0" Click="Route_Click" />
+                </Grid>
+                <Button x:Name="GoButton" Visibility="Collapsed" Style="{StaticResource BrandButton}" Content="ir" HorizontalAlignment="Stretch" MinHeight="44" Margin="0,8,0,0" Click="Go_Click" />
+            </StackPanel>
+        </Border>
+
+        <!-- while guiding: what is left, and stop -->
+        <Grid x:Name="NavBar" Visibility="Collapsed" VerticalAlignment="Bottom" Background="{ThemeResource W11Card}" Padding="14,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock x:Name="NavLeft" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="18" />
+                <TextBlock x:Name="NavEta" Style="{StaticResource Caption}" />
+            </StackPanel>
+            <Button Grid.Column="1" Style="{StaticResource W11Button}" Content="parar" MinHeight="44" Padding="20,0" Click="StopNav_Click" />
+        </Grid>
+
+        <!-- saved places and recorded tracks -->
+        <Grid x:Name="Sheet" Visibility="Collapsed" Background="{ThemeResource W11Base}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <StackPanel Padding="16,16,16,8">
+                <TextBlock x:Name="SheetTitle" FontFamily="Segoe UI Light" FontSize="30" />
+                <TextBlock x:Name="SheetHint" Style="{StaticResource Caption}" TextWrapping="Wrap" />
+            </StackPanel>
+            <ListView x:Name="SheetList" Grid.Row="1" SelectionMode="None" IsItemClickEnabled="True" ItemClick="SheetItem_Click">
+                <ListView.ItemContainerStyle>
+                    <Style TargetType="ListViewItem">
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    </Style>
+                </ListView.ItemContainerStyle>
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="4,10" Background="Transparent" RightTapped="SheetItem_RightTapped">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Name}" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="17" TextTrimming="CharacterEllipsis" MaxLines="1" />
+                                <TextBlock Text="{Binding Where}" Style="{StaticResource Caption}" TextTrimming="CharacterEllipsis" MaxLines="1" />
+                                <TextBlock Text="{Binding Far}" Style="{StaticResource Caption}" Foreground="{StaticResource Brand}" />
+                            </StackPanel>
+                        </Grid>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </Grid>
+
+        <ProgressBar x:Name="Busy" IsIndeterminate="True" Visibility="Collapsed" VerticalAlignment="Top" Foreground="{StaticResource Brand}" />
+        <Border x:Name="NoteBox" Visibility="Collapsed" VerticalAlignment="Top" Background="#E6202020" Margin="12,64,12,0" Padding="12,8" Tapped="Note_Tapped">
+            <TextBlock x:Name="Note" FontFamily="Segoe UI" FontSize="13" Foreground="White" TextWrapping="Wrap" />
+        </Border>
+        <MediaElement x:Name="Voice" AutoPlay="True" Visibility="Collapsed" AudioCategory="Speech" />
+    </Grid>
+</Page>

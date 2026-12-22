@@ -1,0 +1,70 @@
+﻿<Application
+    x:Class="Gram.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ms-appx:///Theme.xaml" />
+                <ResourceDictionary Source="ms-appx:///Rocka.Ui/Tema.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <!-- the quiet grey follows the theme (1709 look) -->
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Dark"><SolidColorBrush x:Key="MutedText" Color="#FF999999" /></ResourceDictionary>
+                <ResourceDictionary x:Key="Light"><SolidColorBrush x:Key="MutedText" Color="#FF666666" /></ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+            <!-- the app's own colour (Instagram pink, purple as the second): marks what is active or can be touched, never the body text -->
+            <SolidColorBrush x:Key="Brand" Color="#FFC13584" />
+            <SolidColorBrush x:Key="BrandSoft" Color="#33C13584" />
+            <SolidColorBrush x:Key="BrandAlt" Color="#FF833AB4" />
+            <LinearGradientBrush x:Key="BrandRing" StartPoint="0,1" EndPoint="1,0">
+                <GradientStop Color="#FFE1306C" Offset="0" />
+                <GradientStop Color="#FF833AB4" Offset="1" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="BrandHeader" StartPoint="0,0" EndPoint="1,0">
+                <GradientStop Color="#FFE1306C" Offset="0" />
+                <GradientStop Color="#FF833AB4" Offset="1" />
+            </LinearGradientBrush>
+            <SolidColorBrush x:Key="InstaAccent" Color="#FFC13584" />
+            <Style x:Key="BrandButton" TargetType="Button" BasedOn="{StaticResource W11Button}">
+                <Setter Property="Background" Value="{StaticResource Brand}" />
+                <Setter Property="BorderBrush" Value="{StaticResource Brand}" />
+                <Setter Property="Foreground" Value="White" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+            </Style>
+            <Style x:Key="OutlineButton" TargetType="Button" BasedOn="{StaticResource W11Button}">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderBrush" Value="{StaticResource Brand}" />
+                <Setter Property="Foreground" Value="{StaticResource Brand}" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+            </Style>
+            <!-- Metro, as Windows 11 draws it: quiet titles, soft corners, the brand colour only where something is active -->
+            <Style x:Key="PageTitle" TargetType="TextBlock" BasedOn="{StaticResource W11Title}">
+                <Setter Property="FontSize" Value="22" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+            </Style>
+            <Style x:Key="Caption" TargetType="TextBlock" BasedOn="{StaticResource W11Caption}">
+                <Setter Property="FontSize" Value="13" />
+            </Style>
+            <Style x:Key="Section" TargetType="TextBlock" BasedOn="{StaticResource W11BodyStrong}">
+                <Setter Property="Foreground" Value="{StaticResource Brand}" />
+                <Setter Property="Margin" Value="0,12,0,4" />
+            </Style>
+            <Style x:Key="IconButton" TargetType="Button">
+                <Setter Property="MinWidth" Value="44" />
+                <Setter Property="Width" Value="44" />
+                <Setter Property="Height" Value="44" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+                <Setter Property="FontSize" Value="18" />
+            </Style>
+            <Style x:Key="RowItem" TargetType="ListViewItem">
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="MinHeight" Value="0" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

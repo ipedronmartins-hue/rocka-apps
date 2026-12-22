@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard1.2</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Rocka.Core</RootNamespace>
+    <AssemblyName>Rocka.Core</AssemblyName>
+    <NoWarn>$(NoWarn);CS1591;NU1701;NU1603</NoWarn>
+  </PropertyGroup>
+</Project>

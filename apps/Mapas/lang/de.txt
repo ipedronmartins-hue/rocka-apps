@@ -1,0 +1,88 @@
+(without traffic)	(ohne Verkehr)
+onto	auf
+along	über
+exit	Ausfahrt
+The app has no access to location. Turn it on in Settings > Privacy > Location.	Die App hat keinen Standortzugriff. Aktiviere ihn unter Einstellungen > Datenschutz > Position.
+Recording the track. Keep the app open: closed, recording stops.	Strecke wird aufgezeichnet. Lass die App offen: geschlossen stoppt die Aufzeichnung.
+The phone's location is off.	Der Standort des Handys ist aus.
+Search failed:	Suche fehlgeschlagen:
+On foot	Zu Fuß
+Recalculating the route.	Route wird neu berechnet.
+Following you. The screen stays on while the map is open.	Ich folge dir. Der Bildschirm bleibt an, solange die Karte offen ist.
+No tracks recorded yet. Tap "record" in the bar.	Noch keine Strecken. Tippe auf „aufzeichnen“ in der Leiste.
+No saved places yet. Pick a place and tap the star.	Noch keine Orte gespeichert. Wähle einen Ort und tippe auf den Stern.
+You have arrived	Du hast dein Ziel erreicht
+You have arrived.	Du hast dein Ziel erreicht.
+Continue straight	Geradeaus weiter
+In	In
+By bike	Mit dem Rad
+By car	Mit dem Auto
+This phone has no compass.	Dieses Handy hat keinen Kompass.
+I'm here	Ich bin hier
+Make a U-turn	Wenden
+Saved to Downloads:	In Downloads gespeichert:
+Save place	Ort speichern
+Place saved.	Ort gespeichert.
+Place removed.	Ort entfernt.
+Keep right	Rechts halten
+Keep left	Links halten
+OpenStreetMap map: needs internet.	OpenStreetMap-Karte: braucht Internet.
+Phone maps: work offline in regions downloaded in Settings > System > Offline maps.	Handykarten: offline in Regionen, die unter Einstellungen > System > Offlinekarten geladen sind.
+At the roundabout, take exit	Im Kreisverkehr Ausfahrt
+Nothing found with that name.	Nichts mit diesem Namen gefunden.
+Couldn't find where you are:	Konnte deinen Standort nicht ermitteln:
+Not exported:	Nicht exportiert:
+Track not saved:	Strecke nicht gespeichert:
+No route there this way.	Keine Route dorthin auf diese Weise.
+I didn't understand that map link.	Diesen Kartenlink verstehe ich nicht.
+Route failed:	Route fehlgeschlagen:
+Track too short: not saved.	Strecke zu kurz: nicht gespeichert.
+Track saved:	Strecke gespeichert:
+Point on the map	Punkt auf der Karte
+Shared point	Geteilter Punkt
+I need to know where you are to plan the route.	Ich muss wissen, wo du bist, um die Route zu planen.
+Head on	Weiter
+Tap to see on the map; hold to delete.	Tippen zum Anzeigen; gedrückt halten zum Löschen.
+Tap to see on the map; hold to export or delete.	Tippen zum Anzeigen; gedrückt halten zum Exportieren oder Löschen.
+Turn sharp right	Scharf rechts abbiegen
+Turn sharp left	Scharf links abbiegen
+Turn right	Rechts abbiegen
+Turn left	Links abbiegen
+in	in
+recording	Aufzeichnung
+searching...	wird gesucht...
+walk	zu Fuß
+planning the route...	Route wird geplant...
+altitude	Höhe
+delete	löschen
+bike	Rad
+cancel	abbrechen
+car	Auto
+arriving at	Ankunft um
+you are here	du bist hier
+export GPX to Downloads	GPX nach Downloads exportieren
+record	aufzeichnen
+save	speichern
+go	los
+clear the map	Karte leeren
+places	Orte
+north up	Norden oben
+phone offline maps	Offlinekarten des Handys
+under 1 min	unter 1 Min.
+address, place or town	Adresse, Ort oder Stadt
+name (home, work...)	Name (Zuhause, Arbeit...)
+stop	stopp
+share where I am	meinen Standort teilen
+tracks	Strecken
+recorded tracks	aufgezeichnete Strecken
+search	suchen
+rotate map with compass	Karte mit Kompass drehen
+follow me	mir folgen
+use OpenStreetMap	OpenStreetMap verwenden
+use the phone's maps	Handykarten verwenden
+voice: off	Sprache: aus
+voice: on	Sprache: an
+looking for satellites...	Satelliten werden gesucht...
+The place you received opens when you stop navigating.	Der empfangene Ort öffnet sich, wenn du die Navigation beendest.
+Your destination is in	Das Ziel ist in
+thanks	danke

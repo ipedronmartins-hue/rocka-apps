@@ -1,0 +1,34 @@
+<Page
+    x:Class="Tempo.CityPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="{ThemeResource W11Base}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid Height="30">
+            <TextBlock Text="Cidade" Style="{StaticResource BandTitle}" Margin="16,0" />
+        </Grid>
+        <TextBox x:Name="SearchBox" Grid.Row="1" PlaceholderText="procurar" TextChanged="SearchBox_TextChanged" Margin="12,8,12,8" />
+        <TextBlock IsHitTestVisible="False" x:Name="StatusText" Grid.Row="2" FontFamily="Segoe UI" FontSize="15" Foreground="#FF8A8A8A" TextWrapping="Wrap" Margin="16,8" />
+        <ListView x:Name="CityList" Grid.Row="2" Margin="4,0" ItemContainerStyle="{StaticResource W11Row}" IsItemClickEnabled="True" SelectionMode="None" ItemClick="CityList_ItemClick">
+            <ListView.ItemContainerTransitions>
+                <TransitionCollection>
+                    <EntranceThemeTransition FromHorizontalOffset="140" IsStaggeringEnabled="True" />
+                    <AddDeleteThemeTransition />
+                    <ReorderThemeTransition />
+                </TransitionCollection>
+            </ListView.ItemContainerTransitions>
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="{ThemeResource W11Card}" BorderBrush="{ThemeResource W11Stroke}" BorderThickness="1" CornerRadius="0" Padding="14,10" Margin="0,0,0,6">
+                        <TextBlock Text="{Binding Name}" FontFamily="Segoe UI" FontSize="16" />
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>

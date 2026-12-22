@@ -1,0 +1,105 @@
+The camera did not open: 	La fotocamera non si è aperta: 
+The photo was not saved: 	Foto non salvata: 
+Saving the video... Don't leave the app. It may take a minute or two.	Salvataggio del video... Non uscire dall'app. Può richiedere un paio di minuti.
+Recording... talk over the video and tap stop.	Registrazione... parla sopra il video e tocca ferma.
+Preparing...	Preparazione...
+Drag the text with your finger to move it.	Trascina il testo con il dito per spostarlo.
+The parts, music and voice leave the video. The phone's files stay.	Le parti, la musica e la voce escono dal video. I file del telefono restano.
+Start over?	Ricominciare?
+Choose a photo: crop it to the network's shape, add a filter and text, and save.	Scegli una foto: ritaglia nel formato del social, aggiungi un filtro e un testo e salva.
+That video is too short or can't be read.	Il video è troppo corto o illeggibile.
+Save first.	Salva prima.
+Saved in Pictures > Clipe: 	Salvata in Immagini > Clipe: 
+Saved in Videos > Clipe: 	Salvato in Video > Clipe: 
+Could not open the photo: 	Impossibile aprire la foto: 
+Could not open the music: 	Impossibile aprire la musica: 
+Could not open the video: 	Impossibile aprire il video: 
+Could not show it: 	Impossibile mostrarlo: 
+Could not add it to the video: 	Impossibile aggiungerla al video: 
+The microphone did not open: 	Il microfono non si è aperto: 
+The phone can't read one of the parts or the music. Try another file.	Il telefono non legge una parte o la musica. Prova un altro file.
+The video already has 90 seconds. Shorten or remove a part.	Il video ha già 90 secondi. Accorcia o togli una parte.
+The video was not saved (	Video non salvato (
+The video was not saved: 	Video non salvato: 
+The video you were making is back.	Il video che stavi facendo è tornato.
+Stop the voice recording first.	Ferma prima la registrazione della voce.
+No music.	Nessuna musica.
+A part is no longer on the phone: 	Una parte non è più sul telefono: 
+Voice recorded.	Voce registrata.
+Voice recorded: 	Voce registrata: 
+music starts at (s)	la musica inizia a (s)
+yellow	giallo
+middle	al centro
+appears at (s)	appare a (s)
+white	bianco
+starts at (s)	inizia a (s)
+start over	ricomincia
+like the first video	come il primo video
+contrast	contrasto
+colour	colore
+from gallery	dalla galleria
+of	di
+faded	sbiadito
+lasts (s)	dura (s)
+bottom	in basso
+top	in alto
+choose music	scegli musica
+write here (optional)	scrivi qui (facoltativo)
+stays (s)	resta (s)
+filter	filtro
+shape	formato
+shape and look	formato e aspetto
+photo	foto
+cool	freddo
+fade to black between parts	dissolvenza al nero tra le parti
+record	registra
+record my voice	registra la mia voce
+record my voice again	registra di nuovo la mia voce
+save	salva
+story 9:16 (stories, reels, status)	storia 9:16 (stories, reel, stati)
+landscape 16:9	orizzontale 16:9
+strength	intensità
+filter strength	intensità del filtro
+orange	arancione
+outlined text	testo con contorno
+text with shadow	testo con ombra
+text on a band	testo su fascia
+light	luce
+none	nessuno
+no	no
+sharp	nitido
+original	originale
+stop recording	ferma registrazione
+parts	parti
+share the saved photo	condividi la foto salvata
+share the saved video	condividi il video salvato
+crop position	posizione del ritaglio
+black	nero
+black and white	bianco e nero
+add to video	metti nel video
+square 1:1 (feed)	quadrato 1:1 (feed)
+warm	caldo
+retro	retrò
+rotate 90°	ruota 90°
+no music	niente musica
+yes	sì
+sound	suono
+videos' sound	audio dei video
+sepia	seppia
+size	dimensione
+warmth	temperatura
+text	testo
+text on top (optional)	testo sopra (facoltativo)
+remove	togli
+take photo	scatta foto
+title	titolo
+preview	anteprima
+portrait 4:5 (feed)	verticale 4:5 (feed)
+vignette	vignettatura
+vivid	vivace
+music volume	volume musica
+voice volume	volume voce
+video	video
+▲ earlier	▲ prima
+▼ later	▼ dopo
+thanks	ringraziamenti

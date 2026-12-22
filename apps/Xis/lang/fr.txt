@@ -1,0 +1,100 @@
+Open X once with your account.	Ouvre X une fois avec ton compte.
+Posted on X.	Publié sur X.
+Didn't post:	Non publié :
+Something went wrong	Un problème est survenu
+following	abonnements
+Sign in to X	Se connecter à X
+open the session file	ouvrir le fichier de session
+sign in	se connecter
+for you	pour vous
+home	accueil
+search	rechercher
+alerts	alertes
+more options	plus d'options
+getting started	premiers pas
+Alerts on: X is checked every 15 minutes.	Alertes activées : X est vérifié toutes les 15 minutes.
+Alerts off.	Alertes désactivées.
+Sign out?	Se déconnecter ?
+The X session is deleted from this phone.	La session X est supprimée de ce téléphone.
+What's happening?	Quoi de neuf ?
+Reply to @	Répondre à @
+Reply sent.	Réponse envoyée.
+Notifications	Notifications
+No notifications.	Aucune notification.
+Didn't load:	Non chargé :
+search X (or from:user)	rechercher sur X (ou from:compte)
+Nothing found.	Rien trouvé.
+settings	paramètres
+No alerts.	Aucune alerte.
+reply	répondre
+open in browser	ouvrir dans le navigateur
+Post	Publier
+Post not found.	Publication introuvable.
+show more	afficher plus
+share	partager
+ reposted	 a reposté
+replying to @	en réponse à @
+Sign in to your account.	Connecte-toi à ton compte.
+The X session ended. Sign in again.	La session X a expiré. Reconnecte-toi.
+X asked for a break (too many requests). Try again in a few minutes.	X demande une pause (trop de requêtes). Réessaie dans quelques minutes.
+ replied or mentioned you	 a répondu ou t'a mentionné
+The reply wasn't sent.	La réponse n'a pas été envoyée.
+The like didn't go through.	Le j'aime n'est pas passé.
+copy link	copier le lien
+Link copied.	Lien copié.
+sign out	se déconnecter
+Didn't work:	Échec :
+Alerts with the app closed	Alertes avec l'app fermée
+check now	vérifier maintenant
+send a test alert	envoyer une alerte test
+signing out...	déconnexion...
+view log	voir le journal
+copy log	copier le journal
+Log copied.	Journal copié.
+follows you	vous suit
+followers	abonnés
+posts	publications
+follow	suivre
+replies	réponses
+media	médias
+Nothing to show.	Rien à afficher.
+remove from saved	retirer des signets
+save	enregistrer
+Saved.	Enregistré.
+Removed from saved.	Retiré des signets.
+share to another app...	partager dans une autre app...
+profile of @	profil de @
+Nothing saved yet.	Rien d'enregistré pour l'instant.
+saved	signets
+my profile	mon profil
+today	aujourd'hui
+yesterday	hier
+Private tile (no names or posts)	Vignette privée (sans noms ni publications)
+post	publier
+refresh	actualiser
+what's happening	quoi de neuf
+trending	tendances
+more topics	plus de sujets
+me	moi
+X didn't give the current topics.	X n'a pas donné les sujets du moment.
+The topics didn't come:	Les sujets ne sont pas arrivés :
+X only allows this on its own site.	X ne permet cela que sur son propre site.
+see it on X's site	voir sur le site de X
+the most liked in your lists	les plus aimées de tes listes
+who are you?	qui es-tu ?
+tap and type your @	touche et écris ton @
+your @ on X	ton @ sur X
+That doesn't look like an X name.	Cela ne ressemble pas à un nom X.
+cancel	annuler
+change my @	changer mon @
+No connection to X.	Pas de connexion à X.
+This account does not exist or is not available.	Ce compte n'existe pas ou n'est pas disponible.
+Posted.	Publié.
+Not refreshed: you are seeing the kept list. 	Pas d'actualisation : tu vois la liste gardée. 
+Not sent:	Pas envoyé :
+loading the replies…	chargement des réponses…
+No replies yet.	Aucune réponse pour l’instant.
+X didn't send this post's replies.	X n’a pas envoyé les réponses de ce post.
+more replies	plus de réponses
+see the replies in the browser	voir les réponses dans le navigateur
+try again	réessayer

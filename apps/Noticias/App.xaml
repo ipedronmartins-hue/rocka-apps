@@ -1,0 +1,17 @@
+﻿<Application
+    x:Class="Noticias.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ms-appx:///Theme.xaml" />
+                <ResourceDictionary Source="ms-appx:///Rocka.Ui/Tema.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <!-- the app's colour, the red of a newspaper's masthead: headings, the hour of a match, what can be touched -->
+            <SolidColorBrush x:Key="Brand" Color="#FFE81123" />
+            <SolidColorBrush x:Key="BrandSoft" Color="#33E81123" />
+            <SolidColorBrush x:Key="Accent" Color="#FFE81123" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

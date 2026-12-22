@@ -1,0 +1,96 @@
+<Page
+    x:Class="Insta.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Page.Resources>
+        <DataTemplate x:Key="PostTemplate">
+            <StackPanel Margin="0,0,0,18">
+                <Grid Margin="12,0,12,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Ellipse Width="36" Height="36">
+                        <Ellipse.Fill>
+                            <ImageBrush ImageSource="{Binding ProfileImageSource}" Stretch="UniformToFill" />
+                        </Ellipse.Fill>
+                    </Ellipse>
+                    <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Username}" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="15" TextTrimming="CharacterEllipsis" MaxLines="1" />
+                        <TextBlock Text="{Binding LocationName}" Visibility="{Binding LocationVisibility}" FontFamily="Segoe UI" FontSize="12" Foreground="{StaticResource MutedText}" TextTrimming="CharacterEllipsis" MaxLines="1" />
+                    </StackPanel>
+                </Grid>
+                <Grid Background="#FF26262C" Tapped="Media_Tapped">
+                    <Image Source="{Binding ImageSource}" Stretch="Uniform" MaxHeight="560" />
+                    <Border Visibility="{Binding VideoVisibility}" Background="#99000000" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="14,6">
+                        <TextBlock Text="▶ vídeo" FontFamily="Segoe UI" FontSize="16" Foreground="White" />
+                    </Border>
+                    <Border Visibility="{Binding CarouselVisibility}" Background="#99000000" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="8" Padding="8,2">
+                        <TextBlock Text="{Binding CarouselBadge}" FontFamily="Segoe UI" FontSize="12" Foreground="White" />
+                    </Border>
+                </Grid>
+                <StackPanel Orientation="Horizontal" Margin="4,4,4,0">
+                    <Button Content="♡ curtir" Visibility="{Binding NotLikedVisibility}" Click="Like_Click" Background="Transparent" FontFamily="Segoe UI" />
+                    <Button Content="♥ curtido" Visibility="{Binding LikedVisibility}" Click="Like_Click" Background="Transparent" Foreground="{StaticResource InstaAccent}" FontFamily="Segoe UI" />
+                    <Button Content="comentários" Visibility="{Binding CommentsVisibility}" Click="Comments_Click" Background="Transparent" FontFamily="Segoe UI" />
+                    <Button Content="guardar" Visibility="{Binding NotSavedVisibility}" Click="Save_Click" Background="Transparent" FontFamily="Segoe UI" />
+                    <Button Content="guardado" Visibility="{Binding SavedVisibility}" Click="Save_Click" Background="Transparent" Foreground="{StaticResource InstaAccent}" FontFamily="Segoe UI" />
+                </StackPanel>
+                <TextBlock Text="{Binding LikeCountText}" Margin="12,2,12,0" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="14" />
+                <TextBlock Text="{Binding Caption}" Visibility="{Binding CaptionVisibility}" Margin="12,4,12,0" FontFamily="Segoe UI" FontSize="14" TextWrapping="Wrap" MaxLines="6" TextTrimming="CharacterEllipsis" />
+                <TextBlock Text="{Binding TimeText}" Margin="12,4,12,0" FontFamily="Segoe UI" FontSize="12" Foreground="{StaticResource MutedText}" />
+            </StackPanel>
+        </DataTemplate>
+
+        <DataTemplate x:Key="ThreadTemplate">
+            <Grid Margin="12,6" Background="Transparent">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Ellipse Width="52" Height="52">
+                    <Ellipse.Fill>
+                        <ImageBrush ImageSource="{Binding AvatarSource}" Stretch="UniformToFill" />
+                    </Ellipse.Fill>
+                </Ellipse>
+                <StackPanel Grid.Column="1" Margin="12,0" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Title}" FontFamily="Segoe UI" FontSize="18" FontWeight="{Binding PreviewWeight}" TextTrimming="CharacterEllipsis" MaxLines="1" />
+                    <TextBlock Text="{Binding Preview}" FontFamily="Segoe UI" FontSize="14" FontWeight="{Binding PreviewWeight}" Foreground="{StaticResource MutedText}" TextTrimming="CharacterEllipsis" MaxLines="1" />
+                </StackPanel>
+                <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right">
+                    <TextBlock Text="{Binding RelativeTime}" FontFamily="Segoe UI" FontSize="12" Foreground="{StaticResource MutedText}" HorizontalAlignment="Right" />
+                    <Ellipse Width="10" Height="10" Fill="{StaticResource InstaAccent}" Visibility="{Binding UnreadVisibility}" HorizontalAlignment="Right" Margin="0,6,0,0" />
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+    </Page.Resources>
+
+    <Page.BottomAppBar>
+        <CommandBar ClosedDisplayMode="Minimal">
+            <AppBarButton Label="atualizar" Icon="Refresh" Click="Refresh_Click" />
+            <CommandBar.SecondaryCommands>
+                <AppBarButton Label="terminar sessão" Click="SignOut_Click" />
+            </CommandBar.SecondaryCommands>
+        </CommandBar>
+    </Page.BottomAppBar>
+
+    <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+        <Pivot x:Name="Tabs" Title="Instagram" SelectionChanged="Tabs_SelectionChanged">
+            <PivotItem Header="início" Margin="0">
+                <Grid>
+                    <ListView x:Name="FeedList" ItemTemplate="{StaticResource PostTemplate}" ItemContainerStyle="{StaticResource RowContainer}" SelectionMode="None" ContainerContentChanging="Feed_Changing" />
+                    <TextBlock x:Name="FeedStatus" IsHitTestVisible="False" Margin="12" FontFamily="Segoe UI" FontSize="16" Foreground="#FF9A9A9A" TextWrapping="Wrap" />
+                </Grid>
+            </PivotItem>
+            <PivotItem Header="mensagens" Margin="0">
+                <Grid>
+                    <ListView x:Name="ThreadList" ItemTemplate="{StaticResource ThreadTemplate}" ItemContainerStyle="{StaticResource RowContainer}" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Thread_Click" />
+                    <TextBlock x:Name="ThreadStatus" IsHitTestVisible="False" Margin="12" FontFamily="Segoe UI" FontSize="16" Foreground="#FF9A9A9A" TextWrapping="Wrap" />
+                </Grid>
+            </PivotItem>
+        </Pivot>
+        <ProgressBar x:Name="Progress" IsIndeterminate="False" VerticalAlignment="Top" Foreground="{StaticResource InstaAccent}" Visibility="Collapsed" />
+    </Grid>
+</Page>

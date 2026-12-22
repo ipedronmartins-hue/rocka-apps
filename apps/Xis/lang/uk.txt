@@ -1,0 +1,100 @@
+Open X once with your account.	Відкрий X один раз зі своїм обліковим записом.
+Posted on X.	Опубліковано в X.
+Didn't post:	Не опубліковано:
+Something went wrong	Щось пішло не так
+following	стежу
+Sign in to X	Увійти в X
+open the session file	відкрити файл сесії
+sign in	увійти
+for you	для вас
+home	головна
+search	пошук
+alerts	сповіщення
+more options	інші параметри
+getting started	перші кроки
+Alerts on: X is checked every 15 minutes.	Сповіщення ввімкнено: X перевіряється кожні 15 хвилин.
+Alerts off.	Сповіщення вимкнено.
+Sign out?	Вийти?
+The X session is deleted from this phone.	Сесію X буде видалено з цього телефону.
+What's happening?	Що відбувається?
+Reply to @	Відповісти @
+Reply sent.	Відповідь надіслано.
+Notifications	Сповіщення
+No notifications.	Немає сповіщень.
+Didn't load:	Не завантажилось:
+search X (or from:user)	пошук в X (або from:користувач)
+Nothing found.	Нічого не знайдено.
+settings	налаштування
+No alerts.	Без сповіщень.
+reply	відповісти
+open in browser	відкрити в браузері
+Post	Опублікувати
+Post not found.	Допис не знайдено.
+show more	показати більше
+share	поділитися
+ reposted	 поширив(ла)
+replying to @	у відповідь @
+Sign in to your account.	Увійди у свій обліковий запис.
+The X session ended. Sign in again.	Сесія X завершилась. Увійди знову.
+X asked for a break (too many requests). Try again in a few minutes.	X попросив перерву (забагато запитів). Спробуй за кілька хвилин.
+ replied or mentioned you	 відповів(ла) або згадав(ла) тебе
+The reply wasn't sent.	Відповідь не надіслано.
+The like didn't go through.	Вподобання не зараховано.
+copy link	копіювати посилання
+Link copied.	Посилання скопійовано.
+sign out	вийти
+Didn't work:	Не вдалося:
+Alerts with the app closed	Сповіщення при закритому застосунку
+check now	перевірити зараз
+send a test alert	надіслати тестове сповіщення
+signing out...	вихід...
+view log	переглянути журнал
+copy log	копіювати журнал
+Log copied.	Журнал скопійовано.
+follows you	стежить за тобою
+followers	читачі
+posts	дописи
+follow	стежити
+replies	відповіді
+media	медіа
+Nothing to show.	Нічого показати.
+remove from saved	прибрати зі збережених
+save	зберегти
+Saved.	Збережено.
+Removed from saved.	Прибрано зі збережених.
+share to another app...	поділитися в іншому застосунку...
+profile of @	профіль @
+Nothing saved yet.	Ще нічого не збережено.
+saved	збережене
+my profile	мій профіль
+today	сьогодні
+yesterday	учора
+Private tile (no names or posts)	Приватна плитка (без імен і дописів)
+post	опублікувати
+refresh	оновити
+what's happening	що відбувається
+trending	у тренді
+more topics	більше тем
+me	я
+X didn't give the current topics.	X не надав актуальних тем.
+The topics didn't come:	Теми не завантажилися:
+X only allows this on its own site.	X дозволяє це лише на власному сайті.
+see it on X's site	переглянути на сайті X
+the most liked in your lists	найпопулярніші у твоїх стрічках
+who are you?	хто ти?
+tap and type your @	торкнись і введи свій @
+your @ on X	твій @ в X
+That doesn't look like an X name.	Це не схоже на ім’я в X.
+cancel	скасувати
+change my @	змінити мій @
+No connection to X.	Немає з'єднання з X.
+This account does not exist or is not available.	Цей акаунт не існує або недоступний.
+Posted.	Опубліковано.
+Not refreshed: you are seeing the kept list. 	Не оновлено: ти бачиш збережений список. 
+Not sent:	Не надіслано:
+loading the replies…	завантаження відповідей…
+No replies yet.	Відповідей ще немає.
+X didn't send this post's replies.	X не надіслав відповіді на цей допис.
+more replies	більше відповідей
+see the replies in the browser	переглянути відповіді в браузері
+try again	спробувати ще раз

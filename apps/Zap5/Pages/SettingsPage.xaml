@@ -1,0 +1,35 @@
+﻿<Page
+    x:Class="Zap.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- the same header as the conversations: the app's name small in green, the page large and light -->
+        <StackPanel Padding="16,4,16,10">
+            <TextBlock Text="RELAY" Foreground="{StaticResource ZapGreenBrush}" Style="{StaticResource MetroAppTitle}" />
+            <TextBlock Text="definições" Style="{StaticResource MetroPageHeader}" />
+        </StackPanel>
+
+        <!-- the shared settings (Rocka.Ui.Definicoes, docs/ecossistema.md 12) are built in code into Host; the Zap's own part is Own -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="Host">
+                <StackPanel x:Name="Own">
+                    <ToggleSwitch x:Name="AlwaysSwitch" Header="Sempre ligado" OnContent="mensagens na hora" OffContent="desligado" Toggled="Always_Toggled" />
+                    <TextBlock Style="{StaticResource Caption}" Text="Usa a localização (só a da rede, raramente) para o telemóvel não adormecer a app. Gasta mais bateria e mostra o ícone da localização. A poupança de bateria e fechar a app no seletor desligam-no até a voltares a abrir." />
+                    <TextBlock x:Name="AlwaysState" Style="{StaticResource Caption}" Foreground="{StaticResource ZapGreenBrush}" Margin="0,6,0,0" />
+                    <ToggleSwitch x:Name="EnterSwitch" Header="A tecla Enter envia" OnContent="ligado" OffContent="desligado" Margin="0,14,0,0" Toggled="Enter_Toggled" />
+                    <ToggleSwitch x:Name="TileSwitch" Header="Tile privado (só o número de mensagens)" OnContent="ligado" OffContent="desligado" Margin="0,14,0,0" Toggled="Tile_Toggled" />
+                    <Slider x:Name="SizeSlider" Header="Tamanho do texto" Minimum="13" Maximum="22" StepFrequency="1" Margin="0,6,0,0" ValueChanged="Size_Changed" />
+                    <Border Background="{StaticResource ZapGreenDarkBrush}" Padding="12,8" HorizontalAlignment="Right" Margin="0,4,0,0">
+                        <TextBlock x:Name="Sample" IsTextScaleFactorEnabled="True" Text="Assim fica uma mensagem." Foreground="White" FontFamily="Segoe UI" />
+                    </Border>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

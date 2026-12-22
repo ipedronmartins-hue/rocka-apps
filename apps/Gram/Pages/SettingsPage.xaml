@@ -1,0 +1,26 @@
+﻿<Page
+    x:Class="Gram.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="{ThemeResource RkPage}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <!-- the same header as the other pages: the app's name small, the page large and light -->
+        <StackPanel Padding="16,4,16,10">
+            <TextBlock Text="SHUTTER" Foreground="{StaticResource InstaAccent}" Style="{StaticResource MetroAppTitle}" Margin="0" />
+            <TextBlock Text="definições" Style="{StaticResource RkTitle}" />
+        </StackPanel>
+        <!-- the shared settings (Rocka.Ui.Definicoes, docs/ecossistema.md 12) go into Host; the Gram's own part is Own -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="Host">
+                <StackPanel x:Name="Own">
+                    <ToggleSwitch x:Name="LockSwitch" Header="Uma foto do feed no ecrã de bloqueio" OnContent="ligado" OffContent="desligado" Toggled="Lock_Toggled" />
+                    <TextBlock Style="{StaticResource SettingsNote}" Text="Com a app Bloqueio instalada, a foto vai para trás dos cartões dela; sem ela, fica como imagem do ecrã de bloqueio." />
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

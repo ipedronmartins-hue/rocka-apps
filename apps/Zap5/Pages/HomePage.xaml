@@ -1,0 +1,91 @@
+﻿<Page
+    x:Class="Zap.HomePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Zap"
+    xmlns:ui="using:Rocka.Ui"
+    Background="{ThemeResource RkSolid}">
+    <Page.BottomAppBar>
+        <CommandBar ClosedDisplayMode="Compact" Background="{ThemeResource RkCard2}">
+            <AppBarButton Icon="Add" Label="nova" Click="New_Click" />
+            <AppBarButton Icon="Find" Label="procurar" Click="Search_Click" />
+            <CommandBar.SecondaryCommands>
+                <AppBarButton Label="marcar tudo como lido" Click="ReadAll_Click" />
+                <AppBarButton Label="definições" Click="Settings_Click" />
+            </CommandBar.SecondaryCommands>
+        </CommandBar>
+    </Page.BottomAppBar>
+
+    <!-- the hub (docs/maquetes/hubs-zap-x-cortana.html, docs/design.md 19): Rocka.Ui.Panorama moves it, this page fills it -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Canvas Grid.RowSpan="2" IsHitTestVisible="False"><Image x:Name="Sky" Stretch="UniformToFill" /></Canvas>
+        <Grid x:Name="TitleBar" Height="64" Background="Transparent" Tapped="Title_Tapped">
+            <Canvas Margin="12,-6,0,0" IsHitTestVisible="False">
+                <TextBlock x:Name="BigTitle" Text="whatsapp" Style="{StaticResource HubTitle}" />
+            </Canvas>
+            <!-- the connection, in the corner of every panel: green linked, amber linking, red stopped; a touch links again -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Background="Transparent" Padding="14,6,12,8" Tapped="Status_Tapped">
+                <TextBlock x:Name="StatusWords" Foreground="{ThemeResource HubSoft}" FontFamily="Segoe UI" FontSize="13" MaxWidth="260" MaxLines="1" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <Ellipse x:Name="StatusDot" Width="10" Height="10" VerticalAlignment="Center" StrokeThickness="0" />
+            </StackPanel>
+        </Grid>
+
+        <ScrollViewer x:Name="Pano" Grid.Row="1" HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Hidden" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled"
+                      ZoomMode="Disabled" BringIntoViewOnFocusChange="False">
+            <StackPanel Orientation="Horizontal">
+
+                <!-- conversas: the two on top large, the others in a list; groups have their own panel -->
+                <Grid x:Name="ChatsPanel" Padding="14,0,0,0">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                    <TextBlock x:Name="ChatsHead" Text="conversas" Style="{StaticResource PanelTitle}" />
+                    <TextBox x:Name="SearchBox" Grid.Row="1" Visibility="Collapsed" PlaceholderText="procurar conversa ou mensagem" Margin="0,0,12,8" IsSpellCheckEnabled="False" TextChanged="SearchBox_TextChanged" KeyDown="SearchBox_KeyDown" />
+                    <ListView x:Name="List" Grid.Row="2" Margin="-14,0,0,0" SelectionMode="None" IsItemClickEnabled="True" ItemClick="List_ItemClick" ItemContainerStyle="{StaticResource RowItem}" ScrollViewer.VerticalScrollBarVisibility="Hidden">
+                        <ListView.ItemContainerTransitions><TransitionCollection /></ListView.ItemContainerTransitions>
+                        <ListView.Header>
+                            <StackPanel Padding="14,0,0,0">
+                                <VariableSizedWrapGrid x:Name="BigTiles" Orientation="Horizontal" MaximumRowsOrColumns="2" HorizontalAlignment="Left" Margin="0,0,-6,0" />
+                                <Button x:Name="GroupsLine" Visibility="Collapsed" Style="{StaticResource HubLink}" FontSize="20" MinHeight="44" Click="GroupsLine_Click" />
+                            </StackPanel>
+                        </ListView.Header>
+                        <ListView.ItemTemplate>
+                            <!-- the shared row of every app (Rocka.Ui.PersonRow): face, name, last message, time, unread in green -->
+                            <DataTemplate x:DataType="local:ChatRow">
+                                <ui:PersonRow PersonName="{x:Bind Name}" Line="{x:Bind Line}" Time="{x:Bind Time}" Unread="{x:Bind Unread}" PhotoUrl="{x:Bind PhotoUrl}" Holding="Row_Holding" RightTapped="Row_RightTapped" />
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                        <ListView.Footer>
+                            <Button Style="{StaticResource HubLink}" Content="nova conversa" Margin="14,10,0,20" Click="New_Click" />
+                        </ListView.Footer>
+                    </ListView>
+                    <TextBlock x:Name="Empty" Grid.Row="2" IsHitTestVisible="False" VerticalAlignment="Center" Margin="0,0,24,0" FontFamily="Segoe UI" FontWeight="Light" FontSize="20" Foreground="{ThemeResource HubSoft}" TextWrapping="Wrap" />
+                </Grid>
+
+                <ScrollViewer x:Name="GroupsPanel" VerticalScrollBarVisibility="Hidden">
+                    <StackPanel Padding="14,0,0,20">
+                        <TextBlock Text="grupos" Style="{StaticResource PanelTitle}" />
+                        <StackPanel x:Name="GroupTiles" Margin="0,0,-6,0" HorizontalAlignment="Left" />
+                        <TextBlock x:Name="GroupsEmpty" Visibility="Collapsed" Text="Ainda sem grupos." FontFamily="Segoe UI" FontWeight="Light" FontSize="20" Foreground="{ThemeResource HubSoft}" />
+                        <Button x:Name="GroupsMore" Visibility="Collapsed" Style="{StaticResource HubLink}" Content="ver todos os grupos" Margin="0,8,0,0" Click="GroupsMore_Click" />
+                    </StackPanel>
+                </ScrollViewer>
+
+                <ScrollViewer x:Name="MorePanel" VerticalScrollBarVisibility="Hidden">
+                    <StackPanel Padding="14,0,14,20">
+                        <TextBlock Text="mais" Style="{StaticResource PanelTitle}" />
+                        <TextBlock x:Name="StatusText" FontFamily="Segoe UI" FontSize="16" LineHeight="22" Foreground="{ThemeResource HubSoft}" TextWrapping="Wrap" Margin="0,0,0,10" />
+                        <Button x:Name="StatusLink" Style="{StaticResource HubLink}" Content="estados" Click="Statuses_Click" />
+                        <Button Style="{StaticResource HubLink}" Content="procurar" Click="Search_Click" />
+                        <Button Style="{StaticResource HubLink}" Content="por ler" Click="Unread_Click" />
+                        <Button Style="{StaticResource HubLink}" Content="arquivadas" Click="Archived_Click" />
+                        <Button Style="{StaticResource HubLink}" Content="ligar de novo" Click="Reconnect_Click" />
+                        <Button Style="{StaticResource HubLink}" Content="definições" Click="Settings_Click" />
+                    </StackPanel>
+                </ScrollViewer>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

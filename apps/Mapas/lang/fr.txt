@@ -1,0 +1,88 @@
+(without traffic)	(hors trafic)
+onto	sur
+along	par
+exit	sortie
+The app has no access to location. Turn it on in Settings > Privacy > Location.	L'app n'a pas accès à la position. Active-la dans Paramètres > Confidentialité > Position.
+Recording the track. Keep the app open: closed, recording stops.	Enregistrement du parcours. Garde l'app ouverte : fermée, l'enregistrement s'arrête.
+The phone's location is off.	La position du téléphone est désactivée.
+Search failed:	La recherche a échoué :
+On foot	À pied
+Recalculating the route.	Recalcul de l'itinéraire.
+Following you. The screen stays on while the map is open.	Je te suis. L'écran reste allumé tant que la carte est ouverte.
+No tracks recorded yet. Tap "record" in the bar.	Aucun parcours enregistré. Touche « enregistrer » dans la barre.
+No saved places yet. Pick a place and tap the star.	Aucun lieu enregistré. Choisis un endroit et touche l'étoile.
+You have arrived	Tu es arrivé
+You have arrived.	Tu es arrivé.
+Continue straight	Continue tout droit
+In	Dans
+By bike	À vélo
+By car	En voiture
+This phone has no compass.	Ce téléphone n'a pas de boussole.
+I'm here	Je suis ici
+Make a U-turn	Fais demi-tour
+Saved to Downloads:	Enregistré dans Téléchargements :
+Save place	Enregistrer le lieu
+Place saved.	Lieu enregistré.
+Place removed.	Lieu retiré.
+Keep right	Serre à droite
+Keep left	Serre à gauche
+OpenStreetMap map: needs internet.	Carte OpenStreetMap : nécessite internet.
+Phone maps: work offline in regions downloaded in Settings > System > Offline maps.	Cartes du téléphone : fonctionnent hors ligne dans les régions téléchargées dans Paramètres > Système > Cartes hors connexion.
+At the roundabout, take exit	Au rond-point, prends la sortie
+Nothing found with that name.	Rien trouvé avec ce nom.
+Couldn't find where you are:	Impossible de savoir où tu es :
+Not exported:	Non exporté :
+Track not saved:	Parcours non enregistré :
+No route there this way.	Aucun itinéraire par ce moyen.
+I didn't understand that map link.	Je n'ai pas compris ce lien de carte.
+Route failed:	L'itinéraire a échoué :
+Track too short: not saved.	Parcours trop court : non enregistré.
+Track saved:	Parcours enregistré :
+Point on the map	Point sur la carte
+Shared point	Point partagé
+I need to know where you are to plan the route.	J'ai besoin de savoir où tu es pour tracer l'itinéraire.
+Head on	Continue
+Tap to see on the map; hold to delete.	Touche pour voir sur la carte ; appui long pour supprimer.
+Tap to see on the map; hold to export or delete.	Touche pour voir sur la carte ; appui long pour exporter ou supprimer.
+Turn sharp right	Tourne fortement à droite
+Turn sharp left	Tourne fortement à gauche
+Turn right	Tourne à droite
+Turn left	Tourne à gauche
+in	à
+recording	enregistrement
+searching...	recherche...
+walk	à pied
+planning the route...	calcul de l'itinéraire...
+altitude	altitude
+delete	supprimer
+bike	vélo
+cancel	annuler
+car	voiture
+arriving at	arrivée à
+you are here	tu es ici
+export GPX to Downloads	exporter le GPX dans Téléchargements
+record	enregistrer
+save	enregistrer
+go	y aller
+clear the map	effacer la carte
+places	lieux
+north up	nord en haut
+phone offline maps	cartes hors connexion du téléphone
+under 1 min	moins d'1 min
+address, place or town	adresse, lieu ou ville
+name (home, work...)	nom (maison, travail...)
+stop	arrêter
+share where I am	partager ma position
+tracks	parcours
+recorded tracks	parcours enregistrés
+search	rechercher
+rotate map with compass	tourner la carte avec la boussole
+follow me	me suivre
+use OpenStreetMap	utiliser OpenStreetMap
+use the phone's maps	utiliser les cartes du téléphone
+voice: off	voix : désactivée
+voice: on	voix : activée
+looking for satellites...	recherche de satellites...
+The place you received opens when you stop navigating.	Le lieu reçu s'ouvrira quand tu arrêteras la navigation.
+Your destination is in	La destination est à
+thanks	remerciements

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  IgnorableNamespaces="uap mp">
+
+  <Identity Name="Rocka.Fotos" Publisher="CN=Rocka" Version="3.6.7.0" />
+  <mp:PhoneIdentity PhoneProductId="c554c8b0-46c1-4208-aea6-a8c1bd03bb39" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
+
+  <Properties>
+    <DisplayName>Fotos</DisplayName>
+    <PublisherDisplayName>Rocka</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Universal" MinVersion="10.0.15063.0" MaxVersionTested="10.0.22621.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="x-generate" />
+  </Resources>
+
+  <Applications>
+    <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="Fotos.App">
+      <uap:VisualElements DisplayName="Fotos" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" Description="Fotografias do telemovel" BackgroundColor="#8E24AA">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square71x71Logo="Assets\Square71x71Logo.png" ShortName="Fotos">
+          <uap:ShowNameOnTiles>
+            <uap:ShowOn Tile="square150x150Logo" />
+            <uap:ShowOn Tile="wide310x150Logo" />
+          </uap:ShowNameOnTiles>
+        </uap:DefaultTile>
+        <uap:SplashScreen Image="Assets\SplashScreen.png" BackgroundColor="#8E24AA" />
+      </uap:VisualElements>
+      <Extensions>
+        <!-- the backup made by the Cortana (docs/futuro-plano.md); only it is answered -->
+        <uap:Extension Category="windows.appService"><uap:AppService Name="rocka.copia" /></uap:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+  <Extensions>
+    <Extension Category="windows.publisherCacheFolders"><PublisherCacheFolders><Folder Name="Rocka" /><Folder Name="resumos" /></PublisherCacheFolders></Extension>
+  </Extensions>
+
+  <Capabilities>
+    <uap:Capability Name="picturesLibrary" />
+    <uap:Capability Name="videosLibrary" />
+  </Capabilities>
+</Package>

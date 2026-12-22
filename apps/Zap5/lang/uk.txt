@@ -1,0 +1,197 @@
+Keep WhatsApp connected to get messages instantly	Тримати WhatsApp на зв'язку, щоб отримувати повідомлення миттєво
+the system refused (battery saver on?)	система відмовила (увімкнено економію заряду?)
+active: messages arrive instantly	активно: повідомлення надходять миттєво
+stopped by the system (battery saver?): resumes when you open the app	зупинено системою (економія заряду?): відновиться, коли відкриєш застосунок
+stopped: resumes when you open the app	зупинено: відновиться, коли відкриєш застосунок
+characters	символів
+Always connected	Завжди на зв'язку
+not now	не зараз
+Always connected:	Завжди на зв'язку:
+No account connected.	Обліковий запис не під'єднано.
+Contact names haven't arrived yet. Open Relay while online and try again shortly.	Імена контактів ще не надійшли. Відкрий Relay з інтернетом і спробуй трохи згодом.
+The phone didn't grant access to contacts.	Телефон не надав доступу до контактів.
+updated,	оновлено,
+new,	нових,
+message deleted	повідомлення видалено
+voice message	голосове повідомлення
+not sent · tap to retry	не надіслано · торкнись, щоб повторити
+edited	змінено
+the file is no longer available on WhatsApp	файл більше недоступний у WhatsApp
+the file is	файл має
+the file came empty	файл надійшов порожнім
+Test alert: if you see this, alerts work.	Тестове сповіщення: якщо бачиш це, сповіщення працюють.
+Background task wasn't registered:	Фонове завдання не зареєстровано:
+only Rocka apps can request this	лише застосунки Rocka можуть це запитувати
+incomplete request	неповний запит
+Relay isn't connected to any account	Relay не під'єднано до жодного облікового запису
+saved in the chat, not yet confirmed	збережено в чаті, ще не підтверджено
+reply sent by Aura	відповідь надіслала Aura
+Relay didn't start	Relay не запустився
+not confirmed	не підтверджено
+The reply wasn't confirmed. Open the chat to check:	Відповідь не підтверджено. Відкрий чат, щоб перевірити:
+The reply wasn't sent:	Відповідь не надіслано:
+messages ·	повідомлень ·
+a photo	фото
+and the text	і текст
+send	надіслати
+to:	кому:
+This can't be sent via WhatsApp.	Це не можна надіслати через WhatsApp.
+opening chats...	відкриваю чати...
+Didn't open:	Не відкрилося:
+Open Relay once with your account.	Відкрий Relay один раз зі своїм обліковим записом.
+Send to	Надіслати
+sending to	надсилаю
+Not sent:	Не надіслано:
+search	пошук
+more options	більше
+search this chat	пошук у чаті
+earlier messages	раніші повідомлення
+close	закрити
+delete	видалити
+recording	запис
+attach	вкласти
+message	повідомлення
+microphone	мікрофон
+save	зберегти
+editing...	редагування...
+No connection to WhatsApp: the message is in the outbox.	Немає зв'язку з WhatsApp: повідомлення у вихідних.
+No connection to WhatsApp.	Немає зв'язку з WhatsApp.
+Didn't work:	Не вдалося:
+editing	редагування
+try again	спробувати ще
+reacting...	реагую...
+remove reaction	прибрати реакцію
+removing reaction...	прибираю реакцію...
+open	відкрити
+save to phone	зберегти на телефон
+show in chat	показати в чаті
+delete for everyone	видалити для всіх
+Delete for everyone?	Видалити для всіх?
+The message disappears for you and for whoever received it.	Повідомлення зникне для тебе і для отримувачів.
+deleting...	видаляю...
+Forward to	Переслати
+forwarding to	пересилаю
+File too big to forward (max 24 MB).	Файл завеликий для пересилання (макс. 24 МБ).
+Didn't forward:	Не переслано:
+This poll arrived without its key: vote on your main phone.	Опитування надійшло без ключа: голосуй на основному телефоні.
+remove vote	прибрати голос
+voting...	голосую...
+removing vote...	прибираю голос...
+downloading...	завантажую...
+preparing...	готую...
+playing · tap to stop	відтворення · торкнись, щоб зупинити
+playing ·	відтворення ·
+% · tap to stop	% · торкнись, щоб зупинити
+Didn't save:	Не збережено:
+Saved:	Збережено:
+Couldn't open photos:	Не вдалося відкрити фото:
+Couldn't open the camera:	Не вдалося відкрити камеру:
+caption (optional)	підпис (необов'язково)
+Send this photo?	Надіслати це фото?
+Couldn't show the preview; try again.	Не вдалося показати попередній перегляд; спробуй ще.
+sending photo... (waits for a connection if needed)	надсилаю фото... (чекає на зв'язок, якщо треба)
+File too big (max 24 MB).	Файл завеликий (макс. 24 МБ).
+sending	надсилаю
+The file wasn't sent:	Файл не надіслано:
+Allow microphone access in Settings > Privacy > Microphone.	Дозволь мікрофон у Параметри > Конфіденційність > Мікрофон.
+The microphone didn't start:	Мікрофон не запустився:
+preparing voice note...	готую голосове...
+No connection to WhatsApp: the voice note wasn't sent.	Немає зв'язку з WhatsApp: голосове не надіслано.
+sending voice note...	надсилаю голосове...
+The voice note wasn't sent:	Голосове не надіслано:
+pin to top	закріпити вгорі
+copy number	копіювати номер
+delete chat	видалити чат
+Delete chat?	Видалити чат?
+The chat is deleted from this phone. Your main WhatsApp isn't affected.	Чат видаляється з цього телефона. Основний WhatsApp не змінюється.
+new	новий
+settings	налаштування
+mark all as read	позначити все прочитаним
+reconnect	перепід'єднати
+search chats or messages	пошук чатів чи повідомлень
+unread	непрочитані
+opening...	відкриваю...
+Nothing found.	Нічого не знайдено.
+Nothing here.	Тут нічого немає.
+Receiving chats...	Отримую чати...
+No chats yet. New messages will appear here.	Ще немає чатів. Нові повідомлення з'являться тут.
+unmute	увімкнути звук
+mute (no alerts)	без звуку (без сповіщень)
+mark as read	позначити прочитаним
+The chat with	Чат із
+is deleted from this phone. Your main WhatsApp isn't affected.	видаляється з цього телефона. Основний WhatsApp не змінюється.
+from contacts	з контактів
+type a number	ввести номер
+No usable number	Немає придатного номера
+number, with country code	номер із кодом країни
+New chat	Новий чат
+Incomplete number	Неповний номер
+link to WhatsApp	під'єднати до WhatsApp
+On your main phone: WhatsApp > Linked devices > Link a device. Then scan this code.	На основному телефоні: WhatsApp > Пов'язані пристрої > Під'єднати пристрій. Потім скануй цей код.
+tap the code to enlarge it	торкнись коду, щоб збільшити
+no camera at hand	камери немає під рукою
+request code	отримати код
+Couldn't connect to the server:	Не вдалося під'єднатися до сервера:
+Couldn't draw the code:	Не вдалося намалювати код:
+Type the full number, with the country code.	Введи повний номер із кодом країни.
+requesting code...	запитую код...
+Type this code on your main phone.	Введи цей код на основному телефоні.
+Couldn't get the code:	Не вдалося отримати код:
+instant messages	миттєві повідомлення
+off	вимкнено
+Enter key sends	Enter надсилає
+Text size	Розмір тексту
+This is how a message looks.	Ось так виглядає повідомлення.
+receiving and chats	отримання і чати
+The app checks for messages every 15 minutes.	Застосунок перевіряє повідомлення кожні 15 хвилин.
+The app no longer connects when closed.	Застосунок більше не під'єднується, коли закритий.
+Requested:	Запитано:
+Connected as	Під'єднано як
+unlink this phone from WhatsApp	від'єднати цей телефон від WhatsApp
+Unlink this phone?	Від'єднати цей телефон?
+The session ends and chats saved here are deleted. To come back, scan the code again on your main phone.	Сеанс завершиться, а збережені тут чати буде видалено. Щоб повернутися, знову відскануй код на основному телефоні.
+Didn't unlink:	Не від'єднано:
+WhatsApp contacts in the People app	Контакти WhatsApp у застосунку «Люди»
+Couldn't:	Не вдалося:
+bring pinned and archived chats	отримати закріплені й архівовані чати
+delete saved media	видалити збережені медіа
+Delete saved media?	Видалити збережені медіа?
+Photos, audio and files already opened are deleted from this phone. While WhatsApp still has them, they download again when you open them.	Уже відкриті фото, аудіо й файли видаляться з цього телефона. Поки WhatsApp їх має, вони завантажаться знову, коли відкриєш.
+Media deleted.	Медіа видалено.
+Didn't delete:	Не видалено:
+requesting...	запитую...
+Didn't start:	Не запустилося:
+unknown error	невідома помилка
+today	сьогодні
+tomorrow	завтра
+yesterday	учора
+copy link	копіювати посилання
+Link copied.	Посилання скопійовано.
+Alerts with the app closed	Сповіщення при закритому застосунку
+changing...	змінюю...
+Not changed:	Не змінено:
+send a test alert	надіслати тестове сповіщення
+Test alert sent. If it didn't show up, this app's alerts are off in Windows settings.	Тестове сповіщення надіслано. Якщо не з'явилося, сповіщення цього застосунку вимкнено в параметрах Windows.
+check now	перевірити зараз
+alerts in Windows settings	сповіщення в параметрах Windows
+The theme changes the next time you open the app.	Тема зміниться наступного разу, коли відкриєш застосунок.
+The language follows the phone's.	Мова відповідає мові телефона.
+checking...	перевіряю...
+working...	працюю...
+view log	переглянути журнал
+copy log	копіювати журнал
+gathering log...	збираю журнал...
+Log copied.	Журнал скопійовано.
+Private tile (message count only)	Приватна плитка (лише кількість повідомлень)
+sticker	наліпка
+chats	чати
+new chat	новий чат
+groups	групи
+No groups yet.	Груп ще немає.
+see all groups	показати всі групи
+more	більше
+archived	архівовані
+{0} unread in groups	{0} непрочитаних у групах
+Not connected.	Немає з’єднання.
+Connected.	З’єднано.
+Connected. Last message: {0}.	З’єднано. Останнє повідомлення: {0}.

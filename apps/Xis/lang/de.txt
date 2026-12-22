@@ -1,0 +1,100 @@
+Open X once with your account.	Öffne X einmal mit deinem Konto.
+Posted on X.	Auf X gepostet.
+Didn't post:	Nicht gepostet:
+Something went wrong	Etwas ist schiefgelaufen
+following	folge ich
+Sign in to X	Bei X anmelden
+open the session file	Sitzungsdatei öffnen
+sign in	anmelden
+for you	für dich
+home	Start
+search	suchen
+alerts	Hinweise
+more options	weitere Optionen
+getting started	erste Schritte
+Alerts on: X is checked every 15 minutes.	Hinweise an: X wird alle 15 Minuten geprüft.
+Alerts off.	Hinweise aus.
+Sign out?	Abmelden?
+The X session is deleted from this phone.	Die X-Sitzung wird von diesem Telefon gelöscht.
+What's happening?	Was gibt's Neues?
+Reply to @	Antworten an @
+Reply sent.	Antwort gesendet.
+Notifications	Mitteilungen
+No notifications.	Keine Mitteilungen.
+Didn't load:	Nicht geladen:
+search X (or from:user)	X durchsuchen (oder from:nutzer)
+Nothing found.	Nichts gefunden.
+settings	Einstellungen
+No alerts.	Keine Hinweise.
+reply	antworten
+open in browser	im Browser öffnen
+Post	Posten
+Post not found.	Beitrag nicht gefunden.
+show more	mehr anzeigen
+share	teilen
+ reposted	 hat repostet
+replying to @	Antwort an @
+Sign in to your account.	Melde dich bei deinem Konto an.
+The X session ended. Sign in again.	Die X-Sitzung ist abgelaufen. Melde dich erneut an.
+X asked for a break (too many requests). Try again in a few minutes.	X bittet um eine Pause (zu viele Anfragen). Versuch es in ein paar Minuten.
+ replied or mentioned you	 hat geantwortet oder dich erwähnt
+The reply wasn't sent.	Die Antwort wurde nicht gesendet.
+The like didn't go through.	Das Like ging nicht durch.
+copy link	Link kopieren
+Link copied.	Link kopiert.
+sign out	abmelden
+Didn't work:	Hat nicht geklappt:
+Alerts with the app closed	Hinweise bei geschlossener App
+check now	jetzt prüfen
+send a test alert	Testhinweis senden
+signing out...	wird abgemeldet...
+view log	Protokoll anzeigen
+copy log	Protokoll kopieren
+Log copied.	Protokoll kopiert.
+follows you	folgt dir
+followers	Follower
+posts	Beiträge
+follow	folgen
+replies	Antworten
+media	Medien
+Nothing to show.	Nichts anzuzeigen.
+remove from saved	aus Gespeichert entfernen
+save	speichern
+Saved.	Gespeichert.
+Removed from saved.	Aus Gespeichert entfernt.
+share to another app...	in einer anderen App teilen...
+profile of @	Profil von @
+Nothing saved yet.	Noch nichts gespeichert.
+saved	Gespeichert
+my profile	mein Profil
+today	heute
+yesterday	gestern
+Private tile (no names or posts)	Private Kachel (ohne Namen und Beiträge)
+post	posten
+refresh	aktualisieren
+what's happening	was los ist
+trending	im Trend
+more topics	mehr Themen
+me	ich
+X didn't give the current topics.	X hat keine aktuellen Themen geliefert.
+The topics didn't come:	Die Themen kamen nicht:
+X only allows this on its own site.	X erlaubt das nur auf der eigenen Website.
+see it on X's site	auf der X-Website ansehen
+the most liked in your lists	die beliebtesten aus deinen Listen
+who are you?	wer bist du?
+tap and type your @	tippe und gib dein @ ein
+your @ on X	dein @ auf X
+That doesn't look like an X name.	Das sieht nicht nach einem X-Namen aus.
+cancel	abbrechen
+change my @	mein @ ändern
+No connection to X.	Keine Verbindung zu X.
+This account does not exist or is not available.	Dieses Konto gibt es nicht oder es ist nicht verfügbar.
+Posted.	Veröffentlicht.
+Not refreshed: you are seeing the kept list. 	Nicht aktualisiert: du siehst die gespeicherte Liste. 
+Not sent:	Nicht gesendet:
+loading the replies…	Antworten werden geladen…
+No replies yet.	Noch keine Antworten.
+X didn't send this post's replies.	X hat die Antworten auf diesen Post nicht gesendet.
+more replies	weitere Antworten
+see the replies in the browser	Antworten im Browser ansehen
+try again	erneut versuchen

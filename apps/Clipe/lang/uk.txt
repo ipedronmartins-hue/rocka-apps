@@ -1,0 +1,105 @@
+The camera did not open: 	Камера не відкрилася: 
+The photo was not saved: 	Фото не збережено: 
+Saving the video... Don't leave the app. It may take a minute or two.	Збереження відео... Не виходь із застосунку. Це може тривати хвилину-дві.
+Recording... talk over the video and tap stop.	Запис... говори поверх відео й торкнись "зупинити".
+Preparing...	Підготовка...
+Drag the text with your finger to move it.	Перетягни текст пальцем, щоб перемістити.
+The parts, music and voice leave the video. The phone's files stay.	Частини, музика й голос приберуться з відео. Файли на телефоні залишаться.
+Start over?	Почати знову?
+Choose a photo: crop it to the network's shape, add a filter and text, and save.	Обери фото: обріж під формат мережі, додай фільтр і текст і збережи.
+That video is too short or can't be read.	Відео надто коротке або не читається.
+Save first.	Спершу збережи.
+Saved in Pictures > Clipe: 	Збережено в Зображення > Clipe: 
+Saved in Videos > Clipe: 	Збережено у Відео > Clipe: 
+Could not open the photo: 	Не вдалося відкрити фото: 
+Could not open the music: 	Не вдалося відкрити музику: 
+Could not open the video: 	Не вдалося відкрити відео: 
+Could not show it: 	Не вдалося показати: 
+Could not add it to the video: 	Не вдалося додати до відео: 
+The microphone did not open: 	Мікрофон не відкрився: 
+The phone can't read one of the parts or the music. Try another file.	Телефон не може прочитати частину або музику. Спробуй інший файл.
+The video already has 90 seconds. Shorten or remove a part.	Відео вже має 90 секунд. Скороти або прибери частину.
+The video was not saved (	Відео не збережено (
+The video was not saved: 	Відео не збережено: 
+The video you were making is back.	Відео, яке ти робив, повернулося.
+Stop the voice recording first.	Спершу зупини запис голосу.
+No music.	Без музики.
+A part is no longer on the phone: 	Частини вже немає на телефоні: 
+Voice recorded.	Голос записано.
+Voice recorded: 	Голос записано: 
+music starts at (s)	музика починається з (с)
+yellow	жовтий
+middle	посередині
+appears at (s)	з'являється на (с)
+white	білий
+starts at (s)	початок (с)
+start over	почати знову
+like the first video	як перше відео
+contrast	контраст
+colour	колір
+from gallery	з галереї
+of	з
+faded	вицвілий
+lasts (s)	триває (с)
+bottom	внизу
+top	угорі
+choose music	обрати музику
+write here (optional)	пиши тут (необов'язково)
+stays (s)	тримається (с)
+filter	фільтр
+shape	формат
+shape and look	формат і вигляд
+photo	фото
+cool	холодний
+fade to black between parts	затемнення між частинами
+record	записати
+record my voice	записати мій голос
+record my voice again	записати голос знову
+save	зберегти
+story 9:16 (stories, reels, status)	сторіс 9:16 (stories, reels, статуси)
+landscape 16:9	горизонтально 16:9
+strength	інтенсивність
+filter strength	інтенсивність фільтра
+orange	помаранчевий
+outlined text	текст із контуром
+text with shadow	текст із тінню
+text on a band	текст на смузі
+light	світло
+none	немає
+no	ні
+sharp	різкий
+original	оригінал
+stop recording	зупинити запис
+parts	частини
+share the saved photo	поділитися збереженим фото
+share the saved video	поділитися збереженим відео
+crop position	положення обрізки
+black	чорний
+black and white	чорно-білий
+add to video	додати до відео
+square 1:1 (feed)	квадрат 1:1 (стрічка)
+warm	теплий
+retro	ретро
+rotate 90°	повернути 90°
+no music	без музики
+yes	так
+sound	звук
+videos' sound	звук відео
+sepia	сепія
+size	розмір
+warmth	температура
+text	текст
+text on top (optional)	текст зверху (необов'язково)
+remove	прибрати
+take photo	зробити фото
+title	заголовок
+preview	переглянути
+portrait 4:5 (feed)	вертикально 4:5 (стрічка)
+vignette	віньєтка
+vivid	яскравий
+music volume	гучність музики
+voice volume	гучність голосу
+video	відео
+▲ earlier	▲ раніше
+▼ later	▼ пізніше
+thanks	подяки

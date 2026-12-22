@@ -1,0 +1,26 @@
+<UserControl
+    x:Class="Rocka.Ui.PersonRow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="using:Rocka.Ui">
+    <!-- a person or a conversation (Zap, Direct, People): face 56, name, one line, the time, and the unread count in the app's colour.
+         One grid, three columns: nothing nested deeper than it needs. -->
+    <Grid Padding="14,8" Background="Transparent">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <ui:Face x:Name="FaceView" Grid.RowSpan="2" Size="56" VerticalAlignment="Center" />
+        <TextBlock x:Name="NameText" Grid.Column="1" Style="{ThemeResource RkName}" Margin="12,0,8,0" />
+        <TextBlock x:Name="LineText" Grid.Row="1" Grid.Column="1" Style="{ThemeResource RkMeta}" FontSize="15" Margin="12,1,8,0" />
+        <TextBlock x:Name="TimeText" Grid.Column="2" Style="{ThemeResource RkTime}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+        <Border x:Name="CountBox" Grid.Row="1" Grid.Column="2" Visibility="Collapsed" MinWidth="20" Height="20" Padding="6,0" HorizontalAlignment="Right" Margin="0,2,0,0">
+            <TextBlock x:Name="CountText" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="13" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Border>
+    </Grid>
+</UserControl>

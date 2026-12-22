@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard1.2</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Unison.Socket</RootNamespace>
+    <AssemblyName>Unison.Socket</AssemblyName>
+    <NoWarn>$(NoWarn);CS1591;NU1701;NU1603</NoWarn>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Unison.Socket/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Unison.Baileys\Unison.Baileys.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Zap.Engine.Tests" />
+  </ItemGroup>
+</Project>

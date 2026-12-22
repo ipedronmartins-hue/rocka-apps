@@ -1,0 +1,17 @@
+﻿<Application
+    x:Class="Notas.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ms-appx:///Theme.xaml" />
+                <ResourceDictionary Source="ms-appx:///Rocka.Ui/Tema.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <!-- the app's own colour, the amber of a note on the fridge: what is active or can be touched, and what is late; never the body text -->
+            <SolidColorBrush x:Key="Brand" Color="#FFFFB900" />
+            <SolidColorBrush x:Key="BrandSoft" Color="#33FFB900" />
+            <SolidColorBrush x:Key="Accent" Color="#FFFFB900" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

@@ -1,0 +1,60 @@
+# Rocka apps for Windows 10 Mobile
+
+Native UWP apps for phones that still run Windows 10 Mobile, version 1709 (build 15254). Made for daily use, on a 5-inch screen, without
+background tricks and without notifications nobody asked for. English everywhere, Portuguese on Portuguese phones; several apps also speak
+Spanish, French, German, Italian and Ukrainian.
+
+| App | Folder | What it is |
+| --- | --- | --- |
+| Aura | `apps/Cortana` | the centre of the suite: weather, news, matches, agenda, reminders by voice, cards from the other apps, backup |
+| Metro | `apps/Navegador` | web browser on Venetium's Chromium engine |
+| Stream | `apps/Som` | radio, music on the phone and YouTube music |
+| Short | `apps/Tubo` | YouTube |
+| Flock | `apps/Xis` | X (Twitter) |
+| Reddit | `apps/Reddit` | Reddit |
+| Shutter, Ping | `apps/Gram`, `apps/GramDirect` | Instagram and its direct messages (they need `apps/Insta`) |
+| Bluesky, Mastodon | `apps/Bluesky`, `apps/Mastodon` | the open networks |
+| Notas, Agenda | `apps/Notas`, `apps/Agenda` | notes with reminders, and the calendar |
+| Notícias | `apps/Noticias` | news and matches, read inside the app |
+| Mapas | `apps/Mapas` | OpenStreetMap, routes with voice, GPX |
+| Tempo | `apps/Tempo` | weather (IPMA and Open-Meteo) |
+| Fotos, Clipe | `apps/Fotos`, `apps/Clipe` | photos, and a video editor |
+| Loja | `apps/Loja` | installs and updates these apps |
+| Pista 95, Costa Neon, Marginal | `apps/Pista`, `apps/Costa`, `apps/Marginal` | games |
+| Camera probe | `apps/Camara` | a small test of what a phone's camera really gives |
+| Relay | `apps/Zap5`, `apps/Zap`, `src/whatsapp` | WhatsApp; **not for commercial use**, see the licence of its engine |
+
+## Building
+
+You need Windows with the Visual Studio build tools for UWP and the Windows SDK 10.0.22621.
+
+1. Make your own signing certificate and put it in `.signing/Rocka.pfx`, with its password alone in `.signing/pfx-password.txt`. The one that
+   signs the published packages is not here, so your packages do not install over them.
+2. For ARM Release run `python tools/patch_sdk_libs.py` once. It copies two libraries of the SDK to `libfix/` with a date the .NET Native
+   compiler can read; the SDK itself is not touched.
+3. `powershell -File tools\build_app.ps1 Notas` makes `apps/Notas/AppPackages/…_ARM.appx`.
+   `tools\check_x64.ps1 "Notas,Tempo"` only compiles, to find mistakes quickly.
+
+Metro also needs the engine: take it from [venetium-w10m](https://github.com/Computershik73/venetium-w10m) and put its files in
+`engine/venetium/`.
+
+## Before you use them
+
+The Instagram, X, WhatsApp and Reddit apps are **not official**. They use interfaces those companies do not offer to the public: they can stop
+working at any time, and an account that uses them can be limited or closed. Use them at your own risk. Nothing here is affiliated with
+Meta, X Corp, Reddit, Google or Microsoft.
+
+No keys, sessions or accounts of anyone are in this source. Each person signs in with their own, and the phone keeps them.
+
+## Licences
+
+The apps' own code is under the MIT licence (`LICENSE`), with these exceptions: Metro (`apps/Navegador`) is GPL-3.0 because of its engine
+(its files `Reader.cs` and `ArticleView.cs`, used by other apps too, are also offered under MIT), and what others made keeps its own licence.
+See `THIRD-PARTY.md`.
+
+## Thanks
+
+To Computershik73 for Venetium, to the Insta10 contributors, to Megabyte918, Marcos and everyone in the Windows 10 Mobile community who makes
+apps, tests and answers questions. These phones are alive because of you.
+
+Rocka

@@ -1,0 +1,129 @@
+<Page
+    x:Class="Zap.ChatPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Page.BottomAppBar>
+        <CommandBar ClosedDisplayMode="Minimal">
+            <CommandBar.SecondaryCommands>
+                <AppBarButton Label="apagar conversa" Click="DeleteChat_Click" />
+            </CommandBar.SecondaryCommands>
+        </CommandBar>
+    </Page.BottomAppBar>
+
+    <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- header: avatar, name and connection/state line -->
+        <Grid Grid.Row="0" Background="#FF1F2C34" Padding="12,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Border x:Name="AvatarBox" Width="40" Height="40" CornerRadius="20" Margin="0,0,12,0" VerticalAlignment="Center">
+                <TextBlock x:Name="AvatarText" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="16" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock x:Name="TitleText" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="17" Foreground="#FFE9EDEF" TextTrimming="CharacterEllipsis" MaxLines="1" />
+                <StackPanel Orientation="Horizontal" IsHitTestVisible="False">
+                    <Ellipse x:Name="Light" Width="9" Height="9" VerticalAlignment="Center" />
+                    <TextBlock x:Name="StatusText" FontFamily="Segoe UI" FontSize="12" Foreground="#FF8696A0" TextTrimming="CharacterEllipsis" MaxLines="1" VerticalAlignment="Center" Margin="7,0,0,0" />
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+
+        <ListView x:Name="MessageList" Grid.Row="1" SelectionMode="None" IsItemClickEnabled="True" ItemClick="MessageList_ItemClick" Padding="0,4">
+            <ListView.Header>
+                <TextBlock x:Name="OlderButton" Visibility="Collapsed" Text="mensagens anteriores" Tapped="Older_Tapped" HorizontalAlignment="Center" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="14" Foreground="#FF53BDEB" Padding="16,12" />
+            </ListView.Header>
+            <ListView.ItemContainerTransitions>
+                <TransitionCollection>
+                    <EntranceThemeTransition FromVerticalOffset="48" />
+                    <AddDeleteThemeTransition />
+                </TransitionCollection>
+            </ListView.ItemContainerTransitions>
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    <Setter Property="Padding" Value="10,0" />
+                    <Setter Property="MinHeight" Value="0" />
+                </Style>
+            </ListView.ItemContainerStyle>
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Margin="0,2">
+                        <TextBlock Text="{Binding SeparatorText}" Visibility="{Binding SeparatorVisibility}" HorizontalAlignment="Center" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="12" Foreground="#FF8696A0" Margin="0,12,0,10" />
+                        <Border Visibility="{Binding BubbleVisibility}" Background="{Binding Bubble}" HorizontalAlignment="{Binding Alignment}" Padding="10,6,10,5" MaxWidth="{Binding BubbleMaxWidth}" Holding="Bubble_Holding">
+                            <StackPanel>
+                                <TextBlock Text="{Binding SenderName}" Visibility="{Binding SenderVisibility}" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="13" Foreground="#FF53BDEB" Margin="0,0,0,2" />
+                                <Border Visibility="{Binding QuoteVisibility}" Background="#33000000" BorderBrush="#FF53BDEB" BorderThickness="3,0,0,0" Padding="8,4" Margin="0,2,0,6">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding QuoteSender}" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="12" Foreground="#FF53BDEB" MaxLines="1" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding QuoteText}" FontFamily="Segoe UI" FontSize="13" Foreground="#FFC3CBD1" MaxLines="2" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Border>
+                                <Image Source="{Binding Image}" Visibility="{Binding ImageVisibility}" MaxHeight="220" Stretch="Uniform" HorizontalAlignment="Left" Margin="0,2,0,4" />
+                                <TextBlock Text="{Binding Text}" Visibility="{Binding TextVisibility}" TextWrapping="Wrap" FontFamily="Segoe UI" FontSize="15" Foreground="#FFE9EDEF" />
+                                <Border Visibility="{Binding ReactionsVisibility}" Background="#33000000" HorizontalAlignment="Left" Padding="8,2" Margin="0,4,0,0">
+                                    <TextBlock Text="{Binding ReactionsText}" FontFamily="Segoe UI Emoji" FontSize="14" Foreground="#FFE9EDEF" />
+                                </Border>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,2,0,0">
+                                    <TextBlock Text="{Binding TimeText}" FontFamily="Segoe UI" FontSize="11" Foreground="#FF8696A0" VerticalAlignment="Center" />
+                                    <TextBlock Text="{Binding Ticks}" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="12" Foreground="{Binding TicksBrush}" Margin="6,0,0,0" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <StackPanel Grid.Row="2" Background="#FF1F2C34" Padding="8,6">
+            <Border x:Name="ReplyBar" Visibility="Collapsed" Background="#FF2A3942" BorderBrush="#FF53BDEB" BorderThickness="3,0,0,0" Padding="10,6,4,6" Margin="0,0,0,6">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock x:Name="ReplyWho" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="12" Foreground="#FF53BDEB" MaxLines="1" TextTrimming="CharacterEllipsis" />
+                        <TextBlock x:Name="ReplyText" FontFamily="Segoe UI" FontSize="13" Foreground="#FFC3CBD1" MaxLines="2" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <Button Grid.Column="1" MinWidth="0" Width="36" Height="36" Padding="0" BorderThickness="0" Background="Transparent" Foreground="White" VerticalAlignment="Center" Click="CancelReply_Click">
+                        <FontIcon Glyph="&#xE711;" FontSize="14" />
+                    </Button>
+                </Grid>
+            </Border>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Button x:Name="PhotoButton" MinWidth="0" Width="40" Height="44" Padding="0" BorderThickness="0" Background="Transparent" Foreground="#FF8696A0" VerticalAlignment="Bottom" Click="Photo_Click">
+                    <SymbolIcon Symbol="Pictures" />
+                </Button>
+                <Button x:Name="FileButton" Grid.Column="1" MinWidth="0" Width="40" Height="44" Padding="0" BorderThickness="0" Background="Transparent" Foreground="#FF8696A0" VerticalAlignment="Bottom" Click="File_Click">
+                    <SymbolIcon Symbol="Attach" />
+                </Button>
+                <TextBox x:Name="InputBox" Grid.Column="2" AcceptsReturn="True" TextWrapping="Wrap" MaxHeight="120" PlaceholderText="Mensagem" TextChanged="InputBox_TextChanged" Margin="2,0" />
+                <Button x:Name="SendButton" Grid.Column="3" MinWidth="0" Width="44" Height="44" Padding="0" BorderThickness="0" Background="#FF25D366" Foreground="Black" VerticalAlignment="Bottom" Click="SendButton_Click">
+                    <SymbolIcon Symbol="Send" />
+                </Button>
+            </Grid>
+        </StackPanel>
+
+        <MediaElement x:Name="Player" AutoPlay="False" Visibility="Collapsed" MediaEnded="Player_MediaEnded" MediaFailed="Player_MediaFailed" />
+
+        <!-- full-screen photo: a tap closes it -->
+        <Grid x:Name="Viewer" Grid.RowSpan="3" Background="Black" Visibility="Collapsed" Tapped="Viewer_Tapped">
+            <Image x:Name="ViewerImage" Stretch="Uniform" />
+            <TextBlock Text="toca para fechar" FontFamily="Segoe UI" FontSize="12" Foreground="#FF8696A0" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,12" />
+        </Grid>
+    </Grid>
+</Page>

@@ -1,0 +1,34 @@
+<Page
+    x:Class="Zap.DiagPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="19,24,19,12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel>
+            <TextBlock Text="DIAGNÓSTICO" FontFamily="Segoe UI Semibold" FontSize="17" Foreground="#FFB0B0B0" />
+            <TextBlock x:Name="StateText" FontFamily="Segoe UI" FontSize="14" TextWrapping="Wrap" Margin="0,4,0,8" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1">
+            <TextBlock x:Name="LogText" FontFamily="Consolas" FontSize="11" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2" Margin="0,8,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Button Content="ligar" HorizontalAlignment="Stretch" Click="Connect_Click" />
+                <Button Grid.Column="1" Content="desligar" HorizontalAlignment="Stretch" Click="Disconnect_Click" />
+            </Grid>
+            <Button Content="terminar sessão neste aparelho" HorizontalAlignment="Stretch" Click="Unlink_Click" />
+            <Button Content="apagar dados locais" HorizontalAlignment="Stretch" Click="Wipe_Click" />
+        </StackPanel>
+    </Grid>
+</Page>

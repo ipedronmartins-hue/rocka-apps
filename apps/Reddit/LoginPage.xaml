@@ -1,0 +1,34 @@
+﻿<Page
+    x:Class="Reddit.LoginPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="{ThemeResource RkPage}">
+    <ScrollViewer Background="{ThemeResource RkPage}">
+        <StackPanel Margin="16,12,16,24">
+            <Grid Width="64" Height="64" HorizontalAlignment="Left">
+                <Ellipse Fill="{StaticResource Brand}" />
+                <TextBlock Text="r/" FontFamily="Segoe UI" FontWeight="Bold" FontSize="26" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Grid>
+            <TextBlock Text="Entrar no Reddit" FontFamily="Segoe UI" FontWeight="Light" FontSize="32" Margin="0,12,0,0" />
+            <TextBlock x:Name="Hint" FontFamily="Segoe UI" FontSize="14" Foreground="{ThemeResource MutedText}" TextWrapping="Wrap" Margin="0,6,0,0"
+                       Text="O Reddit já não deixa ler sem conta. A app usa a sessão de um browser onde já entraste; guarda só essa sessão, no cofre do telemóvel." />
+            <Button Content="entrar na página do Reddit" Style="{StaticResource BrandButton}" HorizontalAlignment="Stretch" Margin="0,16,0,0" Click="Web_Click" />
+            <TextBlock FontFamily="Segoe UI" FontSize="13" Foreground="{ThemeResource MutedText}" TextWrapping="Wrap" Margin="0,6,0,0"
+                       Text="O mais simples: entras na página do Reddit, dentro da app. A palavra-passe vai só para o Reddit. Se a página não abrir bem neste telemóvel, usa os passos abaixo." />
+            <TextBlock Text="Ou, com um PC" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="16" Margin="0,24,0,0" />
+            <TextBlock Text="1. No PC" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="16" Margin="0,10,0,0" />
+            <TextBlock FontFamily="Segoe UI" FontSize="14" TextWrapping="Wrap" Margin="0,4,0,0"
+                       Text="Abre reddit.com com a tua conta. Carrega em F12 e abre Aplicação › Cookies › https://www.reddit.com (num browser em inglês: Application › Cookies). Copia o valor de reddit_session para um ficheiro de texto (reddit_sessao.txt), assim:" />
+            <Border Background="{ThemeResource RkCard}" Padding="10,8" Margin="0,8,0,0">
+                <TextBlock FontFamily="Consolas" FontSize="13" Text="reddit_session=..." />
+            </Border>
+            <TextBlock FontFamily="Segoe UI" FontSize="14" TextWrapping="Wrap" Margin="0,8,0,0" Text="Põe o ficheiro nos Documentos do telemóvel (pelo cabo). Se um dia o Reddit te pedir para entrar outra vez, repete estes passos." />
+            <TextBlock Text="2. Aqui" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="16" Margin="0,18,0,0" />
+            <Button Content="abrir o ficheiro da sessão" HorizontalAlignment="Stretch" Margin="0,8,0,0" Click="File_Click" />
+            <TextBlock FontFamily="Segoe UI" FontSize="13" TextWrapping="Wrap" Foreground="{ThemeResource MutedText}" Margin="0,6,0,0" Text="Depois de lido, o ficheiro é apagado do telemóvel." />
+            <TextBlock Text="Ou cola o valor" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="16" Margin="0,20,0,0" />
+            <TextBox x:Name="Box" Header="reddit_session" IsSpellCheckEnabled="False" Margin="0,8,0,0" />
+            <Button Content="entrar" HorizontalAlignment="Stretch" Margin="0,12,0,0" Click="Paste_Click" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

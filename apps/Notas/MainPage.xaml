@@ -1,0 +1,128 @@
+﻿<Page
+    x:Class="Notas.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Notas"
+    xmlns:ui="using:Rocka.Ui"
+    Background="{ThemeResource RkPage}">
+    <Page.Resources>
+        <!-- one row, for both lists: the round tick on the left (44 to touch), the text, and under it when and how often -->
+        <DataTemplate x:Key="RowTemplate" x:DataType="local:Linha">
+            <Grid Padding="4,6,14,6" MinHeight="56" Background="Transparent" Holding="Row_Holding" RightTapped="Row_RightTapped">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="52" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Button Style="{StaticResource RkAction}" Width="48" Height="48" Padding="0" VerticalAlignment="Top" Click="Tick_Click" Tag="{x:Bind Id}" Visibility="{x:Bind TickVisibility}">
+                    <Grid Width="24" Height="24">
+                        <Ellipse Stroke="{x:Bind TickBrush}" StrokeThickness="2" Fill="{x:Bind TickFill}" />
+                        <TextBlock Text="&#xE73E;" FontFamily="Segoe MDL2 Assets" FontSize="13" Foreground="{ThemeResource RkSolid}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="{x:Bind DoneVisibility}" />
+                    </Grid>
+                </Button>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="{x:Bind TextMargin}">
+                    <TextBlock Text="{x:Bind Text}" Style="{StaticResource RkBody}" Foreground="{x:Bind TextBrush}" MaxLines="4" TextTrimming="CharacterEllipsis" />
+                    <Image Source="{x:Bind Photo}" Visibility="{x:Bind PhotoVisibility}" Height="96" MaxWidth="200" HorizontalAlignment="Left" Stretch="UniformToFill" Margin="0,6,0,0" />
+                    <TextBlock Text="{x:Bind Meta}" Style="{StaticResource RkMeta}" Foreground="{x:Bind MetaBrush}" Visibility="{x:Bind MetaVisibility}" Margin="0,2,0,0" />
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ui:AppHeader AppName="Notas">
+            <ui:AppHeader.Actions>
+                <Button Style="{StaticResource RkAction}" Content="&#xE712;" AutomationProperties.Name="aspeto" Click="Aspeto_Click" />
+            </ui:AppHeader.Actions>
+        </ui:AppHeader>
+
+        <Pivot x:Name="Tabs" Grid.Row="1" Margin="0,-4,0,0">
+            <PivotItem x:Name="RemindersTab" Margin="0">
+                <Grid>
+                    <ListView x:Name="RemindersList" ItemTemplate="{StaticResource RowTemplate}" ItemContainerStyle="{StaticResource RkRow}" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Row_Click" Padding="0,0,0,12" />
+                    <ui:EmptyState x:Name="RemindersEmpty" Glyph="&#xE823;" Visibility="Collapsed" />
+                </Grid>
+            </PivotItem>
+            <PivotItem x:Name="NotesTab" Margin="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <TextBox x:Name="Find" Margin="12,4,12,4" FontFamily="Segoe UI" FontSize="15" InputScope="Search" TextChanged="Find_TextChanged" />
+                    <ListView x:Name="NotesList" Grid.Row="1" ItemTemplate="{StaticResource RowTemplate}" ItemContainerStyle="{StaticResource RkRow}" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Row_Click" Padding="0,0,0,12" />
+                    <ui:EmptyState x:Name="NotesEmpty" Grid.Row="1" Glyph="&#xE70B;" Visibility="Collapsed" />
+                </Grid>
+            </PivotItem>
+        </Pivot>
+
+        <!-- a line that says what just happened, with its undo: 44 high, on the card colour, gone after a few seconds -->
+        <Grid x:Name="Bar" Grid.Row="2" Background="{ThemeResource RkCard}" MinHeight="44" Visibility="Collapsed" Margin="0,0,0,1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="BarText" Style="{StaticResource RkMeta}" Foreground="{ThemeResource RkInk}" Margin="16,0" VerticalAlignment="Center" />
+            <Button x:Name="BarUndo" Grid.Column="1" Style="{StaticResource RkAction}" FontFamily="Segoe UI" FontSize="14" Foreground="{StaticResource Brand}" Padding="16,0" Click="Undo_Click" />
+        </Grid>
+
+        <!-- the box to write: a sentence with its time ("ligar ao Pedro amanhã às 9") becomes a reminder; the clock sets one by hand -->
+        <Grid Grid.Row="3" Background="{ThemeResource RkCard}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid x:Name="Chip" Visibility="Collapsed" Margin="12,8,4,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="ChipGlyph" Text="&#xE823;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="{StaticResource Brand}" VerticalAlignment="Center" />
+                <TextBlock x:Name="ChipText" Grid.Column="1" Style="{StaticResource RkMeta}" Foreground="{StaticResource Brand}" Margin="10,0,0,0" VerticalAlignment="Center" />
+                <Button x:Name="ChipClear" Grid.Column="2" Style="{StaticResource RkAction}" Content="&#xE711;" AutomationProperties.Name="fechar" Click="ChipClear_Click" />
+            </Grid>
+            <Grid Grid.Row="1" Padding="8,6,4,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="Box" AcceptsReturn="True" TextWrapping="Wrap" MaxHeight="132" MinHeight="44" FontFamily="Segoe UI" FontSize="16" BorderThickness="0" Background="Transparent" VerticalAlignment="Center" TextChanged="Box_TextChanged" KeyDown="Box_KeyDown" IsSpellCheckEnabled="True" InputScope="Chat" />
+                <Button x:Name="ClockButton" Grid.Column="1" Style="{StaticResource RkAction}" Content="&#xE823;" AutomationProperties.Name="lembrete" FontSize="20" VerticalAlignment="Bottom" Click="Clock_Click">
+                    <FlyoutBase.AttachedFlyout>
+                        <Flyout x:Name="WhenFlyout" Placement="Top">
+                            <StackPanel Width="300" Background="{ThemeResource RkCard}">
+                                <TextBlock x:Name="WhenHead" Style="{StaticResource RkMeta}" Margin="0,0,0,6" />
+                                <Button x:Name="QuickHour" Style="{StaticResource RkAction}" FontFamily="Segoe UI" FontSize="16" Foreground="{ThemeResource RkInk}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="0" Click="Quick_Click" Tag="h1" />
+                                <Button x:Name="QuickEvening" Style="{StaticResource RkAction}" FontFamily="Segoe UI" FontSize="16" Foreground="{ThemeResource RkInk}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="0" Click="Quick_Click" Tag="evening" />
+                                <Button x:Name="QuickMorning" Style="{StaticResource RkAction}" FontFamily="Segoe UI" FontSize="16" Foreground="{ThemeResource RkInk}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="0" Click="Quick_Click" Tag="morning" />
+                                <Rectangle Height="1" Fill="{ThemeResource RkLine}" Margin="0,6" />
+                                <DatePicker x:Name="DayPick" HorizontalAlignment="Stretch" Margin="0,4,0,0" />
+                                <TimePicker x:Name="TimePick" HorizontalAlignment="Stretch" ClockIdentifier="24HourClock" MinuteIncrement="5" Margin="0,8,0,0" />
+                                <ComboBox x:Name="RepeatPick" HorizontalAlignment="Stretch" Margin="0,8,0,0" />
+                                <Grid Margin="0,12,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Button x:Name="WhenOff" Style="{StaticResource RkAction}" FontFamily="Segoe UI" FontSize="15" HorizontalAlignment="Stretch" Click="WhenOff_Click" />
+                                    <Button x:Name="WhenSet" Grid.Column="1" FontFamily="Segoe UI" FontSize="15" MinHeight="44" HorizontalAlignment="Stretch" Background="{StaticResource Brand}" Foreground="Black" BorderThickness="0" Click="WhenSet_Click" />
+                                </Grid>
+                            </StackPanel>
+                        </Flyout>
+                    </FlyoutBase.AttachedFlyout>
+                </Button>
+                <Button x:Name="MicButton" Grid.Column="2" Style="{StaticResource RkAction}" Content="&#xE720;" AutomationProperties.Name="ditar" FontSize="20" VerticalAlignment="Bottom" Click="Mic_Click" />
+                <Button x:Name="SaveButton" Grid.Column="3" Style="{StaticResource RkAction}" Content="&#xE73E;" AutomationProperties.Name="feito" FontSize="20" Foreground="{StaticResource Brand}" VerticalAlignment="Bottom" IsEnabled="False" Click="Save_Click" />
+            </Grid>
+        </Grid>
+    </Grid>
+</Page>

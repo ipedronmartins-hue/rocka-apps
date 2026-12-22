@@ -1,0 +1,56 @@
+all day	увесь день
+(no title)	(без назви)
+event 	подія 
+today	сьогодні
+tomorrow	завтра
+Agenda	Календар
+no reminder	без нагадування
+at the time	у момент
+10 min before	за 10 хв
+30 min before	за 30 хв
+1 hour before	за 1 годину
+1 day before	за 1 день
+never	ніколи
+every day	щодня
+every week	щотижня
+every month	щомісяця
+every year	щороку
+Agenda (this phone only)	Календар (лише цей телефон)
+another account (Google, Outlook...)	інший обліковий запис (Google, Outlook...)
+The app has no access to the calendar. Turn it on in Settings > Privacy > Calendar.	Застосунок не має доступу до календаря. Увімкни в Налаштування > Конфіденційність > Календар.
+The calendar did not open: 	Календар не відкрився: 
+Nothing in the next 14 days. Tap + to add something.	Нічого на 14 днів. Торкнись +, щоб додати.
+repeats	повторюється
+Delete this event?	Видалити цю подію?
+Deletes every repetition.	Видаляє всі повторення.
+delete	видалити
+cancel	скасувати
+Not deleted	Не видалено
+new event	нова подія
+edit event	змінити подію
+Write what it is.	Напиши, що це.
+It was not saved.	Не збережено.
+Not saved: 	Не збережено: 
+new	нова
+refresh	оновити
+open the phone's Calendar	відкрити Календар телефону
+accounts and calendars	облікові записи й календарі
+upcoming	найближчі
+month	місяць
+previous month	попередній місяць
+next month	наступний місяць
+edit	змінити
+go there (Maps)	прокласти маршрут (Карти)
+open in Calendar	відкрити в Календарі
+what	що
+title	назва
+day	день
+starts	початок
+ends	кінець
+where	де
+place (optional)	місце (необов'язково)
+remind	нагадати
+repeat	повторювати
+notes	нотатки
+save in	зберегти в
+save	зберегти

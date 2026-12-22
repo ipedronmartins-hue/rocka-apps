@@ -1,0 +1,35 @@
+﻿<Page
+    x:Class="Reddit.CommentPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Page.BottomAppBar>
+        <CommandBar ClosedDisplayMode="Minimal">
+            <AppBarButton Icon="Globe" Label="abrir no site" Click="OpenSite_Click" />
+        </CommandBar>
+    </Page.BottomAppBar>
+
+    <Grid Background="{ThemeResource W11Base}">
+        <Grid.ChildrenTransitions>
+            <TransitionCollection>
+                <EntranceThemeTransition FromHorizontalOffset="60" />
+            </TransitionCollection>
+        </Grid.ChildrenTransitions>
+
+        <ListView x:Name="ReplyList" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Reply_Click"
+                  ItemTemplate="{StaticResource CommentTemplate}" ItemContainerStyle="{StaticResource RowContainer}" Margin="4,0">
+            <ListView.Header>
+                <StackPanel Margin="8,12,8,8">
+                    <TextBlock Text="COMENTÁRIO" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="13" CharacterSpacing="40" Foreground="{StaticResource Brand}" />
+                    <TextBlock x:Name="AuthorText" Style="{StaticResource RkName}" Margin="0,2,0,0" />
+                    <TextBlock x:Name="MetaText" Style="{StaticResource RkTime}" Margin="0,2,0,0" />
+                    <StackPanel x:Name="BodyPanel" Margin="0,12,0,0" />
+                    <TextBlock x:Name="RepliesHeader" Text="respostas" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="15" Foreground="{StaticResource Brand}" Margin="0,16,0,4" />
+                    <TextBlock IsHitTestVisible="False" x:Name="StatusText" Style="{StaticResource RkMeta}" MaxLines="0" TextWrapping="Wrap" Margin="0,0,0,10" />
+                </StackPanel>
+            </ListView.Header>
+        </ListView>
+
+        <ProgressBar x:Name="Progress" IsIndeterminate="False" VerticalAlignment="Top" Foreground="{StaticResource Brand}" Visibility="Collapsed" />
+    </Grid>
+</Page>

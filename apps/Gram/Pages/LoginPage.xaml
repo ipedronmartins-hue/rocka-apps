@@ -1,0 +1,58 @@
+﻿<Page
+    x:Class="Gram.LoginPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Background="{ThemeResource W11Base}">
+        <ScrollViewer VerticalScrollBarVisibility="Hidden">
+            <StackPanel Margin="24,32,24,24">
+                <TextBlock Text="shutter" FontFamily="Segoe UI" FontWeight="Light" FontSize="40" Foreground="{StaticResource InstaAccent}" />
+                <TextBlock Text="Entra com a tua conta do Instagram" FontFamily="Segoe UI" FontWeight="Normal" FontSize="20" Margin="0,4,0,12" TextWrapping="Wrap" />
+                <TextBlock FontFamily="Segoe UI" FontSize="14" TextWrapping="Wrap" Foreground="{ThemeResource MutedText}" Margin="0,0,0,16"
+                           Text="1. Escreve o teu utilizador (ou e-mail, ou telefone) e a palavra-passe do Instagram.&#x0a;2. Se tens a verificação em dois passos, o Instagram pede um código: do autenticador, por SMS, por WhatsApp ou um código de backup. Podes escolher por onde o recebes.&#x0a;3. Se o Instagram pedir para confirmares que és tu, aprova no outro telemóvel ou na app do Instagram e toca em &quot;já confirmei&quot;.&#x0a;&#x0a;Só entras uma vez: o Ping (as mensagens) usa esta mesma ligação.&#x0a;A palavra-passe vai só para o Instagram e não fica guardada. O Shutter não é uma app oficial do Instagram: usa-a por tua conta e risco." />
+
+                <!-- step 1: who -->
+                <StackPanel x:Name="CredPanel">
+                    <TextBox x:Name="UserBox" PlaceholderText="utilizador, e-mail ou telefone" InputScope="EmailSmtpAddress" IsSpellCheckEnabled="False" />
+                    <PasswordBox x:Name="PassBox" PlaceholderText="palavra-passe" Margin="0,8,0,0" KeyDown="Pass_KeyDown" />
+                    <Button Style="{StaticResource BrandButton}" x:Name="LoginButton" Content="Entrar" Click="Login_Click" HorizontalAlignment="Stretch" Margin="0,16,0,0" />
+                </StackPanel>
+
+                <!-- step 2: a code (two-factor or checkpoint) -->
+                <StackPanel x:Name="CodePanel" Visibility="Collapsed">
+                    <TextBlock x:Name="CodeInfo" TextWrapping="Wrap" FontSize="15" />
+                    <TextBox x:Name="CodeBox" PlaceholderText="código" InputScope="Number" Margin="0,12,0,0" KeyDown="Code_KeyDown" />
+                    <Button Style="{StaticResource BrandButton}" x:Name="CodeButton" Content="Confirmar" Click="Code_Click" HorizontalAlignment="Stretch" Margin="0,12,0,0" />
+                    <Button Style="{StaticResource OutlineButton}" x:Name="ResendButton" Content="pedir novo código" Click="Resend_Click" HorizontalAlignment="Stretch" Margin="0,8,0,0" Visibility="Collapsed" />
+                    <StackPanel x:Name="MethodPanel" Margin="0,16,0,0">
+                        <TextBlock Text="receber o código por" Foreground="{ThemeResource MutedText}" FontSize="13" />
+                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                            <Button Style="{StaticResource OutlineButton}" x:Name="AuthButton" Content="autenticador" Click="Method_Click" Tag="Authenticator" Margin="0,0,8,0" />
+                            <Button Style="{StaticResource OutlineButton}" x:Name="SmsButton" Content="SMS" Click="Method_Click" Tag="Sms" Margin="0,0,8,0" />
+                            <Button Style="{StaticResource OutlineButton}" x:Name="WhatsButton" Content="WhatsApp" Click="Method_Click" Tag="Whatsapp" Margin="0,0,8,0" />
+                            <Button Style="{StaticResource OutlineButton}" x:Name="BackupButton" Content="backup" Click="Method_Click" Tag="BackupCode" />
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel x:Name="ChoosePanel" Visibility="Collapsed" Margin="0,16,0,0">
+                        <Button Style="{StaticResource OutlineButton}" x:Name="EmailButton" Content="enviar código por e-mail" Click="Choose_Click" Tag="email" HorizontalAlignment="Stretch" />
+                        <Button Style="{StaticResource OutlineButton}" x:Name="PhoneButton" Content="enviar código por SMS" Click="Choose_Click" Tag="sms" HorizontalAlignment="Stretch" Margin="0,8,0,0" />
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- step 3: approve on another device, or on the official page -->
+                <StackPanel x:Name="ApprovePanel" Visibility="Collapsed">
+                    <TextBlock x:Name="ApproveInfo" TextWrapping="Wrap" FontSize="15" />
+                    <Button Style="{StaticResource BrandButton}" x:Name="WebCodeButton" Content="tenho um código (WhatsApp ou SMS)" Click="WebCode_Click" HorizontalAlignment="Stretch" Margin="0,12,0,0" Visibility="Collapsed" />
+                    <Button Style="{StaticResource OutlineButton}" x:Name="OpenPageButton" Content="abrir a página do Instagram" Click="OpenPage_Click" HorizontalAlignment="Stretch" Margin="0,12,0,0" Visibility="Collapsed" />
+                    <Button Style="{StaticResource OutlineButton}" Content="já confirmei" Click="Resume_Click" HorizontalAlignment="Stretch" Margin="0,8,0,0" />
+                </StackPanel>
+
+                <Button Style="{StaticResource BrandButton}" x:Name="KeptButton" Content="tentar outra vez com a sessão aceite (sem novo código)" Click="Kept_Click" HorizontalAlignment="Stretch" Margin="0,16,0,0" Visibility="Collapsed" />
+                <TextBlock x:Name="StatusText" IsHitTestVisible="False" TextWrapping="Wrap" FontSize="15" Foreground="{ThemeResource RkError}" Margin="0,16,0,0" IsTextSelectionEnabled="True" />
+                <Button Style="{StaticResource OutlineButton}" x:Name="BackButton" Content="recomeçar" Click="Restart_Click" Visibility="Collapsed" Margin="0,16,0,0" />
+                <TextBlock x:Name="VersionText" FontSize="13" Foreground="{ThemeResource MutedText}" Margin="0,28,0,0" />
+                <ProgressBar x:Name="Progress" IsIndeterminate="False" Visibility="Collapsed" Foreground="{StaticResource InstaAccent}" Margin="0,16,0,0" />
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

@@ -1,0 +1,31 @@
+<Application
+    x:Class="Som.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    RequestedTheme="Dark">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ms-appx:///Theme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <!-- the app's own colour: marks what is active or can be touched, never the body text -->
+            <SolidColorBrush x:Key="Brand" Color="#FF00ABA9" />
+            <SolidColorBrush x:Key="BrandSoft" Color="#3300ABA9" />
+            <SolidColorBrush x:Key="Accent" Color="#FF00ABA9" />
+            <Style x:Key="BrandButton" TargetType="Button" BasedOn="{StaticResource W11Button}">
+                <Setter Property="Background" Value="{StaticResource Brand}" />
+                <Setter Property="BorderBrush" Value="{StaticResource Brand}" />
+                <Setter Property="Foreground" Value="White" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+            </Style>
+            <Style x:Key="PageTitle" TargetType="TextBlock" BasedOn="{StaticResource W11Title}" />
+            <Style x:Key="Caption" TargetType="TextBlock" BasedOn="{StaticResource W11Caption}">
+                <Setter Property="FontSize" Value="13" />
+            </Style>
+            <Style x:Key="Section" TargetType="TextBlock" BasedOn="{StaticResource W11BodyStrong}">
+                <Setter Property="Foreground" Value="{StaticResource Brand}" />
+                <Setter Property="Margin" Value="0,20,0,8" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x64</Platform>
+    <ProjectGuid>{A7174101-3B52-477E-A007-DF49395E35CB}</ProjectGuid>
+    <OutputType>AppContainerExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Insta</RootNamespace>
+    <AssemblyName>Insta</AssemblyName>
+    <DefaultLanguage>pt-PT</DefaultLanguage>
+    <TargetPlatformIdentifier>UAP</TargetPlatformIdentifier>
+    <TargetPlatformVersion>10.0.22621.0</TargetPlatformVersion>
+    <TargetPlatformMinVersion>10.0.15063.0</TargetPlatformMinVersion>
+    <MinimumVisualStudioVersion>14</MinimumVisualStudioVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{A5A43C5B-DE2A-4C0C-9213-0A381AF9435A};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <AppxPackageSigningEnabled>true</AppxPackageSigningEnabled>
+    <PackageCertificateKeyFile>..\..\.signing\Rocka.pfx</PackageCertificateKeyFile>
+    <GenerateAppInstallerFile>False</GenerateAppInstallerFile>
+    <AppxAutoIncrementPackageRevision>False</AppxAutoIncrementPackageRevision>
+    <AppxSymbolPackageEnabled>False</AppxSymbolPackageEnabled>
+    <AppxBundle>Never</AppxBundle>
+    <HoursBetweenUpdateChecks>0</HoursBetweenUpdateChecks>
+    <LangVersion>latest</LangVersion>
+    <Deterministic>false</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x64' ">
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE;NETFX_CORE;WINDOWS_UWP</DefineConstants>
+    <NoWarn>;2008</NoWarn>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|ARM' ">
+    <OutputPath>bin\ARM\Release\</OutputPath>
+    <DefineConstants>TRACE;NETFX_CORE;WINDOWS_UWP</DefineConstants>
+    <Optimize>true</Optimize>
+    <NoWarn>;2008</NoWarn>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>ARM</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+    <UseDotNetNativeToolchain>true</UseDotNetNativeToolchain>
+    <!-- ilc 1.7.6 cannot read the SDK 22621 ARM libs (member date -1); use the patched copies, see tools/patch_sdk_libs.py -->
+    <IlcTargetPlatformSdkLibPath>$(MSBuildThisFileDirectory)..\..\libfix</IlcTargetPlatformSdkLibPath>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x64' ">
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE;NETFX_CORE;WINDOWS_UWP</DefineConstants>
+    <Optimize>true</Optimize>
+    <NoWarn>;2008</NoWarn>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+    <UseDotNetNativeToolchain>true</UseDotNetNativeToolchain>
+    <IlcTargetPlatformSdkLibPath>$(MSBuildThisFileDirectory)..\..\libfix</IlcTargetPlatformSdkLibPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="LoginPage.xaml.cs"><DependentUpon>LoginPage.xaml</DependentUpon></Compile>
+    <Compile Include="MainPage.xaml.cs"><DependentUpon>MainPage.xaml</DependentUpon></Compile>
+    <Compile Include="ThreadPage.xaml.cs"><DependentUpon>ThreadPage.xaml</DependentUpon></Compile>
+    <Compile Include="CommentsPage.xaml.cs"><DependentUpon>CommentsPage.xaml</DependentUpon></Compile>
+    <Compile Include="App.xaml.cs"><DependentUpon>App.xaml</DependentUpon></Compile>
+    <Compile Include="Core.cs" />
+    <Compile Include="WebPreferred.cs" />
+    <Compile Include="Insta10\Activity\InstagramActivityModels.cs" />
+    <Compile Include="Insta10\Diagnostics\NetworkGuard.cs" />
+    <Compile Include="Insta10\Diagnostics\Redactor.cs" />
+    <Compile Include="Insta10\Direct\InstagramDirectModels.cs" />
+    <Compile Include="Insta10\Direct\InstagramNota.cs" />
+    <Compile Include="Insta10\Discovery\ExploreSearchRow.cs" />
+    <Compile Include="Insta10\Discovery\InstagramSocialModels.cs" />
+    <Compile Include="Insta10\Discovery\InstagramUserModels.cs" />
+    <Compile Include="Insta10\Feed\ComposeUiModels.cs" />
+    <Compile Include="Insta10\Feed\InstagramActionResult.cs" />
+    <Compile Include="Insta10\Feed\InstagramCoautor.cs" />
+    <Compile Include="Insta10\Feed\InstagramComment.cs" />
+    <Compile Include="Insta10\Feed\InstagramCommentRow.cs" />
+    <Compile Include="Insta10\Feed\InstagramCommentsPage.cs" />
+    <Compile Include="Insta10\Feed\InstagramFeedItem.cs" />
+    <Compile Include="Insta10\Feed\InstagramFeedPage.cs" />
+    <Compile Include="Insta10\Feed\InstagramPublishModels.cs" />
+    <Compile Include="Insta10\Feed\InstagramPublishResult.cs" />
+    <Compile Include="Insta10\Feed\InstagramReelsPage.cs" />
+    <Compile Include="Insta10\Feed\InstagramRepostResultado.cs" />
+    <Compile Include="Insta10\Feed\OpcaoDeFiltro.cs" />
+    <Compile Include="Insta10\Feed\RegistroDeReposts.cs" />
+    <Compile Include="Insta10\Formatacao\Contadores.cs" />
+    <Compile Include="Insta10\Imaging\ImageCache.cs" />
+    <Compile Include="Insta10\Imaging\ImagePreparer.cs" />
+    <Compile Include="Insta10\Imaging\RemoteImage.cs" />
+    <Compile Include="Insta10\Imaging\VideoPreparer.cs" />
+    <Compile Include="Insta10\Localization\LocalizationService.cs" />
+    <Compile Include="Insta10\Protocol\AppSession.cs" />
+    <Compile Include="Insta10\Protocol\DeviceIdentity.cs" />
+    <Compile Include="Insta10\Protocol\DeviceIdentityStore.cs" />
+    <Compile Include="Insta10\Protocol\DeviceLocale.cs" />
+    <Compile Include="Insta10\Protocol\InstagramCompatibilityProfile.cs" />
+    <Compile Include="Insta10\Protocol\InstagramFacebookResultado.cs" />
+    <Compile Include="Insta10\Protocol\InstagramLoginResult.cs" />
+    <Compile Include="Insta10\Protocol\InstagramPasswordEncryptor.cs" />
+    <Compile Include="Insta10\Protocol\InstagramProbeClient.Activity.cs" />
+    <Compile Include="Insta10\Protocol\InstagramProbeClient.AuthPlatform.cs" />
+    <Compile Include="Insta10\Protocol\InstagramProbeClient.Caa.cs" />
+    <Compile Include="Insta10\Protocol\InstagramProbeClient.Challenge.cs" />
+    <Compile Include="Insta10\Protocol\InstagramProbeClient.Direct.cs" />
+    <Compile Include="Insta10\Protocol\InstagramProbeClient.Discovery.cs" />
+    <Compile Include="Insta10\Protocol\InstagramProbeClient.Explore.cs" />
+    <Compile Include="Insta10\Protocol\InstagramProbeClient.Facebook.cs" />
+    <Compile Include="Insta10\Protocol\InstagramProbeClient.Feed.cs" />
+    <Compile Include="Insta10\Protocol\InstagramProbeClient.Notas.cs" />
+    <Compile Include="Insta10\Protocol\InstagramProbeClient.Reels.cs" />
+    <Compile Include="Insta10\Protocol\InstagramProbeClient.Reposts.cs" />
+    <Compile Include="Insta10\Protocol\InstagramProbeClient.Social.cs" />
+    <Compile Include="Insta10\Protocol\InstagramProbeClient.Stories.cs" />
+    <Compile Include="Insta10\Protocol\InstagramProbeClient.StoryUpload.cs" />
+    <Compile Include="Insta10\Protocol\InstagramProbeClient.Suggestions.cs" />
+    <Compile Include="Insta10\Protocol\InstagramProbeClient.Upload.cs" />
+    <Compile Include="Insta10\Protocol\InstagramProbeClient.VideoUpload.cs" />
+    <Compile Include="Insta10\Protocol\InstagramProbeClient.WebLogin.cs" />
+    <Compile Include="Insta10\Protocol\InstagramProbeClient.cs" />
+    <Compile Include="Insta10\Protocol\InstagramSession.cs" />
+    <Compile Include="Insta10\Protocol\PasswordEncryptionKey.cs" />
+    <Compile Include="Insta10\Protocol\ProbeResult.cs" />
+    <Compile Include="Insta10\Protocol\RequestPacer.cs" />
+    <Compile Include="Insta10\Protocol\UsdidIdentity.cs" />
+    <Compile Include="Insta10\Security\InstagramSessionStore.cs" />
+    <Compile Include="Insta10\Security\SecureSessionStore.cs" />
+    <Compile Include="Insta10\Stories\InstagramStoryModels.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Properties\Insta.rd.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Assets\Square150x150Logo.scale-200.png" />
+    <Content Include="Assets\Square150x150Logo.scale-400.png" />
+    <Content Include="Assets\Square44x44Logo.scale-200.png" />
+    <Content Include="Assets\Square44x44Logo.scale-400.png" />
+    <Content Include="Assets\Square71x71Logo.scale-200.png" />
+    <Content Include="Assets\Square71x71Logo.scale-400.png" />
+    <Content Include="Assets\Wide310x150Logo.scale-200.png" />
+    <Content Include="Assets\Wide310x150Logo.scale-400.png" />
+    <Content Include="Assets\SplashScreen.scale-200.png" />
+    <Content Include="Assets\SplashScreen.scale-400.png" />
+    <Content Include="Assets\StoreLogo.png" />
+    <Content Include="Assets\SplashGlyph.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <AppxManifest Include="Package.appxmanifest"><SubType>Designer</SubType></AppxManifest>
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></ApplicationDefinition>
+    <Page Include="LoginPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="MainPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="ThreadPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="CommentsPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETCore.UniversalWindowsPlatform"><Version>6.2.14</Version></PackageReference>
+
+  </ItemGroup>
+  <PropertyGroup Condition=" '$(VisualStudioVersion)' == '' or '$(VisualStudioVersion)' &lt; '14.0' ">
+    <VisualStudioVersion>14.0</VisualStudioVersion>
+  </PropertyGroup>
+  <Import Project="$(MSBuildExtensionsPath)\Microsoft\WindowsXaml\v$(VisualStudioVersion)\Microsoft.Windows.UI.Xaml.CSharp.targets" />
+</Project>

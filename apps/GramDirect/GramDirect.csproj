@@ -1,0 +1,184 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x64</Platform>
+    <ProjectGuid>{1DDC04F9-340A-48E5-B94B-9C1B335801E4}</ProjectGuid>
+    <OutputType>AppContainerExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Gram</RootNamespace>
+    <AssemblyName>GramDirect</AssemblyName>
+    <DefaultLanguage>pt-PT</DefaultLanguage>
+    <TargetPlatformIdentifier>UAP</TargetPlatformIdentifier>
+    <TargetPlatformVersion>10.0.22621.0</TargetPlatformVersion>
+    <TargetPlatformMinVersion>10.0.15063.0</TargetPlatformMinVersion>
+    <MinimumVisualStudioVersion>14</MinimumVisualStudioVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{A5A43C5B-DE2A-4C0C-9213-0A381AF9435A};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <AppxPackageSigningEnabled>true</AppxPackageSigningEnabled>
+    <PackageCertificateKeyFile>..\..\.signing\Rocka.pfx</PackageCertificateKeyFile>
+    <GenerateAppInstallerFile>False</GenerateAppInstallerFile>
+    <AppxAutoIncrementPackageRevision>False</AppxAutoIncrementPackageRevision>
+    <AppxSymbolPackageEnabled>False</AppxSymbolPackageEnabled>
+    <AppxBundle>Never</AppxBundle>
+    <HoursBetweenUpdateChecks>0</HoursBetweenUpdateChecks>
+    <LangVersion>latest</LangVersion>
+    <Deterministic>false</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x64' ">
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE;NETFX_CORE;WINDOWS_UWP;GRAM_DIRECT</DefineConstants>
+    <NoWarn>;2008</NoWarn>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|ARM' ">
+    <OutputPath>bin\ARM\Release\</OutputPath>
+    <DefineConstants>TRACE;NETFX_CORE;WINDOWS_UWP;GRAM_DIRECT</DefineConstants>
+    <Optimize>true</Optimize>
+    <NoWarn>;2008</NoWarn>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>ARM</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+    <UseDotNetNativeToolchain>true</UseDotNetNativeToolchain>
+    <!-- ilc 1.7.6 cannot read the SDK 22621 ARM libs (member date -1); use the patched copies, see tools/patch_sdk_libs.py -->
+    <IlcTargetPlatformSdkLibPath>$(MSBuildThisFileDirectory)..\..\libfix</IlcTargetPlatformSdkLibPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\Gram\Pages\MediaViewPage.xaml.cs"><Link>Pages\MediaViewPage.xaml.cs</Link><DependentUpon>MediaViewPage.xaml</DependentUpon></Compile>
+    <Compile Include="..\Common\Lang.cs"><Link>Common\Lang.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Activity\InstagramActivityModels.cs"><Link>Engine\Activity\InstagramActivityModels.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Diagnostics\NetworkGuard.cs"><Link>Engine\Diagnostics\NetworkGuard.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Diagnostics\Redactor.cs"><Link>Engine\Diagnostics\Redactor.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Direct\InstagramDirectModels.cs"><Link>Engine\Direct\InstagramDirectModels.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Direct\InstagramNota.cs"><Link>Engine\Direct\InstagramNota.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Discovery\ExploreSearchRow.cs"><Link>Engine\Discovery\ExploreSearchRow.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Discovery\InstagramSocialModels.cs"><Link>Engine\Discovery\InstagramSocialModels.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Discovery\InstagramUserModels.cs"><Link>Engine\Discovery\InstagramUserModels.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Feed\ComposeUiModels.cs"><Link>Engine\Feed\ComposeUiModels.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Feed\InstagramActionResult.cs"><Link>Engine\Feed\InstagramActionResult.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Feed\InstagramCoautor.cs"><Link>Engine\Feed\InstagramCoautor.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Feed\InstagramComment.cs"><Link>Engine\Feed\InstagramComment.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Feed\InstagramCommentRow.cs"><Link>Engine\Feed\InstagramCommentRow.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Feed\InstagramCommentsPage.cs"><Link>Engine\Feed\InstagramCommentsPage.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Feed\InstagramFeedItem.cs"><Link>Engine\Feed\InstagramFeedItem.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Feed\InstagramFeedPage.cs"><Link>Engine\Feed\InstagramFeedPage.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Feed\InstagramPublishModels.cs"><Link>Engine\Feed\InstagramPublishModels.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Feed\InstagramPublishResult.cs"><Link>Engine\Feed\InstagramPublishResult.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Feed\InstagramReelsPage.cs"><Link>Engine\Feed\InstagramReelsPage.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Feed\InstagramRepostResultado.cs"><Link>Engine\Feed\InstagramRepostResultado.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Feed\OpcaoDeFiltro.cs"><Link>Engine\Feed\OpcaoDeFiltro.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Feed\RegistroDeReposts.cs"><Link>Engine\Feed\RegistroDeReposts.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Formatacao\Contadores.cs"><Link>Engine\Formatacao\Contadores.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Imaging\ImageCache.cs"><Link>Engine\Imaging\ImageCache.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Imaging\ImagePreparer.cs"><Link>Engine\Imaging\ImagePreparer.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Imaging\RemoteImage.cs"><Link>Engine\Imaging\RemoteImage.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Imaging\VideoPreparer.cs"><Link>Engine\Imaging\VideoPreparer.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Localization\LocalizationService.cs"><Link>Engine\Localization\LocalizationService.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\AppSession.cs"><Link>Engine\Protocol\AppSession.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\DeviceIdentity.cs"><Link>Engine\Protocol\DeviceIdentity.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\DeviceIdentityStore.cs"><Link>Engine\Protocol\DeviceIdentityStore.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\DeviceLocale.cs"><Link>Engine\Protocol\DeviceLocale.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\InstagramCompatibilityProfile.cs"><Link>Engine\Protocol\InstagramCompatibilityProfile.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\InstagramFacebookResultado.cs"><Link>Engine\Protocol\InstagramFacebookResultado.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\InstagramLoginResult.cs"><Link>Engine\Protocol\InstagramLoginResult.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\InstagramPasswordEncryptor.cs"><Link>Engine\Protocol\InstagramPasswordEncryptor.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.Activity.cs"><Link>Engine\Protocol\InstagramProbeClient.Activity.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.AuthPlatform.cs"><Link>Engine\Protocol\InstagramProbeClient.AuthPlatform.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.Caa.cs"><Link>Engine\Protocol\InstagramProbeClient.Caa.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.Challenge.cs"><Link>Engine\Protocol\InstagramProbeClient.Challenge.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.Direct.cs"><Link>Engine\Protocol\InstagramProbeClient.Direct.cs</Link></Compile><Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.DirectMore.cs"><Link>Engine\Protocol\InstagramProbeClient.DirectMore.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.Discovery.cs"><Link>Engine\Protocol\InstagramProbeClient.Discovery.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.Explore.cs"><Link>Engine\Protocol\InstagramProbeClient.Explore.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.Facebook.cs"><Link>Engine\Protocol\InstagramProbeClient.Facebook.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.Feed.cs"><Link>Engine\Protocol\InstagramProbeClient.Feed.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.Notas.cs"><Link>Engine\Protocol\InstagramProbeClient.Notas.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.Reels.cs"><Link>Engine\Protocol\InstagramProbeClient.Reels.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.Reposts.cs"><Link>Engine\Protocol\InstagramProbeClient.Reposts.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.Social.cs"><Link>Engine\Protocol\InstagramProbeClient.Social.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.Stories.cs"><Link>Engine\Protocol\InstagramProbeClient.Stories.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.StoryUpload.cs"><Link>Engine\Protocol\InstagramProbeClient.StoryUpload.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.Suggestions.cs"><Link>Engine\Protocol\InstagramProbeClient.Suggestions.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.Upload.cs"><Link>Engine\Protocol\InstagramProbeClient.Upload.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.VideoUpload.cs"><Link>Engine\Protocol\InstagramProbeClient.VideoUpload.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.WebLogin.cs"><Link>Engine\Protocol\InstagramProbeClient.WebLogin.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.cs"><Link>Engine\Protocol\InstagramProbeClient.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\InstagramSession.cs"><Link>Engine\Protocol\InstagramSession.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\PasswordEncryptionKey.cs"><Link>Engine\Protocol\PasswordEncryptionKey.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\ProbeResult.cs"><Link>Engine\Protocol\ProbeResult.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\RequestPacer.cs"><Link>Engine\Protocol\RequestPacer.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\UsdidIdentity.cs"><Link>Engine\Protocol\UsdidIdentity.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Security\InstagramSessionStore.cs"><Link>Engine\Security\InstagramSessionStore.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Security\SecureSessionStore.cs"><Link>Engine\Security\SecureSessionStore.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Stories\InstagramStoryModels.cs"><Link>Engine\Stories\InstagramStoryModels.cs</Link></Compile>
+    <Compile Include="..\Insta\WebPreferred.cs"><Link>Engine\WebPreferred.cs</Link></Compile>
+    <Compile Include="..\Common\LiveTile.cs"><Link>Common\LiveTile.cs</Link></Compile>
+    <Compile Include="ShareIn.cs" />
+    <Compile Include="..\Common\Falhas.cs"><Link>Shared\Falhas.cs</Link></Compile>
+    <Compile Include="App.xaml.cs"><DependentUpon>App.xaml</DependentUpon></Compile>
+    <Compile Include="..\Gram\Core.cs"><Link>Gram\Core.cs</Link></Compile>
+    <Compile Include="..\Gram\Ig.cs"><Link>Gram\Ig.cs</Link></Compile>
+    <Compile Include="..\Gram\IgMore.cs"><Link>Gram\IgMore.cs</Link></Compile>
+    <Compile Include="..\Common\Share.cs"><Link>Common\Share.cs</Link></Compile>
+    <Compile Include="..\Gram\SharedSession.cs"><Link>Gram\SharedSession.cs</Link></Compile>
+    <Compile Include="..\Gram\Models.cs"><Link>Gram\Models.cs</Link></Compile>
+    <Compile Include="..\Gram\Pages\Gallery.cs"><Link>Gram\Pages\Gallery.cs</Link></Compile>
+    <Compile Include="..\Common\Pedidos.cs"><Link>Common\Pedidos.cs</Link></Compile><Compile Include="..\Common\Resumo.cs"><Link>Common\Resumo.cs</Link></Compile>
+    <Compile Include="..\Common\Partilha.cs"><Link>Common\Partilha.cs</Link></Compile>
+    <Compile Include="..\Common\Links.cs"><Link>Common\Links.cs</Link></Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="..\Gram\Pages\ListPage.xaml.cs"><Link>Pages\ListPage.xaml.cs</Link><DependentUpon>ListPage.xaml</DependentUpon></Compile>
+    <Compile Include="..\Gram\Pages\PostPage.xaml.cs"><Link>Pages\PostPage.xaml.cs</Link><DependentUpon>PostPage.xaml</DependentUpon></Compile>
+    <Compile Include="..\Gram\Pages\ProfilePage.xaml.cs"><Link>Pages\ProfilePage.xaml.cs</Link><DependentUpon>ProfilePage.xaml</DependentUpon></Compile>
+    <Compile Include="..\Gram\Pages\StoryPage.xaml.cs"><Link>Pages\StoryPage.xaml.cs</Link><DependentUpon>StoryPage.xaml</DependentUpon></Compile>
+    <Compile Include="..\Gram\Pages\ThreadPage.xaml.cs"><Link>Pages\ThreadPage.xaml.cs</Link><DependentUpon>ThreadPage.xaml</DependentUpon></Compile>
+    <Compile Include="Pages\NewPage.xaml.cs"><DependentUpon>Pages\NewPage.xaml</DependentUpon></Compile>
+    <Compile Include="Pages\InboxPage.xaml.cs"><DependentUpon>Pages\InboxPage.xaml</DependentUpon></Compile>
+    <EmbeddedResource Include="Properties\GramDirect.rd.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AppxManifest Include="Package.appxmanifest"><SubType>Designer</SubType></AppxManifest>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="en.txt" /><Content Include="lang\es.txt" /><Content Include="lang\fr.txt" /><Content Include="lang\de.txt" /><Content Include="lang\it.txt" /><Content Include="lang\uk.txt" />
+    <Content Include="Assets\Square150x150Logo.scale-200.png" />
+    <Content Include="Assets\Square44x44Logo.scale-200.png" />
+    <Content Include="Assets\Square71x71Logo.scale-200.png" />
+    <Content Include="Assets\Wide310x150Logo.scale-200.png" />
+    <Content Include="Assets\Square150x150Logo.scale-400.png" />
+    <Content Include="Assets\Square44x44Logo.scale-400.png" />
+    <Content Include="Assets\Square71x71Logo.scale-400.png" />
+    <Content Include="Assets\Wide310x150Logo.scale-400.png" />
+    <Content Include="Assets\SplashScreen.scale-400.png" />
+    <Content Include="Assets\StoreLogo.png" />
+    <Content Include="Assets\BadgeLogo.scale-100.png" /><Content Include="Assets\BadgeLogo.scale-200.png" /><Content Include="Assets\BadgeLogo.scale-400.png" />
+    <Content Include="Assets\SplashGlyph.png" />
+    <Content Include="Assets\SplashScreen.scale-200.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></ApplicationDefinition>
+    <Page Include="..\Gram\Pages\MediaViewPage.xaml"><Link>Pages\MediaViewPage.xaml</Link><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="..\Common\Theme.xaml"><Link>Theme.xaml</Link><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="..\Gram\Pages\ListPage.xaml"><Link>Pages\ListPage.xaml</Link><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="..\Gram\Pages\PostPage.xaml"><Link>Pages\PostPage.xaml</Link><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="..\Gram\Pages\ProfilePage.xaml"><Link>Pages\ProfilePage.xaml</Link><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="..\Gram\Pages\StoryPage.xaml"><Link>Pages\StoryPage.xaml</Link><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="..\Gram\Pages\ThreadPage.xaml"><Link>Pages\ThreadPage.xaml</Link><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Pages\NewPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Pages\InboxPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETCore.UniversalWindowsPlatform"><Version>6.2.14</Version></PackageReference>
+  </ItemGroup>
+  <PropertyGroup Condition=" '$(VisualStudioVersion)' == '' or '$(VisualStudioVersion)' &lt; '14.0' ">
+    <VisualStudioVersion>14.0</VisualStudioVersion>
+  </PropertyGroup>
+  <Import Project="..\Common\Ui\Rocka.Ui.targets" />
+  <Import Project="$(MSBuildExtensionsPath)\Microsoft\WindowsXaml\v$(VisualStudioVersion)\Microsoft.Windows.UI.Xaml.CSharp.targets" />
+</Project>

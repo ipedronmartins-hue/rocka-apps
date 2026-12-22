@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The thanks (Obrigado.cs) for an app that does not import Ui\Rocka.Ui.targets, which already brings them:
+       <Import Project="..\Common\Obrigado.targets" /> -->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)Obrigado.cs"><Link>Shared\Obrigado.cs</Link></Compile>
+    <Compile Include="$(MSBuildThisFileDirectory)Lingua.cs"><Link>Shared\Lingua.cs</Link></Compile>
+  </ItemGroup>
+</Project>

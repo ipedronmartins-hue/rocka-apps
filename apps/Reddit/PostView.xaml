@@ -1,0 +1,60 @@
+﻿<UserControl
+    x:Class="Reddit.PostView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- one post, as the phone app draws it: the community and when, the title, the picture with round corners, and the pill buttons -->
+    <StackPanel Padding="12,12,12,10" Background="Transparent">
+        <Grid Tapped="Sub_Tapped" Background="Transparent">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid Width="26" Height="26">
+                <Ellipse Fill="{Binding SubBrush}" />
+                <TextBlock Text="{Binding SubInitial}" FontFamily="Segoe UI" FontWeight="Bold" FontSize="13" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Grid>
+            <TextBlock Grid.Column="1" Text="{Binding Meta}" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource Brand}" Margin="8,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+        </Grid>
+        <TextBlock Text="{Binding Title}" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="18" LineHeight="24" TextWrapping="Wrap" Margin="0,8,0,0" Tapped="Open_Tapped" />
+        <Border Visibility="{Binding NsfwVisibility}" Background="#FFFF585B" Padding="6,1" HorizontalAlignment="Left" Margin="0,6,0,0">
+            <TextBlock Text="NSFW" FontFamily="Segoe UI" FontWeight="Bold" FontSize="13" Foreground="White" />
+        </Border>
+        <TextBlock Text="{Binding SelfPreview}" Visibility="{Binding SelfVisibility}" FontFamily="Segoe UI" FontSize="14" Foreground="{ThemeResource SoftText}" TextWrapping="Wrap" Margin="0,6,0,0" Tapped="Open_Tapped" />
+        <Border x:Name="PhotoBox" Visibility="{Binding ImageVisibility}" Height="{Binding ImageHeight}" Margin="-12,10,-12,0" Tapped="Photo_Tapped" DoubleTapped="Photo_DoubleTapped">
+            <Border.Background><ImageBrush ImageSource="{Binding Image}" Stretch="UniformToFill" /></Border.Background>
+            <Grid>
+            <Border Visibility="{Binding VideoVisibility}" Width="54" Height="54" CornerRadius="27" Background="#CC000000" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False">
+                <TextBlock Text="&#xE768;" FontFamily="Segoe MDL2 Assets" FontSize="20" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3,0,0,0" />
+            </Border>
+            <Border Visibility="{Binding GalleryVisibility}" Background="#CC000000" CornerRadius="10" Padding="8,2" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="10" IsHitTestVisible="False">
+                <TextBlock Text="{Binding GalleryText}" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="13" Foreground="White" />
+            </Border>
+            </Grid>
+        </Border>
+        <Border Visibility="{Binding LinkVisibility}" Margin="0,8,0,0" Padding="0,4" HorizontalAlignment="Left" Tapped="Link_Tapped">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="&#xE71B;" FontFamily="Segoe MDL2 Assets" FontSize="13" Foreground="#FF7193FF" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding Domain}" FontFamily="Segoe UI" FontSize="13" Foreground="#FF7193FF" Margin="6,0,0,0" VerticalAlignment="Center" />
+            </StackPanel>
+        </Border>
+
+        <!-- the actions, flat as in the X app: up, the score, down | comments | share -->
+        <Grid Margin="-10,6,0,0" Height="44">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal">
+                <Button Style="{StaticResource PillIcon}" Content="&#xE74A;" AutomationProperties.Name="para cima" Foreground="{Binding UpBrush}" Click="Up_Click" />
+                <TextBlock Text="{Binding ScoreText}" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="14" Foreground="{Binding ScoreBrush}" VerticalAlignment="Center" MinWidth="22" TextAlignment="Center" />
+                <Button Style="{StaticResource PillIcon}" Content="&#xE74B;" AutomationProperties.Name="para baixo" Foreground="{Binding DownBrush}" Click="Down_Click" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Padding="18,0" Background="Transparent" Tapped="Open_Tapped">
+                <TextBlock Text="&#xE8F2;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="{ThemeResource MutedText}" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding CommentsText}" FontFamily="Segoe UI" FontSize="13" Foreground="{ThemeResource MutedText}" Margin="8,0,0,0" VerticalAlignment="Center" />
+            </StackPanel>
+            <Button Grid.Column="2" Style="{StaticResource PillIcon}" Content="&#xE72D;" AutomationProperties.Name="partilhar" Width="48" Foreground="{ThemeResource MutedText}" Click="ShareButton_Click" />
+        </Grid>
+    </StackPanel>
+</UserControl>

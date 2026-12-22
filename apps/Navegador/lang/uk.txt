@@ -1,0 +1,110 @@
+min read	хв читання
+New tab	Нова вкладка
+new tab	нова вкладка
+loading...	завантаження...
+home	головна
+hello	привіт
+search or enter address	пошук або адреса
+shortcuts	ярлики
+No shortcuts yet. Open a site and choose "add to shortcuts" from the menu.	Ярликів ще немає. Відкрий сайт і вибери «додати до ярликів» у меню.
+press and hold a shortcut to remove it	утримуй ярлик, щоб прибрати
+recent	нещодавні
+clear	очистити
+tabs	вкладки
+new	нова
+forward	вперед
+refresh page	оновити сторінку
+add to shortcuts	додати до ярликів
+pin to Start	закріпити на початковому екрані
+reading mode	режим читання
+view desktop site	версія для комп'ютера
+view mobile site	мобільна версія
+share	поділитися
+copy diagnostic log	копіювати журнал діагностики
+search or address	пошук або адреса
+The engine didn't load.	Рушій не завантажився.
+The engine didn't start.	Рушій не запустився.
+Downloading	Завантаження
+1 open	1 відкрита
+open	відкрито
+good morning	доброго ранку
+good afternoon	добрий день
+good evening	добрий вечір
+The download wasn't saved:	Завантаження не збережено:
+Remove	Прибрати
+text size:	розмір тексту:
+Text size	Розмір тексту
+: close and reopen the app to apply.	: закрий і відкрий застосунок знову.
+Open a page first.	Спершу відкрий сторінку.
+preparing reading view...	підготовка читання...
+No article found on this page. Close it to see the normal page.	На цій сторінці немає статті. Закрий і переглянь звичайну сторінку.
+Couldn't load the article (	Не вдалося завантажити статтю (
+Log copied to Pictures\Navegador logs	Журнал скопійовано в Зображення\Navegador logs
+favourites	обране
+history	історія
+downloads	завантаження
+add to favourites	додати в обране
+remove from favourites	прибрати з обраного
+Added to favourites.	Додано в обране.
+Removed from favourites.	Прибрано з обраного.
+copy address	копіювати адресу
+paste and go	вставити й перейти
+settings	налаштування
+clear all	очистити все
+search	шукати
+delete	видалити
+cancel	скасувати
+1 item	1 запис
+items	записів
+Nothing found.	Нічого не знайдено.
+No favourites. Tap the star in the bar to save the open page.	Немає обраного. Торкнись зірки на панелі, щоб зберегти сторінку.
+History is empty.	Історія порожня.
+Nothing downloaded yet.	Ще нічого не завантажено.
+today	сьогодні
+yesterday	учора
+No app opens this file.	Жоден застосунок не відкриває цей файл.
+The file no longer exists.	Файлу більше немає.
+open in a new tab	відкрити в новій вкладці
+Delete everything?	Видалити все?
+The files stay in the Downloads folder; only the list is cleared.	Файли залишаться в папці «Завантаження»; очиститься лише список.
+This can't be undone.	Це не можна скасувати.
+Address copied.	Адресу скопійовано.
+Nothing copied.	Нічого не скопійовано.
+search engine	пошукова система
+block ads	блокувати рекламу
+applies the next time you open the app	діє після наступного відкриття
+open on the last site	відкривати останній сайт
+always view desktop sites	завжди версія для комп'ютера
+delete history and recents	видалити історію й нещодавні
+clear the downloads list	очистити список завантажень
+delete cookies and site data	видалити cookies і дані сайтів
+signs you out of every site; done the next time you open the app	виходить з усіх сайтів; виконається після повторного відкриття
+· Venetium engine (Chromium), GPL-3.0	· рушій Venetium (Chromium), GPL-3.0
+Delete history?	Видалити історію?
+History and recent pages will be gone. This can't be undone.	Історія й нещодавні сторінки зникнуть. Це не можна скасувати.
+History deleted.	Історію видалено.
+Downloads list cleared. The files stay in the Downloads folder.	Список очищено. Файли залишились у «Завантаження».
+Delete cookies and site data?	Видалити cookies і дані сайтів?
+You'll be signed out of every site. Done when you close and reopen the app.	Ти вийдеш з усіх сайтів. Виконається після закриття й відкриття застосунку.
+Close and reopen the app to delete site data.	Закрий і відкрий застосунок, щоб видалити дані.
+Downloaded:	Завантажено:
+· tap to open	· торкнись, щоб відкрити
+favourite	обране
+Takes effect when you open the app again.	Діятиме після наступного відкриття.
+same as the other apps	як в інших програмах
+dark	темна
+light	світла
+appearance	вигляд
+stop	зупинити
+The engine stopped. Close Metro in the recent apps and open it again.	Рушій зупинився. Закрийте Metro в нещодавніх і відкрийте знову.
+That did not work. Try again.	Не вийшло. Спробуйте ще раз.
+What failed	Що не вдалося
+The app did not open properly.	Програма відкрилася неправильно.
+Page	Сторінка
+No internet connection.	Немає з'єднання з інтернетом.
+sound with the screen off: yes	звук із вимкненим екраном: так
+sound with the screen off: no	звук із вимкненим екраном: ні
+sound goes on with the screen off. Pause on the lock screen stops it and saves battery.	звук триває із вимкненим екраном. Пауза на екрані блокування зупиняє його й береже батарею.
+sound stops with the screen off.	звук зупиняється із вимкненим екраном.
+The log was not copied.	Журнал не скопійовано.
+thanks	подяки

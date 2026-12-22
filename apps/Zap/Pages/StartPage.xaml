@@ -1,0 +1,23 @@
+<Page
+    x:Class="Zap.StartPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- continua o ecra de arranque do sistema: mesmo verde, mesmo balao; o balao cresce e o nome aparece -->
+    <Grid Background="#FF25D366">
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,40">
+            <Image x:Name="Logo" Source="ms-appx:///Assets/Logo.png" Width="150" Height="150" HorizontalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                <Image.RenderTransform>
+                    <CompositeTransform x:Name="LogoScale" ScaleX="0.7" ScaleY="0.7" />
+                </Image.RenderTransform>
+            </Image>
+            <TextBlock x:Name="AppName" Text="WHATSAPP" FontFamily="Segoe UI Black" FontSize="21" CharacterSpacing="60" Foreground="White" HorizontalAlignment="Center" Margin="0,14,0,0" Opacity="0" />
+        </StackPanel>
+
+        <StackPanel VerticalAlignment="Bottom" Margin="19,0,19,40">
+            <ProgressBar x:Name="Progress" IsIndeterminate="True" Foreground="White" Margin="0,0,0,12" />
+            <TextBlock IsHitTestVisible="False" x:Name="StatusText" Text="a abrir..." FontFamily="Segoe UI Semilight" FontSize="16" Foreground="White" TextWrapping="Wrap" HorizontalAlignment="Center" />
+            <TextBlock x:Name="ErrorText" FontFamily="Segoe UI" FontSize="12" Foreground="White" TextWrapping="Wrap" Margin="0,12,0,0" />
+            <Button x:Name="DiagButton" Content="diagnóstico" Margin="0,12,0,0" Visibility="Collapsed" Click="DiagButton_Click" />
+        </StackPanel>
+    </Grid>
+</Page>

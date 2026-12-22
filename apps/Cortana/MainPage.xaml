@@ -1,0 +1,269 @@
+﻿<Page
+    x:Class="Cortana.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Cortana"
+    xmlns:ui="using:Rocka.Ui"
+    Background="{ThemeResource RkSolid}">
+
+    <Page.Resources>
+        <!-- one line of the news mosaic: a wide story, or two side by side (NewsTiles.cs) -->
+        <DataTemplate x:Key="NewsTemplate"><local:NewsTiles /></DataTemplate>
+    </Page.Resources>
+
+    <!-- the hub (docs/maquetes/hubs-zap-x-cortana.html, docs/design.md 19): Rocka.Ui.Panorama moves it, this page fills it -->
+    <Grid Background="Transparent">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Canvas Grid.RowSpan="3" IsHitTestVisible="False"><Image x:Name="Sky" Stretch="UniformToFill" /></Canvas>
+        <Grid x:Name="TitleBar" Height="64" Background="Transparent" Tapped="Title_Tapped">
+            <Canvas Margin="12,-6,0,0" IsHitTestVisible="False">
+                <TextBlock x:Name="BigTitle" Text="cortana" Style="{StaticResource HubTitle}" />
+            </Canvas>
+        </Grid>
+
+        <ScrollViewer x:Name="Pano" Grid.Row="1" HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Hidden" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled"
+                      ZoomMode="Disabled" BringIntoViewOnFocusChange="False">
+            <StackPanel Orientation="Horizontal">
+
+                <ScrollViewer x:Name="HomePanel" VerticalScrollBarVisibility="Hidden" BringIntoViewOnFocusChange="False" IsTabStop="True" UseSystemFocusVisuals="False">
+                    <StackPanel Padding="14,0,0,20">
+                        <TextBlock x:Name="HomeHead" Text="hoje" Style="{StaticResource PanelTitle}" />
+                        <!-- Cortana herself: the blue ring, breathing, and what she says under it. Touched, she listens -->
+                        <Grid Width="132" Height="132" Margin="0,2,14,0" HorizontalAlignment="Center" Background="Transparent" Tapped="Ring_Tapped" AutomationProperties.Name="Cortana">
+                            <Ellipse x:Name="RingOuter" Stroke="#FF5AB4F5" StrokeThickness="14" Opacity="0.55" RenderTransformOrigin="0.5,0.5">
+                                <Ellipse.RenderTransform><ScaleTransform x:Name="RingPulse" /></Ellipse.RenderTransform>
+                            </Ellipse>
+                            <Ellipse Margin="22" Stroke="#FF1E9BF0" StrokeThickness="9" />
+                        </Grid>
+                        <TextBlock x:Name="Greeting" Margin="0,12,14,18" FontFamily="Segoe UI" FontWeight="Light" FontSize="24" LineHeight="30" TextAlignment="Center" TextWrapping="Wrap" />
+
+                        <!-- the day in tiles: weather, agenda, what is unread in the other apps, what is playing (MainPage.Hub.cs, DrawDay) -->
+                        <VariableSizedWrapGrid x:Name="DayTiles" Orientation="Horizontal" MaximumRowsOrColumns="2" HorizontalAlignment="Left" Margin="0,0,-6,0" />
+                        <StackPanel x:Name="WideTiles" HorizontalAlignment="Left" Margin="0,0,-6,0" />
+
+                        <!-- the suite: every app that goes with this one, one touch away; the ones missing fainter, a touch looks for them (Suite.cs) -->
+                        <TextBlock x:Name="SuiteLabel" Text="as tuas apps" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="15" Margin="0,12,0,8" />
+                        <VariableSizedWrapGrid x:Name="SuiteTiles" Orientation="Horizontal" MaximumRowsOrColumns="4" HorizontalAlignment="Left" Margin="0,0,-6,0" />
+
+                        <StackPanel x:Name="GamesCard" Visibility="Collapsed" Background="Transparent" Margin="-19,14,0,0" Tapped="GamesCard_Tapped">
+                            <TextBlock x:Name="GamesLabel" Text="futebol hoje" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="15" Margin="19,0,0,2" />
+                            <ItemsControl x:Name="HomeGames" ItemTemplate="{StaticResource GameTemplate}" />
+                        </StackPanel>
+
+                        <Button x:Name="LinksLink" Style="{StaticResource HubLink}" Content="como está cada app" Margin="0,14,0,0" Click="Links_Click" />
+                        <Button x:Name="MeLink" Style="{StaticResource HubLink}" Content="eu" Click="Me_Click" />
+                        <Button x:Name="SettingsLink" Style="{StaticResource HubLink}" Content="definições" Click="Settings_Click" />
+                        <Button x:Name="LookLink" Style="{StaticResource HubLink}" Content="aspeto" Click="Aspeto_Click" />
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- social: every network's recent posts in one list; a touch opens the post in its own app, an answer goes from here -->
+                <Grid x:Name="SocialPanel" Padding="14,0,0,0">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                    <TextBlock x:Name="SocialHead" Text="social" Style="{StaticResource PanelTitle}" />
+                <Grid Grid.Row="1">
+                    <ListView x:Name="SocialList" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Social_ItemClick" ItemContainerStyle="{StaticResource RkRow}">
+                        <ListView.ItemContainerTransitions><TransitionCollection /></ListView.ItemContainerTransitions>
+                        <ListView.ItemTemplate>
+                            <DataTemplate x:DataType="local:SocialItem">
+                                <ui:PostCard Plain="True" Who="{x:Bind Who}" Meta="{x:Bind Meta}" Body="{x:Bind Body}" PhotoUrl="{x:Bind PhotoUrl}" PictureUrl="{x:Bind PictureUrl}" Accent="{x:Bind Accent}" Badge="{x:Bind Badge}" Holding="Social_Holding" RightTapped="Social_RightTapped">
+                                    <!-- answer from the card itself: the Zap or the X sends it in the background -->
+                                    <ui:PostCard.Actions>
+                                        <!-- the actions, and under them the reply box that opens inside the card (the cards below move down) -->
+                                        <StackPanel Visibility="{x:Bind ReplyVisibility}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <Button Style="{StaticResource RkAction}" Click="SocialReply_Click">
+                                                    <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8F2;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" /><TextBlock Text="{x:Bind ReplyWord}" FontFamily="Segoe UI" FontSize="14" Margin="8,0,0,0" VerticalAlignment="Center" /></StackPanel>
+                                                </Button>
+                                                <Button Style="{StaticResource RkAction}" Visibility="{x:Bind LikeVisibility}" Click="SocialLike_Click">
+                                                    <StackPanel Orientation="Horizontal"><TextBlock Text="&#xEB51;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" /><TextBlock Text="{x:Bind LikeWord}" FontFamily="Segoe UI" FontSize="14" Margin="8,0,0,0" VerticalAlignment="Center" /></StackPanel>
+                                                </Button>
+                                            </StackPanel>
+                                            <Grid Visibility="Collapsed" Margin="10,2,0,10">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBox PlaceholderText="a tua resposta" AcceptsReturn="True" TextWrapping="Wrap" MaxHeight="120" MinHeight="44" BorderThickness="0,0,0,2" BorderBrush="{StaticResource Brand}" Background="#66000000" Foreground="White" FontFamily="Segoe UI" FontSize="16" InputScope="Chat" />
+                                                <Button Grid.Column="1" Style="{StaticResource RkAction}" Foreground="{StaticResource Brand}" Content="&#xE724;" AutomationProperties.Name="enviar" FontSize="20" Width="48" VerticalAlignment="Bottom" Click="SocialSend_Click" />
+                                            </Grid>
+                                            <TextBlock Visibility="Collapsed" FontFamily="Segoe UI" FontSize="13" Foreground="{ThemeResource RkMuted}" Margin="10,0,0,8" TextWrapping="Wrap" />
+                                        </StackPanel>
+                                    </ui:PostCard.Actions>
+                                </ui:PostCard>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                        <ListView.Footer><Grid Height="24" /></ListView.Footer>
+                    </ListView>
+                    <ui:EmptyState x:Name="SocialEmpty" Visibility="Collapsed" Glyph="&#xE716;" Text="O que as tuas redes publicam aparece aqui. Cada app entra quando a abres pela primeira vez." ActionText="ver os primeiros passos" ActionLink="" />
+                </Grid>
+                </Grid>
+
+                <!-- ler: the sections on top, the news in a mosaic; a touch reads it here, a long touch keeps, shares or opens it outside -->
+                <Grid x:Name="ReadPanel" Padding="14,0,0,0">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                    <TextBlock x:Name="ReadHead" Text="ler" Style="{StaticResource PanelTitle}" Margin="0" />
+                    <ScrollViewer Grid.Row="1" HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Hidden" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled" Margin="0,0,0,6">
+                        <StackPanel x:Name="ChipBar" Orientation="Horizontal" Margin="-10,0,10,0" />
+                    </ScrollViewer>
+                    <ContentPresenter x:Name="SectionHost" Grid.Row="2" />
+                </Grid>
+
+                <ScrollViewer x:Name="WeatherPanel" VerticalScrollBarVisibility="Hidden">
+                    <StackPanel Padding="14,0,14,20">
+                        <TextBlock x:Name="WeatherHead" Text="tempo" Style="{StaticResource PanelTitle}" Margin="0" />
+                        <TextBlock x:Name="WTemp" FontFamily="Segoe UI" FontWeight="Light" FontSize="128" LineHeight="132" LineStackingStrategy="BlockLineHeight" Margin="-6,0,0,0" />
+                        <TextBlock x:Name="WText" FontFamily="Segoe UI" FontWeight="Light" FontSize="26" TextWrapping="Wrap" />
+                        <TextBlock x:Name="WPlace" FontFamily="Segoe UI" FontSize="16" Foreground="{ThemeResource HubSoft}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock x:Name="WRemark" FontFamily="Segoe UI" FontWeight="Light" FontSize="20" LineHeight="26" TextWrapping="Wrap" Margin="0,12,0,0" />
+                        <TextBlock x:Name="WDetail" FontFamily="Segoe UI" FontSize="15" Foreground="{ThemeResource HubSoft}" TextWrapping="Wrap" Margin="0,6,0,12" />
+                        <ItemsControl x:Name="WDays">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Padding="0,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="104" />
+                                            <ColumnDefinition Width="44" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding Name}" FontFamily="Segoe UI" FontWeight="Light" FontSize="22" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Glyph}" FontFamily="Segoe UI Emoji" FontSize="24" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="2" Text="{Binding Rain}" FontFamily="Segoe UI" FontSize="14" Foreground="{ThemeResource HubSoft}" VerticalAlignment="Center" />
+                                        <StackPanel Grid.Column="3" Orientation="Horizontal">
+                                            <TextBlock Text="{Binding Max}" FontFamily="Segoe UI" FontWeight="Light" FontSize="22" />
+                                            <TextBlock Text="{Binding Min}" FontFamily="Segoe UI" FontWeight="Light" FontSize="22" Foreground="{ThemeResource HubSoft}" Margin="12,0,0,0" />
+                                        </StackPanel>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </ScrollViewer>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- the pages that open over the hub and the news sections, by name; taken out of here at the start and shown one at a time -->
+        <Grid x:Name="Store" Visibility="Collapsed">
+            <!-- ligações: how each app is (green linked, amber quiet, red stopped); a touch opens it -->
+                <ListView Tag="ligações" x:Name="LinksList" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Link_ItemClick" ItemContainerStyle="{StaticResource RkRow}">
+                    <ListView.ItemContainerTransitions><TransitionCollection /></ListView.ItemContainerTransitions>
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="local:LinkItem">
+                            <Grid Padding="14,12" Background="Transparent">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Ellipse Width="14" Height="14" Fill="{x:Bind State}" VerticalAlignment="Center" />
+                                <StackPanel Grid.Column="1" Margin="14,0,8,0">
+                                    <TextBlock Text="{x:Bind Name}" Style="{StaticResource RkName}" />
+                                    <TextBlock Text="{x:Bind Line}" Style="{StaticResource RkMeta}" />
+                                </StackPanel>
+                                <TextBlock Grid.Column="2" Text="{x:Bind Time}" Style="{StaticResource RkTime}" VerticalAlignment="Center" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+                <Grid Tag="jogos">
+                    <ListView x:Name="GamesList" ItemTemplate="{StaticResource GameTemplate}" ItemContainerStyle="{StaticResource RowContainer}" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Game_Click" />
+                    <TextBlock x:Name="GamesStatus" IsHitTestVisible="False" Margin="32" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" FontFamily="Segoe UI" FontSize="15" Foreground="{ThemeResource MutedText}" TextWrapping="Wrap" />
+                </Grid>
+                <Grid Tag="agenda">
+                    <ListView x:Name="AgendaList" ItemContainerStyle="{StaticResource RowContainer}" SelectionMode="None" IsItemClickEnabled="True" ItemClick="AgendaItem_Click">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Padding="19,8" Background="Transparent">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="92" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding When}" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="20" Foreground="{StaticResource Accent}" />
+                                        <TextBlock Text="{Binding Day}" FontFamily="Segoe UI" FontSize="13" Foreground="{ThemeResource MutedText}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="{Binding Subject}" FontFamily="Segoe UI" FontSize="18" TextWrapping="Wrap" />
+                                        <TextBlock Text="{Binding Where}" FontFamily="Segoe UI" FontSize="14" Foreground="{ThemeResource MutedText}" />
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                    <TextBlock x:Name="AgendaStatus" IsHitTestVisible="False" Margin="32" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" FontFamily="Segoe UI" FontSize="15" Foreground="{ThemeResource MutedText}" TextWrapping="Wrap" />
+                </Grid>
+                <ScrollViewer Tag="avisos" VerticalScrollBarVisibility="Hidden">
+                    <StackPanel Margin="19,0">
+                        <ToggleSwitch x:Name="AlertWeather" Header="tempo" OnContent="às 8h, 14h e 19h, e alertas de mau tempo do IPMA" OffContent="desligado" Toggled="Toggle_Toggled" />
+                        <ToggleSwitch x:Name="AlertNews" Header="notícias" OnContent="uma notícia de cada vez, no máximo uma por hora" OffContent="desligado" Toggled="Toggle_Toggled" />
+                        <ToggleSwitch x:Name="AlertSport" Header="desporto" OnContent="no máximo um aviso de duas em duas horas" OffContent="desligado" Toggled="Toggle_Toggled" />
+                        <ToggleSwitch x:Name="UseGps" Header="o tempo usa" OnContent="a minha localização" OffContent="a cidade escolhida" Toggled="Toggle_Toggled" />
+                        <TextBox x:Name="CityBox" PlaceholderText="cidade (para quando a localização está desligada)" KeyDown="City_KeyDown" Margin="0,6,0,0" />
+                        <Button x:Name="ProfileButton" Content="mudar o perfil (nome, país, clube, fontes)" HorizontalAlignment="Stretch" Margin="0,16,0,0" Click="Profile_Click" />
+                        <TextBlock x:Name="CityStatus" FontFamily="Segoe UI" FontSize="14" Foreground="{ThemeResource MutedText}" Margin="0,6,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+                </ScrollViewer>
+                <Grid Tag="notícias">
+                    <ListView x:Name="NewsList" ItemTemplate="{StaticResource NewsTemplate}" ItemContainerStyle="{StaticResource RkRow}" SelectionMode="None"><ListView.ItemContainerTransitions><TransitionCollection /></ListView.ItemContainerTransitions></ListView>
+                    <TextBlock x:Name="NewsStatus" IsHitTestVisible="False" Margin="0,24,24,0" FontFamily="Segoe UI" FontSize="17" Foreground="{ThemeResource HubSoft}" TextWrapping="Wrap" />
+                </Grid>
+                <Grid Tag="desporto">
+                    <ListView x:Name="SportList" ItemTemplate="{StaticResource NewsTemplate}" ItemContainerStyle="{StaticResource RkRow}" SelectionMode="None"><ListView.ItemContainerTransitions><TransitionCollection /></ListView.ItemContainerTransitions></ListView>
+                    <TextBlock x:Name="SportStatus" IsHitTestVisible="False" Margin="0,24,24,0" FontFamily="Segoe UI" FontSize="17" Foreground="{ThemeResource HubSoft}" TextWrapping="Wrap" />
+                </Grid>
+                <Grid Tag="guardados">
+                    <ListView x:Name="LaterList" ItemTemplate="{StaticResource NewsTemplate}" ItemContainerStyle="{StaticResource RkRow}" SelectionMode="None"><ListView.ItemContainerTransitions><TransitionCollection /></ListView.ItemContainerTransitions></ListView>
+                    <ui:EmptyState x:Name="LaterEmpty" Visibility="Collapsed" Glyph="&#xE728;" Text="Nada guardado. Toca numa notícia sem largar, ou partilha uma página de qualquer app para a Cortana." />
+                </Grid>
+        </Grid>
+
+        <ProgressBar x:Name="Progress" Grid.RowSpan="2" IsIndeterminate="False" VerticalAlignment="Top" Foreground="{StaticResource Accent}" Visibility="Collapsed" />
+
+        <!-- what was asked and what came of it -->
+        <Grid x:Name="Sheet" Grid.RowSpan="2" Visibility="Collapsed" Background="#F0010A1C" RequestedTheme="Dark" Tapped="Sheet_Tapped">
+            <StackPanel VerticalAlignment="Bottom" Margin="0,0,0,8">
+                <TextBlock x:Name="SaidText" Margin="19,0,19,4" FontFamily="Segoe UI Light" FontSize="26" TextWrapping="Wrap" />
+                <TextBlock x:Name="AnswerText" Margin="19,0,19,10" FontFamily="Segoe UI" FontSize="17" Foreground="{ThemeResource MutedText}" TextWrapping="Wrap" />
+                <ListView x:Name="PeopleList" MaxHeight="300" ItemContainerStyle="{StaticResource RowContainer}" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Person_Click">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Padding="19,8" Background="Transparent">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid Width="48" Height="48">
+                                    <Ellipse Fill="{Binding Fill}" />
+                                    <TextBlock Text="{Binding Initials}" FontFamily="Segoe UI" FontSize="19" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Grid>
+                                <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Name}" FontFamily="Segoe UI" FontSize="19" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{Binding Phone}" FontFamily="Segoe UI" FontSize="14" Foreground="{ThemeResource MutedText}" />
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </StackPanel>
+        </Grid>
+
+        <!-- the ask bar, in sight from every panel, at the bottom where the thumb is. With words in the box, the microphone sends them -->
+        <Grid x:Name="AskBar" Grid.Row="2" Background="{ThemeResource RkCard2}" Height="54">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="AskBox" Margin="10,8,2,8" MinHeight="38" BorderThickness="2" PlaceholderText="Pergunta-me qualquer coisa" IsSpellCheckEnabled="False" KeyDown="Ask_KeyDown" TextChanged="Ask_Changed" FontFamily="Segoe UI" FontSize="16" />
+            <Button Grid.Column="1" Content="&#xE72C;" AutomationProperties.Name="atualizar" Style="{StaticResource BarButton}" Click="Refresh_Click" />
+            <Button x:Name="MicButton" Grid.Column="2" Content="&#xE720;" AutomationProperties.Name="microfone" Style="{StaticResource BarButton}" Width="54" Height="54" Background="{StaticResource BrandDeep}" Click="AskOrListen_Click" />
+        </Grid>
+
+        <MediaElement x:Name="Player" AutoPlay="False" Visibility="Collapsed" />
+    </Grid>
+</Page>

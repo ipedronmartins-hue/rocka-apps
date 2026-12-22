@@ -1,0 +1,208 @@
+﻿using System;
+using Windows.ApplicationModel.DataTransfer;
+using Windows.UI.Xaml;
+using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Input;
+using Windows.UI.Xaml.Navigation;
+
+namespace Tubo
+{
+    // A video, played inside the app by YouTube's own embedded player, with what is known about it underneath. Opened from the lists and,
+    // through the "rocka-tubo:" address, from the YouTube links of the other apps.
+    public sealed partial class PlayerPage : Page
+    {
+        private Video _video;
+        private bool _liked;
+
+        // a like on the person's own account (signed in with Google); a second touch takes it back
+        private async void Like_Click(object sender, RoutedEventArgs e)
+        {
+            if (_video == null || string.IsNullOrEmpty(_video.Id)) return;
+            try
+            {
+                await Api.RateAsync(_video.Id, !_liked);
+                _liked = !_liked;
+                LikeButton.Label = _liked ? "gostei" : "gosto";
+                LikeButton.Foreground = _liked ? (Windows.UI.Xaml.Media.Brush)Application.Current.Resources["Brand"] : null;
+            }
+            catch (Exception ex) { await new Windows.UI.Popups.MessageDialog(Rocka.Falhas.Say(ex)).ShowAsync(); }
+        }
+        private bool _descOpen;
+
+        public PlayerPage()
+        {
+            this.InitializeComponent();
+            Rocka.YouTubePlayer.Attach(Web);
+            // 16:9 at the width of the screen, whichever way the phone is held
+            SizeChanged += (s, e) => Fit();
+            // the player's own full screen button: the video takes the page, lying down
+            Web.ContainsFullScreenElementChanged += (s, e) => Whole(Web.ContainsFullScreenElement);
+        }
+
+        private void Fit()
+        {
+            PlayerBox.Height = Web.ContainsFullScreenElement ? ActualHeight : Math.Round(ActualWidth * 9 / 16);
+        }
+
+        private void Whole(bool on)
+        {
+            var view = Windows.UI.ViewManagement.ApplicationView.GetForCurrentView();
+            try
+            {
+                Windows.Graphics.Display.DisplayInformation.AutoRotationPreferences = on
+                    ? Windows.Graphics.Display.DisplayOrientations.Landscape | Windows.Graphics.Display.DisplayOrientations.LandscapeFlipped
+                    : Windows.Graphics.Display.DisplayOrientations.None;
+                if (on) view.TryEnterFullScreenMode(); else view.ExitFullScreenMode();
+            }
+            catch (Exception) { }
+            BottomAppBar.Visibility = on ? Visibility.Collapsed : Visibility.Visible;
+            Fit();
+        }
+
+        protected override async void OnNavigatedTo(NavigationEventArgs e)
+        {
+            Video v = e.Parameter as Video;
+            string id = v != null ? v.Id : e.Parameter as string;
+            if (string.IsNullOrEmpty(id)) { Note.Text = "Esta ligação não é de um vídeo."; return; }
+            _video = v ?? new Video { Id = id };
+            TitleText.Text = _video.Title ?? string.Empty;
+            MetaText.Text = _video.Meta;
+            PlayerBox.Height = Math.Round(Window.Current.Bounds.Width * 9 / 16);
+            RefreshFollow();
+
+            _id = id;
+            _handedOff = false;
+            Rocka.YouTubePlayer.Open(Web, id, "rocka.tubo");
+
+            // the details, from the official API when the person has a key: one unit
+            try
+            {
+                Video full = await Api.DetailsAsync(id);
+                if (full != null)
+                {
+                    _video = full;
+                    TitleText.Text = full.Title;
+                    MetaText.Text = full.Meta;
+                    if (!string.IsNullOrWhiteSpace(full.Description))
+                    {
+                        DescText.Text = full.Description.Trim();
+                        DescCard.Visibility = Visibility.Visible;
+                        DescMore.Visibility = full.Description.Length > 300 ? Visibility.Visible : Visibility.Collapsed;
+                    }
+                    RefreshFollow();
+                }
+            }
+            catch (ApiException ex) { if (ex.NoKey) Note.Text = "Sem a chave da Google não há título nem descrição; o vídeo toca na mesma."; else Note.Text = ex.Message; }
+            catch (Exception) { }
+            await Api.AddToHistoryAsync(_video);   // into "vistos", with whatever is known about it
+        }
+
+        protected override void OnNavigatedFrom(NavigationEventArgs e)
+        {
+            if (Web.ContainsFullScreenElement) Whole(false);
+            // leaving stops the sound: the page and its player go away together
+            try { Web.NavigateToString("<html><body style=\"background:#000\"></body></html>"); } catch (Exception) { }
+        }
+
+        private string _id;
+
+        private const string Metro = "Rocka.Navegador_dq4cmwdyh1fdt";
+        private bool _handedOff;
+
+        private async void OpenOutside_Click(object sender, RoutedEventArgs e) { _handedOff = false; await OpenInMetroAsync(); }
+
+        // the video in our Chromium browser (Metro); the phone's own browser only when Metro is not installed
+        private async System.Threading.Tasks.Task OpenInMetroAsync()
+        {
+            if (string.IsNullOrEmpty(_id) || _handedOff) return;
+            _handedOff = true;
+            Uri watch = new Uri("https://m.youtube.com/watch?v=" + Uri.EscapeDataString(_id));
+            try
+            {
+                if (await Windows.System.Launcher.QueryUriSupportAsync(watch, Windows.System.LaunchQuerySupportType.Uri, Metro) == Windows.System.LaunchQuerySupportStatus.Available
+                    && await Windows.System.Launcher.LaunchUriAsync(watch, new Windows.System.LauncherOptions { TargetApplicationPackageFamilyName = Metro })) return;
+            }
+            catch (Exception) { }
+            // no Metro installed: the phone's own browser rarely plays YouTube either, so say what is missing instead of failing in silence
+            Note.Text = "Os vídeos precisam da app Navegador (Metro). Instala-a e volta a abrir o vídeo; o browser do telemóvel quase nunca o toca.";
+            await Windows.System.Launcher.LaunchUriAsync(watch);
+        }
+
+        private static async System.Threading.Tasks.Task<bool> HasMetroAsync()
+        {
+            try { return await Windows.System.Launcher.QueryUriSupportAsync(new Uri("https://m.youtube.com/"), Windows.System.LaunchQuerySupportType.Uri, Metro) == Windows.System.LaunchQuerySupportStatus.Available; }
+            catch (Exception) { return false; }
+        }
+
+        // the player is asked how it is until the video moves: on the phone reading its two megabytes of script takes a while. When it
+        // says no, or does not start in 45 seconds, Metro gets the video if it is installed; if not, the reason stays under the player.
+        private async void Web_NavigationCompleted(WebView sender, WebViewNavigationCompletedEventArgs args)
+        {
+            if (args.Uri == null || !args.Uri.AbsolutePath.StartsWith("/embed/", StringComparison.Ordinal)) return;   // the empty page left behind on leaving
+            if (!args.IsSuccess) return;   // told by Web_NavigationFailed
+            string id = _id, state = null;
+            for (int i = 0; i < 45 && !_handedOff; i++)
+            {
+                await System.Threading.Tasks.Task.Delay(1000);
+                if (Frame == null || Frame.Content != this || id != _id) return;
+                state = await Rocka.YouTubePlayer.StateAsync(Web) ?? state;
+#if DEBUG
+                // on the PC: silent, and how it went is written down for the tests
+                try { string t = await Web.InvokeScriptAsync("eval", new[] { "(function(){var v=document.querySelector('video');if(!v)return '-';v.muted=true;return v.currentTime.toFixed(1)+' '+v.videoWidth+'x'+v.videoHeight})()" }); System.IO.File.AppendAllText(Windows.Storage.ApplicationData.Current.LocalFolder.Path + "\\player.txt", id + " " + i + "s " + state + " | " + t + "\n"); } catch (Exception) { }
+#endif
+                if (state == "playing" || (state == "ready" && i > 4)) { Loading.IsActive = false; return; }
+                if (state != null && state.StartsWith("error", StringComparison.Ordinal)) break;
+            }
+            Loading.IsActive = false;
+            if (_handedOff || Frame == null || Frame.Content != this) return;
+            int colon = state == null ? -1 : state.IndexOf(": ", StringComparison.Ordinal);
+            string why = colon > 0 ? state.Substring(colon + 2) : string.Empty;
+            if (await HasMetroAsync())
+            {
+                Note.Text = Rocka.Lang.L("O leitor do YouTube não arrancou; abri o vídeo no Metro.") + (why.Length > 0 ? " (" + why + ")" : string.Empty);
+                await OpenInMetroAsync();
+            }
+            else Note.Text = Rocka.Lang.L("O leitor do YouTube não arrancou neste telemóvel.") + (why.Length > 0 ? " (" + why + ")" : string.Empty);
+        }
+
+        private async void Web_NavigationFailed(object sender, WebViewNavigationFailedEventArgs e)
+        {
+            Loading.IsActive = false;
+            Note.Text = Rocka.Lang.L("O leitor não abriu. Vê se há internet e volta a tentar.") + " (" + e.WebErrorStatus + ")";
+        }
+
+        private void Desc_Tapped(object sender, TappedRoutedEventArgs e)
+        {
+            _descOpen = !_descOpen;
+            DescText.MaxLines = _descOpen ? 0 : 8;
+            DescMore.Text = _descOpen ? "menos" : "mais";
+        }
+
+        private async void Browser_Click(object sender, RoutedEventArgs e)
+        {
+            if (_video == null) return;
+            _handedOff = true;   // the watch over the player stops: coming back must not send the video out a second time
+            await Rocka.Links.OpenAsync(new Uri("https://m.youtube.com/watch?v=" + _video.Id), false);
+        }
+
+        private void Copy_Click(object sender, RoutedEventArgs e)
+        {
+            if (_video == null) return;
+            Rocka.Share.Menu(sender as FrameworkElement, _video.Title, "https://youtu.be/" + _video.Id, text => Note.Text = text);
+        }
+
+        private void RefreshFollow()
+        {
+            bool known = _video != null && !string.IsNullOrEmpty(_video.ChannelId);
+            FollowButton.Visibility = known ? Visibility.Visible : Visibility.Collapsed;
+            if (known) FollowButton.Label = Api.Follows(_video.ChannelId) ? "deixar de seguir" : "seguir o canal";
+        }
+
+        private void Follow_Click(object sender, RoutedEventArgs e)
+        {
+            if (_video == null || string.IsNullOrEmpty(_video.ChannelId)) return;
+            Api.SetFollow(_video.ChannelId, _video.Channel, !Api.Follows(_video.ChannelId));
+            RefreshFollow();
+        }
+    }
+}

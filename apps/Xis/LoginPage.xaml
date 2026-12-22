@@ -1,0 +1,48 @@
+﻿<Page
+    x:Class="Xis.LoginPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="{ThemeResource W11Base}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <StackPanel Margin="16,8,16,8">
+            <TextBlock Text="Entrar no X" FontFamily="Segoe UI" FontWeight="Light" FontSize="32" />
+            <TextBlock x:Name="Hint" Style="{StaticResource Caption}" FontSize="13" TextWrapping="Wrap" Margin="0,4,0,0"
+                       Text="A app usa a sessão do X de um browser onde já entraste. Guarda só essa sessão, no cofre do telemóvel; nunca a palavra-passe." />
+        </StackPanel>
+
+        <ScrollViewer x:Name="PastePanel" Grid.Row="1">
+            <StackPanel Margin="16,8,16,24">
+                <Border Background="{ThemeResource RkCard}" Padding="12,10">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource W11BodyStrong}" Text="Precisas de: um PC e uns 3 minutos" />
+                        <TextBlock Style="{StaticResource W11Body}" Margin="0,4,0,0" Text="O X não deixa entrar a partir deste telemóvel, por isso a sessão vem de um PC onde já tenhas entrado. A tua palavra-passe nunca passa pela app." />
+                        <Button Content="enviar estes passos para o PC" HorizontalAlignment="Stretch" Margin="0,10,0,0" Click="ShareSteps_Click" />
+                    </StackPanel>
+                </Border>
+                <TextBlock Style="{StaticResource W11BodyStrong}" FontSize="15" Text="1. No PC" Margin="0,18,0,0" />
+                <TextBlock Style="{StaticResource W11Body}" Margin="0,4,0,0" Text="a) Abre x.com no Chrome ou no Edge e entra na tua conta." />
+                <TextBlock Style="{StaticResource W11Body}" Margin="0,4,0,0" Text="b) Carrega em F12 e abre o separador Aplicação (em inglês: Application)." />
+                <TextBlock Style="{StaticResource W11Body}" Margin="0,4,0,0" Text="c) À esquerda: Cookies › https://x.com." />
+                <TextBlock Style="{StaticResource W11Body}" Margin="0,4,0,0" Text="d) Copia o valor de auth_token e o de ct0 (duplo clique no valor, Ctrl+C)." />
+                <TextBlock Style="{StaticResource W11Body}" Margin="0,4,0,0" Text="e) No Bloco de Notas escreve duas linhas e grava como x_sessao.txt:" />
+                <Border Background="{ThemeResource RkCard}" Padding="10,8" Margin="0,8,0,0">
+                    <TextBlock FontFamily="Consolas" FontSize="13" Text="auth_token=...&#x0a;ct0=..." />
+                </Border>
+                <TextBlock Style="{StaticResource W11Body}" Margin="0,8,0,0" Text="f) Passa o ficheiro para a pasta Documentos do telemóvel (cabo USB, OneDrive ou email). Se um dia o X pedir para entrar outra vez, repete tudo: a sessão mudou." />
+
+                <TextBlock Style="{StaticResource W11BodyStrong}" FontSize="15" Text="2. Aqui" Margin="0,18,0,0" />
+                <Button Content="abrir o ficheiro da sessão" Style="{StaticResource BrandButton}" HorizontalAlignment="Stretch" Margin="0,8,0,0" Click="File_Click" />
+                <TextBlock Style="{StaticResource Caption}" Margin="0,6,0,0" Text="Depois de lido, o ficheiro é apagado do telemóvel." />
+
+                <TextBlock Style="{StaticResource W11BodyStrong}" FontSize="15" Text="Ou escreve os dois valores" Margin="0,22,0,0" />
+                <TextBox x:Name="AuthBox" Header="auth_token" IsSpellCheckEnabled="False" Margin="0,8,0,0" />
+                <TextBox x:Name="Ct0Box" Header="ct0" IsSpellCheckEnabled="False" Margin="0,12,0,0" />
+                <Button Content="entrar" HorizontalAlignment="Stretch" Margin="0,12,0,0" Click="PasteGo_Click" />
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

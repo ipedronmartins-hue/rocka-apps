@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard1.2</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Zap.Host</RootNamespace>
+    <AssemblyName>Zap.Host</AssemblyName>
+    <NoWarn>$(NoWarn);CS1591;NU1701;NU1603</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Unison.Socket\Unison.Socket.csproj" />
+    <ProjectReference Include="..\Unison.Baileys\Unison.Baileys.csproj" />
+    <PackageReference Include="Newtonsoft.Json" Version="9.0.1" />
+    <PackageReference Include="Concentus" Version="1.1.7" />
+    <PackageReference Include="Concentus.OggFile" Version="1.0.4" />
+  </ItemGroup>
+</Project>

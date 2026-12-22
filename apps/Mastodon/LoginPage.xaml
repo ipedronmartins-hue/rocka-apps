@@ -1,0 +1,44 @@
+<Page
+    x:Class="Mastodon.LoginPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="using:Rocka.Ui">
+
+    <Grid Background="{ThemeResource W11Base}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <ui:AppHeader AppName="Mastodon" />
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Hidden">
+            <StackPanel Margin="16,16,16,16">
+                <TextBlock Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" FontSize="48" Foreground="{StaticResource BrandSoft}" HorizontalAlignment="Center" Margin="0,0,0,8" IsHitTestVisible="False" />
+                <TextBlock Text="Escolhe o servidor onde tens conta. Entras na página dele, e a app nunca vê a tua palavra-passe." TextWrapping="Wrap" FontFamily="Segoe UI" FontSize="15" Foreground="{StaticResource MutedText}" Margin="0,0,0,16" />
+
+                <StackPanel x:Name="ServerPanel">
+                    <TextBox x:Name="ServerBox" PlaceholderText="servidor, por exemplo mastodon.social" InputScope="Url" IsSpellCheckEnabled="False" KeyDown="Server_KeyDown" />
+                    <Button Style="{StaticResource BrandButton}" x:Name="GoButton" Content="Entrar" Click="Go_Click" HorizontalAlignment="Stretch" Margin="0,14,0,0" />
+                    <TextBlock Text="alguns servidores comuns" FontFamily="Segoe UI" FontSize="13" Foreground="{StaticResource MutedText}" Margin="0,22,0,6" />
+                    <StackPanel Orientation="Horizontal">
+                        <Button Style="{StaticResource W11Button}" Content="mastodon.social" Click="Pick_Click" Margin="0,0,8,0" />
+                        <Button Style="{StaticResource W11Button}" Content="mastodon.pt" Click="Pick_Click" Margin="0,0,8,0" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                        <Button Style="{StaticResource W11Button}" Content="masto.pt" Click="Pick_Click" Margin="0,0,8,0" />
+                        <Button Style="{StaticResource W11Button}" Content="mstdn.social" Click="Pick_Click" />
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- the second way in, when the page inside the app cannot be used -->
+                <StackPanel x:Name="CodePanel" Visibility="Collapsed">
+                    <TextBlock Text="O servidor mostrou-te um código. Cola-o aqui." TextWrapping="Wrap" FontFamily="Segoe UI" FontSize="16" />
+                    <TextBox x:Name="CodeBox" PlaceholderText="código" IsSpellCheckEnabled="False" Margin="0,10,0,0" />
+                    <Button Style="{StaticResource BrandButton}" Content="Confirmar" Click="Code_Click" HorizontalAlignment="Stretch" Margin="0,12,0,0" />
+                </StackPanel>
+
+                <TextBlock x:Name="StatusText" IsHitTestVisible="False" TextWrapping="Wrap" FontFamily="Segoe UI" FontSize="15" Foreground="#FFFF8A5C" Margin="0,18,0,0" />
+                <ProgressBar x:Name="Progress" IsIndeterminate="False" Visibility="Collapsed" Foreground="{StaticResource Brand}" Margin="0,16,0,0" />
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

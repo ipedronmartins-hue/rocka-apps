@@ -1,0 +1,72 @@
+Instagram asked you to sign in again. Open Shutter and sign in; then come back to Ping.	Instagram demande de te reconnecter. Ouvre Shutter et connecte-toi, puis reviens sur Ping.
+open Shutter	ouvrir Shutter
+a photo	une photo
+This can't be sent as a message.	Impossible d'envoyer ceci comme message.
+opening conversations...	ouverture des conversations...
+Open Shutter once with your account.	Ouvre Shutter une fois avec ton compte.
+Didn't open:	Non ouvert :
+sending...	envoi...
+Not sent:	Non envoyé :
+Not sent.	Non envoyé.
+search	rechercher
+primary	principale
+general	général
+requests	demandes
+unread	non lus
+refresh	actualiser
+No conversations.	Aucune conversation.
+No message requests.	Aucune demande de message.
+Nothing in general.	Rien dans général.
+Something failed:	Une erreur s'est produite :
+message requests	demandes de message
+delete conversation	supprimer la conversation
+Delete conversation with	Supprimer la conversation avec
+Conversation deleted.	Conversation supprimée.
+Not deleted:	Non supprimé :
+accept	accepter
+decline	refuser
+delete request	supprimer la demande
+Request accepted: it's in your primary inbox.	Demande acceptée : elle est dans ta boîte principale.
+Request deleted.	Demande supprimée.
+Message request: accept it in the list to reply.	Demande de message : accepte-la dans la liste pour répondre.
+message this app can't read	message que cette app ne peut pas lire
+· tap to open	· touche pour ouvrir
+send message	envoyer un message
+send photo	envoyer une photo
+copy link	copier le lien
+Link copied.	Lien copié.
+share to another app...	partager dans une autre app...
+send to	envoyer à
+sending to	envoi à
+Sent to	Envoyé à
+loading conversations...	chargement des conversations...
+you	toi
+replied to	a répondu à
+video · tap to watch	vidéo · touche pour voir
+Seen	Vu
+sending photo...	envoi de la photo...
+preparing video...	préparation de la vidéo...
+Instagram is processing the video...	Instagram traite la vidéo...
+sending video...	envoi de la vidéo...
+replying to yourself	réponse à toi-même
+replying to	réponse à
+video	vidéo
+photo	photo
+Reaction not saved.	La réaction n'a pas été enregistrée.
+Reaction not saved:	La réaction n'a pas été enregistrée :
+(remove)	(retirer)
+reply	répondre
+copy	copier
+Copied.	Copié.
+unsend	annuler l'envoi
+Unsend?	Annuler l'envoi ?
+The message disappears for everyone in the chat.	Le message disparaît pour tout le monde.
+Message unsent for everyone.	Message annulé pour tout le monde.
+cancel	annuler
+saving...	enregistrement...
+Saved to Pictures > Instagram.	Enregistré dans Images > Instagram.
+Not saved:	Non enregistré :
+message from	message de
+Can't reach Instagram. Check your internet and try again.	Impossible de joindre Instagram. Vérifie ta connexion et réessaie.
+Instagram asked to wait a few minutes due to too many requests.	Instagram demande d'attendre quelques minutes (trop de requêtes).
+Session ended. Sign in again.	Session expirée. Reconnecte-toi.

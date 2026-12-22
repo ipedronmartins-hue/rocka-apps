@@ -1,0 +1,20 @@
+﻿<Page
+    x:Class="Reddit.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="{ThemeResource RkPage}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <StackPanel Padding="16,4,16,10">
+            <TextBlock Text="REDDIT" Foreground="{StaticResource Brand}" Style="{StaticResource MetroAppTitle}" Margin="0" />
+            <TextBlock Text="definições" Style="{StaticResource RkTitle}" />
+        </StackPanel>
+        <!-- the shared settings (Rocka.Ui.Definicoes, docs/ecossistema.md 12), built in code into Host -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="Host" />
+        </ScrollViewer>
+    </Grid>
+</Page>

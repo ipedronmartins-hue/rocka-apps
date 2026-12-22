@@ -1,0 +1,39 @@
+<Page
+    x:Class="Fotos.AlbumPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Page.Resources>
+        <DataTemplate x:Key="ThumbTemplate">
+            <Grid Background="#FF26262C" Holding="Cell_Holding" RightTapped="Cell_RightTapped">
+                <Image Source="{Binding Thumb}" Stretch="UniformToFill" />
+                <Border Visibility="{Binding VideoVisibility}" Background="#B0000000" CornerRadius="0" Padding="6,1,6,2" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="4">
+                    <TextBlock Text="&#xE768;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="White" />
+                </Border>
+            </Grid>
+        </DataTemplate>
+    </Page.Resources>
+
+    <Page.BottomAppBar>
+        <CommandBar ClosedDisplayMode="Minimal">
+            <AppBarButton Icon="Delete" Label="apagar álbum" Click="DeleteAlbum_Click" />
+        </CommandBar>
+    </Page.BottomAppBar>
+
+    <Grid Background="{ThemeResource W11Base}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Height="30">
+            <TextBlock x:Name="TitleText" Style="{StaticResource BandTitle}" Margin="16,0" />
+        </Grid>
+
+        <Grid Grid.Row="1" Margin="0,2,0,0">
+            <GridView x:Name="Grid" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Grid_Click"
+                      ItemTemplate="{StaticResource ThumbTemplate}" ContainerContentChanging="Grid_Changing" />
+            <TextBlock IsHitTestVisible="False" x:Name="StatusText" FontFamily="Segoe UI" FontSize="15" Foreground="#FF9A9A9A" TextWrapping="Wrap" Margin="16,16" />
+        </Grid>
+    </Grid>
+</Page>

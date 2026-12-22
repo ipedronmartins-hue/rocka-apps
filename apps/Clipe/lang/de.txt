@@ -1,0 +1,105 @@
+The camera did not open: 	Die Kamera ging nicht auf: 
+The photo was not saved: 	Foto nicht gespeichert: 
+Saving the video... Don't leave the app. It may take a minute or two.	Video wird gespeichert... App nicht verlassen. Kann ein, zwei Minuten dauern.
+Recording... talk over the video and tap stop.	Aufnahme... sprich zum Video und tippe auf Stopp.
+Preparing...	Wird vorbereitet...
+Drag the text with your finger to move it.	Zieh den Text mit dem Finger, um ihn zu verschieben.
+The parts, music and voice leave the video. The phone's files stay.	Teile, Musik und Stimme werden entfernt. Die Dateien auf dem Telefon bleiben.
+Start over?	Neu anfangen?
+Choose a photo: crop it to the network's shape, add a filter and text, and save.	Wähle ein Foto: im Format des Netzwerks zuschneiden, Filter und Text hinzufügen, speichern.
+That video is too short or can't be read.	Das Video ist zu kurz oder nicht lesbar.
+Save first.	Zuerst speichern.
+Saved in Pictures > Clipe: 	Gespeichert in Bilder > Clipe: 
+Saved in Videos > Clipe: 	Gespeichert in Videos > Clipe: 
+Could not open the photo: 	Foto ließ sich nicht öffnen: 
+Could not open the music: 	Musik ließ sich nicht öffnen: 
+Could not open the video: 	Video ließ sich nicht öffnen: 
+Could not show it: 	Konnte nicht angezeigt werden: 
+Could not add it to the video: 	Konnte nicht ins Video: 
+The microphone did not open: 	Das Mikrofon ging nicht auf: 
+The phone can't read one of the parts or the music. Try another file.	Das Telefon kann einen Teil oder die Musik nicht lesen. Probier eine andere Datei.
+The video already has 90 seconds. Shorten or remove a part.	Das Video hat schon 90 Sekunden. Kürze oder entferne einen Teil.
+The video was not saved (	Video nicht gespeichert (
+The video was not saved: 	Video nicht gespeichert: 
+The video you were making is back.	Dein angefangenes Video ist zurück.
+Stop the voice recording first.	Beende zuerst die Sprachaufnahme.
+No music.	Keine Musik.
+A part is no longer on the phone: 	Ein Teil ist nicht mehr auf dem Telefon: 
+Voice recorded.	Stimme aufgenommen.
+Voice recorded: 	Stimme aufgenommen: 
+music starts at (s)	Musik beginnt bei (s)
+yellow	gelb
+middle	Mitte
+appears at (s)	erscheint bei (s)
+white	weiß
+starts at (s)	beginnt bei (s)
+start over	neu anfangen
+like the first video	wie das erste Video
+contrast	Kontrast
+colour	Farbe
+from gallery	aus der Galerie
+of	von
+faded	verblasst
+lasts (s)	dauert (s)
+bottom	unten
+top	oben
+choose music	Musik wählen
+write here (optional)	hier schreiben (optional)
+stays (s)	bleibt (s)
+filter	Filter
+shape	Format
+shape and look	Format und Look
+photo	Foto
+cool	kühl
+fade to black between parts	Schwarzblende zwischen Teilen
+record	aufnehmen
+record my voice	meine Stimme aufnehmen
+record my voice again	Stimme neu aufnehmen
+save	speichern
+story 9:16 (stories, reels, status)	Story 9:16 (Stories, Reels, Status)
+landscape 16:9	quer 16:9
+strength	Stärke
+filter strength	Filterstärke
+orange	orange
+outlined text	Text mit Kontur
+text with shadow	Text mit Schatten
+text on a band	Text auf Balken
+light	Licht
+none	keiner
+no	nein
+sharp	scharf
+original	Original
+stop recording	Aufnahme stoppen
+parts	Teile
+share the saved photo	gespeichertes Foto teilen
+share the saved video	gespeichertes Video teilen
+crop position	Zuschnittposition
+black	schwarz
+black and white	Schwarzweiß
+add to video	ins Video
+square 1:1 (feed)	quadratisch 1:1 (Feed)
+warm	warm
+retro	Retro
+rotate 90°	90° drehen
+no music	keine Musik
+yes	ja
+sound	Ton
+videos' sound	Ton der Videos
+sepia	Sepia
+size	Größe
+warmth	Wärme
+text	Text
+text on top (optional)	Text darüber (optional)
+remove	entfernen
+take photo	Foto aufnehmen
+title	Titel
+preview	Vorschau
+portrait 4:5 (feed)	hoch 4:5 (Feed)
+vignette	Vignette
+vivid	lebhaft
+music volume	Musiklautstärke
+voice volume	Stimmlautstärke
+video	Video
+▲ earlier	▲ früher
+▼ later	▼ später
+thanks	danke

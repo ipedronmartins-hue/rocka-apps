@@ -1,0 +1,56 @@
+all day	toute la journée
+(no title)	(sans titre)
+event 	événement 
+today	aujourd'hui
+tomorrow	demain
+Agenda	Agenda
+no reminder	sans rappel
+at the time	à l'heure
+10 min before	10 min avant
+30 min before	30 min avant
+1 hour before	1 heure avant
+1 day before	1 jour avant
+never	jamais
+every day	tous les jours
+every week	chaque semaine
+every month	chaque mois
+every year	chaque année
+Agenda (this phone only)	Agenda (ce téléphone seulement)
+another account (Google, Outlook...)	un autre compte (Google, Outlook...)
+The app has no access to the calendar. Turn it on in Settings > Privacy > Calendar.	L'app n'a pas accès au calendrier. Active-le dans Paramètres > Confidentialité > Calendrier.
+The calendar did not open: 	Le calendrier ne s'est pas ouvert : 
+Nothing in the next 14 days. Tap + to add something.	Rien dans les 14 prochains jours. Touche + pour ajouter.
+repeats	se répète
+Delete this event?	Supprimer cet événement ?
+Deletes every repetition.	Supprime toutes les répétitions.
+delete	supprimer
+cancel	annuler
+Not deleted	Non supprimé
+new event	nouvel événement
+edit event	modifier l'événement
+Write what it is.	Écris ce que c'est.
+It was not saved.	Non enregistré.
+Not saved: 	Non enregistré : 
+new	nouveau
+refresh	actualiser
+open the phone's Calendar	ouvrir le Calendrier du téléphone
+accounts and calendars	comptes et calendriers
+upcoming	à venir
+month	mois
+previous month	mois précédent
+next month	mois suivant
+edit	modifier
+go there (Maps)	y aller (Cartes)
+open in Calendar	ouvrir dans Calendrier
+what	quoi
+title	titre
+day	jour
+starts	commence
+ends	finit
+where	où
+place (optional)	lieu (facultatif)
+remind	rappel
+repeat	répéter
+notes	notes
+save in	enregistrer dans
+save	enregistrer

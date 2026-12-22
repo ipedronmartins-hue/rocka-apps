@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Costa Neon '86</title>
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #1b1030; color: #fff; font-family: "Segoe UI", sans-serif;
+  -ms-touch-action: none; touch-action: none; -ms-user-select: none; -webkit-user-select: none; user-select: none; -ms-content-zooming: none; }
+#c { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+#zone { position: absolute; left: 0; top: 0; width: 50%; height: 100%; }
+#base { position: absolute; display: none; width: 110px; height: 110px; border-radius: 55px; border: 2px solid rgba(255,255,255,.35); box-sizing: border-box; pointer-events: none; }
+#knob { position: absolute; width: 50px; height: 50px; border-radius: 25px; background: rgba(255,255,255,.45); left: 30px; top: 30px; }
+.btn { position: absolute; border-radius: 50%; border: 2px solid rgba(255,255,255,.55); background: rgba(20,10,40,.35); color: #fff; font-weight: 700;
+  font-size: 12px; text-align: center; box-sizing: border-box; }
+.btn.on { background: rgba(255,60,160,.6); }
+#bA { right: 14px; bottom: 14px; width: 84px; height: 84px; line-height: 80px; font-size: 14px; }
+#bB { right: 108px; bottom: 10px; width: 70px; height: 70px; line-height: 66px; }
+#bC { right: 104px; bottom: 90px; width: 52px; height: 52px; line-height: 48px; font-size: 11px; }
+#bD { right: 20px; bottom: 110px; width: 66px; height: 66px; line-height: 62px; background: rgba(40,200,220,.45); }
+#bP { right: 8px; top: 8px; width: 38px; height: 38px; line-height: 34px; font-size: 13px; border-radius: 8px; }
+#bR { right: 54px; top: 8px; width: 38px; height: 38px; line-height: 34px; font-size: 15px; border-radius: 8px; }
+#mini { position: absolute; left: 8px; top: 8px; width: 110px; height: 110px; border-radius: 55px; border: 2px solid rgba(255,255,255,.6); pointer-events: none; }
+#stat { position: absolute; right: 100px; top: 6px; text-align: right; pointer-events: none; text-shadow: 0 1px 3px #000; }
+#money { font-size: 20px; font-weight: 700; color: #7dff9a; letter-spacing: 1px; }
+#stars { font-size: 18px; color: #ffd84d; letter-spacing: 2px; }
+#hp { width: 110px; height: 7px; background: rgba(0,0,0,.5); margin: 3px 0 0 auto; border: 1px solid rgba(255,255,255,.5); }
+#hpf { height: 100%; width: 100%; background: #ff3b6b; }
+#mis { position: absolute; left: 130px; right: 230px; top: 8px; font-size: 13px; font-weight: 600; color: #ffd84d; text-shadow: 0 1px 3px #000; pointer-events: none; }
+#spd { position: absolute; display: none; left: 16px; top: 128px; font-size: 22px; font-weight: 700; font-style: italic; color: #fff; text-shadow: 0 2px 3px #000; pointer-events: none; }
+#arrow { position: absolute; display: none; left: 50%; top: 34px; margin-left: -14px; width: 0; height: 0; border-left: 14px solid transparent;
+  border-right: 14px solid transparent; border-bottom: 30px solid #ffd84d; pointer-events: none; }
+#msg { position: absolute; left: 0; right: 0; bottom: 104px; text-align: center; font-size: 15px; font-weight: 600; text-shadow: 0 1px 4px #000, 0 0 8px #000; pointer-events: none; padding: 0 130px; }
+#big { position: absolute; display: none; left: 0; right: 0; top: 34%; text-align: center; font-size: 46px; font-weight: 900; font-style: italic;
+  letter-spacing: 3px; text-shadow: 0 3px 0 #000, 0 0 22px rgba(0,0,0,.8); pointer-events: none; }
+.screen { position: absolute; left: 0; top: 0; width: 100%; height: 100%; text-align: center; }
+#title { background: linear-gradient(rgba(27,16,48,.92), rgba(120,30,90,.55) 60%, rgba(255,140,90,.35)); }
+#title h1 { margin: 5% 0 0; font-size: 50px; font-style: italic; font-weight: 900; color: #ff4fa8; text-shadow: 3px 3px 0 #23e6e6, 0 0 26px #ff2f92; letter-spacing: 2px; }
+#title h2 { margin: 0; font-size: 20px; color: #ffd84d; letter-spacing: 9px; font-weight: 400; }
+#title p { margin: 10px auto; max-width: 560px; font-size: 13px; line-height: 1.5; color: #f3e8ff; padding: 0 16px; }
+button { font: inherit; font-weight: 700; font-size: 17px; color: #fff; background: #ff2f92; border: 0; padding: 10px 30px; margin: 6px; min-width: 240px; }
+button:active { background: #23c6c6; }
+#pause { display: none; background: rgba(15,8,30,.86); }
+#pause h1 { margin: 5% 0 8px; font-size: 30px; color: #23e6e6; font-style: italic; }
+#stats { font-size: 13px; color: #ffd84d; margin-bottom: 8px; }
+#nogl { display: none; padding: 60px 20px; font-size: 18px; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="nogl">Este aparelho não tem WebGL disponível, por isso o jogo não consegue arrancar.</div>
+<div id="zone"><div id="base"><div id="knob"></div></div></div>
+<canvas id="mini" width="220" height="220"></canvas>
+<div id="mis"></div>
+<div id="arrow"></div>
+<div id="spd"></div>
+<div id="stat"><div id="money">$00000000</div><div id="stars">☆☆☆☆☆</div><div id="hp"><div id="hpf"></div></div></div>
+<div id="msg"></div>
+<div id="big"></div>
+<div id="bA" class="btn">FOGO</div>
+<div id="bB" class="btn">CORRER</div>
+<div id="bC" class="btn" style="display:none">MÃO</div>
+<div id="bD" class="btn" style="display:none">ENTRAR</div>
+<div id="bR" class="btn" style="display:none">♫</div>
+<div id="bP" class="btn">II</div>
+<div id="pause" class="screen">
+  <h1>PAUSA</h1>
+  <div id="stats"></div>
+  <button id="resume">Continuar</button><br>
+  <button id="qual">Qualidade</button><br>
+  <button id="snd">Som</button><br>
+  <button id="reset">Apagar o progresso</button>
+</div>
+<div id="title" class="screen">
+  <h1>COSTA NEON</h1>
+  <h2>1986</h2>
+  <p>Lado esquerdo do ecrã: andar e virar. A pé: FOGO, CORRER e ENTRAR num carro. Ao volante: GÁS, TRAVÃO (também faz marcha-atrás), travão de MÃO e SAIR.<br>
+  Cabines telefónicas (T) dão trabalho. A oficina de pintura (P) limpa as estrelas por $100.<br>
+  Teclado: setas ou WASD, E entra e sai, F dispara, Espaço travão de mão, P pausa.</p>
+  <button id="start">JOGAR</button>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

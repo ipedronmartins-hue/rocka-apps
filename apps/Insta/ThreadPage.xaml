@@ -1,0 +1,50 @@
+<Page
+    x:Class="Insta.ThreadPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid Margin="12,28,12,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Ellipse Width="40" Height="40">
+                <Ellipse.Fill>
+                    <ImageBrush x:Name="AvatarBrush" Stretch="UniformToFill" />
+                </Ellipse.Fill>
+            </Ellipse>
+            <TextBlock x:Name="TitleText" Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" FontFamily="Segoe UI" FontSize="22" TextTrimming="CharacterEllipsis" MaxLines="1" />
+        </Grid>
+
+        <ListView x:Name="Messages" Grid.Row="1" ItemContainerStyle="{StaticResource RowContainer}" SelectionMode="None">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="{Binding BubbleBackground}" HorizontalAlignment="{Binding BubbleAlignment}" Margin="{Binding BubbleMargin}" Padding="{Binding BubblePadding}" MaxWidth="290">
+                        <StackPanel>
+                            <TextBlock Text="{Binding Text}" Visibility="{Binding TextVisibility}" FontFamily="Segoe UI" FontSize="16" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                            <Image Source="{Binding MediaSource}" Visibility="{Binding MediaVisibility}" Stretch="Uniform" MaxHeight="320" />
+                            <TextBlock Text="{Binding TimeLabel}" FontFamily="Segoe UI" FontSize="11" Foreground="#99FFFFFF" HorizontalAlignment="Right" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+        <TextBlock x:Name="StatusText" Grid.Row="1" IsHitTestVisible="False" Margin="12" FontFamily="Segoe UI" FontSize="16" Foreground="#FF9A9A9A" TextWrapping="Wrap" />
+
+        <Grid Grid.Row="2" Margin="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="Input" PlaceholderText="mensagem" AcceptsReturn="False" TextWrapping="Wrap" MaxHeight="120" KeyDown="Input_KeyDown" />
+            <Button x:Name="SendButton" Grid.Column="1" Content="enviar" Click="Send_Click" Margin="8,0,0,0" VerticalAlignment="Bottom" Background="{StaticResource InstaAccent}" Foreground="White" />
+        </Grid>
+    </Grid>
+</Page>

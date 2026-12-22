@@ -1,0 +1,44 @@
+﻿<Page
+    x:Class="Tubo.PlayerPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="{ThemeResource W11Base}" RequestedTheme="Dark">
+    <Page.BottomAppBar>
+        <CommandBar ClosedDisplayMode="Minimal">
+            <AppBarButton Icon="Globe" Label="abrir no Metro" Click="Browser_Click" />
+            <AppBarButton Icon="Copy" Label="partilhar" Click="Copy_Click" />
+            <AppBarButton x:Name="LikeButton" Icon="Like" Label="gosto" Click="Like_Click" />
+            <AppBarButton x:Name="FollowButton" Icon="Add" Label="seguir o canal" Click="Follow_Click" />
+        </CommandBar>
+    </Page.BottomAppBar>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- the player: the video's own embedded player, 16:9, at the top -->
+        <Grid x:Name="PlayerBox" Background="Black">
+            <WebView x:Name="Web" DefaultBackgroundColor="Black" NavigationFailed="Web_NavigationFailed" NavigationCompleted="Web_NavigationCompleted" />
+            <ProgressRing x:Name="Loading" IsActive="True" Width="36" Height="36" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Grid>
+
+        <!-- under the video: what it is, whose it is, and what it says -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="12,12,12,24">
+                <TextBlock x:Name="TitleText" Style="{StaticResource W11Subtitle}" FontSize="18" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                <TextBlock x:Name="MetaText" Style="{StaticResource W11Caption}" Margin="0,4,0,0" />
+                <HyperlinkButton Content="não arranca? ver no Metro" Click="OpenOutside_Click" Padding="0,8" FontSize="14" Foreground="{StaticResource Brand}" />
+                <Border x:Name="DescCard" Visibility="Collapsed" Margin="0,12,0,0" Background="{ThemeResource RkCard}" Padding="12">
+                    <StackPanel>
+                        <TextBlock Text="Descrição" Style="{StaticResource W11BodyStrong}" />
+                        <TextBlock x:Name="DescText" Style="{StaticResource W11Body}" Margin="0,6,0,0" MaxLines="8" TextTrimming="CharacterEllipsis" Tapped="Desc_Tapped" />
+                        <TextBlock x:Name="DescMore" Text="mais" Style="{StaticResource W11BodyStrong}" Foreground="{StaticResource Brand}" Margin="0,6,0,0" Padding="0,4,16,4" Tapped="Desc_Tapped" />
+                    </StackPanel>
+                </Border>
+                <TextBlock x:Name="Note" Style="{StaticResource W11Caption}" Margin="0,12,0,0" />
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

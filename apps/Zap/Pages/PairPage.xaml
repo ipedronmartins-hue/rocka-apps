@@ -1,0 +1,48 @@
+<Page
+    x:Class="Zap.PairPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+    <ScrollViewer>
+        <StackPanel Margin="19,24,19,24">
+            <Viewbox HorizontalAlignment="Left" StretchDirection="DownOnly" MaxWidth="322">
+                <TextBlock Text="WHATSAPP" FontFamily="Segoe UI Black" FontSize="42" Foreground="#FF25D366" CharacterSpacing="-10" />
+            </Viewbox>
+            <TextBlock Text="ligar ao WhatsApp" FontFamily="Segoe UI Light" FontSize="24" TextWrapping="Wrap" Margin="2,-4,0,12" />
+
+            <TextBlock TextWrapping="Wrap" FontFamily="Segoe UI" FontSize="18" Foreground="#FFD8D8D8"
+                       Text="Mostra o QR neste ecrã e lê-o com o WhatsApp do teu telemóvel principal: Definições, Dispositivos ligados, Ligar um dispositivo. A câmara do principal é que lê, esta só mostra." />
+
+            <Button x:Name="QrButton" Content="mostrar QR" HorizontalAlignment="Stretch" Margin="0,12,0,0" Click="QrButton_Click" />
+
+            <Border x:Name="QrFrame" Visibility="Collapsed" Background="White" HorizontalAlignment="Stretch" Margin="0,12,0,0" Padding="14" Tapped="QrFrame_Tapped">
+                <Image x:Name="QrView" Stretch="Uniform" HorizontalAlignment="Stretch" />
+            </Border>
+            <TextBlock x:Name="QrZoomHint" Visibility="Collapsed" TextWrapping="Wrap" FontFamily="Segoe UI Semibold" FontSize="14" Foreground="#FF25D366" Margin="0,6,0,0"
+                       Text="Toca no QR para o ver em ecrã inteiro (mais fácil de ler pelo outro telemóvel)." />
+            <TextBlock x:Name="QrHint" Visibility="Collapsed" TextWrapping="Wrap" FontFamily="Segoe UI" FontSize="14" Foreground="#FF8A8A8A" Margin="0,6,0,0"
+                       Text="O QR muda de tempos a tempos. Se expirar, aparece outro sozinho." />
+
+            <TextBlock Text="ou, sem ler o QR" FontFamily="Segoe UI Semibold" FontSize="19" Foreground="#FFB0B0B0" Margin="0,28,0,0" />
+            <TextBlock TextWrapping="Wrap" FontFamily="Segoe UI" FontSize="17" Foreground="#FFD8D8D8"
+                       Text="Escreve o número da conta com o indicativo e só os dígitos (por exemplo 351912345678) e pede um código para escrever no principal (Ligar com número de telefone)." />
+            <TextBox x:Name="PhoneBox" Margin="0,8,0,0" PlaceholderText="351912345678" InputScope="TelephoneNumber" />
+            <Button x:Name="RequestButton" Content="pedir código" HorizontalAlignment="Stretch" Click="RequestButton_Click" />
+
+            <StackPanel x:Name="CodePanel" Visibility="Collapsed" Margin="0,12,0,0">
+                <TextBlock Text="o teu código" FontFamily="Segoe UI" FontSize="17" Foreground="#FF8A8A8A" />
+                <TextBlock x:Name="CodeText" FontFamily="Segoe UI Semibold" FontSize="42" IsTextSelectionEnabled="True" />
+            </StackPanel>
+
+            <TextBlock IsHitTestVisible="False" x:Name="StatusText" TextWrapping="Wrap" FontFamily="Segoe UI" FontSize="17" Margin="0,16,0,0" />
+            <Button Content="diagnóstico" Margin="0,16,0,0" Click="DiagButton_Click" />
+        </StackPanel>
+    </ScrollViewer>
+
+        <!-- QR em ecra inteiro: fundo branco, o maior possivel, para a camara do telemovel principal -->
+        <Grid x:Name="QrFull" Background="White" Visibility="Collapsed" Tapped="QrFull_Tapped">
+            <Image x:Name="QrFullView" Stretch="Uniform" Margin="12" />
+            <TextBlock Text="toca para fechar" FontFamily="Segoe UI" FontSize="13" Foreground="#FF555555" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,10" />
+        </Grid>
+    </Grid>
+</Page>

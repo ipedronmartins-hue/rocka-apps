@@ -1,0 +1,86 @@
+using System;
+using Windows.ApplicationModel.Activation;
+using Windows.UI.Core;
+using Windows.UI.Xaml;
+using Windows.UI.Xaml.Controls;
+
+namespace Som
+{
+    public sealed partial class App : Application
+    {
+        public App()
+        {
+            this.InitializeComponent();
+            Rocka.Falhas.Hook(this, () => typeof(MainPage));
+            // in the background only the music goes on: the page (lists of pictures, YouTube's player) is let go so the system keeps the
+            // app alive on a 1 GB phone, and it is made again when the app comes back
+            EnteredBackground += (s, e) =>
+            {
+                if (Player.Current == null) return;
+                Window.Current.Content = null;
+                GC.Collect();
+            };
+            LeavingBackground += (s, e) =>
+            {
+                if (Window.Current.Content != null) return;
+                Frame root = new Frame();
+                Window.Current.Content = root;
+                Rocka.Lang.Attach(root);
+                root.Navigate(typeof(MainPage));
+            };
+        }
+
+        protected override void OnActivated(IActivatedEventArgs args)
+        {
+            // rocka-som:?radio=<words> or rocka-som:?musica=<words>: that tab, already searched
+            OnLaunched(null);
+            ProtocolActivatedEventArgs p = args as ProtocolActivatedEventArgs;
+            MainPage main = (Window.Current.Content as Frame)?.Content as MainPage;
+            if (p == null || main == null) return;
+            var q = Query(p.Uri);
+            string w;
+            if (q.TryGetValue("radio", out w)) main.Ask(true, w);
+            else if (q.TryGetValue("musica", out w)) main.Ask(false, w);
+#if DEBUG
+            if (q.TryGetValue("teste", out w)) { if (w == "toca") main.PlayFirst(); else main.TestCommand(w); }
+#endif
+        }
+
+        // rocka-<app>:?a=b&c — what the Cortana (or another app) asks this app to open
+        private static System.Collections.Generic.Dictionary<string, string> Query(Uri u)
+        {
+            var d = new System.Collections.Generic.Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            foreach (string part in (u.Query ?? string.Empty).TrimStart('?').Split('&'))
+            {
+                if (part.Length == 0) continue;
+                int i = part.IndexOf('=');
+                string k = i < 0 ? part : part.Substring(0, i), v = i < 0 ? string.Empty : Uri.UnescapeDataString(part.Substring(i + 1).Replace('+', ' '));
+                d[k] = v;
+            }
+            return d;
+        }
+
+        protected override void OnBackgroundActivated(Windows.ApplicationModel.Activation.BackgroundActivatedEventArgs args)
+        {
+            base.OnBackgroundActivated(args);
+            Rocka.Copia.Serve(args, MinhaCopia.Make);   // the backup, asked by the Cortana
+        }
+
+        protected override void OnLaunched(LaunchActivatedEventArgs e)
+        {
+            Frame root = Window.Current.Content as Frame;
+            if (root == null)
+            {
+                root = new Frame();
+                Window.Current.Content = root;
+                Rocka.Lang.Attach(root);
+                SystemNavigationManager.GetForCurrentView().BackRequested += (s, a) =>
+                {
+                    if (root.CanGoBack) { root.GoBack(); a.Handled = true; }
+                };
+            }
+            if (root.Content == null) root.Navigate(typeof(MainPage));
+            Window.Current.Activate();
+        }
+    }
+}

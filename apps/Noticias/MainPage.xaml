@@ -1,0 +1,88 @@
+﻿<Page
+    x:Class="Noticias.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Noticias"
+    xmlns:ui="using:Rocka.Ui"
+    Background="{ThemeResource RkPage}">
+    <Page.Resources>
+        <!-- one template for every row: a heading (a club, a competition), a match as Flashscore lines it up, or a headline with its picture -->
+        <DataTemplate x:Key="RowTemplate" x:DataType="local:Linha">
+            <Grid Background="Transparent">
+                <TextBlock Visibility="{x:Bind HeadVisibility}" Text="{x:Bind Head}" Foreground="{StaticResource Brand}" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="15" CharacterSpacing="20" Margin="16,18,16,6" />
+                <TextBlock Visibility="{x:Bind EmptyVisibility}" Text="{x:Bind Title}" Style="{StaticResource RkMeta}" TextWrapping="Wrap" MaxLines="0" Margin="16,8,16,8" />
+                <Grid Visibility="{x:Bind GameVisibility}" Padding="16,8,16,8" MinHeight="56">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="52" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{x:Bind Time}" Foreground="{x:Bind TimeBrush}" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="{x:Bind Home}" FontWeight="{x:Bind HomeWeight}" Style="{StaticResource RkBody}" MaxLines="2" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{x:Bind Away}" FontWeight="{x:Bind AwayWeight}" Style="{StaticResource RkBody}" MaxLines="1" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{x:Bind GameNote}" Visibility="{x:Bind NoteVisibility}" Style="{StaticResource RkMeta}" MaxLines="1" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="12,0,0,0">
+                        <TextBlock Text="{x:Bind HomeScore}" Style="{StaticResource RkBody}" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                        <TextBlock Text="{x:Bind AwayScore}" Style="{StaticResource RkBody}" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                    </StackPanel>
+                </Grid>
+                <Grid Visibility="{x:Bind NewsVisibility}" Padding="16,10,16,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{x:Bind Title}" Style="{StaticResource RkBody}" MaxLines="3" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" />
+                        <TextBlock Text="{x:Bind Meta}" Style="{StaticResource RkMeta}" Margin="0,4,0,0" MaxLines="1" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                    <Image Grid.Column="1" Visibility="{x:Bind ThumbVisibility}" Source="{x:Bind ThumbImage}" Width="72" Height="72" Stretch="UniformToFill" Margin="12,0,0,0" VerticalAlignment="Top" />
+                </Grid>
+            </Grid>
+        </DataTemplate>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <ui:AppHeader AppName="Notícias">
+            <ui:AppHeader.Actions>
+                <StackPanel Orientation="Horizontal">
+                    <Button x:Name="ClubsButton" Style="{StaticResource RkAction}" Content="&#xE713;" AutomationProperties.Name="definições" Click="Clubs_Click">
+                        <FlyoutBase.AttachedFlyout>
+                            <Flyout x:Name="ClubsFlyout" Placement="Bottom" Closed="ClubsFlyout_Closed">
+                                <ScrollViewer MaxHeight="520" Width="300">
+                                    <StackPanel x:Name="ClubsPanel" />
+                                </ScrollViewer>
+                            </Flyout>
+                        </FlyoutBase.AttachedFlyout>
+                    </Button>
+                    <Button x:Name="RefreshButton" Style="{StaticResource RkAction}" Content="&#xE72C;" AutomationProperties.Name="atualizar" Click="Refresh_Click" />
+                </StackPanel>
+            </ui:AppHeader.Actions>
+        </ui:AppHeader>
+
+        <!-- how old is what is shown, or what is being fetched: one quiet line, gone when all is fresh -->
+        <TextBlock x:Name="Status" Grid.Row="1" Style="{StaticResource RkMeta}" Margin="16,0,16,2" Visibility="Collapsed" />
+
+        <Pivot x:Name="Tabs" Grid.Row="2" Margin="0,-4,0,0" SelectionChanged="Tabs_SelectionChanged">
+            <PivotItem x:Name="ClubTab" Margin="0">
+                <ListView x:Name="ClubList" ItemTemplate="{StaticResource RowTemplate}" ItemContainerStyle="{StaticResource RkRow}" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Row_Click" Padding="0,0,0,16" />
+            </PivotItem>
+            <PivotItem x:Name="GamesTab" Margin="0">
+                <ListView x:Name="GamesList" ItemTemplate="{StaticResource RowTemplate}" ItemContainerStyle="{StaticResource RkRow}" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Row_Click" Padding="0,0,0,16" />
+            </PivotItem>
+            <PivotItem x:Name="SportTab" Margin="0">
+                <ListView x:Name="SportList" ItemTemplate="{StaticResource RowTemplate}" ItemContainerStyle="{StaticResource RkRow}" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Row_Click" Padding="0,0,0,16" />
+            </PivotItem>
+            <PivotItem x:Name="NewsTab" Margin="0">
+                <ListView x:Name="NewsList" ItemTemplate="{StaticResource RowTemplate}" ItemContainerStyle="{StaticResource RkRow}" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Row_Click" Padding="0,0,0,16" />
+            </PivotItem>
+        </Pivot>
+    </Grid>
+</Page>

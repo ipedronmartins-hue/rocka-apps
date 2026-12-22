@@ -1,0 +1,32 @@
+<UserControl
+    x:Class="Rocka.Ui.PostCard"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="using:Rocka.Ui">
+    <!-- a post, the same in every app: a flat dark card, the network's colour as a thin line on its left, face 44 with the network's
+         mark, who and when, the words, the picture edge to edge, and the app's own actions under it. -->
+    <Grid x:Name="Box" Background="{ThemeResource RkCard}" Margin="0,0,0,10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition x:Name="StripColumn" Width="3" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Rectangle x:Name="Strip" />
+        <StackPanel x:Name="Inside" Grid.Column="1" Padding="13,12,16,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <ui:Face x:Name="FaceView" Size="44" VerticalAlignment="Top" />
+                <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                    <TextBlock x:Name="WhoText" Style="{ThemeResource RkName}" />
+                    <TextBlock x:Name="MetaText" Style="{ThemeResource RkMeta}" Margin="0,1,0,0" />
+                </StackPanel>
+            </Grid>
+            <TextBlock x:Name="BodyText" Style="{ThemeResource RkBody}" MaxLines="8" TextTrimming="CharacterEllipsis" Margin="0,10,0,0" Visibility="Collapsed" />
+            <!-- the whole picture, never cropped: as wide as the card, its own proportions, tall ones stopped at 420 -->
+            <Image x:Name="Picture" Stretch="Uniform" MaxHeight="420" HorizontalAlignment="Center" Margin="-13,12,-16,0" Visibility="Collapsed" />
+            <ContentPresenter x:Name="ActionsHost" Margin="-10,4,0,2" />
+        </StackPanel>
+    </Grid>
+</UserControl>

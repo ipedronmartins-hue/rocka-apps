@@ -1,0 +1,127 @@
+<Page
+    x:Class="Fotos.ClipPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="{ThemeResource W11Base}">
+    <Page.Resources>
+        <SolidColorBrush x:Key="Accent" Color="#FFB05CC8" />
+        <Style x:Key="Caption" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{ThemeResource SystemControlForegroundBaseMediumBrush}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style x:Key="Section" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="Foreground" Value="{StaticResource Accent}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="StepCard" TargetType="Border">
+            <Setter Property="Background" Value="{ThemeResource W11Card}" />
+            <Setter Property="BorderBrush" Value="{ThemeResource W11Stroke}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="0" />
+            <Setter Property="Padding" Value="12" />
+            <Setter Property="Margin" Value="0,0,0,10" />
+        </Style>
+        <Style x:Key="StepBadge" TargetType="Border">
+            <Setter Property="Width" Value="28" />
+            <Setter Property="Height" Value="28" />
+            <Setter Property="CornerRadius" Value="0" />
+            <Setter Property="Background" Value="{StaticResource Brand}" />
+            <Setter Property="Margin" Value="0,0,10,0" />
+        </Style>
+        <Style x:Key="StepNumber" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </Page.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid Height="30">
+            <TextBlock Text="Clipe" Style="{StaticResource BandTitle}" Margin="16,0" />
+        </Grid>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="12,10,12,24">
+                <TextBlock Style="{StaticResource Caption}" Margin="4,0,4,10" Text="Um vídeo curto ou uma foto, até 10 segundos, com uma música por cima. Fica guardado no telemóvel e partilha-se em qualquer app." />
+
+                <Border Style="{StaticResource StepCard}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <Border Style="{StaticResource StepBadge}"><TextBlock Text="1" Style="{StaticResource StepNumber}" /></Border>
+                            <TextBlock Text="vídeo ou foto" Style="{StaticResource Section}" />
+                        </StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Button Style="{StaticResource W11Button}" Content="gravar" HorizontalAlignment="Stretch" Margin="0,0,4,0" Click="Record_Click" />
+                            <Button Style="{StaticResource W11Button}" Grid.Column="1" Content="da galeria" HorizontalAlignment="Stretch" Margin="4,0,0,0" Click="PickVideo_Click" />
+                        </Grid>
+                        <TextBlock x:Name="VideoNote" Style="{StaticResource Caption}" Margin="0,6,0,0" Text="Nada escolhido." />
+                        <Grid x:Name="PlayerBox" Visibility="Collapsed" Background="Black" Height="260" Margin="0,10,0,0">
+                            <MediaElement x:Name="Player" AutoPlay="True" IsLooping="True" AreTransportControlsEnabled="False" />
+                        </Grid>
+                        <StackPanel x:Name="CutBox" Visibility="Collapsed">
+                            <Slider x:Name="StartSlider" Foreground="{StaticResource Brand}" Header="Começa em (segundos)" Minimum="0" Maximum="0" StepFrequency="0.5" ValueChanged="Cut_Changed" />
+                            <Slider x:Name="LengthSlider" Foreground="{StaticResource Brand}" Header="Duração (segundos)" Minimum="1" Maximum="10" StepFrequency="0.5" Value="10" ValueChanged="Cut_Changed" />
+                            <Slider x:Name="VoiceSlider" Foreground="{StaticResource Brand}" Header="Som do vídeo" Minimum="0" Maximum="100" StepFrequency="5" Value="100" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource StepCard}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <Border Style="{StaticResource StepBadge}"><TextBlock Text="2" Style="{StaticResource StepNumber}" /></Border>
+                            <TextBlock Text="música" Style="{StaticResource Section}" />
+                        </StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Button Style="{StaticResource W11Button}" Content="escolher música" HorizontalAlignment="Stretch" Margin="0,0,4,0" Click="PickMusic_Click" />
+                            <Button Style="{StaticResource W11Button}" x:Name="NoMusic" Grid.Column="1" Content="sem música" HorizontalAlignment="Stretch" Margin="4,0,0,0" IsEnabled="False" Click="NoMusic_Click" />
+                        </Grid>
+                        <TextBlock x:Name="MusicNote" Style="{StaticResource Caption}" Margin="0,6,0,0" Text="Sem música. Escolhe um ficheiro de música do telemóvel." />
+                        <StackPanel x:Name="MusicBox" Visibility="Collapsed">
+                            <Slider x:Name="MusicStartSlider" Foreground="{StaticResource Brand}" Header="A música começa em (segundos)" Minimum="0" Maximum="0" StepFrequency="1" />
+                            <Slider x:Name="MusicSlider" Foreground="{StaticResource Brand}" Header="Volume da música" Minimum="0" Maximum="100" StepFrequency="5" Value="80" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource StepCard}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <Border Style="{StaticResource StepBadge}"><TextBlock Text="3" Style="{StaticResource StepNumber}" /></Border>
+                            <TextBlock Text="ver e guardar" Style="{StaticResource Section}" />
+                        </StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Button Style="{StaticResource W11Button}" x:Name="PreviewButton" Content="ver" IsEnabled="False" HorizontalAlignment="Stretch" Margin="0,0,4,0" Click="Preview_Click" />
+                            <Button Style="{StaticResource BrandButton}" x:Name="SaveButton" Grid.Column="1" Content="guardar" IsEnabled="False" HorizontalAlignment="Stretch" Margin="4,0,0,0" Click="Save_Click" />
+                        </Grid>
+                        <ProgressBar x:Name="Progress" Minimum="0" Maximum="100" Visibility="Collapsed" Margin="0,12,0,0" Foreground="{StaticResource Accent}" />
+                        <TextBlock x:Name="Status" Style="{StaticResource Caption}" Margin="0,10,0,0" />
+                        <Button Style="{StaticResource W11Button}" x:Name="ShareButton" Content="partilhar o clipe guardado" Visibility="Collapsed" HorizontalAlignment="Stretch" Margin="0,10,0,0" Click="Share_Click" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

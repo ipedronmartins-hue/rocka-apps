@@ -1,0 +1,32 @@
+﻿<Page
+    x:Class="Xis.SearchPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Xis"
+    Background="{ThemeResource RkPage}">
+    <Page.Resources>
+        <Style x:Key="Row" TargetType="ListViewItem">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="MinHeight" Value="0" />
+        </Style>
+        <DataTemplate x:Key="PostTemplate">
+            <local:TweetView Margin="14,12,14,10" />
+        </DataTemplate>
+    </Page.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <StackPanel x:Name="Head" Margin="14,4,14,4" Visibility="Collapsed">
+            <TextBlock x:Name="HeadText" FontFamily="Segoe UI" FontWeight="Light" FontSize="38" LineHeight="44" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
+            <TextBlock x:Name="HeadLine" FontFamily="Segoe UI" FontSize="15" Foreground="{ThemeResource HubSoft}" TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+        <TextBox x:Name="Box" PlaceholderText="procurar no X (ou from:pessoa)" InputScope="Search" IsSpellCheckEnabled="False" Margin="12,8,12,8" KeyDown="Box_KeyDown" />
+        <ListView x:Name="List" Grid.Row="1" SelectionMode="None" ItemTemplate="{StaticResource PostTemplate}" ItemContainerStyle="{StaticResource Row}" ContainerContentChanging="List_Changing" />
+        <ProgressBar x:Name="Busy" Grid.RowSpan="2" IsIndeterminate="True" Visibility="Collapsed" VerticalAlignment="Top" Foreground="{StaticResource Brand}" />
+        <TextBlock x:Name="Status" Grid.Row="1" Style="{StaticResource Caption}" FontSize="15" Margin="16" VerticalAlignment="Top" TextWrapping="Wrap" IsHitTestVisible="False" />
+        <Button x:Name="SiteLink" Grid.Row="1" Style="{StaticResource HubLink}" Content="ver no site do X" Visibility="Collapsed" VerticalAlignment="Top" Margin="16,52,16,0" Click="SiteLink_Click" />
+    </Grid>
+</Page>

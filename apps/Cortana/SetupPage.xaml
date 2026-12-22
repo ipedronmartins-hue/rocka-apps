@@ -1,0 +1,70 @@
+﻿<Page
+    x:Class="Cortana.SetupPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="{StaticResource Ink}" RequestedTheme="Dark">
+    <Page.Resources>
+        <!-- the lists drawn with their colours said plainly: the shared look left their words the colour of their box -->
+        <Style TargetType="ComboBox">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="#FF2B2B2B" />
+            <Setter Property="BorderBrush" Value="#FF5A5A5A" />
+        </Style>
+        <Style TargetType="ComboBoxItem">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="#FF2B2B2B" />
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="Padding" Value="14,10" />
+        </Style>
+        <SolidColorBrush x:Key="SystemControlBackgroundChromeMediumLowBrush" Color="#FF2B2B2B" />
+        <SolidColorBrush x:Key="SystemControlHighlightListAccentLowBrush" Color="#FF1E9BF0" />
+        <SolidColorBrush x:Key="SystemControlHighlightAltBaseHighBrush" Color="#FFFFFFFF" />
+    </Page.Resources>
+    <ScrollViewer Background="{StaticResource Ink}">
+        <StackPanel Margin="20,16,20,32">
+            <!-- Cortana introducing herself, then what she needs to know; the language first, so the rest reads in it -->
+            <Grid Width="72" Height="72" HorizontalAlignment="Left">
+                <Ellipse Stroke="#FF5AB4F5" StrokeThickness="9" Opacity="0.55" />
+                <Ellipse Margin="11" Stroke="#FF0F6FC6" StrokeThickness="5" />
+            </Grid>
+            <!-- first start: three short steps with dots; from the profile later, everything on one page -->
+            <StackPanel x:Name="Dots" Orientation="Horizontal" Margin="0,12,0,0" Visibility="Collapsed" />
+            <StackPanel x:Name="Step1">
+            <ComboBox x:Name="LangBox" Header="Língua · Language · Мова" HorizontalAlignment="Stretch" Margin="0,14,0,0" SelectionChanged="Lang_SelectionChanged">
+            </ComboBox>
+            <TextBlock x:Name="Hello" FontFamily="Segoe UI Light" FontSize="28" Foreground="#FF5AB4F5" Margin="0,16,0,0" />
+            <TextBlock x:Name="Intro" FontFamily="Segoe UI" FontSize="15" TextWrapping="Wrap" Foreground="{ThemeResource MutedText}" Margin="0,6,0,0" />
+
+            <TextBox x:Name="NameBox" Margin="0,22,0,0" />
+            <ComboBox x:Name="CountryBox" HorizontalAlignment="Stretch" Margin="0,16,0,0" SelectionChanged="Country_SelectionChanged" />
+            </StackPanel>
+            <StackPanel x:Name="Step2">
+            <TextBlock x:Name="Step2Title" FontFamily="Segoe UI Light" FontSize="26" Foreground="#FF5AB4F5" Margin="0,16,0,0" Visibility="Collapsed" />
+            <TextBlock x:Name="Step2Hint" FontFamily="Segoe UI" FontSize="15" TextWrapping="Wrap" Foreground="{ThemeResource MutedText}" Margin="0,6,0,0" Visibility="Collapsed" />
+            <ToggleSwitch x:Name="GpsSwitch" Margin="0,12,0,0" Toggled="Gps_Toggled" />
+            <TextBox x:Name="CityBox" Margin="0,4,0,0" />
+            <TextBox x:Name="ClubBox" Margin="0,16,0,0" />
+            </StackPanel>
+            <StackPanel x:Name="Step3">
+            <TextBlock x:Name="Step3Title" FontFamily="Segoe UI Light" FontSize="26" Foreground="#FF5AB4F5" Margin="0,16,0,0" Visibility="Collapsed" />
+
+            <TextBlock x:Name="SourcesTitle" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="16" Margin="0,22,0,4" />
+            <TextBlock x:Name="SourcesHint" FontFamily="Segoe UI" FontSize="13" Foreground="{ThemeResource MutedText}" TextWrapping="Wrap" />
+            <StackPanel x:Name="Sources" Margin="0,6,0,0" />
+            <TextBlock x:Name="AddTitle" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="16" Margin="0,18,0,4" />
+            <TextBox x:Name="FeedBox" InputScope="Url" IsSpellCheckEnabled="False" />
+            <Button x:Name="AddButton" HorizontalAlignment="Stretch" Margin="0,8,0,0" Click="AddFeed_Click" />
+            <TextBlock x:Name="AddStatus" FontFamily="Segoe UI" FontSize="13" Foreground="{ThemeResource MutedText}" TextWrapping="Wrap" Margin="0,6,0,0" />
+
+            </StackPanel>
+            <Grid x:Name="StepNav" Margin="0,24,0,0" Visibility="Collapsed">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="12" /><ColumnDefinition Width="2*" /></Grid.ColumnDefinitions>
+                <Button x:Name="BackButton" HorizontalAlignment="Stretch" Click="Back_Click" />
+                <Button x:Name="NextButton" Grid.Column="2" Style="{StaticResource W11AccentButton}" HorizontalAlignment="Stretch" Click="Next_Click" />
+            </Grid>
+            <Button x:Name="StartButton" Style="{StaticResource W11AccentButton}" HorizontalAlignment="Stretch" Margin="0,24,0,0" Click="Start_Click" />
+            <TextBlock x:Name="Status" FontFamily="Segoe UI" FontSize="14" Foreground="#FFFF8A80" TextWrapping="Wrap" Margin="0,10,0,0" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

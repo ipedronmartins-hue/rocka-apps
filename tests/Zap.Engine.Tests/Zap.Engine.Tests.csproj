@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The WhatsApp engine (src\whatsapp) tested on the PC, before a package reaches the phone. Run: dotnet run -c Release -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>Zap.Engine.Tests</RootNamespace>
+    <NoWarn>NU1903;NETSDK1215</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\apps\Insta\Insta10\Diagnostics\Redactor.cs"><Link>Redactor.cs</Link></Compile>
+    <ProjectReference Include="..\..\src\whatsapp\Zap.Host\Zap.Host.csproj" />
+  </ItemGroup>
+</Project>

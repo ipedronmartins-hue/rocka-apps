@@ -1,0 +1,65 @@
+﻿<Application
+    x:Class="Reddit.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Reddit">
+    <Application.Resources>
+        <ResourceDictionary>
+        <ResourceDictionary.MergedDictionaries>
+            <ResourceDictionary Source="ms-appx:///Theme.xaml" />
+            <ResourceDictionary Source="ms-appx:///Rocka.Ui/Tema.xaml" />
+        </ResourceDictionary.MergedDictionaries>
+        <!-- the page, the quiet grey and the line follow the theme (1709 look) -->
+        <ResourceDictionary.ThemeDictionaries>
+            <ResourceDictionary x:Key="Dark">
+                <SolidColorBrush x:Key="MutedText" Color="#FF999999" />
+                <SolidColorBrush x:Key="Divider" Color="#FF333333" />
+                <SolidColorBrush x:Key="SoftText" Color="#FFD7DADC" />
+            </ResourceDictionary>
+            <ResourceDictionary x:Key="Light">
+                <SolidColorBrush x:Key="MutedText" Color="#FF666666" />
+                <SolidColorBrush x:Key="Divider" Color="#FFCCCCCC" />
+                <SolidColorBrush x:Key="SoftText" Color="#FF333333" />
+            </ResourceDictionary>
+        </ResourceDictionary.ThemeDictionaries>
+        <!-- Reddit's own colours: orange for what is active, the dark grey of its app for the page -->
+        <SolidColorBrush x:Key="Brand" Color="#FFFF4500" />
+        <SolidColorBrush x:Key="BrandSoft" Color="#33FF4500" />
+        <Style x:Key="BrandButton" TargetType="Button" BasedOn="{StaticResource W11Button}">
+            <Setter Property="Background" Value="{StaticResource Brand}" />
+            <Setter Property="BorderBrush" Value="{StaticResource Brand}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style x:Key="PillIcon" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="10,0" />
+            <Setter Property="MinWidth" Value="0" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+            <Setter Property="FontSize" Value="15" />
+        </Style>
+        <Style x:Key="NavButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Foreground" Value="{ThemeResource RkInk}" />
+        </Style>
+        <Style x:Key="RowContainer" TargetType="ListViewItem">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="MinHeight" Value="0" />
+        </Style>
+        <DataTemplate x:Key="PostTemplate">
+            <!-- each post its own dark card, as Cortana shows things (the post itself keeps Reddit's look) -->
+            <Border Background="{ThemeResource RkCard}" Margin="8,0,8,10" Padding="0,2,0,0">
+                <local:PostView />
+            </Border>
+        </DataTemplate>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

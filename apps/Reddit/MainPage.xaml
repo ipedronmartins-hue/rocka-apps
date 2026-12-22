@@ -1,0 +1,68 @@
+﻿<Page
+    x:Class="Reddit.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="using:Rocka.Ui"
+    Background="{ThemeResource RkPage}">
+    <Grid Background="{ThemeResource RkPage}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- the shared header (Rocka.Ui.AppHeader): REDDIT in orange, the order and the search on the right, the steps' line under it -->
+        <ui:AppHeader AppName="Reddit">
+            <ui:AppHeader.Actions>
+                <StackPanel Orientation="Horizontal">
+                    <Button x:Name="SortButton" Style="{StaticResource PillIcon}" FontFamily="Segoe UI" FontSize="14" Foreground="{ThemeResource MutedText}" Height="44" Padding="12,0" Content="melhores ▾" Click="Sort_Click" />
+                    <Button Style="{StaticResource PillIcon}" Content="&#xE721;" AutomationProperties.Name="procurar" FontSize="18" Width="48" Height="44" Click="SearchButton_Click" />
+                </StackPanel>
+            </ui:AppHeader.Actions>
+        </ui:AppHeader>
+        <ListView x:Name="List" Grid.Row="1" SelectionMode="None" ItemTemplate="{StaticResource PostTemplate}" ItemContainerStyle="{StaticResource RowContainer}" ContainerContentChanging="List_Changing" />
+        <ProgressBar x:Name="Busy" Grid.Row="1" IsIndeterminate="True" Visibility="Collapsed" VerticalAlignment="Top" Foreground="{StaticResource Brand}" />
+        <Border x:Name="StatusBox" Grid.Row="1" Visibility="Collapsed" Background="{ThemeResource CortanaCardBrush}" Padding="14,10" Margin="12" VerticalAlignment="Bottom" Tapped="Status_Tapped">
+            <TextBlock x:Name="Status" FontFamily="Segoe UI" FontSize="14" TextWrapping="Wrap" />
+        </Border>
+
+        <!-- bottom: home, communities, inbox (with its count), you -->
+        <Grid Grid.Row="2" Height="56" Background="{ThemeResource RkCard2}" BorderBrush="{ThemeResource Divider}" BorderThickness="0,1,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Button Style="{StaticResource NavButton}" Click="Home_Click">
+                <StackPanel>
+                    <TextBlock Text="&#xE80F;" FontFamily="Segoe MDL2 Assets" FontSize="20" HorizontalAlignment="Center" />
+                    <TextBlock Text="início" FontFamily="Segoe UI" FontSize="13" HorizontalAlignment="Center" Margin="0,2,0,0" />
+                </StackPanel>
+            </Button>
+            <Button Grid.Column="1" Style="{StaticResource NavButton}" Click="Communities_Click">
+                <StackPanel>
+                    <TextBlock Text="&#xE716;" FontFamily="Segoe MDL2 Assets" FontSize="20" HorizontalAlignment="Center" />
+                    <TextBlock Text="comunidades" FontFamily="Segoe UI" FontSize="13" HorizontalAlignment="Center" Margin="0,2,0,0" />
+                </StackPanel>
+            </Button>
+            <Grid Grid.Column="2">
+                <Button Style="{StaticResource NavButton}" Click="Inbox_Click">
+                    <StackPanel>
+                        <TextBlock Text="&#xEA8F;" FontFamily="Segoe MDL2 Assets" FontSize="20" HorizontalAlignment="Center" />
+                        <TextBlock Text="caixa" FontFamily="Segoe UI" FontSize="13" HorizontalAlignment="Center" Margin="0,2,0,0" />
+                    </StackPanel>
+                </Button>
+                <Border x:Name="InboxBadge" Visibility="Collapsed" Background="{StaticResource Brand}" CornerRadius="9" MinWidth="18" Height="18" Padding="5,0" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="24,4,0,0" IsHitTestVisible="False">
+                    <TextBlock x:Name="InboxCount" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="13" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+            </Grid>
+            <Button x:Name="MeButton" Grid.Column="3" Style="{StaticResource NavButton}" Click="Me_Click">
+                <StackPanel>
+                    <TextBlock Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" FontSize="20" HorizontalAlignment="Center" />
+                    <TextBlock Text="tu" FontFamily="Segoe UI" FontSize="13" HorizontalAlignment="Center" Margin="0,2,0,0" />
+                </StackPanel>
+            </Button>
+        </Grid>
+    </Grid>
+</Page>

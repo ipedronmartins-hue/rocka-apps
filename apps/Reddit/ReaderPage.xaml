@@ -1,0 +1,42 @@
+﻿<Page
+    x:Class="Reddit.ReaderPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Page.BottomAppBar>
+        <CommandBar ClosedDisplayMode="Minimal">
+            <AppBarButton Icon="Globe" Label="abrir no browser" Click="OpenSite_Click" />
+        </CommandBar>
+    </Page.BottomAppBar>
+
+    <Grid Background="{ThemeResource W11Base}">
+        <Grid.ChildrenTransitions>
+            <TransitionCollection>
+                <EntranceThemeTransition FromHorizontalOffset="60" />
+            </TransitionCollection>
+        </Grid.ChildrenTransitions>
+
+        <ListView x:Name="ArticleList" SelectionMode="None" IsItemClickEnabled="False" Margin="4,0">
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    <Setter Property="Padding" Value="0" />
+                </Style>
+            </ListView.ItemContainerStyle>
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding}" FontFamily="Segoe UI" FontSize="15" LineHeight="20" TextWrapping="Wrap" Foreground="{ThemeResource RkInk}" IsTextSelectionEnabled="True" Margin="8,0,8,14" />
+                </DataTemplate>
+            </ListView.ItemTemplate>
+            <ListView.Header>
+                <StackPanel Margin="8,12,8,12">
+                    <TextBlock x:Name="HostText" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="13" CharacterSpacing="40" Foreground="{StaticResource Brand}" TextTrimming="WordEllipsis" MaxLines="1" />
+                    <TextBlock x:Name="TitleText" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="20" LineHeight="27" TextWrapping="Wrap" Margin="0,2,0,0" IsTextSelectionEnabled="True" />
+                    <TextBlock IsHitTestVisible="False" x:Name="StatusText" FontFamily="Segoe UI" FontSize="13" Foreground="{ThemeResource MutedText}" TextWrapping="Wrap" Margin="0,8,0,0" />
+                </StackPanel>
+            </ListView.Header>
+        </ListView>
+
+        <ProgressBar x:Name="Progress" IsIndeterminate="False" VerticalAlignment="Top" Foreground="{StaticResource Brand}" Visibility="Collapsed" />
+    </Grid>
+</Page>

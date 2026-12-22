@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rocka.Ui: the shared pieces of every app's screens (docs/ecossistema.md 2.1). An app gets all of them with one line in its csproj:
+       <Import Project="..\Common\Ui\Rocka.Ui.targets" />
+     and one line in its App.xaml merged dictionaries:
+       <ResourceDictionary Source="ms-appx:///Rocka.Ui/RockaUi.xaml" />
+     The link paths are the same in every app, so ms-appx addresses resolve alike. -->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Page Include="$(MSBuildThisFileDirectory)Pecas.xaml"><Link>Rocka.Ui\Pecas.xaml</Link><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="$(MSBuildThisFileDirectory)RockaUi.xaml"><Link>Rocka.Ui\RockaUi.xaml</Link><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="$(MSBuildThisFileDirectory)Face.xaml"><Link>Rocka.Ui\Face.xaml</Link><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Compile Include="$(MSBuildThisFileDirectory)Face.xaml.cs"><Link>Rocka.Ui\Face.xaml.cs</Link><DependentUpon>Face.xaml</DependentUpon></Compile>
+    <Page Include="$(MSBuildThisFileDirectory)PersonRow.xaml"><Link>Rocka.Ui\PersonRow.xaml</Link><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Compile Include="$(MSBuildThisFileDirectory)PersonRow.xaml.cs"><Link>Rocka.Ui\PersonRow.xaml.cs</Link><DependentUpon>PersonRow.xaml</DependentUpon></Compile>
+    <Page Include="$(MSBuildThisFileDirectory)PostCard.xaml"><Link>Rocka.Ui\PostCard.xaml</Link><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Compile Include="$(MSBuildThisFileDirectory)PostCard.xaml.cs"><Link>Rocka.Ui\PostCard.xaml.cs</Link><DependentUpon>PostCard.xaml</DependentUpon></Compile>
+    <Page Include="$(MSBuildThisFileDirectory)AppHeader.xaml"><Link>Rocka.Ui\AppHeader.xaml</Link><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Compile Include="$(MSBuildThisFileDirectory)AppHeader.xaml.cs"><Link>Rocka.Ui\AppHeader.xaml.cs</Link><DependentUpon>AppHeader.xaml</DependentUpon></Compile>
+    <Page Include="$(MSBuildThisFileDirectory)EmptyState.xaml"><Link>Rocka.Ui\EmptyState.xaml</Link><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Compile Include="$(MSBuildThisFileDirectory)EmptyState.xaml.cs"><Link>Rocka.Ui\EmptyState.xaml.cs</Link><DependentUpon>EmptyState.xaml</DependentUpon></Compile>
+    <Page Include="$(MSBuildThisFileDirectory)MessageBubble.xaml"><Link>Rocka.Ui\MessageBubble.xaml</Link><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Compile Include="$(MSBuildThisFileDirectory)MessageBubble.xaml.cs"><Link>Rocka.Ui\MessageBubble.xaml.cs</Link><DependentUpon>MessageBubble.xaml</DependentUpon></Compile>
+    <Compile Include="$(MSBuildThisFileDirectory)Panorama.cs"><Link>Rocka.Ui\Panorama.cs</Link></Compile>
+    <Compile Include="$(MSBuildThisFileDirectory)StepsLine.cs"><Link>Rocka.Ui\StepsLine.cs</Link></Compile>
+    <Compile Include="$(MSBuildThisFileDirectory)Conversa.cs"><Link>Rocka.Ui\Conversa.cs</Link></Compile>
+    <Compile Include="$(MSBuildThisFileDirectory)PassosView.cs"><Link>Rocka.Ui\PassosView.cs</Link></Compile>
+    <Compile Include="$(MSBuildThisFileDirectory)Definicoes.cs"><Link>Rocka.Ui\Definicoes.cs</Link></Compile>
+    <!-- Debug only: the pictures of the apps made on the PC (tools\shots.py) -->
+    <Compile Include="$(MSBuildThisFileDirectory)Retratos.cs"><Link>Rocka.Ui\Retratos.cs</Link></Compile>
+    <Compile Include="$(MSBuildThisFileDirectory)Aparencia.cs"><Link>Rocka.Ui\Aparencia.cs</Link></Compile>
+    <Page Include="$(MSBuildThisFileDirectory)Tema.xaml"><Link>Rocka.Ui\Tema.xaml</Link><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Compile Include="$(MSBuildThisFileDirectory)..\Passos.cs"><Link>Rocka.Ui\Passos.cs</Link></Compile>
+    <!-- the shared folder rules come with the pieces: an app that imports this file does not link Common\Formatos.cs itself -->
+    <Compile Include="$(MSBuildThisFileDirectory)..\Lingua.cs"><Link>Rocka.Ui\Lingua.cs</Link></Compile>
+    <Compile Include="$(MSBuildThisFileDirectory)..\Obrigado.cs"><Link>Rocka.Ui\Obrigado.cs</Link></Compile>
+    <Compile Include="$(MSBuildThisFileDirectory)..\Formatos.cs"><Link>Rocka.Ui\Formatos.cs</Link></Compile>
+  </ItemGroup>
+</Project>

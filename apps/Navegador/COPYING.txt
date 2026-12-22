@@ -1,0 +1,5 @@
+Navegador: a shell for the Chromium engine of venetium-w10m.
+This program is free software under the GNU General Public License version 3.
+Engine: venetium_engine.dll and its data, unchanged, from https://github.com/Computershik73/venetium-w10m (GPL-3.0);
+its source is at that address. Chromium by The Chromium Authors, with its own licenses.
+The ad blocker's filter lists keep their license in venetium_filters/LICENSE.txt.

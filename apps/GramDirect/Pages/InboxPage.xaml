@@ -1,0 +1,56 @@
+﻿<Page
+    x:Class="Gram.InboxPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Gram"
+    xmlns:ui="using:Rocka.Ui"
+    Background="{ThemeResource RkPage}">
+    <!-- the inbox, as the messages tab of Gram: a big light title, search, three chips, the conversations -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <ui:AppHeader AppName="Direct" />
+        <StackPanel Grid.Row="1">
+            <TextBox x:Name="ThreadSearch" PlaceholderText="pesquisar" Margin="19,4,19,6" IsSpellCheckEnabled="False" TextChanged="ThreadSearch_TextChanged" />
+            <!-- Instagram's three boxes: main, general, requests; the count of unread on each -->
+            <Grid Margin="8,0,8,0">
+                <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
+                <Button x:Name="TabMain" Style="{StaticResource IconButton}" FontFamily="Segoe UI" Width="Auto" HorizontalAlignment="Stretch" FontSize="15" Click="Tab_Click" Tag="0" />
+                <Button x:Name="TabGeneral" Grid.Column="1" Style="{StaticResource IconButton}" FontFamily="Segoe UI" Width="Auto" HorizontalAlignment="Stretch" FontSize="15" Click="Tab_Click" Tag="1" />
+                <Button x:Name="TabRequests" Grid.Column="2" Style="{StaticResource IconButton}" FontFamily="Segoe UI" Width="Auto" HorizontalAlignment="Stretch" FontSize="15" Click="Tab_Click" Tag="2" />
+            </Grid>
+            <Grid Height="3" Margin="8,0,8,4">
+                <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
+                <Rectangle x:Name="TabLine" Fill="{ThemeResource SystemControlHighlightAccentBrush}" Margin="18,0" />
+            </Grid>
+            <Rectangle Height="1" Fill="{ThemeResource CortanaLineBrush}" />
+        </StackPanel>
+        <ListView Grid.Row="2" x:Name="Threads" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Thread_Click" ItemContainerStyle="{StaticResource RowItem}">
+            <ListView.ItemContainerTransitions><TransitionCollection /></ListView.ItemContainerTransitions>
+            <ListView.ItemTemplate>
+                <!-- the shared row of every app (Rocka.Ui.PersonRow), the same as the Zap's conversations -->
+                <DataTemplate x:DataType="local:Thread">
+                    <ui:PersonRow PersonName="{x:Bind Title}" Line="{x:Bind Preview}" Time="{x:Bind When}" Unread="{x:Bind UnreadMark}" PhotoUrl="{x:Bind Photo}" Holding="Thread_Holding" RightTapped="Thread_RightTapped" />
+                </DataTemplate>
+            </ListView.ItemTemplate>
+            <ListView.Footer><Grid Height="72" /></ListView.Footer>
+        </ListView>
+        <ProgressBar x:Name="Busy" Grid.RowSpan="3" IsIndeterminate="True" VerticalAlignment="Top" Visibility="Collapsed" />
+        <Border x:Name="StatusBox" Grid.Row="2" Visibility="Collapsed" Background="{ThemeResource CortanaCardBrush}" Padding="14,10" Margin="12,0,12,70" VerticalAlignment="Bottom" Tapped="Status_Tapped">
+            <TextBlock x:Name="Status" FontFamily="Segoe UI" FontSize="14" TextWrapping="Wrap" />
+        </Border>
+    </Grid>
+    <Page.BottomAppBar>
+        <CommandBar ClosedDisplayMode="Compact">
+            <AppBarButton Icon="Add" Label="nova" Click="New_Click" />
+            <AppBarButton Icon="Refresh" Label="atualizar" Click="Refresh_Click" />
+            <AppBarButton Icon="Camera" Label="Instagram" Click="OpenGram_Click" />
+            <CommandBar.SecondaryCommands>
+                <AppBarButton Label="aspeto" Click="Aspeto_Click" />
+            </CommandBar.SecondaryCommands>
+        </CommandBar>
+    </Page.BottomAppBar>
+</Page>

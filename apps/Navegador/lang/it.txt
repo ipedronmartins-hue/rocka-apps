@@ -1,0 +1,110 @@
+min read	min di lettura
+New tab	Nuova scheda
+new tab	nuova scheda
+loading...	caricamento...
+home	pagina iniziale
+hello	ciao
+search or enter address	cerca o scrivi un indirizzo
+shortcuts	scorciatoie
+No shortcuts yet. Open a site and choose "add to shortcuts" from the menu.	Ancora nessuna scorciatoia. Apri un sito e scegli «aggiungi alle scorciatoie» dal menu.
+press and hold a shortcut to remove it	tieni premuta una scorciatoia per rimuoverla
+recent	recenti
+clear	cancella
+tabs	schede
+new	nuova
+forward	avanti
+refresh page	aggiorna la pagina
+add to shortcuts	aggiungi alle scorciatoie
+pin to Start	aggiungi a Start
+reading mode	modalità lettura
+view desktop site	vedi sito desktop
+view mobile site	vedi sito mobile
+share	condividi
+copy diagnostic log	copia registro di diagnostica
+search or address	ricerca o indirizzo
+The engine didn't load.	Il motore non si è caricato.
+The engine didn't start.	Il motore non è partito.
+Downloading	Download di
+1 open	1 aperta
+open	aperte
+good morning	buongiorno
+good afternoon	buon pomeriggio
+good evening	buonasera
+The download wasn't saved:	Il download non è stato salvato:
+Remove	Rimuovere
+text size:	dimensione testo:
+Text size	Dimensione testo
+: close and reopen the app to apply.	: chiudi e riapri l'app per applicarlo.
+Open a page first.	Apri prima una pagina.
+preparing reading view...	preparazione lettura...
+No article found on this page. Close it to see the normal page.	Nessun articolo in questa pagina. Chiudi e guarda la pagina normale.
+Couldn't load the article (	Impossibile caricare l'articolo (
+Log copied to Pictures\Navegador logs	Registro copiato in Immagini\Navegador logs
+favourites	preferiti
+history	cronologia
+downloads	download
+add to favourites	aggiungi ai preferiti
+remove from favourites	rimuovi dai preferiti
+Added to favourites.	Aggiunto ai preferiti.
+Removed from favourites.	Rimosso dai preferiti.
+copy address	copia indirizzo
+paste and go	incolla e vai
+settings	impostazioni
+clear all	cancella tutto
+search	cerca
+delete	elimina
+cancel	annulla
+1 item	1 elemento
+items	elementi
+Nothing found.	Nessun risultato.
+No favourites. Tap the star in the bar to save the open page.	Nessun preferito. Tocca la stella nella barra per salvare la pagina aperta.
+History is empty.	La cronologia è vuota.
+Nothing downloaded yet.	Non hai ancora scaricato nulla.
+today	oggi
+yesterday	ieri
+No app opens this file.	Nessuna app apre questo file.
+The file no longer exists.	Il file non esiste più.
+open in a new tab	apri in una nuova scheda
+Delete everything?	Eliminare tutto?
+The files stay in the Downloads folder; only the list is cleared.	I file restano nella cartella Download; si cancella solo l'elenco.
+This can't be undone.	Non si può annullare.
+Address copied.	Indirizzo copiato.
+Nothing copied.	Niente copiato.
+search engine	motore di ricerca
+block ads	blocca pubblicità
+applies the next time you open the app	si applica alla prossima apertura
+open on the last site	apri sull'ultimo sito
+always view desktop sites	vedi sempre il sito desktop
+delete history and recents	cancella cronologia e recenti
+clear the downloads list	cancella l'elenco dei download
+delete cookies and site data	elimina cookie e dati dei siti
+signs you out of every site; done the next time you open the app	esce da tutti i siti; fatto alla prossima apertura
+· Venetium engine (Chromium), GPL-3.0	· motore Venetium (Chromium), GPL-3.0
+Delete history?	Cancellare la cronologia?
+History and recent pages will be gone. This can't be undone.	Cronologia e pagine recenti spariscono. Non si può annullare.
+History deleted.	Cronologia cancellata.
+Downloads list cleared. The files stay in the Downloads folder.	Elenco cancellato. I file restano in Download.
+Delete cookies and site data?	Eliminare cookie e dati dei siti?
+You'll be signed out of every site. Done when you close and reopen the app.	Uscirai da tutti i siti. Fatto quando chiudi e riapri l'app.
+Close and reopen the app to delete site data.	Chiudi e riapri l'app per eliminare i dati.
+Downloaded:	Scaricato:
+· tap to open	· tocca per aprire
+favourite	preferito
+Takes effect when you open the app again.	Vale alla prossima apertura dell'app.
+same as the other apps	come le altre app
+dark	scuro
+light	chiaro
+appearance	aspetto
+stop	ferma
+The engine stopped. Close Metro in the recent apps and open it again.	Il motore si è fermato. Chiudi Metro nelle recenti e riaprilo.
+That did not work. Try again.	Non ha funzionato. Riprova.
+What failed	Cosa non ha funzionato
+The app did not open properly.	L'app non si è aperta bene.
+Page	Pagina
+No internet connection.	Nessuna connessione a internet.
+sound with the screen off: yes	audio a schermo bloccato: sì
+sound with the screen off: no	audio a schermo bloccato: no
+sound goes on with the screen off. Pause on the lock screen stops it and saves battery.	l'audio continua a schermo bloccato. La pausa sulla schermata di blocco lo ferma e risparmia batteria.
+sound stops with the screen off.	l'audio si ferma a schermo bloccato.
+The log was not copied.	Il registro non è stato copiato.
+thanks	ringraziamenti

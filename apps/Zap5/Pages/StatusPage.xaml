@@ -1,0 +1,52 @@
+<Page
+    x:Class="Zap.StatusPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Zap"
+    xmlns:ui="using:Rocka.Ui"
+    Background="{ThemeResource RkPage}">
+    <!-- the status updates of the last 24 hours: who has them, and one at a time over the page -->
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+        <StackPanel Margin="19,12,19,8">
+            <TextBlock Text="estados" Style="{StaticResource PageTitle}" />
+            <TextBlock Text="Das últimas 24 horas. Quem os publicou não fica a saber que os viste." Style="{StaticResource Caption}" Margin="0,4,0,0" />
+        </StackPanel>
+        <ListView x:Name="People" Grid.Row="1" SelectionMode="None" IsItemClickEnabled="True" ItemClick="People_ItemClick" ItemContainerStyle="{StaticResource RowItem}">
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="local:StatusRow">
+                    <ui:PersonRow PersonName="{x:Bind Name}" Line="{x:Bind Line}" Time="{x:Bind Time}" Unread="{x:Bind Unread}" PhotoUrl="{x:Bind PhotoUrl}" />
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+        <TextBlock x:Name="Empty" Grid.Row="1" Visibility="Collapsed" Text="Ainda não chegou nenhum estado. Aparecem aqui à medida que os teus contactos os publicam, enquanto o telemóvel estiver ligado ao WhatsApp." FontFamily="Segoe UI" FontWeight="Light" FontSize="20" Foreground="{ThemeResource HubSoft}" TextWrapping="Wrap" Margin="19,12,19,0" />
+
+        <!-- one status: a touch on the right goes on, on the left goes back -->
+        <Grid x:Name="Viewer" Grid.RowSpan="2" Visibility="Collapsed" Background="Black" RequestedTheme="Dark">
+            <Grid Background="Transparent" Tapped="Viewer_Tapped">
+                <Image x:Name="Picture" Stretch="Uniform" />
+                <MediaElement x:Name="Film" Stretch="Uniform" AutoPlay="True" AreTransportControlsEnabled="False" MediaEnded="Film_MediaEnded" MediaFailed="Film_MediaFailed" />
+                <Grid x:Name="Words" Background="{StaticResource BrandDeep}" Visibility="Collapsed">
+                    <TextBlock x:Name="WordsText" Foreground="White" FontFamily="Segoe UI" FontWeight="Light" FontSize="26" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" Margin="24,90,24,90" TextTrimming="CharacterEllipsis" />
+                </Grid>
+                <ProgressRing x:Name="Busy" Width="40" Height="40" Foreground="White" IsHitTestVisible="False" />
+            </Grid>
+            <Border VerticalAlignment="Top" Background="#88000000" Padding="14,10,4,10">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock x:Name="Who" Foreground="White" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="16" MaxLines="1" TextTrimming="CharacterEllipsis" />
+                        <TextBlock x:Name="WhenText" Foreground="White" Opacity="0.8" FontFamily="Segoe UI" FontSize="13" />
+                    </StackPanel>
+                    <Button Grid.Column="1" Style="{StaticResource IconButton}" Width="48" Height="48" Foreground="White" Content="&#xE711;" AutomationProperties.Name="fechar" Click="Close_Click" />
+                </Grid>
+            </Border>
+            <StackPanel VerticalAlignment="Bottom" Background="#88000000">
+                <ScrollViewer x:Name="CaptionBox" MaxHeight="140" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                    <TextBlock x:Name="CaptionText" Foreground="White" FontFamily="Segoe UI" FontSize="15" TextWrapping="Wrap" Margin="16,10,16,4" />
+                </ScrollViewer>
+                <Button x:Name="ChatButton" Style="{StaticResource IconButton}" FontFamily="Segoe UI" FontSize="15" Width="Auto" Height="48" HorizontalAlignment="Center" Foreground="White" Content="abrir a conversa" Click="Chat_Click" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>

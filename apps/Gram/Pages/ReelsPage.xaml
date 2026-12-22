@@ -1,0 +1,48 @@
+<Page
+    x:Class="Gram.ReelsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Black" RequestedTheme="Dark">
+    <Grid>
+        <!-- the reels, one screen each, swiped up and down; each shows its cover until the one player is laid over it -->
+        <FlipView x:Name="Flip" Background="Black" SelectionChanged="Flip_SelectionChanged" Tapped="Flip_Tapped" DoubleTapped="Flip_DoubleTapped">
+            <FlipView.ItemsPanel>
+                <ItemsPanelTemplate><VirtualizingStackPanel Orientation="Vertical" /></ItemsPanelTemplate>
+            </FlipView.ItemsPanel>
+            <FlipView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Background="Black">
+                        <Image Source="{Binding First.Image}" Stretch="Uniform" />
+                    </Grid>
+                </DataTemplate>
+            </FlipView.ItemTemplate>
+        </FlipView>
+        <MediaPlayerElement x:Name="Player" IsHitTestVisible="False" Stretch="Uniform" AreTransportControlsEnabled="False" />
+        <TextBlock x:Name="Paused" Text="&#xE768;" FontFamily="Segoe MDL2 Assets" FontSize="56" Foreground="#CCFFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" IsHitTestVisible="False" />
+        <ProgressRing x:Name="Busy" IsActive="True" Foreground="White" Width="40" Height="40" IsHitTestVisible="False" />
+
+        <!-- what is said about the reel on screen, and what can be done with it -->
+        <Grid x:Name="Over" VerticalAlignment="Bottom" Padding="14,0,6,16">
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#00000000" Offset="0" />
+                    <GradientStop Color="#99000000" Offset="1" />
+                </LinearGradientBrush>
+            </Grid.Background>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel VerticalAlignment="Bottom" Margin="0,40,8,0">
+                <TextBlock x:Name="Who" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="16" Foreground="White" Tapped="Who_Tapped" />
+                <TextBlock x:Name="Caption" FontFamily="Segoe UI" FontSize="14" Foreground="#E6FFFFFF" TextWrapping="Wrap" MaxLines="3" TextTrimming="CharacterEllipsis" Margin="0,4,0,0" Tapped="Caption_Tapped" />
+                <TextBlock x:Name="Note" FontFamily="Segoe UI" FontSize="13" Foreground="#B3FFFFFF" TextWrapping="Wrap" Margin="0,4,0,0" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" VerticalAlignment="Bottom">
+                <Button x:Name="LikeButton" Style="{StaticResource IconButton}" Foreground="White" FontSize="24" Width="52" Height="52" Click="Like_Click" AutomationProperties.Name="gosto" />
+                <TextBlock x:Name="LikeCount" FontFamily="Segoe UI" FontSize="13" Foreground="White" HorizontalAlignment="Center" />
+                <Button Style="{StaticResource IconButton}" Foreground="White" FontSize="22" Width="52" Height="52" Content="&#xE8F2;" Click="Comments_Click" AutomationProperties.Name="comentários" Margin="0,8,0,0" />
+                <TextBlock x:Name="CommentCount" FontFamily="Segoe UI" FontSize="13" Foreground="White" HorizontalAlignment="Center" />
+                <Button Style="{StaticResource IconButton}" Foreground="White" FontSize="22" Width="52" Height="52" Content="&#xE72D;" Click="Share_Click" AutomationProperties.Name="partilhar" Margin="0,8,0,0" />
+                <Button x:Name="SoundButton" Style="{StaticResource IconButton}" Foreground="White" FontSize="20" Width="52" Height="52" Content="&#xE767;" Click="Sound_Click" AutomationProperties.Name="som" Margin="0,8,0,0" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>

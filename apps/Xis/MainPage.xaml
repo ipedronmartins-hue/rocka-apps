@@ -1,0 +1,157 @@
+﻿<Page
+    x:Class="Xis.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Xis"
+    Background="{ThemeResource RkSolid}">
+    <Page.Resources>
+        <DataTemplate x:Key="PostTemplate">
+            <local:TweetView Inset="50" Margin="0,0,0,20" />
+        </DataTemplate>
+        <DataTemplate x:Key="AlertTemplate">
+            <!-- the mark of what it is, then the faces, X's sentence, and the post it is about -->
+            <Grid Padding="0,10,0,14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="34" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding Glyph}" FontFamily="Segoe MDL2 Assets" FontSize="20" Foreground="{Binding GlyphBrush}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,6,0,0" />
+                <StackPanel Grid.Column="1">
+                    <ItemsControl ItemsSource="{Binding Faces}">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Ellipse Width="34" Height="34" Margin="0,0,6,6"><Ellipse.Fill><ImageBrush ImageSource="{Binding}" Stretch="UniformToFill" /></Ellipse.Fill></Ellipse>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="{Binding Text}" FontFamily="Segoe UI" FontSize="17" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding Quote}" Visibility="{Binding QuoteVisibility}" FontFamily="Segoe UI" FontSize="15" Foreground="{ThemeResource HubSoft}" TextWrapping="Wrap" MaxLines="3" TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
+                    <TextBlock Text="{Binding When}" FontFamily="Segoe UI" FontSize="14" Foreground="{ThemeResource HubSoft}" Margin="0,2,0,0" />
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+    </Page.Resources>
+    <Page.BottomAppBar>
+        <CommandBar x:Name="Bar" ClosedDisplayMode="Compact" Background="{ThemeResource RkCard2}">
+            <AppBarButton Icon="Add" Label="publicar" Click="Compose_Click" />
+            <AppBarButton Icon="Find" Label="procurar" Click="Search_Click" />
+            <AppBarButton Icon="Refresh" Label="atualizar" Click="Refresh_Click" />
+            <CommandBar.SecondaryCommands>
+                <AppBarButton Label="definições" Click="Settings_Click" />
+                <AppBarButton Label="primeiros passos" Click="Steps_Click" />
+            </CommandBar.SecondaryCommands>
+        </CommandBar>
+    </Page.BottomAppBar>
+
+    <!-- the hub (docs/maquetes/hubs-zap-x-cortana.html, docs/design.md 19): Rocka.Ui.Panorama moves it, this page fills it -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Canvas Grid.RowSpan="2" IsHitTestVisible="False"><Image x:Name="Sky" Stretch="UniformToFill" /></Canvas>
+        <Grid x:Name="TitleBar" Height="64" Background="Transparent" Tapped="Title_Tapped">
+            <Canvas Margin="12,-6,0,0" IsHitTestVisible="False">
+                <TextBlock x:Name="BigTitle" Text="o que se passa" Style="{StaticResource HubTitle}" />
+            </Canvas>
+        </Grid>
+
+        <ScrollViewer x:Name="Pano" Grid.Row="1" HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Hidden" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled"
+                      ZoomMode="Disabled" BringIntoViewOnFocusChange="False">
+            <StackPanel Orientation="Horizontal">
+
+                <Grid x:Name="ForYouPanel" Padding="14,0,0,0">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                    <TextBlock Text="para ti" Style="{StaticResource PanelTitle}" Tapped="PanelTitle_Tapped" />
+                    <ListView x:Name="ForYouList" Grid.Row="1" SelectionMode="None" ItemTemplate="{StaticResource PostTemplate}" ItemContainerStyle="{StaticResource RkRow}" ContainerContentChanging="List_Changing">
+                        <ListView.ItemsPanel><ItemsPanelTemplate><ItemsStackPanel CacheLength="1" /></ItemsPanelTemplate></ListView.ItemsPanel>
+                        <ListView.ItemContainerTransitions><TransitionCollection /></ListView.ItemContainerTransitions>
+                    </ListView>
+                </Grid>
+
+                <Grid x:Name="TrendsPanel" Padding="14,0,0,0">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                    <TextBlock Text="em alta" Style="{StaticResource PanelTitle}" Tapped="PanelTitle_Tapped" />
+                    <ListView x:Name="TopList" Grid.Row="1" SelectionMode="None" ItemTemplate="{StaticResource PostTemplate}" ItemContainerStyle="{StaticResource RkRow}" ContainerContentChanging="List_Changing">
+                        <ListView.ItemsPanel><ItemsPanelTemplate><ItemsStackPanel CacheLength="1" /></ItemsPanelTemplate></ListView.ItemsPanel>
+                        <ListView.ItemContainerTransitions><TransitionCollection /></ListView.ItemContainerTransitions>
+                        <ListView.Header>
+                            <StackPanel>
+                                <VariableSizedWrapGrid x:Name="TrendTiles" Orientation="Horizontal" MaximumRowsOrColumns="2" HorizontalAlignment="Left" Margin="0,0,-6,0" />
+                                <Button x:Name="MoreTrends" Style="{StaticResource HubLink}" FontSize="22" Content="mais temas" Visibility="Collapsed" Click="MoreTrends_Click" />
+                                <TextBlock x:Name="TrendsNote" FontFamily="Segoe UI" FontSize="15" Foreground="{ThemeResource HubSoft}" TextWrapping="Wrap" Margin="0,0,14,8" Visibility="Collapsed" />
+                                <TextBlock x:Name="TopHead" Text="as mais gostadas das tuas listas" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="15" Margin="0,12,0,12" />
+                            </StackPanel>
+                        </ListView.Header>
+                    </ListView>
+                </Grid>
+
+                <Grid x:Name="FollowingPanel" Padding="14,0,0,0">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                    <TextBlock Text="a seguir" Style="{StaticResource PanelTitle}" Tapped="PanelTitle_Tapped" />
+                    <ListView x:Name="FollowingList" Grid.Row="1" SelectionMode="None" ItemTemplate="{StaticResource PostTemplate}" ItemContainerStyle="{StaticResource RkRow}" ContainerContentChanging="List_Changing">
+                        <ListView.ItemsPanel><ItemsPanelTemplate><ItemsStackPanel CacheLength="1" /></ItemsPanelTemplate></ListView.ItemsPanel>
+                        <ListView.ItemContainerTransitions><TransitionCollection /></ListView.ItemContainerTransitions>
+                    </ListView>
+                </Grid>
+
+                <Grid x:Name="AlertsPanel" Padding="14,0,0,0">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                    <TextBlock Text="avisos" Style="{StaticResource PanelTitle}" Tapped="PanelTitle_Tapped" />
+                    <ListView x:Name="AlertList" Grid.Row="1" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Alert_ItemClick" ItemTemplate="{StaticResource AlertTemplate}" ItemContainerStyle="{StaticResource RkRow}">
+                        <ListView.ItemContainerTransitions><TransitionCollection /></ListView.ItemContainerTransitions>
+                    </ListView>
+                    <TextBlock x:Name="AlertsNote" Grid.Row="1" FontFamily="Segoe UI" FontSize="17" Foreground="{ThemeResource HubSoft}" TextWrapping="Wrap" IsHitTestVisible="False" />
+                </Grid>
+
+                <ScrollViewer x:Name="MePanel" VerticalScrollBarVisibility="Hidden">
+                    <StackPanel Padding="14,0,14,20">
+                        <TextBlock Text="eu" Style="{StaticResource PanelTitle}" />
+                        <Button Style="{StaticResource HubTile}" Click="Me_Click" AutomationProperties.Name="o meu perfil">
+                            <StackPanel Orientation="Horizontal">
+                                <Grid Width="96" Height="96" Background="{StaticResource HubTileBack}">
+                                    <Image x:Name="MeFace" Stretch="UniformToFill" />
+                                </Grid>
+                                <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock x:Name="MeName" FontFamily="Segoe UI" FontWeight="SemiLight" FontSize="24" MaxWidth="210" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock x:Name="MeHandle" FontFamily="Segoe UI" FontSize="15" Foreground="{ThemeResource HubSoft}" MaxWidth="210" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Button>
+                        <StackPanel x:Name="MeNumbers" Orientation="Horizontal" Margin="0,14,0,10" Visibility="Collapsed">
+                            <StackPanel Margin="0,0,24,0">
+                                <TextBlock x:Name="MeFollowers" FontFamily="Segoe UI" FontWeight="Light" FontSize="30" />
+                                <TextBlock Text="seguidores" FontFamily="Segoe UI" FontSize="14" Foreground="{ThemeResource HubSoft}" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock x:Name="MeFollowing" FontFamily="Segoe UI" FontWeight="Light" FontSize="30" />
+                                <TextBlock Text="a seguir" FontFamily="Segoe UI" FontSize="14" Foreground="{ThemeResource HubSoft}" />
+                            </StackPanel>
+                        </StackPanel>
+                        <Button Style="{StaticResource HubLink}" Content="o meu perfil" Click="Me_Click" />
+                        <Button Style="{StaticResource HubLink}" Content="procurar" Click="Search_Click" />
+                        <Button Style="{StaticResource HubLink}" Content="guardados" Click="Saved_Click" />
+                        <Button Style="{StaticResource HubLink}" Content="mudar o meu @" Click="ChangeHandle_Click" />
+                        <Button Style="{StaticResource HubLink}" Content="definições" Click="Settings_Click" />
+                        <Button Style="{StaticResource HubLink}" Content="primeiros passos" Click="Steps_Click" />
+                    </StackPanel>
+                </ScrollViewer>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- unread notifications, in sight from every panel; touched, their panel -->
+        <Button x:Name="BellBadge" Visibility="Collapsed" Style="{StaticResource HubTile}" HorizontalAlignment="Right" VerticalAlignment="Top" Click="Bell_Click" AutomationProperties.Name="avisos">
+            <Grid MinWidth="44" Height="44" Background="Transparent">
+                <Border Background="{StaticResource Brand}" MinWidth="28" Height="26" Padding="6,0" HorizontalAlignment="Right" VerticalAlignment="Top">
+                    <TextBlock x:Name="BellCount" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="14" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+            </Grid>
+        </Button>
+
+        <ProgressBar x:Name="Busy" Grid.RowSpan="2" IsIndeterminate="True" Visibility="Collapsed" VerticalAlignment="Top" Foreground="{StaticResource Brand}" />
+        <Border x:Name="StatusBox" Grid.RowSpan="2" Visibility="Collapsed" Background="#F0173A63" Padding="14,10" VerticalAlignment="Bottom" Tapped="Status_Tapped">
+            <TextBlock x:Name="Status" FontFamily="Segoe UI" FontSize="15" TextWrapping="Wrap" />
+        </Border>
+    </Grid>
+</Page>

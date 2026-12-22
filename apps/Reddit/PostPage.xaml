@@ -1,0 +1,69 @@
+﻿<Page
+    x:Class="Reddit.PostPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Reddit"
+    Background="{ThemeResource RkPage}">
+    <Grid Background="{ThemeResource RkPage}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <ListView x:Name="List" SelectionMode="None" ItemContainerStyle="{StaticResource RowContainer}">
+            <ListView.Header>
+                <StackPanel>
+                    <!-- the post, the video or the gallery, and the whole text -->
+                    <local:PostView x:Name="Head" />
+                    <MediaElement x:Name="Video" Visibility="Collapsed" AreTransportControlsEnabled="True" AutoPlay="True" MaxHeight="360" Stretch="Uniform" Margin="0,0,0,8" />
+                    <FlipView x:Name="Gallery" Visibility="Collapsed" Height="360" Background="Black" Margin="0,0,0,8">
+                        <FlipView.ItemTemplate>
+                            <DataTemplate><Image Source="{Binding}" Stretch="Uniform" /></DataTemplate>
+                        </FlipView.ItemTemplate>
+                    </FlipView>
+                    <StackPanel x:Name="Body" Margin="12,0,12,8" />
+                    <TextBlock x:Name="Status" Style="{StaticResource RkMeta}" MaxLines="0" Margin="12,4,12,8" TextWrapping="Wrap" />
+                    <Rectangle Height="1" Fill="{ThemeResource Divider}" />
+                </StackPanel>
+            </ListView.Header>
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <!-- a comment: the line of its level on the left, who and when, the text, and what can be done -->
+                    <Grid Margin="{Binding Indent}" Background="Transparent">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Rectangle Fill="{Binding LineBrush}" />
+                        <StackPanel Grid.Column="1" Padding="10,8,0,4" Visibility="{Binding CommentVisibility}">
+                            <TextBlock Text="{Binding Meta}" Style="{StaticResource RkMeta}" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding Body}" Style="{StaticResource RkBody}" Margin="0,3,0,0" IsTextSelectionEnabled="False" />
+                            <StackPanel Orientation="Horizontal" Margin="-10,0,0,0">
+                                <Button Style="{StaticResource PillIcon}" Content="&#xE8F2;" AutomationProperties.Name="responder" Foreground="{ThemeResource MutedText}" Height="44" Click="ReplyTo_Click" />
+                                <Button Style="{StaticResource PillIcon}" Content="&#xE74A;" AutomationProperties.Name="para cima" Foreground="{Binding UpBrush}" Height="44" Click="CUp_Click" />
+                                <TextBlock Text="{Binding ScoreText}" Style="{StaticResource RkTime}" Foreground="{ThemeResource RkInk}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                <Button Style="{StaticResource PillIcon}" Content="&#xE74B;" AutomationProperties.Name="para baixo" Foreground="{Binding DownBrush}" Height="44" Click="CDown_Click" />
+                            </StackPanel>
+                        </StackPanel>
+                        <TextBlock Grid.Column="1" Visibility="{Binding MoreVisibility}" Text="{Binding MoreText}" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="14" Foreground="#FF7193FF" Padding="10,10,24,10" Tapped="More_Tapped" />
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+        <ProgressBar x:Name="Busy" IsIndeterminate="True" Visibility="Collapsed" VerticalAlignment="Top" Foreground="{StaticResource Brand}" />
+
+        <!-- the reply box: to the post, or to the comment chosen -->
+        <Grid Grid.Row="1" Background="{ThemeResource CortanaCardBrush}" Padding="8,6">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="ReplyingTo" Grid.ColumnSpan="2" Visibility="Collapsed" Style="{StaticResource RkTime}" Margin="4,0,0,4" Tapped="ReplyingTo_Tapped" />
+            <TextBox x:Name="Input" Grid.Row="1" PlaceholderText="Adicionar um comentário" TextWrapping="Wrap" AcceptsReturn="True" MaxHeight="120" InputScope="Chat" BorderThickness="0" />
+            <Button x:Name="Send" Grid.Row="1" Grid.Column="1" Style="{StaticResource PillIcon}" Content="&#xE724;" AutomationProperties.Name="enviar" Foreground="{StaticResource Brand}" FontSize="18" Click="Send_Click" />
+        </Grid>
+    </Grid>
+</Page>

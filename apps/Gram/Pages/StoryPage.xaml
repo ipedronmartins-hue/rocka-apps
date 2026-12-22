@@ -1,0 +1,45 @@
+<Page
+    x:Class="Gram.StoryPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Black" RequestedTheme="Dark">
+    <Grid Tapped="Page_Tapped" Background="Black">
+        <Image x:Name="Picture" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        <MediaElement x:Name="Player" AutoPlay="True" Stretch="UniformToFill" Visibility="Collapsed" MediaEnded="Player_Ended" MediaFailed="Player_Failed" />
+        <StackPanel VerticalAlignment="Top">
+            <ProgressBar x:Name="Progress" Minimum="0" Maximum="1" Height="3" Margin="8,8,8,0" Foreground="White" Background="#55FFFFFF" />
+            <Grid Padding="12,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Ellipse Width="34" Height="34">
+                    <Ellipse.Fill>
+                        <ImageBrush x:Name="Face" Stretch="UniformToFill" />
+                    </Ellipse.Fill>
+                </Ellipse>
+                <TextBlock x:Name="Who" Grid.Column="1" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="15" Foreground="White" VerticalAlignment="Center" Margin="10,0" />
+                <TextBlock x:Name="Count" Grid.Column="2" FontFamily="Segoe UI" FontSize="13" Foreground="#CCFFFFFF" VerticalAlignment="Center" />
+            </Grid>
+        </StackPanel>
+        <!-- takes the focus from the reply box so the keyboard goes away -->
+        <Button x:Name="Sink" Width="1" Height="1" Opacity="0" IsHitTestVisible="False" HorizontalAlignment="Left" VerticalAlignment="Top" />
+        <!-- under the story: quick reactions (while writing), the reply box, a heart and "send" -->
+        <StackPanel x:Name="Bar" VerticalAlignment="Bottom" Background="#99000000" Padding="8,6,8,8" Tapped="Bar_Tapped">
+            <StackPanel x:Name="Reactions" Orientation="Horizontal" HorizontalAlignment="Center" Visibility="Collapsed" Margin="0,0,0,6" />
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="Reply" PlaceholderText="responder..." FontFamily="Segoe UI" FontSize="15" Foreground="White" Background="#33FFFFFF" BorderBrush="#88FFFFFF" BorderThickness="1" MinHeight="40" VerticalContentAlignment="Center"
+                         GotFocus="Reply_GotFocus" LostFocus="Reply_LostFocus" KeyDown="Reply_KeyDown" IsSpellCheckEnabled="True" />
+                <Button x:Name="LikeButton" AllowFocusOnInteraction="False" Grid.Column="1" Content="&#xEB51;" FontFamily="Segoe MDL2 Assets" FontSize="22" Width="48" Height="44" Background="Transparent" Foreground="White" AutomationProperties.Name="gosto" Click="Like_Click" />
+                <Button x:Name="ShareButton" AllowFocusOnInteraction="False" Grid.Column="2" Content="&#xE724;" FontFamily="Segoe MDL2 Assets" FontSize="20" Width="48" Height="44" Background="Transparent" Foreground="White" AutomationProperties.Name="enviar" Click="Share_Click" />
+            </Grid>
+        </StackPanel>
+        <TextBlock x:Name="Status" Style="{StaticResource Caption}" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Margin="24" />
+    </Grid>
+</Page>

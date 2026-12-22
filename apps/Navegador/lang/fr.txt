@@ -1,0 +1,110 @@
+min read	min de lecture
+New tab	Nouvel onglet
+new tab	nouvel onglet
+loading...	chargement...
+home	accueil
+hello	bonjour
+search or enter address	rechercher ou saisir une adresse
+shortcuts	raccourcis
+No shortcuts yet. Open a site and choose "add to shortcuts" from the menu.	Pas encore de raccourcis. Ouvre un site et choisis « ajouter aux raccourcis » dans le menu.
+press and hold a shortcut to remove it	appuie longuement sur un raccourci pour le retirer
+recent	récents
+clear	effacer
+tabs	onglets
+new	nouvel
+forward	avancer
+refresh page	actualiser la page
+add to shortcuts	ajouter aux raccourcis
+pin to Start	épingler sur l'écran d'accueil
+reading mode	mode lecture
+view desktop site	voir la version ordinateur
+view mobile site	voir la version mobile
+share	partager
+copy diagnostic log	copier le journal de diagnostic
+search or address	recherche ou adresse
+The engine didn't load.	Le moteur ne s'est pas chargé.
+The engine didn't start.	Le moteur n'a pas démarré.
+Downloading	Téléchargement de
+1 open	1 ouvert
+open	ouverts
+good morning	bonjour
+good afternoon	bon après-midi
+good evening	bonsoir
+The download wasn't saved:	Le téléchargement n'a pas été enregistré :
+Remove	Retirer
+text size:	taille du texte :
+Text size	Taille du texte
+: close and reopen the app to apply.	: ferme et rouvre l'app pour l'appliquer.
+Open a page first.	Ouvre d'abord une page.
+preparing reading view...	préparation de la lecture...
+No article found on this page. Close it to see the normal page.	Aucun article trouvé sur cette page. Ferme pour voir la page normale.
+Couldn't load the article (	Impossible de charger l'article (
+Log copied to Pictures\Navegador logs	Journal copié dans Images\Navegador logs
+favourites	favoris
+history	historique
+downloads	téléchargements
+add to favourites	ajouter aux favoris
+remove from favourites	retirer des favoris
+Added to favourites.	Ajouté aux favoris.
+Removed from favourites.	Retiré des favoris.
+copy address	copier l'adresse
+paste and go	coller et aller
+settings	paramètres
+clear all	tout effacer
+search	rechercher
+delete	supprimer
+cancel	annuler
+1 item	1 élément
+items	éléments
+Nothing found.	Rien trouvé.
+No favourites. Tap the star in the bar to save the open page.	Aucun favori. Touche l'étoile de la barre pour enregistrer la page ouverte.
+History is empty.	L'historique est vide.
+Nothing downloaded yet.	Rien téléchargé pour l'instant.
+today	aujourd'hui
+yesterday	hier
+No app opens this file.	Aucune app n'ouvre ce fichier.
+The file no longer exists.	Le fichier n'existe plus.
+open in a new tab	ouvrir dans un nouvel onglet
+Delete everything?	Tout supprimer ?
+The files stay in the Downloads folder; only the list is cleared.	Les fichiers restent dans Téléchargements ; seule la liste est effacée.
+This can't be undone.	Impossible d'annuler.
+Address copied.	Adresse copiée.
+Nothing copied.	Rien n'est copié.
+search engine	moteur de recherche
+block ads	bloquer les pubs
+applies the next time you open the app	s'applique à la prochaine ouverture
+open on the last site	ouvrir sur le dernier site
+always view desktop sites	toujours la version ordinateur
+delete history and recents	effacer l'historique et les récents
+clear the downloads list	effacer la liste des téléchargements
+delete cookies and site data	supprimer cookies et données des sites
+signs you out of every site; done the next time you open the app	te déconnecte de tous les sites ; fait à la prochaine ouverture
+· Venetium engine (Chromium), GPL-3.0	· moteur Venetium (Chromium), GPL-3.0
+Delete history?	Effacer l'historique ?
+History and recent pages will be gone. This can't be undone.	L'historique et les pages récentes disparaissent. Impossible d'annuler.
+History deleted.	Historique effacé.
+Downloads list cleared. The files stay in the Downloads folder.	Liste effacée. Les fichiers restent dans Téléchargements.
+Delete cookies and site data?	Supprimer cookies et données des sites ?
+You'll be signed out of every site. Done when you close and reopen the app.	Tu seras déconnecté de tous les sites. Fait quand tu fermes et rouvres l'app.
+Close and reopen the app to delete site data.	Ferme et rouvre l'app pour effacer les données.
+Downloaded:	Téléchargé :
+· tap to open	· touche pour ouvrir
+favourite	favori
+Takes effect when you open the app again.	Prend effet à la prochaine ouverture.
+same as the other apps	comme les autres apps
+dark	sombre
+light	clair
+appearance	apparence
+stop	arrêter
+The engine stopped. Close Metro in the recent apps and open it again.	Le moteur s'est arrêté. Fermez Metro dans les applis récentes et rouvrez-le.
+That did not work. Try again.	Cela n'a pas marché. Réessayez.
+What failed	Ce qui a échoué
+The app did not open properly.	L'app ne s'est pas bien ouverte.
+Page	Page
+No internet connection.	Pas de connexion internet.
+sound with the screen off: yes	son écran verrouillé : oui
+sound with the screen off: no	son écran verrouillé : non
+sound goes on with the screen off. Pause on the lock screen stops it and saves battery.	le son continue écran verrouillé. La pause sur l'écran de verrouillage l'arrête et économise la batterie.
+sound stops with the screen off.	le son s'arrête écran verrouillé.
+The log was not copied.	Le journal n'a pas été copié.
+thanks	remerciements
