@@ -12,6 +12,7 @@
             <TextBlock Text="Entrar no Reddit" FontFamily="Segoe UI" FontWeight="Light" FontSize="32" Margin="0,12,0,0" />
             <TextBlock x:Name="Hint" FontFamily="Segoe UI" FontSize="14" Foreground="{ThemeResource MutedText}" TextWrapping="Wrap" Margin="0,6,0,0"
                        Text="O Reddit já não deixa ler sem conta. A app usa a sessão de um browser onde já entraste; guarda só essa sessão, no cofre do telemóvel." />
+            <Button x:Name="Retry" Content="tentar outra vez" Style="{StaticResource BrandButton}" HorizontalAlignment="Stretch" Margin="0,16,0,0" Visibility="Collapsed" Click="Retry_Click" />
             <Button Content="entrar na página do Reddit" Style="{StaticResource BrandButton}" HorizontalAlignment="Stretch" Margin="0,16,0,0" Click="Web_Click" />
             <TextBlock FontFamily="Segoe UI" FontSize="13" Foreground="{ThemeResource MutedText}" TextWrapping="Wrap" Margin="0,6,0,0"
                        Text="O mais simples: entras na página do Reddit, dentro da app. A palavra-passe vai só para o Reddit. Se a página não abrir bem neste telemóvel, usa os passos abaixo." />
@@ -31,7 +32,7 @@
             <TextBlock FontFamily="Segoe UI" FontSize="13" TextWrapping="Wrap" Foreground="{ThemeResource MutedText}" Margin="0,6,0,0" Text="Depois de lido, o ficheiro é apagado do telemóvel." />
             <TextBlock Text="Ou cola o valor" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="16" Margin="0,20,0,0" />
             <TextBox x:Name="Box" Header="reddit_session" IsSpellCheckEnabled="False" Margin="0,8,0,0" />
-            <Button Content="entrar" HorizontalAlignment="Stretch" Margin="0,12,0,0" Click="Paste_Click" />
+            <Button x:Name="Enter" Content="entrar" HorizontalAlignment="Stretch" Margin="0,12,0,0" Click="Paste_Click" />
         </StackPanel>
     </ScrollViewer>
 </Page>

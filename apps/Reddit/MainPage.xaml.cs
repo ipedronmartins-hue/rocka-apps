@@ -51,9 +51,13 @@ namespace Reddit
                     try { await _feed.TopUpAsync(); } catch (Exception) { }
                 };
             }
+            // signed in again since this list was made, perhaps with another account
+            if (_saves != RApi.Saves) { if (_feed.Started) { Say(null); MakeFeed(); } _saves = RApi.Saves; }
             await _feed.StartAsync();
             ShowInbox();
         }
+
+        private int _saves = RApi.Saves;
 
         private async void ShowInbox()
         {
@@ -74,7 +78,7 @@ namespace Reddit
         private void Failed(Exception ex)
         {
             RedditException r = ex as RedditException;
-            if (r != null && r.NeedsLogin) { App.ToLogin(); return; }
+            if (r != null && r.NeedsLogin) { App.SessionEnded(ex, Say); return; }
             Say(Rocka.Falhas.Say(ex));
         }
 

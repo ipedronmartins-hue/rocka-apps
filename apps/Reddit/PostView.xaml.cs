@@ -20,7 +20,7 @@ namespace Reddit
         public static void Failed(Exception ex)
         {
             RedditException r = ex as RedditException;
-            if (r != null && r.NeedsLogin) { App.ToLogin(); return; }
+            if (r != null && r.NeedsLogin) { App.SessionEnded(ex, Say); return; }
             Say(Rocka.Falhas.Say(ex));
         }
 

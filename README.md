@@ -45,8 +45,10 @@ The Instagram, X, WhatsApp and Reddit apps are **not official**. They use interf
 working at any time, and an account that uses them can be limited or closed. Use them at your own risk. Nothing here is affiliated with
 Meta, X Corp, Reddit, Google or Microsoft.
 
-Reddit no longer lets anyone read without an account, and its sign-in page does not open in the web engine of these phones. The Reddit app
-therefore needs a session brought from a PC browser; without one, open Reddit in Metro.
+Reddit no longer lets anyone read without an account, and its sign-in page may not open in the web engine of these phones. The Reddit app
+can use a session brought from a PC browser, but **that is not enough for everyone**: Reddit may still refuse the lists of posts with error 403,
+which is not solved. The sure way is to open Reddit in Metro. Signing in with an official token would need an API client approved by Reddit, and
+there is none here.
 
 On phones without interop unlock the system does not allow Metro its fast JavaScript, and pages are slower. Metro says so once.
 

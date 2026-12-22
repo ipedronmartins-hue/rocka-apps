@@ -77,6 +77,8 @@ namespace Rocka.Ui
                     else if (verb == "tap") Tap(what);
                     else if (verb == "slide") { string[] s = what.Split(','); All(Window.Current.Content).OfType<Slider>().First(x => x.Name == s[0]).Value = double.Parse(s[1]); }
                     else if (verb == "row") Row(what);
+                    else if (verb == "type") { string[] s = what.Split(new[] { ',' }, 2); All(Window.Current.Content).OfType<TextBox>().First(x => x.Name == s[0]).Text = s[1]; }
+                    else if (verb == "file") { string[] s = what.Split(new[] { ',' }, 2); File.WriteAllText(Path.Combine(Dir, s[0]), s[1]); }
                     else if (verb == "back") { if (frame.CanGoBack) frame.GoBack(); }
                     else if (verb == "scroll") VisualTreeHelper.GetOpenPopups(Window.Current).Select(p => p.Child).OfType<Grid>().Cast<UIElement>().Concat(new[] { Window.Current.Content }).SelectMany(All).OfType<ScrollViewer>().Where(s => s.ScrollableHeight > 0).OrderByDescending(s => s.ActualHeight).FirstOrDefault()?.ChangeView(null, double.Parse(what), null, true);
                     else if (verb == "page")

@@ -99,13 +99,41 @@ namespace Reddit
             CleanOld();
         }
 
+        /// <summary>Signed in: the home page, with nothing behind.</summary>
+        public static void ToHome()
+        {
+            Frame root = Window.Current.Content as Frame;
+            if (root == null || root.Content is MainPage) return;
+            root.Navigate(typeof(MainPage));
+            root.BackStack.Clear();
+        }
+
         /// <summary>The session ended or was never there: the sign-in page, with nothing behind.</summary>
         public static void ToLogin()
         {
             Frame root = Window.Current.Content as Frame;
-            if (root == null || root.Content is LoginPage) return;
+            if (root == null || root.Content is LoginPage || root.Content is WebLoginPage) return;
             root.Navigate(typeof(LoginPage));
             root.BackStack.Clear();
+        }
+
+        private static bool _asking;
+
+        /// <summary>A reading said the session may have ended: Reddit is asked. Refused, it is forgotten and the sign-in page comes; otherwise the
+        /// page stays and says what went wrong.</summary>
+        public static async void SessionEnded(Exception ex, Action<string> say)
+        {
+            if (_asking) return;
+            _asking = true;
+            try
+            {
+                await System.Threading.Tasks.Task.Delay(50);   // a page still opening cannot be left: the frame ignores it
+                Exception now = await RApi.ConfirmAsync(string.Empty);
+                if (!RApi.HasSession) ToLogin();
+                else if (say != null) say(Rocka.Falhas.Say(now ?? ex));
+            }
+            catch (Exception bad) { Rocka.Falhas.Report(bad); }
+            finally { _asking = false; }
         }
 
         // what the RSS version kept is of no use now

@@ -5,7 +5,7 @@
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   IgnorableNamespaces="uap mp">
 
-  <Identity Name="Rocka.Reddit" Publisher="CN=Rocka" Version="4.0.39.0" />
+  <Identity Name="Rocka.Reddit" Publisher="CN=Rocka" Version="4.0.41.0" />
   <mp:PhoneIdentity PhoneProductId="10d4603c-6014-43f6-9c82-3537944b1389" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 
   <Properties>

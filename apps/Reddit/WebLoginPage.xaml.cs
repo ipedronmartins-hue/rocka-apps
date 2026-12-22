@@ -19,6 +19,7 @@ namespace Reddit
         protected override void OnNavigatedTo(NavigationEventArgs e)
         {
             base.OnNavigatedTo(e);
+            RApi.HideCookie();
             Web.Navigate(new Uri("https://old.reddit.com/login"));
         }
 
@@ -61,20 +62,22 @@ namespace Reddit
             if (session == null) { Look(++_turn); return; }   // still on the login page
             _done = true;
             Info.Text = "a confirmar com o Reddit...";
-            RApi.SaveSession(session);
-            try
+            Exception ex;
+            try { RApi.SaveSession(session); ex = await RApi.ConfirmAsync(" (entrada pela página do Reddit)"); }
+            catch (Exception bad) { ex = bad; }
+            if (ex == null) { App.ToHome(); return; }
+            Frame root = Window.Current.Content as Frame;
+            if (RApi.HasSession)
             {
-                RApi.Me me = await RApi.MeAsync(true);
-                RApi.Log("sessão de u/" + me.Name + " (entrada pela página do Reddit)");
-                Frame.Navigate(typeof(MainPage));
-                Frame.BackStack.Clear();
+                // not refused, only not checked: kept, and the sign-in page offers to ask again
+                if (root == null) return;
+                LoginPage back = root.Content as LoginPage;   // the person went back meanwhile
+                if (back != null) back.ShowKept(Rocka.Falhas.Say(ex));
+                else if (root.Content == this) { root.Navigate(typeof(LoginPage), Rocka.Falhas.Say(ex)); root.BackStack.Clear(); }
+                return;
             }
-            catch (Exception ex)
-            {
-                RApi.SignOut();
-                _done = false;
-                Info.Text = "O Reddit não aceitou a entrada (" + Rocka.Falhas.Say(ex) + "). Tenta outra vez, ou usa o ficheiro de sessão.";
-            }
+            _done = false;
+            Info.Text = Rocka.Lang.L("O Reddit não aceitou a entrada (") + Rocka.Lang.L(Rocka.Falhas.Say(ex)).TrimEnd('.') + Rocka.Lang.L("). Tenta outra vez, ou usa o ficheiro de sessão.");
         }
     }
 }

@@ -36,6 +36,10 @@ Não encontrei reddit_session nesse ficheiro. Uma linha: reddit_session=... = Co
 Não consegui ler o ficheiro:  = Couldn't read the file:
 Esse valor é curto demais. É uma sequência longa de letras e números. = That value is too short. It's a long string of letters and numbers.
 a confirmar com o Reddit... = checking with Reddit...
+Não consegui confirmar com o Reddit:  = Couldn't check with Reddit: 
+ A sessão ficou guardada, não precisas de a copiar outra vez. =  The session is kept, you don't need to copy it again.
+tentar outra vez = try again
+Sem ligação ao Reddit. = No connection to Reddit.
 O Reddit não aceitou esta sessão ( = Reddit didn't accept this session (
 ). Confirma que copiaste o reddit_session de reddit.com, com a conta aberta. = ). Check you copied reddit_session from reddit.com while signed in.
 melhores ▾ = best ▾

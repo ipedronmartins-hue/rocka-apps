@@ -188,8 +188,48 @@ namespace Reddit
         public static bool SignedIn { get { return Stored() != null; } }
 #endif
 
+        /// <summary>There is a session in the vault, checked with Reddit or not.</summary>
+        public static bool HasSession { get { return Stored() != null; } }
+
+        /// <summary>Asks Reddit about the kept session: null when it is good, or what went wrong. Only Reddit's own refusal forgets it; with no
+        /// network, a pause asked by Reddit or a server fault nobody said it was wrong, so it stays and can be tried again.</summary>
+        public static async Task<Exception> ConfirmAsync(string how)
+        {
+            int saves = _saves;
+            try
+            {
+                Me me = await MeAsync(true);
+                Log("sessão de u/" + me.Name + how);
+                return null;
+            }
+            catch (Exception ex)
+            {
+                RedditException r = ex as RedditException;
+                if (r == null || !r.NeedsLogin) Log("sessão por confirmar, guardada");
+                else if (saves == _saves && HasSession)   // not when another one was saved while Reddit was being asked about this
+                    try { SignOut(); } catch (Exception bad) { Log("sessão recusada, por apagar " + bad.HResult.ToString("X")); }
+                return ex;
+            }
+        }
+
+        private static int _saves;
+        /// <summary>How many sessions were saved since the app opened: a page that was filled under another one starts over.</summary>
+        public static int Saves { get { return _saves; } }
+
+        /// <summary>Before Reddit's own sign-in page opens: the kept session leaves the cookies (not the vault), or the page would take it for a new sign-in.</summary>
+        public static void HideCookie()
+        {
+            try
+            {
+                foreach (string host in new[] { "https://www.reddit.com", Root })
+                    foreach (HttpCookie c in Filter.CookieManager.GetCookies(new Uri(host)).Where(x => x.Name == "reddit_session").ToList()) Filter.CookieManager.DeleteCookie(c);
+            }
+            catch (Exception) { }
+        }
+
         public static void SaveSession(string cookie)
         {
+            _saves++;
             PasswordVault v = new PasswordVault();
             try { v.Remove(v.Retrieve(Vault, "reddit_session")); } catch (Exception) { }
             v.Add(new PasswordCredential(Vault, "reddit_session", cookie.Trim()));
@@ -251,6 +291,11 @@ namespace Reddit
         public static async Task<Me> MeAsync(bool fresh = false)
         {
 #if DEBUG
+            // entrada.txt in LocalState plays a sign-in that fails: "rede" (no network) or "recusa" (Reddit says no)
+            string play = System.IO.Path.Combine(Windows.Storage.ApplicationData.Current.LocalFolder.Path, "entrada.txt");
+            string fail = System.IO.File.Exists(play) ? System.IO.File.ReadAllText(play).Trim() : string.Empty;
+            if (fail == "rede") throw new RedditException("Sem ligação ao Reddit.");
+            if (fail == "recusa") throw new RedditException("O Reddit não reconheceu a sessão. Entra outra vez.", true);
             return await System.Threading.Tasks.Task.FromResult(new Me { Name = "early_bird", Inbox = 1, Karma = 12400 });
 #else
             if (_me != null && !fresh && (DateTime.UtcNow - _meAt).TotalMinutes < 20) return _me;
