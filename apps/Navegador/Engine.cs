@@ -92,6 +92,8 @@ namespace Navegador
         public static Action<bool> OnFullscreen;
         public static Action<string> OnLaunchUri, OnClipboard, OnDownloadStarted;
         public static Action<string, string> OnDownloadDone;
+        /// <summary>What the engine writes of its downloads: "download: address -> file" and "download: stopped, ...". Its events say neither.</summary>
+        public static Action<string> OnLine;
         public static Action<int, int, string, string> OnDialog;
         public static Action<int, string, bool, int> OnFileChooser;
 
@@ -134,14 +136,75 @@ namespace Navegador
 
         private static IntPtr _run;
 
+        // ---- the language sites are asked for ----
+        // The engine asks for the phone's regional language and has no switch for another. It learns it from Windows, so the entries of its
+        // import table for those two questions are pointed here. Only when the language wanted is not that one already; anything unexpected leaves it as it was.
+
+        [UnmanagedFunctionPointer(CallingConvention.StdCall)] private delegate int LocaleInfoFn(IntPtr name, uint type, IntPtr into, int size);
+        [UnmanagedFunctionPointer(CallingConvention.StdCall)] private delegate int LocaleNameFn(IntPtr into, int size);
+        [DllImport("api-ms-win-core-localization-l1-2-0.dll", EntryPoint = "GetLocaleInfoEx", SetLastError = true)] private static extern int RealLocaleInfo(IntPtr name, uint type, IntPtr into, int size);
+
+        /// <summary>The language the engine would take by itself, "pt-PT".</summary>
+        internal static string Region()
+        {
+            IntPtr b = Marshal.AllocHGlobal(180);
+            try { return RealLocaleInfo(IntPtr.Zero, 0x5C, b, 85) > 0 ? Marshal.PtrToStringUni(b) : string.Empty; }
+            catch (Exception) { return string.Empty; }
+            finally { Marshal.FreeHGlobal(b); }
+        }
+
+        internal static int SpeakTo(IntPtr module, string language)
+        {
+            int done = 0;
+            try
+            {
+                char[] name = (language + "\0").ToCharArray();
+                Func<IntPtr, int, int> give = (into, size) =>
+                {
+                    if (size == 0) return name.Length;
+                    if (into == IntPtr.Zero || size < name.Length) return 0;
+                    Marshal.Copy(name, 0, into, name.Length);
+                    return name.Length;
+                };
+                IntPtr info = Pin<LocaleInfoFn>((n, type, into, size) => n == IntPtr.Zero && type == 0x5C ? give(into, size) : RealLocaleInfo(n, type, into, size));
+                IntPtr user = Pin<LocaleNameFn>((into, size) => give(into, size));
+                IntPtr head = module + Marshal.ReadInt32(module, 60) + 24;
+                int row = Marshal.ReadInt32(head, (Marshal.ReadInt16(head) == 0x20B ? 112 : 96) + 8);
+                for (; row != 0 && Marshal.ReadInt32(module, row + 12) != 0; row += 20)
+                {
+                    int names = Marshal.ReadInt32(module, row), slots = Marshal.ReadInt32(module, row + 16);
+                    if (names == 0) continue;
+                    for (int i = 0; ; i++)
+                    {
+                        long n = IntPtr.Size == 8 ? Marshal.ReadInt64(module, names + i * 8) : Marshal.ReadInt32(module, names + i * 4);
+                        if (n == 0) break;
+                        if (n < 0) continue;   // asked for by number
+                        string f = Str(module + (int)n + 2);
+                        IntPtr to = f == "GetLocaleInfoEx" ? info : f == "GetUserDefaultLocaleName" ? user : IntPtr.Zero;
+                        if (to == IntPtr.Zero) continue;
+                        IntPtr slot = module + slots + i * IntPtr.Size;
+                        uint was;
+                        if (!VirtualProtectFromApp(slot, (UIntPtr)(uint)IntPtr.Size, 4, out was)) continue;   // PAGE_READWRITE
+                        Marshal.WriteIntPtr(slot, to);
+                        VirtualProtectFromApp(slot, (UIntPtr)(uint)IntPtr.Size, was, out was);
+                        done++;
+                    }
+                }
+            }
+            catch (Exception ex) { Log.Write("lingua dos sites: " + ex.Message); }
+            return done;
+        }
+
         // the DLL is 180 MB: this takes seconds, so it runs off the UI thread
         public static string Load()
         {
             IntPtr module = LoadPackagedLibrary(Dll, 0);
             if (module == IntPtr.Zero) return "LoadPackagedLibrary falhou: " + Marshal.GetLastWin32Error();
+            string want = Browser.WantedLanguage();
+            if (want.Length > 0) Log.Write("lingua dos sites: " + want + ", " + SpeakTo(module, want));
             _run = GetProcAddress(module, "venetium_w10m_run");
             if (_run == IntPtr.Zero) return "o motor não tem venetium_w10m_run";
-            venetium_w10m_set_logger(Pin<LogFn>(line => Log.Write(Str(line))));
+            venetium_w10m_set_logger(Pin<LogFn>(line => { string s = Str(line); Log.Write(s); if (OnLine != null && s.StartsWith("download: ", StringComparison.Ordinal)) OnLine(s); }));
 
             IntPtr[] sink =
             {
@@ -226,6 +289,20 @@ namespace Navegador
             catch (Exception ex) { Log.Write("javascript rapido: " + ex.Message); return true; }
         }
 
+        // The engine unloads the tabs behind (their pages load again when shown) as soon as 64 MB in one piece, 160 in all or a tenth of the
+        // phone's limit is what is left. On a phone with memory to spare that is early, and people lose what they were doing in a tab: there
+        // it hears of it at 40, 100 and a sixteenth, and until then only lets go of its caches. A small phone needs the engine's own numbers.
+        private static void Tell(int largest, int free, int app, int limit)
+        {
+            if (limit >= 1300 && largest >= 40 && free >= 100 && limit - app >= Math.Max(limit / 16, 48))
+            {
+                largest = Math.Max(largest, 97);
+                free = Math.Max(free, 241);
+                app = Math.Min(app, limit - Math.Max(limit / 10, 64) * 3 / 2 - 1);
+            }
+            venetium_w10m_memory_status(largest, free, app, limit);
+        }
+
         // every 2 s: a 32-bit process runs out of address space before memory, and the engine unloads background tabs by these numbers
         public static async void WatchMemory()
         {
@@ -254,7 +331,7 @@ namespace Navegador
                         return new[] { big, all };
                     });
                     long largest = space[0], free = space[1];
-                    venetium_w10m_memory_status((int)(largest >> 20), (int)(free >> 20), (int)(MemoryManager.AppMemoryUsage >> 20), (int)(MemoryManager.AppMemoryUsageLimit >> 20));
+                    Tell((int)(largest >> 20), (int)(free >> 20), (int)(MemoryManager.AppMemoryUsage >> 20), (int)(MemoryManager.AppMemoryUsageLimit >> 20));
                     // one line every 20 s, and at once when the phone says memory is short: enough to see how the browser lives on 1 GB
                     string level = MemoryManager.AppMemoryUsageLevel.ToString();
                     if (++turn % 10 == 1 || level != "Low")

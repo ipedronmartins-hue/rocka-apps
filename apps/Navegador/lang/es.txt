@@ -109,3 +109,55 @@ sound stops with the screen off.	el sonido se para con la pantalla bloqueada.
 The log was not copied.	El registro no se copió.
 thanks	agradecimientos
 This phone has no interop unlock: the fast JavaScript is off and pages are slower.	Este teléfono no tiene interop unlock: el JavaScript rápido está apagado y las páginas van más lentas.
+remove	eliminar
+small	pequeño
+medium	mediano
+large	grande
+language of sites	idioma de los sitios
+the phone's own	la del teléfono
+find on page	buscar en la página
+save as PDF	guardar como PDF
+choose what to delete	elegir qué borrar
+history, downloads, cached files or site sign-ins, each on its own	historial, descargas, archivos guardados o cuentas de los sitios, cada uno por separado
+What do you want to delete?	¿Qué quieres borrar?
+history and recents	historial y recientes
+the pages you visited	las páginas que visitaste
+downloads list	lista de descargas
+the files stay in the Downloads folder	los archivos se quedan en la carpeta Descargas
+cached pictures and files	imágenes y archivos en caché
+you stay signed in to sites	sigues con la sesión iniciada en los sitios
+cookies and site data	cookies y datos de los sitios
+signs you out of every site	cierra tu sesión en todos los sitios
+Almost done: the rest is deleted when you close and reopen the app.	Casi listo: el resto se borra al cerrar y abrir la app.
+Deleted.	Borrado.
+picture	imagen
+open and go to it	abrir y ver ahora
+copy link	copiar enlace
+Link copied.	Enlace copiado.
+copy text	copiar texto
+Text copied.	Texto copiado.
+share link	compartir enlace
+save picture	guardar imagen
+open picture in a tab	abrir la imagen en una pestaña
+copy picture address	copiar dirección de la imagen
+Opened in a new tab.	Abierto en una pestaña nueva.
+Tap to see it.	Toca para verla.
+Saving the picture...	Guardando la imagen...
+The site did not allow saving this picture.	El sitio no dejó guardar esta imagen.
+Picture saved in Pictures, in the Metro folder.	Imagen guardada en Imágenes, carpeta Metro.
+Tap to open.	Toca para abrir.
+The picture was not saved:	La imagen no se guardó:
+− word	− palabra
++ word	+ palabra
+paragraph	párrafo
+all	todo
+copy	copiar
+search the web	buscar en la web
+Preparing the PDF...	Preparando el PDF...
+The page did not answer. Wait until it has loaded and try again.	La página no respondió. Espera a que termine de cargar e inténtalo otra vez.
+This page has no text to save.	Esta página no tiene texto para guardar.
+The PDF was not saved:	El PDF no se guardó:
+The download stopped halfway. Try again.	La descarga se detuvo a medias. Inténtalo otra vez.
+close	cerrar
+previous	anterior
+next	siguiente

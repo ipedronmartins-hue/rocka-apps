@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -16,6 +18,42 @@ using Windows.UI.Xaml.Controls;
 
 namespace Navegador
 {
+    /// <summary>A file on its way: how much has come, of how much, how fast.</summary>
+    public sealed class Incoming : INotifyPropertyChanged
+    {
+        public readonly string File;
+        private readonly Queue<KeyValuePair<DateTime, long>> _past = new Queue<KeyValuePair<DateTime, long>>();
+
+        public Incoming(string file) { File = file; Name = Path.GetFileNameWithoutExtension(file); }
+
+        public string Name { get; private set; }
+        public string Detail { get; private set; }
+        public double Percent { get; private set; }
+        public bool Known { get; private set; }
+        public bool Unknown { get { return !Known; } }
+
+        public void Step(long came, long whole)
+        {
+            DateTime now = DateTime.UtcNow;
+            _past.Enqueue(new KeyValuePair<DateTime, long>(now, came));
+            while (_past.Count > 6) _past.Dequeue();   // over the last few seconds: from one second to the next it jumps
+            double seconds = (now - _past.Peek().Key).TotalSeconds, speed = seconds > 0.5 ? Math.Max(0, came - _past.Peek().Value) / seconds : 0;
+            Known = whole > 0 && came <= whole;
+            Percent = Known ? 100.0 * came / whole : 0;
+            Detail = Known ? (int)Percent + "% · " + MainPage.Bytes(came) + " / " + MainPage.Bytes(whole) : MainPage.Bytes(came);
+            if (speed > 0) Detail += " · " + MainPage.Bytes(speed) + "/s";
+            if (Known && speed > 0)
+            {
+                double rest = (whole - came) / speed;
+                Detail += " · " + (rest < 60 ? Math.Ceiling(rest) + " s" : rest < 3600 ? Math.Ceiling(rest / 60) + " min" : (rest / 3600).ToString("0.0", Rocka.Lang.Dates) + " h");
+            }
+            PropertyChangedEventHandler h = PropertyChanged;
+            if (h != null) foreach (string p in new[] { "Detail", "Percent", "Unknown" }) h(this, new PropertyChangedEventArgs(p));
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+    }
+
     /// <summary>
     /// What the phone has to do for the engine: full screen, turning, sound with the screen off, downloads with another app in front.
     /// The engine's other interface, Chrome's own, was tried on 22/12/2026 and left out: it looks nothing like the phone and is slower
@@ -52,7 +90,7 @@ namespace Navegador
 
         private void CloseSheets()
         {
-            ReaderSheet.Visibility = SettingsSheet.Visibility = ListSheet.Visibility = MenuShade.Visibility = TabsSheet.Visibility = Visibility.Collapsed;
+            HoldShade.Visibility = ReaderSheet.Visibility = SettingsSheet.Visibility = ListSheet.Visibility = MenuShade.Visibility = TabsSheet.Visibility = Visibility.Collapsed;
         }
 
         private void SetFullscreen(bool on)
@@ -91,11 +129,15 @@ namespace Navegador
                 _silent = new MediaPlayer { AudioCategory = MediaPlayerAudioCategory.Media, IsLoopingEnabled = true, AutoPlay = false };
                 _silent.CommandManager.IsEnabled = false;
                 _controls = _silent.SystemMediaTransportControls;
-                _controls.ButtonPressed += (s, a) => Ui(() => { _soundPaused = a.Button != SystemMediaTransportControlsButton.Play; FollowSound(); });
+                _controls.ButtonPressed += (s, a) => Ui(() => { _soundPaused = a.Button != SystemMediaTransportControlsButton.Play; if (_current != null) Order(_current, Make(_soundPaused ? "pause" : "play")); FollowSound(); });
                 _controls.IsPlayEnabled = _controls.IsPauseEnabled = true;
                 _controls.IsEnabled = false;
                 // back in front of the person: the pause of the lock screen is over
-                Window.Current.VisibilityChanged += (s, a) => { if (a.Visible && _soundPaused) { _soundPaused = false; FollowSound(); } };
+                Window.Current.VisibilityChanged += (s, a) =>
+                {
+                    if (!a.Visible) PauseUnwanted();
+                    else if (_soundPaused) { _soundPaused = false; FollowSound(); }
+                };
                 InMemoryRandomAccessStream wav = new InMemoryRandomAccessStream();
                 using (DataWriter w = new DataWriter(wav) { ByteOrder = ByteOrder.LittleEndian })
                 {
@@ -170,14 +212,49 @@ namespace Navegador
         private Dictionary<string, long> _sizes = new Dictionary<string, long>();
         private readonly Dictionary<string, int> _still = new Dictionary<string, int>();
 
-        // the engine says only when one is over: those under way are the unfinished files that grow (one left behind by an earlier run does not)
+        private readonly ObservableCollection<Incoming> _going = new ObservableCollection<Incoming>();
+        private readonly Dictionary<string, long> _totals = new Dictionary<string, long>();   // file name -> whole size, when the site tells it
+
+        // "download: address -> path" when one starts, "download: stopped, state 2, reason 20" when one breaks off
+        private async void DownloadLine(string line)
+        {
+            if (line.StartsWith("download: stopped", StringComparison.Ordinal)) { ShowNotice(Rocka.Lang.L("A transferência parou a meio. Tenta outra vez.")); return; }
+            int arrow = line.LastIndexOf(" -> ", StringComparison.Ordinal);
+            if (arrow < 0) return;
+            string url = line.Substring(10, arrow - 10), name = Path.GetFileName(line.Substring(arrow + 4));
+            ShowNotice(Rocka.Lang.L("A transferir") + " " + name);
+            Uri u;
+            if (!IsWeb(url) || !Uri.TryCreate(url, UriKind.Absolute, out u)) return;
+            try
+            {
+                // the engine does not say how big it is: the site is asked, without the file
+                using (var ask = new Windows.Web.Http.HttpRequestMessage(Windows.Web.Http.HttpMethod.Head, u))
+                using (var stop = new System.Threading.CancellationTokenSource(TimeSpan.FromSeconds(15)))
+                using (var r = await Web.SendRequestAsync(ask).AsTask(stop.Token))
+                {
+                    ulong? size = r.Content.Headers.ContentLength;
+                    bool aPage = r.Content.Headers.ContentType != null && r.Content.Headers.ContentType.MediaType == "text/html" && !name.EndsWith("html", StringComparison.OrdinalIgnoreCase);   // a sign-in page, not the file
+                    if (r.IsSuccessStatusCode && size.HasValue && size.Value > 0 && !aPage && r.Content.Headers.ContentEncoding.Count == 0) _totals[name] = (long)size.Value;
+                }
+            }
+            catch (Exception) { }   // then only what has come in is shown
+        }
+
+        internal static string Bytes(double n)
+        {
+            var c = Rocka.Lang.Dates;
+            return n >= 1073741824 ? (n / 1073741824).ToString("0.00", c) + " GB" : n >= 1048576 ? (n / 1048576).ToString("0.0", c) + " MB" : (n / 1024).ToString("0", c) + " KB";
+        }
+
+        // those under way are the unfinished files that grow (one left behind by an earlier run does not)
         private async void WatchDownloads()
         {
+            GoingList.ItemsSource = _going;
             string[] left = await Task.Run(() => Unfinished());
             foreach (string f in left) { _sizes[f] = Size(f); _still[f] = 99; }
             while (!_stopped)
             {
-                await Task.Delay(2000);
+                await Task.Delay(_going.Count > 0 ? 1000 : 2000);
                 try
                 {
                     Dictionary<string, long> now = await Task.Run(() => { var d = new Dictionary<string, long>(); foreach (string f in Unfinished()) d[f] = Size(f); return d; });
@@ -186,18 +263,48 @@ namespace Navegador
                     {
                         long before;
                         bool known = _sizes.TryGetValue(f.Key, out before);
-                        if (!known) ShowNotice(Rocka.Lang.L("A transferir") + " " + Path.GetFileNameWithoutExtension(f.Key));
                         int still;
                         _still.TryGetValue(f.Key, out still);
                         _still[f.Key] = still = known && before == f.Value ? still + 1 : 0;
-                        if (still < 15) going++;   // half a minute without a byte: stopped
+                        if (still >= 30) continue;   // half a minute without a byte: stopped
+                        going++;
+                        Incoming x = _going.FirstOrDefault(i => i.File == f.Key);
+                        if (x == null) _going.Add(x = new Incoming(f.Key));
+                        long whole;
+                        _totals.TryGetValue(x.Name, out whole);
+                        x.Step(Math.Max(0, f.Value), whole);
+                    }
+                    for (int i = _going.Count - 1; i >= 0; i--)
+                    {
+                        string f = _going[i].File;
+                        if (now.ContainsKey(f) && _still[f] < 30) continue;
+                        _totals.Remove(_going[i].Name);
+                        _going.RemoveAt(i);
+                        if (ListSheet.Visibility == Visibility.Visible && _list == Lists.Downloads) FillList();
                     }
                     _sizes = now;
+                    ShowGoing();
                     if (going != _downloads) { _downloads = going; KeepRunning(); }
                 }
                 catch (Exception ex) { Log.Write("transferencia: " + ex.Message); }
             }
+            _going.Clear();
+            ShowGoing();
         }
+
+        // one line over the bar for as long as something comes in; it opens the list
+        private void ShowGoing()
+        {
+            GoingBar.Visibility = _going.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
+            if (_going.Count == 0) return;
+            Incoming x = _going[0];
+            GoingName.Text = _going.Count == 1 ? x.Name : x.Name + " +" + (_going.Count - 1);
+            GoingDetail.Text = x.Detail;
+            GoingProgress.IsIndeterminate = !x.Known;
+            GoingProgress.Value = x.Percent;
+        }
+
+        private void Going_Tapped(object sender, Windows.UI.Xaml.Input.TappedRoutedEventArgs e) { OpenList(Lists.Downloads); }
 
         private static string[] Unfinished()
         {

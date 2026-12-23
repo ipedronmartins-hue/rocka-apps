@@ -34,7 +34,9 @@ namespace Navegador
         {
             HttpClient c = new HttpClient();
             c.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 (Linux; Android 10; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36");
-            c.DefaultRequestHeaders.AcceptLanguage.ParseAdd("pt-PT,pt;q=0.9,en;q=0.7");
+            string l = "pt-PT";
+            try { l = Windows.System.UserProfile.GlobalizationPreferences.Languages[0]; } catch (Exception) { }
+            try { c.DefaultRequestHeaders.AcceptLanguage.ParseAdd(l + "," + l.Substring(0, 2) + ";q=0.9,en;q=0.7"); } catch (Exception) { }
             return c;
         }
 

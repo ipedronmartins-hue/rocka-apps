@@ -9,6 +9,7 @@ namespace Navegador
     {
         public App()
         {
+            Browser.UsePhoneLanguage();
             this.InitializeComponent();
             this.RequestedTheme = Browser.ReadDark() ? ApplicationTheme.Dark : ApplicationTheme.Light;   // only here can it be set
             Rocka.Falhas.Hook(this, () => typeof(MainPage));

@@ -70,6 +70,8 @@
     <Compile Include="App.xaml.cs"><DependentUpon>App.xaml</DependentUpon></Compile>
     <Compile Include="MainPage.xaml.cs"><DependentUpon>MainPage.xaml</DependentUpon></Compile>
     <Compile Include="MainPage.Phone.cs" />
+    <Compile Include="MainPage.Page.cs" />
+    <Compile Include="Paper.cs" />
     <Compile Include="Reader.cs" />
     <Compile Include="..\Common\Letras.cs"><Link>Common\Letras.cs</Link></Compile>
     <Compile Include="Library.cs" />
@@ -86,6 +88,8 @@
     <Content Include="en.txt" /><Content Include="lang\es.txt" /><Content Include="lang\fr.txt" /><Content Include="lang\de.txt" /><Content Include="lang\it.txt" /><Content Include="lang\uk.txt" />
     <Content Include="..\..\engine\venetium\**\*"><Link>%(RecursiveDir)%(Filename)%(Extension)</Link></Content>
     <Content Include="COPYING.txt" />
+    <Content Include="page.js" />
+    <Content Include="locales\*.pak" />
     <Content Include="Assets\Square150x150Logo.scale-200.png" />
     <Content Include="Assets\Square44x44Logo.scale-200.png" />
     <Content Include="Assets\Square71x71Logo.scale-200.png" />

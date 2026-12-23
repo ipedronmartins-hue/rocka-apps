@@ -109,3 +109,55 @@ sound stops with the screen off.	звук зупиняється із вимкн
 The log was not copied.	Журнал не скопійовано.
 thanks	подяки
 This phone has no interop unlock: the fast JavaScript is off and pages are slower.	На цьому телефоні немає interop unlock: швидкий JavaScript вимкнено, тому сторінки повільніші.
+remove	вилучити
+small	малий
+medium	середній
+large	великий
+language of sites	мова сайтів
+the phone's own	мова телефону
+find on page	знайти на сторінці
+save as PDF	зберегти як PDF
+choose what to delete	вибрати, що видалити
+history, downloads, cached files or site sign-ins, each on its own	історія, завантаження, кеш або входи на сайти, кожне окремо
+What do you want to delete?	Що видалити?
+history and recents	історія та нещодавні
+the pages you visited	відвідані сторінки
+downloads list	список завантажень
+the files stay in the Downloads folder	файли залишаються в папці завантажень
+cached pictures and files	кешовані зображення та файли
+you stay signed in to sites	ви залишаєтеся в облікових записах
+cookies and site data	файли cookie та дані сайтів
+signs you out of every site	вихід з усіх сайтів
+Almost done: the rest is deleted when you close and reopen the app.	Майже готово: решту буде видалено після перезапуску програми.
+Deleted.	Видалено.
+picture	зображення
+open and go to it	відкрити й перейти
+copy link	копіювати посилання
+Link copied.	Посилання скопійовано.
+copy text	копіювати текст
+Text copied.	Текст скопійовано.
+share link	поділитися посиланням
+save picture	зберегти зображення
+open picture in a tab	відкрити зображення у вкладці
+copy picture address	копіювати адресу зображення
+Opened in a new tab.	Відкрито в новій вкладці.
+Tap to see it.	Торкніться, щоб перейти.
+Saving the picture...	Збереження зображення...
+The site did not allow saving this picture.	Сайт не дозволив зберегти це зображення.
+Picture saved in Pictures, in the Metro folder.	Зображення збережено в папці Metro у «Зображеннях».
+Tap to open.	Торкніться, щоб відкрити.
+The picture was not saved:	Зображення не збережено:
+− word	− слово
++ word	+ слово
+paragraph	абзац
+all	усе
+copy	копіювати
+search the web	шукати
+Preparing the PDF...	Підготовка PDF...
+The page did not answer. Wait until it has loaded and try again.	Сторінка не відповіла. Зачекайте, поки вона завантажиться, і спробуйте ще раз.
+This page has no text to save.	На цій сторінці немає тексту для збереження.
+The PDF was not saved:	PDF не збережено:
+The download stopped halfway. Try again.	Завантаження перервалося. Спробуйте ще раз.
+close	закрити
+previous	попереднє
+next	наступне

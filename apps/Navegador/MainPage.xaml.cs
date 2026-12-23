@@ -117,11 +117,11 @@ namespace Navegador
             if (error != null)
             {
                 Log.Write("navegador: " + error);
-                ShowNotice("O motor não carregou. " + error);
+                ShowNotice(Rocka.Lang.L("O motor não carregou. ") + error);
                 return;
             }
             WireEvents();
-            Engine.venetium_w10m_set_search_url(Engine.U8(Browser.SearchTemplate));
+            SetUpPage();
             _desktop = !Browser.IsSite && Browser.AlwaysDesktop;
             Engine.venetium_w10m_set_desktop_mode(_desktop ? 1 : 0);
             ReportScreen();
@@ -165,9 +165,19 @@ namespace Navegador
                 });
                 if (done) { data.LocalSettings.Values.Remove("wipe"); Log.Write("navegador: dados dos sites apagados"); }
             }
+            if (data.LocalSettings.Values["wipecache"] is bool)
+            {
+                data.LocalSettings.Values.Remove("wipecache");
+                await Task.Run(() =>
+                {
+                    foreach (string dir in new[] { System.IO.Path.Combine(data.LocalCacheFolder.Path, "Cache"), System.IO.Path.Combine(profile, "Code Cache"), System.IO.Path.Combine(profile, "GPUCache") })
+                        try { if (System.IO.Directory.Exists(dir)) System.IO.Directory.Delete(dir, true); }
+                        catch (Exception ex) { Log.Write("navegador: apagar guardados " + ex.Message); }
+                });
+            }
             System.IO.Directory.CreateDirectory(profile);
             bool jit = Engine.CanJit();
-            string url = _pendingUrl ?? string.Empty;
+            string url = _pendingUrl == null ? string.Empty : Browser.Resolve(_pendingUrl);
             _pendingUrl = null;
             int w = Math.Max(_roomW, (int)(Room.ActualWidth * _raw + 0.5));
             int h = Math.Max(_roomH, (int)(Room.ActualHeight * _raw + 0.5));
@@ -208,9 +218,9 @@ namespace Navegador
                 p.SetText(text);
                 Clipboard.SetContent(p);
             });
-            Engine.OnDownloadStarted = name => Ui(() => ShowNotice("A transferir " + name));
+            Engine.OnLine = line => Ui(() => DownloadLine(line));
             Engine.OnDownloadDone = (path, mime) => Ui(() => SaveDownload(path));
-            Engine.OnDialog = (id, kind, message, text) => Ui(() => ShowDialog(id, kind, message, text));
+            Engine.OnDialog = (id, kind, message, text) => { if (!TakeAnswer(id, kind, message, text)) Ui(() => ShowDialog(id, kind, message, text)); };
             Engine.OnFileChooser = (id, accept, multiple, mode) => Ui(() => ChooseFile(id, multiple, mode));
         }
 
@@ -262,7 +272,10 @@ namespace Navegador
         private void TabState(int id, string url, string title, float progress, bool loading, bool forward)
         {
             Tab t = FindOrAdd(id);
+            if (url.StartsWith("javascript:", StringComparison.OrdinalIgnoreCase)) url = t.Url;   // an order to the page (MainPage.Page.cs), not a place
+            if (t == _current && t.Url != url) ClosePageBars();
             t.Url = url;
+            t.Unloaded = progress < 0;
             if (!t.IsBlank) _homeReached = true;
             if (_arriving != null && (!t.IsBlank || (DateTime.UtcNow - _arrivingAt).TotalSeconds > 10)) _arriving = null;
             t.Title = title;
@@ -273,7 +286,7 @@ namespace Navegador
             {
                 string go = _pendingUrl;
                 _pendingUrl = null;
-                Engine.venetium_w10m_tab_navigate(id, Engine.U8(go));
+                Engine.venetium_w10m_tab_navigate(id, Engine.U8(Browser.Resolve(go)));
                 return;
             }
             if (t != _current) return;
@@ -283,6 +296,7 @@ namespace Navegador
             if (on) Progress.Value = Math.Max(5, progress * 100);
             if (!loading)
             {
+                if (IsWeb(t.Url)) Greet();
                 RecordRecent(t);
                 if (!Browser.IsSite && !t.IsBlank && t.Url.StartsWith("http", StringComparison.OrdinalIgnoreCase))
                 {
@@ -296,7 +310,7 @@ namespace Navegador
         private void UpdateTabCount()
         {
             TabsCount.Text = _tabs.Count.ToString();
-            TabsCountText.Text = _tabs.Count == 1 ? "1 aberto" : _tabs.Count + " abertos";
+            TabsCountText.Text = _tabs.Count == 1 ? Rocka.Lang.L("1 aberto") : _tabs.Count + Rocka.Lang.L(" abertos");
         }
 
         // the start page: its empty states and the greeting
@@ -342,6 +356,7 @@ namespace Navegador
 
         private void Select(Tab t)
         {
+            if (_current != t) ClosePageBars();
             _current = t;
             foreach (Tab x in _tabs) x.Active = x == t;
             TabsSheet.Visibility = Visibility.Collapsed;
@@ -375,7 +390,7 @@ namespace Navegador
             SayIfOffline();
             Start.Visibility = Visibility.Collapsed;
             if (_current == null) { _pendingUrl = text; return; }
-            Engine.venetium_w10m_tab_navigate(_current.Id, Engine.U8(text));
+            Engine.venetium_w10m_tab_navigate(_current.Id, Engine.U8(Browser.Resolve(text)));
         }
 
         public void OpenFromTile(string url)
@@ -385,7 +400,7 @@ namespace Navegador
             if (_stopped) { ShowNotice(Rocka.Lang.L(StoppedText)); return; }
             SayIfOffline();
             _arriving = url; _arrivingAt = DateTime.UtcNow;
-            if (_started && Engine.venetium_w10m_open_url(Engine.U8(url)) == 1) return;
+            if (_started && Engine.venetium_w10m_open_url(Engine.U8(Browser.Resolve(url))) == 1) return;
             _pendingUrl = url;
         }
 
@@ -428,6 +443,7 @@ namespace Navegador
             if (state == 1)
             {
                 // a resting finger is reported over and over; pages take any move for a drag
+                HoldMove(x, y);
                 if (Math.Abs(x - last.X) + Math.Abs(y - last.Y) < 3) return;
                 ulong current = point.Timestamp;
                 IList<PointerPoint> points = e.GetIntermediatePoints(Input);
@@ -443,7 +459,8 @@ namespace Navegador
             }
             _fingers[id] = new Point2 { X = x, Y = y };
             Engine.venetium_w10m_input_touch((int)id, state, x, y, now);
-            if (state >= 2) _fingers.Remove(id);
+            if (state >= 2) { _fingers.Remove(id); HoldStop(); }
+            else if (state == 0) HoldStart(id, x, y);
         }
 
         private void SendKey(int key)
@@ -580,12 +597,12 @@ namespace Navegador
         private async void ShowDialog(int id, int kind, string message, string text)
         {
             TextBox box = new TextBox { Text = text ?? string.Empty };
-            ContentDialog d = new ContentDialog { Title = _current != null ? _current.Host : "Página", PrimaryButtonText = "ok" };
+            ContentDialog d = new ContentDialog { Title = _current != null ? _current.Host : Rocka.Lang.L("Página"), PrimaryButtonText = "ok" };
             StackPanel body = new StackPanel();
             body.Children.Add(new TextBlock { Text = message ?? string.Empty, TextWrapping = TextWrapping.Wrap });
             if (kind == 2) body.Children.Add(box);
             d.Content = body;
-            if (kind != 0) d.SecondaryButtonText = "cancelar";
+            if (kind != 0) d.SecondaryButtonText = Rocka.Lang.L("cancelar");
             bool ok;
             try { ok = await d.ShowAsync() == ContentDialogResult.Primary; }
             catch (Exception) { ok = false; }
@@ -675,12 +692,15 @@ namespace Navegador
 
         private bool GoBack()
         {
+            if (HoldShade.Visibility == Visibility.Visible) { HoldShade.Visibility = Visibility.Collapsed; return true; }
             if (ReaderSheet.Visibility == Visibility.Visible) { ReaderSheet.Visibility = Visibility.Collapsed; return true; }
             if (SettingsSheet.Visibility == Visibility.Visible) { SettingsSheet.Visibility = Visibility.Collapsed; return true; }
             if (ListSheet.Visibility == Visibility.Visible) { ListSheet.Visibility = Visibility.Collapsed; return true; }
             if (MenuShade.Visibility == Visibility.Visible) { MenuShade.Visibility = Visibility.Collapsed; return true; }
             if (TabsSheet.Visibility == Visibility.Visible) { TabsSheet.Visibility = Visibility.Collapsed; return true; }
             if (InputPane.GetForCurrentView().OccludedRect.Height > 0) { InputPane.GetForCurrentView().TryHide(); return true; }
+            if (FindBar.Visibility == Visibility.Visible) { FindClose(); return true; }
+            if (SelectBar.Visibility == Visibility.Visible) { SelectClose(); return true; }
             return _started && Engine.venetium_w10m_back_button() == 1;
         }
 
@@ -776,7 +796,7 @@ namespace Navegador
             if (e.HoldingState != HoldingState.Started) return;
             Site s = (e.OriginalSource as FrameworkElement)?.DataContext as Site;
             if (s == null) return;
-            ContentDialog d = new ContentDialog { Title = "Remover " + s.Name + "?", PrimaryButtonText = "remover", SecondaryButtonText = "cancelar" };
+            ContentDialog d = new ContentDialog { Title = Rocka.Lang.L("Remover ") + s.Name + "?", PrimaryButtonText = Rocka.Lang.L("remover"), SecondaryButtonText = Rocka.Lang.L("cancelar") };
             if (await d.ShowAsync() != ContentDialogResult.Primary) return;
             _sites.Remove(s);
             Browser.SaveSites(_sites);
@@ -786,7 +806,7 @@ namespace Navegador
 
         private void Menu_Click(object sender, RoutedEventArgs e)
         {
-            SizeText.Text = "tamanho do texto: " + Browser.ScaleNames[Browser.ScaleIndex];
+            SizeText.Text = Rocka.Lang.L("tamanho do texto: ") + Rocka.Lang.L(Browser.ScaleNames[Browser.ScaleIndex]);
             DesktopText.Text = _desktop ? "ver site móvel" : "ver site de computador";
             FavoriteText.Text = _current != null && !_current.IsBlank && Library.IsFavorite(_current.Url) ? "tirar dos favoritos" : "adicionar aos favoritos";
             ReloadText.Text = _current != null && _current.Loading ? Rocka.Lang.L("parar") : Rocka.Lang.L("atualizar a página");
@@ -835,8 +855,8 @@ namespace Navegador
         private void Size_Click(object sender, RoutedEventArgs e)
         {
             Browser.ScaleIndex = (Browser.ScaleIndex + 1) % Browser.Widths.Length;
-            SizeText.Text = "tamanho do texto: " + Browser.ScaleNames[Browser.ScaleIndex];
-            ShowNotice("Tamanho do texto " + Browser.ScaleNames[Browser.ScaleIndex] + ": fecha e abre a app para ficar ativo.");
+            SizeText.Text = Rocka.Lang.L("tamanho do texto: ") + Rocka.Lang.L(Browser.ScaleNames[Browser.ScaleIndex]);
+            ShowNotice(Rocka.Lang.L("Tamanho do texto ") + Rocka.Lang.L(Browser.ScaleNames[Browser.ScaleIndex]) + Rocka.Lang.L(": fecha e abre a app para ficar ativo."));
         }
 
         // ---- reading mode ----
@@ -897,7 +917,7 @@ namespace Navegador
             }
             catch (Exception ex)
             {
-                if (_readUrl == url) ReaderStatus.Text = "Não consegui carregar o artigo (" + ex.GetType().Name + ").";
+                if (_readUrl == url) ReaderStatus.Text = Rocka.Lang.L("Não consegui carregar o artigo (") + ex.GetType().Name + ").";
             }
         }
 
@@ -966,11 +986,22 @@ namespace Navegador
 
         private void Share_Click(object sender, RoutedEventArgs e)
         {
+            _shareLink = null;
             if (_current != null && !_current.IsBlank) DataTransferManager.ShowShareUI();
         }
 
+        private string _shareLink, _shareTitle;   // a held link, shared instead of the page
+
         private void OnShare(DataTransferManager sender, DataRequestedEventArgs e)
         {
+            Uri held;
+            if (_shareLink != null && Uri.TryCreate(_shareLink, UriKind.Absolute, out held))
+            {
+                e.Request.Data.Properties.Title = _shareTitle;
+                e.Request.Data.SetWebLink(held);
+                _shareLink = null;
+                return;
+            }
             if (_current == null || _current.IsBlank) return;
             e.Request.Data.Properties.Title = _current.Title;
             e.Request.Data.SetWebLink(new Uri(_current.Url));
@@ -1008,6 +1039,7 @@ namespace Navegador
             ListTitle.Text = Rocka.Lang.L(which == Lists.Favorites ? "favoritos" : which == Lists.History ? "histórico" : "transferências");
             ListFilter.Text = string.Empty;
             ListFilter.Visibility = which == Lists.Downloads ? Visibility.Collapsed : Visibility.Visible;
+            GoingList.Visibility = which == Lists.Downloads ? Visibility.Visible : Visibility.Collapsed;
             ListSheet.Visibility = Visibility.Visible;
             FillList();
         }
@@ -1020,9 +1052,9 @@ namespace Navegador
             foreach (Entry x in shown)
                 x.Sub = _list == Lists.Favorites ? x.Host : Day(x.When) + " · " + x.When.ToString("HH:mm") + (_list == Lists.History ? " · " + x.Host : string.Empty);
             ListItems.ItemsSource = shown;
-            ListCount.Text = all.Count == 1 ? Rocka.Lang.L("1 item") : all.Count + Rocka.Lang.L(" itens");
+            ListCount.Text = all.Count == 1 ? Rocka.Lang.L("1 item") : all.Count + " " + Rocka.Lang.L("itens");
             ListClear.Visibility = all.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
-            ListEmpty.Visibility = shown.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+            ListEmpty.Visibility = shown.Count == 0 && !(_list == Lists.Downloads && _going.Count > 0) ? Visibility.Visible : Visibility.Collapsed;
             ListEmpty.Text = q.Length > 0 ? Rocka.Lang.L("Nada encontrado.")
                 : Library.Failed(all) ? Rocka.Lang.L("Não consegui ler esta lista agora. Ficou como estava; tenta outra vez.")
                 : _list == Lists.Favorites ? Rocka.Lang.L("Sem favoritos. Toca na estrela da barra para guardar a página aberta.")
@@ -1122,12 +1154,12 @@ namespace Navegador
 
         // ---- address ----
 
-        private void CopyText(string text)
+        private void CopyText(string text, string said = "Endereço copiado.")
         {
             DataPackage p = new DataPackage();
             p.SetText(text ?? string.Empty);
             Clipboard.SetContent(p);
-            ShowNotice(Rocka.Lang.L("Endereço copiado."));
+            ShowNotice(Rocka.Lang.L(said));
         }
 
         private void CopyAddress_Click(object sender, RoutedEventArgs e)
@@ -1159,11 +1191,13 @@ namespace Navegador
             _settingUp = true;
             if (EngineBox.Items.Count == 0) foreach (string[] en in Browser.Engines) EngineBox.Items.Add(en[0]);
             EngineBox.SelectedIndex = Browser.EngineIndex;
+            if (LanguageBox.Items.Count == 0) foreach (string code in Browser.SiteLanguages) LanguageBox.Items.Add(Browser.LanguageName(code));
+            LanguageBox.SelectedIndex = Math.Max(0, Array.IndexOf(Browser.SiteLanguages, Browser.SiteLanguage));
             FillLook();
             AdBlockSwitch.IsOn = Browser.AdBlockOn;
             OpenLastSwitch.IsOn = Browser.OpenLast;
             DesktopSwitch.IsOn = Browser.AlwaysDesktop;
-            AboutText.Text = "Metro Browser " + Package.Current.Id.Version.Major + "." + Package.Current.Id.Version.Minor + "." + Package.Current.Id.Version.Build + Rocka.Lang.L(" · motor Venetium (Chromium), GPL-3.0");
+            AboutText.Text = "Metro Browser " + Package.Current.Id.Version.Major + "." + Package.Current.Id.Version.Minor + "." + Package.Current.Id.Version.Build + " " + Rocka.Lang.L("· motor Venetium (Chromium), GPL-3.0");
             if (ThanksHost.Children.Count == 0)
             {
                 ThanksHost.Children.Add(new TextBlock { Text = Rocka.Obrigado.Titulo, Style = (Style)Application.Current.Resources["SectionLabel"], Margin = new Thickness(0, 0, 0, 6) });
@@ -1173,11 +1207,17 @@ namespace Navegador
             SettingsSheet.Visibility = Visibility.Visible;
         }
 
+        private void LanguageBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (_settingUp || LanguageBox.SelectedIndex < 0) return;
+            Browser.SiteLanguage = Browser.SiteLanguages[LanguageBox.SelectedIndex];
+            ShowNotice(Rocka.Lang.L("Fica ativo quando abrires a app de novo."));
+        }
+
         private void EngineBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (_settingUp || EngineBox.SelectedIndex < 0) return;
             Browser.EngineIndex = EngineBox.SelectedIndex;
-            if (_started) Engine.venetium_w10m_set_search_url(Engine.U8(Browser.SearchTemplate));
         }
 
         private void AdBlockSwitch_Toggled(object sender, RoutedEventArgs e) { if (!_settingUp) Browser.AdBlockOn = AdBlockSwitch.IsOn; }
@@ -1191,34 +1231,45 @@ namespace Navegador
             if (_started) Engine.venetium_w10m_set_desktop_mode(_desktop ? 1 : 0);
         }
 
-        private async void ClearHistory_Click(object sender, RoutedEventArgs e)
+        // what to delete is chosen each time; the accounts are never among what is ticked beforehand
+        private async void Clear_Click(object sender, RoutedEventArgs e)
         {
-            ContentDialog d = new ContentDialog { Title = Rocka.Lang.L("Apagar o histórico?"), Content = Rocka.Lang.L("O histórico e as páginas recentes desaparecem. Não dá para desfazer."), PrimaryButtonText = Rocka.Lang.L("apagar"), SecondaryButtonText = Rocka.Lang.L("cancelar") };
+            StackPanel body = new StackPanel();
+            Func<string, string, bool, CheckBox> row = (name, more, on) =>
+            {
+                StackPanel p = new StackPanel();
+                p.Children.Add(new TextBlock { Text = Rocka.Lang.L(name), TextWrapping = TextWrapping.Wrap });
+                p.Children.Add(new TextBlock { Text = Rocka.Lang.L(more), FontSize = 13, TextWrapping = TextWrapping.Wrap, Foreground = Browser.Resource("MutedText") });
+                CheckBox c = new CheckBox { Content = p, IsChecked = on, Margin = new Thickness(0, 6, 0, 6) };
+                body.Children.Add(c);
+                return c;
+            };
+            CheckBox history = row("histórico e recentes", "as páginas que visitaste", true);
+            CheckBox downloads = row("lista de transferências", "os ficheiros ficam na pasta Transferências", true);
+            CheckBox cache = row("imagens e ficheiros guardados", "continuas com a sessão aberta nos sites", true);
+            CheckBox cookies = row("cookies e dados dos sites", "sais de todas as contas nos sites", false);
+            ContentDialog d = new ContentDialog { Title = Rocka.Lang.L("O que queres apagar?"), Content = new ScrollViewer { Content = body }, PrimaryButtonText = Rocka.Lang.L("apagar"), SecondaryButtonText = Rocka.Lang.L("cancelar") };
             if (await d.ShowAsync() != ContentDialogResult.Primary) return;
             await Library.LoadAsync();
-            Library.History.Clear();
-            Library.SaveHistory();
-            _recents.Clear();
-            Browser.SaveRecents(_recents);
-            Browser.LastUrl = string.Empty;
-            ShowNotice(Rocka.Lang.L("Histórico apagado."));
-        }
-
-        private async void ClearDownloads_Click(object sender, RoutedEventArgs e)
-        {
-            await Library.LoadAsync();
-            foreach (Entry x in Library.Downloads) if (x.Url.StartsWith(FileMark, StringComparison.Ordinal)) try { Windows.Storage.AccessCache.StorageApplicationPermissions.FutureAccessList.Remove(x.Url.Substring(FileMark.Length)); } catch (Exception) { }
-            Library.Downloads.Clear();
-            Library.SaveDownloads();
-            ShowNotice(Rocka.Lang.L("Lista de transferências apagada. Os ficheiros ficam na pasta Transferências."));
-        }
-
-        private async void ClearSiteData_Click(object sender, RoutedEventArgs e)
-        {
-            ContentDialog d = new ContentDialog { Title = Rocka.Lang.L("Apagar cookies e dados dos sites?"), Content = Rocka.Lang.L("Sais de todas as contas nos sites. Fica feito quando fechares e abrires a app."), PrimaryButtonText = Rocka.Lang.L("apagar"), SecondaryButtonText = Rocka.Lang.L("cancelar") };
-            if (await d.ShowAsync() != ContentDialogResult.Primary) return;
-            ApplicationData.Current.LocalSettings.Values["wipe"] = true;
-            ShowNotice(Rocka.Lang.L("Fecha e abre a app para apagar os dados dos sites."));
+            if (history.IsChecked == true)
+            {
+                Library.History.Clear();
+                Library.SaveHistory();
+                _recents.Clear();
+                Browser.SaveRecents(_recents);
+                Browser.LastUrl = string.Empty;
+            }
+            if (downloads.IsChecked == true)
+            {
+                foreach (Entry x in Library.Downloads) if (x.Url.StartsWith(FileMark, StringComparison.Ordinal)) try { Windows.Storage.AccessCache.StorageApplicationPermissions.FutureAccessList.Remove(x.Url.Substring(FileMark.Length)); } catch (Exception) { }
+                Library.Downloads.Clear();
+                Library.SaveDownloads();
+            }
+            // the engine holds these files: they go before it starts the next time
+            if (cache.IsChecked == true) ApplicationData.Current.LocalSettings.Values["wipecache"] = true;
+            if (cookies.IsChecked == true) ApplicationData.Current.LocalSettings.Values["wipe"] = true;
+            if (cache.IsChecked == true || cookies.IsChecked == true) ShowNotice(Rocka.Lang.L("Quase feito: o resto é apagado quando fechares e abrires a app."));
+            else if (history.IsChecked == true || downloads.IsChecked == true) ShowNotice(Rocka.Lang.L("Apagado."));
         }
 
         // the tab cards: two per row, whatever the screen

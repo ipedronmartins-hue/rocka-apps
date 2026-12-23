@@ -109,3 +109,55 @@ sound stops with the screen off.	l'audio si ferma a schermo bloccato.
 The log was not copied.	Il registro non è stato copiato.
 thanks	ringraziamenti
 This phone has no interop unlock: the fast JavaScript is off and pages are slower.	Questo telefono non ha l'interop unlock: il JavaScript veloce è spento e le pagine sono più lente.
+remove	rimuovi
+small	piccolo
+medium	medio
+large	grande
+language of sites	lingua dei siti
+the phone's own	quella del telefono
+find on page	cerca nella pagina
+save as PDF	salva come PDF
+choose what to delete	scegli cosa eliminare
+history, downloads, cached files or site sign-ins, each on its own	cronologia, download, file in cache o accessi ai siti, ognuno per conto suo
+What do you want to delete?	Cosa vuoi eliminare?
+history and recents	cronologia e recenti
+the pages you visited	le pagine visitate
+downloads list	elenco dei download
+the files stay in the Downloads folder	i file restano nella cartella Download
+cached pictures and files	immagini e file nella cache
+you stay signed in to sites	resti collegato ai siti
+cookies and site data	cookie e dati dei siti
+signs you out of every site	esci da tutti i siti
+Almost done: the rest is deleted when you close and reopen the app.	Quasi fatto: il resto si elimina quando chiudi e riapri l'app.
+Deleted.	Eliminato.
+picture	immagine
+open and go to it	apri e mostra
+copy link	copia link
+Link copied.	Link copiato.
+copy text	copia testo
+Text copied.	Testo copiato.
+share link	condividi link
+save picture	salva immagine
+open picture in a tab	apri immagine in una scheda
+copy picture address	copia indirizzo immagine
+Opened in a new tab.	Aperto in una nuova scheda.
+Tap to see it.	Tocca per vederla.
+Saving the picture...	Salvataggio immagine...
+The site did not allow saving this picture.	Il sito non ha permesso di salvare questa immagine.
+Picture saved in Pictures, in the Metro folder.	Immagine salvata in Immagini, cartella Metro.
+Tap to open.	Tocca per aprire.
+The picture was not saved:	Immagine non salvata:
+− word	− parola
++ word	+ parola
+paragraph	paragrafo
+all	tutto
+copy	copia
+search the web	cerca sul web
+Preparing the PDF...	Preparazione del PDF...
+The page did not answer. Wait until it has loaded and try again.	La pagina non ha risposto. Attendi il caricamento e riprova.
+This page has no text to save.	Questa pagina non ha testo da salvare.
+The PDF was not saved:	PDF non salvato:
+The download stopped halfway. Try again.	Il download si è interrotto. Riprova.
+close	chiudi
+previous	precedente
+next	successivo

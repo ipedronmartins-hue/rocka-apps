@@ -109,3 +109,55 @@ sound stops with the screen off.	Der Ton stoppt bei gesperrtem Bildschirm.
 The log was not copied.	Das Protokoll wurde nicht kopiert.
 thanks	danke
 This phone has no interop unlock: the fast JavaScript is off and pages are slower.	Dieses Handy hat keinen Interop Unlock: das schnelle JavaScript ist aus und Seiten sind langsamer.
+remove	entfernen
+small	klein
+medium	mittel
+large	groß
+language of sites	Sprache der Websites
+the phone's own	die des Telefons
+find on page	auf der Seite suchen
+save as PDF	als PDF speichern
+choose what to delete	auswählen, was gelöscht wird
+history, downloads, cached files or site sign-ins, each on its own	Verlauf, Downloads, Cache oder Website-Anmeldungen, jedes für sich
+What do you want to delete?	Was möchtest du löschen?
+history and recents	Verlauf und zuletzt besucht
+the pages you visited	die besuchten Seiten
+downloads list	Download-Liste
+the files stay in the Downloads folder	die Dateien bleiben im Ordner Downloads
+cached pictures and files	Bilder und Dateien im Cache
+you stay signed in to sites	du bleibst auf Websites angemeldet
+cookies and site data	Cookies und Websitedaten
+signs you out of every site	meldet dich von allen Websites ab
+Almost done: the rest is deleted when you close and reopen the app.	Fast fertig: der Rest wird beim Schließen und erneuten Öffnen der App gelöscht.
+Deleted.	Gelöscht.
+picture	Bild
+open and go to it	öffnen und anzeigen
+copy link	Link kopieren
+Link copied.	Link kopiert.
+copy text	Text kopieren
+Text copied.	Text kopiert.
+share link	Link teilen
+save picture	Bild speichern
+open picture in a tab	Bild in Tab öffnen
+copy picture address	Bildadresse kopieren
+Opened in a new tab.	In neuem Tab geöffnet.
+Tap to see it.	Tippe, um ihn zu sehen.
+Saving the picture...	Bild wird gespeichert...
+The site did not allow saving this picture.	Die Website hat das Speichern dieses Bildes nicht erlaubt.
+Picture saved in Pictures, in the Metro folder.	Bild unter Bilder im Ordner Metro gespeichert.
+Tap to open.	Tippe zum Öffnen.
+The picture was not saved:	Das Bild wurde nicht gespeichert:
+− word	− Wort
++ word	+ Wort
+paragraph	Absatz
+all	alles
+copy	kopieren
+search the web	im Web suchen
+Preparing the PDF...	PDF wird erstellt...
+The page did not answer. Wait until it has loaded and try again.	Die Seite hat nicht geantwortet. Warte, bis sie geladen ist, und versuche es erneut.
+This page has no text to save.	Diese Seite hat keinen Text zum Speichern.
+The PDF was not saved:	Das PDF wurde nicht gespeichert:
+The download stopped halfway. Try again.	Der Download wurde unterbrochen. Versuche es erneut.
+close	schließen
+previous	zurück
+next	weiter

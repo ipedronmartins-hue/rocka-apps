@@ -109,3 +109,55 @@ sound stops with the screen off.	le son s'arrête écran verrouillé.
 The log was not copied.	Le journal n'a pas été copié.
 thanks	remerciements
 This phone has no interop unlock: the fast JavaScript is off and pages are slower.	Ce téléphone n'a pas d'interop unlock : le JavaScript rapide est désactivé et les pages sont plus lentes.
+remove	supprimer
+small	petit
+medium	moyen
+large	grand
+language of sites	langue des sites
+the phone's own	celle du téléphone
+find on page	rechercher dans la page
+save as PDF	enregistrer en PDF
+choose what to delete	choisir quoi effacer
+history, downloads, cached files or site sign-ins, each on its own	historique, téléchargements, fichiers en cache ou comptes des sites, chacun séparément
+What do you want to delete?	Que veux-tu effacer ?
+history and recents	historique et récents
+the pages you visited	les pages visitées
+downloads list	liste des téléchargements
+the files stay in the Downloads folder	les fichiers restent dans Téléchargements
+cached pictures and files	images et fichiers en cache
+you stay signed in to sites	tu restes connecté aux sites
+cookies and site data	cookies et données des sites
+signs you out of every site	te déconnecte de tous les sites
+Almost done: the rest is deleted when you close and reopen the app.	Presque fini : le reste sera effacé quand tu fermeras et rouvriras l'app.
+Deleted.	Effacé.
+picture	image
+open and go to it	ouvrir et afficher
+copy link	copier le lien
+Link copied.	Lien copié.
+copy text	copier le texte
+Text copied.	Texte copié.
+share link	partager le lien
+save picture	enregistrer l'image
+open picture in a tab	ouvrir l'image dans un onglet
+copy picture address	copier l'adresse de l'image
+Opened in a new tab.	Ouvert dans un nouvel onglet.
+Tap to see it.	Touche pour le voir.
+Saving the picture...	Enregistrement de l'image...
+The site did not allow saving this picture.	Le site n'a pas permis d'enregistrer cette image.
+Picture saved in Pictures, in the Metro folder.	Image enregistrée dans Images, dossier Metro.
+Tap to open.	Touche pour ouvrir.
+The picture was not saved:	L'image n'a pas été enregistrée :
+− word	− mot
++ word	+ mot
+paragraph	paragraphe
+all	tout
+copy	copier
+search the web	chercher
+Preparing the PDF...	Préparation du PDF...
+The page did not answer. Wait until it has loaded and try again.	La page n'a pas répondu. Attends la fin du chargement et réessaie.
+This page has no text to save.	Cette page n'a pas de texte à enregistrer.
+The PDF was not saved:	Le PDF n'a pas été enregistré :
+The download stopped halfway. Try again.	Le téléchargement s'est arrêté en cours. Réessaie.
+close	fermer
+previous	précédent
+next	suivant

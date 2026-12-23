@@ -68,6 +68,8 @@ namespace Navegador
 
         public int Id;
         public bool CanForward;
+        /// <summary>Its page was let go of to give memory back; it loads again when shown.</summary>
+        public bool Unloaded;
 
         private bool _active, _loading;
 
@@ -167,8 +169,69 @@ namespace Navegador
             new[] { "Google", "https://www.google.pt/search?q=%s", "https://www.google.pt/" },
             new[] { "DuckDuckGo", "https://duckduckgo.com/?q=%s", "https://duckduckgo.com/" },
             new[] { "Bing", "https://www.bing.com/search?q=%s", "https://www.bing.com/" },
-            new[] { "Ecosia", "https://www.ecosia.org/search?q=%s", "https://www.ecosia.org/" }
+            new[] { "Ecosia", "https://www.ecosia.org/search?q=%s", "https://www.ecosia.org/" },
+            new[] { "Yandex", "https://yandex.com/search/?text=%s", "https://yandex.com/" }   // new ones at the end: the choice is kept by its place
         };
+
+        /// <summary>The phone's first language, as "pt-PT".</summary>
+        public static string Language
+        {
+            get
+            {
+                try { return Windows.System.UserProfile.GlobalizationPreferences.Languages[0]; }
+                catch (Exception) { return "en-US"; }
+            }
+        }
+
+        /// <summary>The languages sites can be asked for; the first is the phone's own. Each has its (empty) file in locales, or the engine asks for English.</summary>
+        public static readonly string[] SiteLanguages = { "", "ar", "bg", "cs", "da", "de", "el", "en-GB", "en-US", "es", "fa", "fi", "fr", "he", "hi", "hr", "hu", "id", "it", "ja", "ko", "lt", "lv", "nl", "pl", "pt-BR", "pt-PT", "ro", "ru", "sk", "sl", "sr", "sv", "th", "tr", "uk", "vi", "zh-CN", "zh-TW" };
+
+        public static string SiteLanguage
+        {
+            get { return ApplicationData.Current.LocalSettings.Values["sitelang"] as string ?? string.Empty; }
+            set { ApplicationData.Current.LocalSettings.Values["sitelang"] = value; }
+        }
+
+        /// <summary>The language the engine has to be told, or nothing when it finds the right one by itself: the one chosen, or the phone's when its region speaks another.</summary>
+        public static string WantedLanguage()
+        {
+            if (SiteLanguage.Length > 0) return SiteLanguage;
+            string mine = Language, two = mine.Split('-')[0];
+            if (Engine.Region().Split('-')[0].Equals(two, StringComparison.OrdinalIgnoreCase)) return string.Empty;
+            return SiteLanguages.FirstOrDefault(l => l.Length > 0 && l.Equals(mine, StringComparison.OrdinalIgnoreCase)) ?? SiteLanguages.FirstOrDefault(l => l == two) ?? (two == "en" ? "en-US" : string.Empty);
+        }
+
+        public static string LanguageName(string code)
+        {
+            if (code.Length == 0) return Rocka.Lang.L("a do telemóvel");
+            try { return new Windows.Globalization.Language(code).NativeName; } catch (Exception) { return code; }
+        }
+
+        /// <summary>Windows' own words in the app (the on and off of a switch) in the phone's language, not in the one the package was made in.</summary>
+        public static void UsePhoneLanguage()
+        {
+            try { Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = Language; }
+            catch (Exception ex) { Log.Write("lingua: " + ex.Message); }
+        }
+
+        private static bool Portuguese { get { return Language.StartsWith("pt", StringComparison.OrdinalIgnoreCase); } }
+
+        public static string SearchFor(string words) { return SearchTemplate.Replace("%s", Uri.EscapeDataString(words)); }
+
+        /// <summary>What was typed, as an address: one already, a site's name, or a search. Always a real address: the engine's own search is taken by MainPage.Page.cs.</summary>
+        public static string Resolve(string typed)
+        {
+            string t = (typed ?? string.Empty).Trim();
+            if (t.Length == 0) return "about:blank";
+            string low = t.ToLowerInvariant();
+            Uri u;
+            if (low.StartsWith("about:") || low.StartsWith("data:") || low.StartsWith("blob:")) return t;
+            if ((low.StartsWith("http://") || low.StartsWith("https://") || low.StartsWith("file:")) && Uri.TryCreate(t, UriKind.Absolute, out u)) return t;
+            bool number = t.All(c => char.IsDigit(c) || c == '.' || c == ':' || c == ',') && t.Count(c => c == '.') != 3;   // 3.14 and 12:30 are looked for; 192.168.1.1 is a place
+            if (!number && !low.StartsWith("javascript:") && t.IndexOf(' ') < 0 && t.IndexOf("://", StringComparison.Ordinal) < 0 && (t.IndexOf('.') > 0 || t.IndexOf(':') > 0 || low.StartsWith("localhost"))
+                && !t.EndsWith(".") && Uri.TryCreate("http://" + t, UriKind.Absolute, out u) && u.Host.Length > 0) return "http://" + t;
+            return SearchFor(t);
+        }
 
         public static int EngineIndex
         {
@@ -176,7 +239,7 @@ namespace Navegador
             set { ApplicationData.Current.LocalSettings.Values["engine"] = value; }
         }
 
-        public static string SearchTemplate { get { return Engines[EngineIndex][1]; } }
+        public static string SearchTemplate { get { return EngineIndex == 0 && !Portuguese ? "https://www.google.com/search?q=%s" : Engines[EngineIndex][1]; } }
 
         /// <summary>Downloads finished by the engine and not yet copied to the phone's own folder (file names).</summary>
         public static string[] Unsaved { get { return ((ApplicationData.Current.LocalSettings.Values["unsaved"] as string) ?? string.Empty).Split('|').Where(n => n.Length > 0).ToArray(); } }
@@ -241,7 +304,7 @@ namespace Navegador
         }
 
         /// <summary>Where the browser opens and where the home button goes.</summary>
-        public static string HomeUrl { get { return Engines[EngineIndex][2]; } }
+        public static string HomeUrl { get { return EngineIndex == 0 && !Portuguese ? "https://www.google.com/" : Engines[EngineIndex][2]; } }
 
         // a phone with 1 GB gives an app about half of what a 3 GB one does; the engine is told to ask for less
         public static bool IsLowRam
@@ -437,7 +500,9 @@ namespace Navegador
             JsonArray a;
             if (ApplicationData.Current.LocalSettings.Values.TryGetValue("sites", out raw) && JsonArray.TryParse(raw as string ?? string.Empty, out a))
                 return a.Select(v => v.GetObject()).Select(o => new Site { Name = o.GetNamedString("n"), Url = o.GetNamedString("u") }).ToList();
-            return Defaults.ToList();
+            if (Portuguese) return Defaults.ToList();
+            string l = Language.Substring(0, 2).ToLowerInvariant();
+            return Defaults.Select(s => s.Name == "Google" ? new Site { Name = s.Name, Url = "https://www.google.com/" } : s.Url.Contains("wikipedia") ? new Site { Name = "Wikipedia", Url = "https://" + l + ".m.wikipedia.org/" } : s).ToList();
         }
 
         public static void SaveSites(IEnumerable<Site> sites)
