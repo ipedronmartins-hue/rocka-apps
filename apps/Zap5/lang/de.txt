@@ -195,3 +195,155 @@ archived	archiviert
 Not connected.	Nicht verbunden.
 Connected.	Verbunden.
 Connected. Last message: {0}.	Verbunden. Letzte Nachricht: {0}.
+No connection: it is kept and goes by itself.	Keine Verbindung: gespeichert, wird von selbst gesendet.
+It is already being sent.	Wird bereits gesendet.
+no location permission: turn it on in Settings > Privacy > Location, for WhatsApp	keine Standortfreigabe: schalte sie unter Einstellungen > Datenschutz > Position ein
+Bring WhatsApp contacts into the People app? They get name, number and photo, and each contact card shows "message" via Relay.	WhatsApp-Kontakte in „Kontakte“ holen? Sie bekommen Name, Nummer und Foto, und jede Karte zeigt „Nachricht“ über Relay.
+Keep WhatsApp always connected? Messages arrive instantly, even with the screen locked. It uses approximate network location (never GPS) only to keep the phone from putting Relay to sleep.	WhatsApp immer verbunden halten? Nachrichten kommen sofort, auch bei gesperrtem Bildschirm. Nutzt nur den ungefähren Netzstandort (nie GPS), damit das Handy Relay nicht schlafen legt.
+WhatsApp contacts in the People app (	WhatsApp-Kontakte in „Kontakte“ (
+updated). Each contact card has "message" via Relay.	aktualisiert). Jede Karte hat „Nachricht“ über Relay.
+MB, too big for this phone (max	MB, zu groß für dieses Handy (max.
+The phone refused background activity (	Das Handy hat Hintergrundaktivität abgelehnt (
+). See Settings > System > Battery > usage by app.	). Sieh unter Einstellungen > System > Akku > Nutzung nach App nach.
+This audio went silent when converting (	Dieses Audio wurde beim Umwandeln stumm (
+s · audio volume	s · Lautstärke
+The phone can't play this audio (	Das Handy kann dieses Audio nicht abspielen (
+The phone has no app to open this file. Use "save to phone".	Keine App auf dem Handy öffnet diese Datei. Nimm „auf dem Handy speichern“.
+The photo wasn't sent (	Das Foto wurde nicht gesendet (
+This contact has no complete mobile number. Numbers saved without a country code are treated as Portuguese.	Dieser Kontakt hat keine vollständige Handynummer. Nummern ohne Landesvorwahl gelten als portugiesisch.
+Type the number with the country code, for example 351 912 345 678.	Gib die Nummer mit Landesvorwahl ein, z. B. 49 151 23456789.
+Type your number with the country code and request an 8-letter code. On your main phone choose "Link with phone number".	Gib deine Nummer mit Landesvorwahl ein und fordere einen Code mit 8 Buchstaben an. Wähle auf dem Haupthandy „Mit Telefonnummer verknüpfen“.
+Uses location (network only, rarely) so the phone doesn't put the app to sleep. Uses more battery and shows the location icon. Battery saver or closing the app in the switcher turns it off until you open it again.	Nutzt den Standort (nur Netz, selten), damit das Handy die App nicht schlafen legt. Braucht mehr Akku. Stromsparmodus oder Schließen schaltet es aus, bis du die App wieder öffnest.
+Every 15 minutes, and when the internet comes back, the app connects briefly and alerts you to what arrived; you can reply to an alert without opening it. For instant messages, use "always connected" above.	Alle 15 Minuten und wenn das Internet zurückkommt, verbindet sich die App kurz und meldet Neues; du kannst auf eine Meldung antworten. Für sofortige Nachrichten nimm „immer verbunden“ oben.
+. Check the log in 30 s.	. Sieh in 30 s ins Protokoll.
+(empty log: the background task never ran)	(leeres Protokoll: die Hintergrundaufgabe lief nie)
+Also from the last times Relay was open. It doesn't contain message text; it has numbers and chat identifiers, so share it only with me.	Auch von den letzten Malen, als Relay offen war. Ohne Nachrichtentexte, aber mit Nummern und Chat-Kennungen: teile es nur mit mir.
+· unofficial client, not affiliated with WhatsApp or Meta.	· inoffizieller Client, nicht mit WhatsApp oder Meta verbunden.
+Google News	Google News
+Continue reading	Weiterlesen
+Read more	Mehr lesen
+Learn more	Mehr erfahren
+WhatsApp contacts in People	WhatsApp-Kontakte in Leute
+a message button on each contact card	eine Nachrichten-Schaltfläche auf jeder Kontaktkarte
+bring them now	jetzt importieren
+WhatsApp always connected	WhatsApp immer verbunden
+messages arrive instantly, even with the screen locked	Nachrichten kommen sofort an, auch bei gesperrtem Bildschirm
+the feed in Shutter, messages in Ping and photos in social	der Feed in Shutter, Nachrichten in Ping und Fotos in Social
+posts in social and mention alerts	Beiträge in Social und Erwähnungs-Meldungen
+your communities in social	deine Communities in Social
+Google account for YouTube	Google-Konto für YouTube
+your subscriptions and likes	deine Abos und Likes
+at 8 ... at night	um 8 ... nachts
+Friday at 9	Freitag um 9
+o'clock	Uhr
+at	um
+half an hour	eine halbe Stunde
+thirty	dreißig
+a quarter	ein Viertel
+3 messages from Ana	3 Nachrichten von Ana
+sign out	abmelden
+Sign out?	Abmelden?
+To come back, you'll have to sign in again.	Um zurückzukehren, musst du dich erneut anmelden.
+It doesn't contain message text.	Sie enthält keinen Nachrichtentext.
+this app	diese App
+the phone's	die des Handys
+signing out...	melde ab...
+getting started	erste Schritte
+what's left to connect in the ecosystem	was im Ökosystem noch zu verbinden ist
+Couldn't check the account:	Konto konnte nicht geprüft werden:
+Everything is connected.	Alles ist verbunden.
+of	von
+done · each one brings more into your phone	erledigt · jedes bringt mehr auf dein Handy
+audio	Audio
+The reply has not gone out yet. It goes by itself once connected:	Die Antwort ist noch nicht raus. Sie geht von selbst, sobald verbunden:
+The photo was not sent:	Das Foto wurde nicht gesendet:
+I couldn't open the videos:	Ich konnte die Videos nicht öffnen:
+preparing the video...	Video wird vorbereitet...
+The video is too large, even reduced.	Das Video ist zu groß, auch verkleinert.
+sending the video... (it waits for the connection if needed)	Video wird gesendet... (wartet bei Bedarf auf die Verbindung)
+The video was not sent:	Das Video wurde nicht gesendet:
+status	Status
+record video	Video aufnehmen
+video	Video
+From the last 24 hours. The people who posted them are not told you saw them.	Aus den letzten 24 Stunden. Die Leute erfahren nicht, dass du sie gesehen hast.
+No status yet. They show up here as your contacts post them, while the phone is connected to WhatsApp.	Noch kein Status. Sie erscheinen hier, wenn deine Kontakte sie posten, solange das Handy mit WhatsApp verbunden ist.
+open the chat	Chat öffnen
+yours	deiner
+I couldn't open it:	Ich konnte es nicht öffnen:
+This phone can't show this video.	Dieses Handy kann das Video nicht zeigen.
+The video is longer than 3 minutes: trim it in Photos first.	Das Video ist länger als 3 Minuten: kürze es zuerst in Fotos.
+This video can't be read. Try an MP4 from the camera.	Dieses Video lässt sich nicht lesen. Versuch ein MP4 der Kamera.
+This video can't be converted. Try an MP4 from the camera.	Dieses Video lässt sich nicht umwandeln. Versuch ein MP4 der Kamera.
+new message	neue Nachricht
+1 message from	1 Nachricht von
+messages from	Nachrichten von
+the app's picture (none here)	Bild der App (hier keins)
+the app's picture	Bild der App
+Pick the photo below.	Wähle das Foto unten.
+choose photo	Foto wählen
+Theme	Design
+look: theme and background picture	Aussehen: Design und Hintergrundbild
+cancel	abbrechen
+now	jetzt
+look	Aussehen
+on	an
+alerts	Meldungen
+account	Konto
+diagnostics	Diagnose
+about	über
+general	Weitere
+The picture has a size I cannot read (	Das Bild hat eine Größe, die ich nicht lesen kann (
+something failed on the phone	etwas ist auf dem Handy fehlgeschlagen
+That did not work. Try again.	Das hat nicht geklappt. Versuch es noch einmal.
+It took too long. Try again.	Es hat zu lange gedauert. Versuch es noch einmal.
+No connection. Check the internet and try again.	Keine Verbindung. Prüfe das Internet und versuch es noch einmal.
+The phone is out of space.	Der Speicher des Handys ist voll.
+The phone is out of memory. Close other apps.	Dem Handy fehlt Arbeitsspeicher. Schließe andere Apps.
+The server refused the request.	Der Server hat die Anfrage abgelehnt.
+This is no longer available.	Das gibt es nicht mehr.
+Too many requests. Wait a little.	Zu viele Anfragen. Warte ein wenig.
+The server has a problem. Try later.	Der Server hat ein Problem. Versuch es später.
+The file is no longer there.	Die Datei ist nicht mehr da.
+The phone said no. Check this app's permissions.	Das Handy hat es verweigert. Prüfe die Berechtigungen dieser App.
+What failed	Was fehlgeschlagen ist
+The app did not open properly.	Die App wurde nicht richtig geöffnet.
+This could not be read now. It was left as it was; try again.	Das ließ sich jetzt nicht lesen. Es blieb, wie es war; versuch es noch einmal.
+The backup file is damaged or incomplete. Nothing was changed.	Die Sicherungsdatei ist beschädigt oder unvollständig. Nichts wurde geändert.
+One of the parts changed during the backup. Try again.	Ein Teil hat sich während der Sicherung geändert. Versuch es noch einmal.
+This file is not a backup of these apps.	Diese Datei ist keine Sicherung dieser Apps.
+This backup was made by a newer version. Update this app first.	Diese Sicherung stammt von einer neueren Version. Aktualisiere zuerst diese App.
+The password does not open this backup.	Das Passwort öffnet diese Sicherung nicht.
+This was kept by a newer version of this app. Update it first.	Das stammt von einer neueren Version dieser App. Aktualisiere sie zuerst.
+The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Der Eintrag der vorigen Wiederherstellung ist beschädigt und lässt sich nicht mehr rückgängig machen. Wähle „passt so“.
+One part was put back by another version of this app. Update it and try again.	Ein Teil wurde von einer anderen Version dieser App wiederhergestellt. Aktualisiere sie und versuch es noch einmal.
+FIRST STEPS	ERSTE SCHRITTE
+{0} of {1} done · each one brings more into your phone	{0} von {1} erledigt · jeder bringt mehr auf dein Handy
+the session ended: sign in again	die Sitzung ist beendet: melde dich wieder an
+sign in	anmelden
+dark	dunkel
+light	Licht
+Background	Hintergrund
+no picture	kein Bild
+a photo of mine	ein Foto von mir
+Photo set.	Foto gesetzt.
+Veil over the picture	Schleier über dem Bild
+medium	mittel
+strong	stark
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Gilt für alle Apps. Manche Teile ändern sich erst beim nächsten Öffnen. Die Sprache richtet sich nach dem Handy.
+No photo chosen.	Kein Foto gewählt.
+Could not use the photo:	Das Foto ließ sich nicht verwenden:
+screen	Bildschirm
+scale	Skalierung
+text	Text
+system:	System:
+your chats on this phone	deine Chats auf diesem Handy
+bring them	holen
+messages arrive at once, even with the screen locked	Nachrichten kommen sofort, auch bei gesperrtem Bildschirm
+turn on	einschalten
+the feed in Gram, messages in Direct, photos in social	der Feed in Gram, Nachrichten in Direct, Fotos in Social
+Google account in YouTube	Google-Konto in YouTube
+thanks	danke
+The newspapers	Die Zeitungen
+The Windows 10 Mobile community	Die Windows-10-Mobile-Community
+Made by Rocka, not for profit.	Von Rocka gemacht, ohne Gewinn.
+{0} WhatsApp contacts in the People app ({1} new, {2} updated). Each contact card has "message" via Relay.	{0} WhatsApp-Kontakte in der App „Kontakte“ ({1} neu, {2} aktualisiert). Auf jeder Karte gibt es „Nachricht“ über Relay.

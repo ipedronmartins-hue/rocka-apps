@@ -8,28 +8,17 @@ using Windows.UI.Xaml.Shapes;
 namespace Tempo
 {
     // Icones do tempo desenhados com formas (sem imagens): sol, nuvens, chuva, trovoada, neve e nevoeiro.
-    // O tipo sai do texto do IPMA ("Aguaceiros", "Céu limpo"...), nao dos numeros, que mudam.
+    // O tipo sai do codigo do tempo (Clima.Kind).
     internal static class WeatherIcon
     {
-        public static string Kind(string description)
-        {
-            string d = (description ?? string.Empty).ToLowerInvariant();
-            if (d.Contains("trovoada")) return "storm";
-            if (d.Contains("neve") || d.Contains("geada") || d.Contains("granizo")) return "snow";
-            if (d.Contains("chuva") || d.Contains("aguaceiro") || d.Contains("chuvisco")) return "rain";
-            if (d.Contains("nevoeiro") || d.Contains("neblina")) return "fog";
-            if (d.Contains("limpo")) return "sun";
-            if (d.Contains("pouco nublado") || d.Contains("parcialmente") || d.Contains("per") && d.Contains("nublado") || d.Contains("nuvens altas")) return "partly";
-            if (d.Contains("nublado") || d.Contains("encoberto") || d.Contains("nuvens")) return "cloud";
-            return "partly";
-        }
-
         /// <summary>Gradiente de fundo adequado ao tipo de tempo.</summary>
-        public static Brush Sky(string kind)
+        public static Brush Sky(string kind, bool night)
         {
             Color top, bottom;
+            if (night && (kind == "sun" || kind == "partly")) kind = "night";
             switch (kind)
             {
+                case "night": top = Rgb(0x0B1A33); bottom = Rgb(0x34507A); break;
                 case "sun": top = Rgb(0x1565C0); bottom = Rgb(0x64B5F6); break;
                 case "partly": top = Rgb(0x1976D2); bottom = Rgb(0x90A4AE); break;
                 case "cloud": top = Rgb(0x455A64); bottom = Rgb(0x90A4AE); break;
@@ -44,13 +33,13 @@ namespace Tempo
             return brush;
         }
 
-        public static UIElement Create(string kind, double size)
+        public static UIElement Create(string kind, double size, bool night = false)
         {
             Canvas c = new Canvas { Width = 100, Height = 100 };
             switch (kind)
             {
-                case "sun": Sun(c, 50, 50, 1.0); break;
-                case "partly": Sun(c, 36, 38, 0.7); Cloud(c, 4, 18, 1.0, Rgb(0xF5F5F5)); break;
+                case "sun": if (night) Moon(c, 50, 50, 1.0); else Sun(c, 50, 50, 1.0); break;
+                case "partly": if (night) Moon(c, 36, 36, 0.8); else Sun(c, 36, 38, 0.7); Cloud(c, 4, 18, 1.0, Rgb(0xF5F5F5)); break;
                 case "cloud": Cloud(c, 0, 8, 1.0, Rgb(0xECEFF1)); break;
                 case "rain": Cloud(c, 0, -6, 1.0, Rgb(0xCFD8DC)); Drops(c, 3); break;
                 case "storm": Cloud(c, 0, -8, 1.0, Rgb(0x90A4AE)); Bolt(c); break;
@@ -91,6 +80,13 @@ namespace Tempo
                     Stroke = new SolidColorBrush(yellow), StrokeThickness = 5 * k, StrokeStartLineCap = PenLineCap.Round, StrokeEndLineCap = PenLineCap.Round
                 });
             }
+        }
+
+        private static void Moon(Canvas c, double cx, double cy, double k)
+        {
+            // a disc with another taken out of it, as a path, so that any sky shows through
+            string p = string.Format(System.Globalization.CultureInfo.InvariantCulture, "M {0},{1} A {2},{2} 0 1 0 {3},{4} A {5},{5} 0 0 1 {0},{1} Z", cx - 6 * k, cy - 26 * k, 27 * k, cx + 26 * k, cy + 8 * k, 23 * k);
+            c.Children.Add((UIElement)Windows.UI.Xaml.Markup.XamlReader.Load("<Path xmlns=\"http://schemas.microsoft.com/winfx/2006/xaml/presentation\" Fill=\"#FFFFE9A8\" Data=\"" + p + "\" />"));
         }
 
         private static void Cloud(Canvas c, double x, double y, double k, Color color)

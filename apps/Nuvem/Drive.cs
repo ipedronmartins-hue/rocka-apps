@@ -30,7 +30,7 @@ namespace Nuvem
             }
         }
 
-        public string Meta { get { return SizeOf(Size) + " · " + When.ToLocalTime().ToString("d MMM yyyy, HH:mm"); } }
+        public string Meta { get { return SizeOf(Size) + " · " + When.ToLocalTime().ToString("d MMM yyyy, HH:mm", Rocka.Lingua.Culture); } }
 
         public static string SizeOf(long n)
         {

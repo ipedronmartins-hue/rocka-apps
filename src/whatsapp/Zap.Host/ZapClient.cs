@@ -1,4 +1,4 @@
-﻿// Anfitriao do protocolo: liga a sessao do Unison.Socket aos modulos e guarda o que chega.
+// Anfitriao do protocolo: liga a sessao do Unison.Socket aos modulos e guarda o que chega.
 // Versao minima, escrita de raiz a partir da cola do SocketBridge do Unison (PolyForm Noncommercial; ver NOTICE.txt).
 using System;
 using System.Collections.Generic;
@@ -652,7 +652,7 @@ namespace Zap.Host
         /// responder, religa e volta a enviar com o MESMO id: o WhatsApp descarta o repetido, por isso nunca chega duas vezes.
         /// So devolve quando o servidor respondeu depois do envio; senao lanca "nao enviada".
         /// </summary>
-        private async Task<MessageEnvelope> SendReliablyAsync(string jid, OutgoingContent content, string messageId = null, CancellationToken stop = default(CancellationToken))
+        private async Task<MessageEnvelope> SendReliablyAsync(string jid, OutgoingContent content, string messageId = null, CancellationToken stop = default(CancellationToken), Func<bool> wanted = null)
         {
             string id = messageId ?? MessageContent.GenerateMessageId(MyJid ?? string.Empty);
             Exception last = null;
@@ -667,6 +667,7 @@ namespace Zap.Host
                     last = new InvalidOperationException("sem ligacao ao WhatsApp");
                     continue;
                 }
+                if (wanted != null && !wanted()) throw new OperationCanceledException();   // discarded meanwhile
                 try
                 {
                     // A group message is readable only with our sender key. A try that may not have reached the server still marks
@@ -701,7 +702,7 @@ namespace Zap.Host
                     _log.Info("envio: sem resposta depois de enviar " + id + ", a religar e reenviar");
                     Task again = ReopenUnlessLeftAsync(closes);
                 }
-                catch (OperationCanceledException) { throw; }
+                catch (OperationCanceledException) when (stop.IsCancellationRequested) { throw; }   // an upload that took too long comes as one too: that is a failed try
                 catch (Exception ex)
                 {
                     last = ex;
@@ -711,10 +712,17 @@ namespace Zap.Host
             }
             }
             finally { TaskCompletionSource<string> gone; _acks.TryRemove(id, out gone); }
+            if (refusals >= 2) throw new SendRefusedException("Nao enviada: " + last.Message);
             throw new InvalidOperationException("Nao enviada: " + (last != null ? last.GetBaseException().Message : "a ligacao nao respondeu"));
         }
 
         // ---- envio ----
+
+        /// <summary>WhatsApp answered no: trying again by itself would only be refused again.</summary>
+        public sealed class SendRefusedException : Exception { public SendRefusedException(string message) : base(message) { } }
+
+        /// <summary>It did not go now, is kept on the phone and goes by itself when the connection is back.</summary>
+        public sealed class SendLaterException : Exception { public SendLaterException(Exception why) : base(why.GetBaseException().Message, why) { } }
 
         public Task<ZapMessage> SendTextAsync(string jid, string text)
         {
@@ -725,19 +733,19 @@ namespace Zap.Host
         public Task<ZapMessage> SendTextAsync(string jid, string text, ZapMessage replyTo)
         {
             if (string.IsNullOrWhiteSpace(text)) return Task.FromResult<ZapMessage>(null);
-            return SendEntryAsync(Queue(jid, text, replyTo));
+            return SendEntryAsync(Queue(jid, text, replyTo, false, true));
         }
 
         /// <summary>
         /// Writes the message down before anything is tried (it survives leaving the conversation and closing the app) and
         /// gives it the id it will always have.
         /// </summary>
-        public OutboxEntry Queue(string jid, string text, ZapMessage replyTo, bool auto = false)
+        public OutboxEntry Queue(string jid, string text, ZapMessage replyTo, bool auto = false, bool typed = false)
         {
             OutboxEntry entry = new OutboxEntry
             {
                 Id = MessageContent.GenerateMessageId(MyJid ?? string.Empty), ChatJid = jid, Text = text,
-                Created = DateTimeOffset.UtcNow.ToUnixTimeSeconds(), Auto = auto
+                Created = DateTimeOffset.UtcNow.ToUnixTimeSeconds(), Auto = auto, Typed = typed
             };
             if (replyTo != null && !string.IsNullOrEmpty(replyTo.Id))
             {
@@ -763,14 +771,34 @@ namespace Zap.Host
         public Task SendQueueFailedAsync(string id) { return _outbox.MarkAsync(id, true); }
 
         /// <summary>Tries a waiting message again, with the same id. Null when it is no longer waiting or already on its way.</summary>
-        public Task<ZapMessage> RetryAsync(string id)
+        public async Task<ZapMessage> RetryAsync(string id)
         {
+            await _outbox.AgainAsync(id, DateTimeOffset.UtcNow.ToUnixTimeSeconds()).ConfigureAwait(false);
             OutboxEntry entry = _outbox.Find(id);
-            return entry == null ? Task.FromResult<ZapMessage>(null) : SendEntryAsync(entry);
+            return entry == null ? null : await SendEntryAsync(entry).ConfigureAwait(false);
         }
 
         /// <summary>A reply that had failed got through later, by itself (its conversation).</summary>
         public event Action<string> LateReplySent;
+
+        /// <summary>
+        /// True while the app is in front of the person. Photos and films wait for it: a background run has seconds and little memory.
+        /// </summary>
+        public static Func<bool> InFront;
+
+        private int _lateWaiting;
+
+        // The connection may be up and only one try have failed: then no reopening would send it. One wait at a time.
+        private void LateAgain()
+        {
+            if (Interlocked.Exchange(ref _lateWaiting, 1) == 1) return;
+            Task later = Task.Run(async () =>
+            {
+                await Task.Delay(TimeSpan.FromSeconds(45)).ConfigureAwait(false);
+                Interlocked.Exchange(ref _lateWaiting, 0);
+                if (!_disposed && IsSocketConnected) await SendLateRepliesAsync().ConfigureAwait(false);
+            });
+        }
 
         private const long LateReplySeconds = 2 * 60 * 60;   // an answer older than this may no longer make sense: it waits for a touch
 
@@ -783,6 +811,7 @@ namespace Zap.Host
             foreach (OutboxEntry entry in _outbox.Due(DateTimeOffset.UtcNow.ToUnixTimeSeconds(), LateReplySeconds))
             {
                 if (stop.IsCancellationRequested) return;
+                if (entry.MediaType != null && (stop.CanBeCanceled || InFront == null || !InFront())) continue;
                 try
                 {
                     if (await SendEntryAsync(entry, stop).ConfigureAwait(false) == null) continue;   // already on its way
@@ -790,7 +819,14 @@ namespace Zap.Host
                     Action<string> told = LateReplySent;
                     if (told != null) told(entry.ChatJid);
                 }
-                catch (Exception ex) { _log.Warn("resposta em atraso: ainda nao foi", ex); return; }
+                catch (SendRefusedException ex) { _log.Warn("resposta em atraso: recusada", ex); }   // the others may still go
+                catch (OperationCanceledException) when (stop.IsCancellationRequested) { return; }
+                catch (Exception ex)
+                {
+                    _log.Warn("resposta em atraso: ainda nao foi", ex);
+                    LateAgain();
+                    if (!IsSocketConnected) return;   // with a connection, what is wrong is with this one only
+                }
             }
         }
 
@@ -803,7 +839,7 @@ namespace Zap.Host
         /// Sends what is written in the queue. Asked twice at once (the opening of the connection and the run that wrote it, say), it
         /// is sent once and both hear how it ended: before, the second was told nothing and closed the connection under the first.
         /// </summary>
-        public async Task<ZapMessage> SendEntryAsync(OutboxEntry entry, CancellationToken stop = default(CancellationToken))
+        public async Task<ZapMessage> SendEntryAsync(OutboxEntry entry, CancellationToken stop = default(CancellationToken), byte[] data = null, Task kept = null)
         {
             TaskCompletionSource<ZapMessage> flying, own = null;
             lock (_sending)
@@ -818,7 +854,7 @@ namespace Zap.Host
             }
             ZapMessage done = null;
             Exception failed = null;
-            try { done = await SendEntryNowAsync(entry, stop).ConfigureAwait(false); }
+            try { done = await SendEntryNowAsync(entry, stop, data, kept).ConfigureAwait(false); }
             catch (Exception ex) { failed = ex; }
             lock (_sending) _sending.Remove(entry.Id);
             // told on another thread: whoever waits must not go on inside this one
@@ -829,31 +865,24 @@ namespace Zap.Host
             return null;
         }
 
-        private async Task<ZapMessage> SendEntryNowAsync(OutboxEntry entry, CancellationToken stop)
+        private async Task<ZapMessage> SendEntryNowAsync(OutboxEntry entry, CancellationToken stop, byte[] data, Task kept)
         {
             // the connection is waited for in SendReliablyAsync: no failure here only because it is still opening
             try
             {
-                await _outbox.MarkAsync(entry.Id, false).ConfigureAwait(false);
-                TextContent content = new TextContent(entry.Text);
-                if (!string.IsNullOrEmpty(entry.QuotedId))
-                {
-                    content.Quoted = new Unison.Socket.Messages.Content.QuotedMessage
-                    {
-                        Key = new MessageEnvelopeKey { Id = entry.QuotedId, RemoteJid = entry.ChatJid, FromMe = entry.QuotedFromMe, Participant = entry.QuotedSender },
-                        Participant = entry.QuotedSender,
-                        Message = new global::Proto.Message { Conversation = entry.QuotedText }
-                    };
-                }
+                if (!await _outbox.BeginAsync(entry.Id).ConfigureAwait(false)) return null;   // discarded while it waited its turn
+                OutgoingContent content = entry.MediaType == null ? TextOf(entry) : await MediaOfAsync(entry, data).ConfigureAwait(false);
+                data = null;   // held by the content only
 
-                MessageEnvelope sent = await SendReliablyAsync(entry.ChatJid, content, entry.Id, stop).ConfigureAwait(false);
+                MessageEnvelope sent = await SendReliablyAsync(entry.ChatJid, content, entry.Id, stop, () => _outbox.Find(entry.Id) != null).ConfigureAwait(false);
                 ZapMessage message = new ZapMessage
                 {
                     Id = sent.Key.Id,
                     ChatJid = entry.ChatJid,
                     FromMe = true,
                     SenderJid = MyJid,
-                    Text = entry.Text,
+                    Text = entry.MediaType == null ? entry.Text : (sent.Message != null ? MessageText.Describe(sent.Message) : null) ?? entry.Text,
+                    Media = entry.MediaType == null ? null : MediaIn(entry, sent),
                     Timestamp = sent.MessageTimestamp > 0 ? sent.MessageTimestamp : DateTimeOffset.UtcNow.ToUnixTimeSeconds(),
                     Status = "enviada",
                     QuotedId = entry.QuotedId,
@@ -861,65 +890,101 @@ namespace Zap.Host
                     QuotedText = entry.QuotedText
                 };
                 _chats.AddMessage(message, false);
+                if (kept != null) try { await kept.ConfigureAwait(false); } catch (Exception) { }   // or its last pieces would be written after they were deleted
                 await _outbox.RemoveAsync(entry.Id).ConfigureAwait(false);
                 return message;
+            }
+            catch (SendRefusedException ex)
+            {
+                _log.Warn("Recusada", ex);
+                await _outbox.StopAsync(entry.Id).ConfigureAwait(false);
+                throw;
             }
             catch (Exception ex)
             {
                 _log.Warn("Falha a enviar", ex);
+                if (_outbox.Find(entry.Id) == null) return null;   // discarded: nothing to say
                 await _outbox.MarkAsync(entry.Id, true).ConfigureAwait(false);
-                throw;
+                if (stop.IsCancellationRequested || !_outbox.Safe || !_outbox.WillGo(entry.Id, DateTimeOffset.UtcNow.ToUnixTimeSeconds())) throw;
+                LateAgain();
+                throw new SendLaterException(ex);
             }
+        }
+
+        private static TextContent TextOf(OutboxEntry entry)
+        {
+            TextContent content = new TextContent(entry.Text);
+            if (!string.IsNullOrEmpty(entry.QuotedId))
+            {
+                content.Quoted = new Unison.Socket.Messages.Content.QuotedMessage
+                {
+                    Key = new MessageEnvelopeKey { Id = entry.QuotedId, RemoteJid = entry.ChatJid, FromMe = entry.QuotedFromMe, Participant = entry.QuotedSender },
+                    Participant = entry.QuotedSender,
+                    Message = new global::Proto.Message { Conversation = entry.QuotedText }
+                };
+            }
+            return content;
+        }
+
+        private async Task<MediaContent> MediaOfAsync(OutboxEntry entry, byte[] data)
+        {
+            if (data == null) data = await _outbox.BytesAsync(entry).ConfigureAwait(false);
+            if (data == null) throw new SendRefusedException("o ficheiro ja nao esta guardado: escolhe-o outra vez");
+            return new MediaContent(data, entry.MediaType)
+            {
+                Mimetype = entry.Mime, FileName = entry.FileName, Caption = entry.Caption, Width = entry.Width, Height = entry.Height, Seconds = entry.Seconds,
+                Thumbnail = entry.Thumb == null ? null : Convert.FromBase64String(entry.Thumb)
+            };
+        }
+
+        private static ZapMedia MediaIn(OutboxEntry entry, MessageEnvelope sent)
+        {
+            ZapMedia media = sent.Message != null ? MessageText.ExtractMedia(sent.Message) : null;
+            if (media == null) media = new ZapMedia { Kind = entry.MediaType == Unison.Socket.Media.MediaType.Ptt ? "audio" : entry.MediaType, MimeType = entry.Mime, FileName = entry.FileName, Caption = entry.Caption };
+            if (entry.Thumb != null && entry.MediaType == Unison.Socket.Media.MediaType.Image) media.Thumb = entry.Thumb;
+            return media;
         }
 
         /// <summary>
         /// Envia uma foto JPEG (ja reduzida) com a miniatura. A cifra e o envio para os servidores de media fazem-se na
         /// biblioteca de protocolo; aqui so se entrega o ficheiro e se regista a mensagem na conversa.
         /// </summary>
-        public async Task<ZapMessage> SendPhotoAsync(string jid, byte[] jpeg, byte[] thumbnail, int width, int height, string caption)
+        public Task<ZapMessage> SendPhotoAsync(string jid, byte[] jpeg, byte[] thumbnail, int width, int height, string caption)
         {
-            if (jpeg == null || jpeg.Length == 0) return null;
-            // the connection is waited for in SendReliablyAsync: no failure here only because it is still opening
+            return SendMediaAsync(jid, jpeg, Unison.Socket.Media.MediaType.Image, "image/jpeg", null, caption, thumbnail, width, height, 0);
+        }
 
-            try
+        /// <summary>
+        /// A photo, film, file or voice note. It is in the queue from the first moment, as a text is, with its bytes kept on the phone:
+        /// with no network, or with the app closed meanwhile, it goes later by itself, always with the same id.
+        /// </summary>
+        private async Task<ZapMessage> SendMediaAsync(string jid, byte[] data, string type, string mime, string fileName, string caption, byte[] thumbnail, int width, int height, int seconds)
+        {
+            if (data == null || data.Length == 0) return null;
+            string words = string.IsNullOrWhiteSpace(caption) || type == Unison.Socket.Media.MediaType.Audio || type == Unison.Socket.Media.MediaType.Ptt ? null : caption.Trim();
+            string label = type == Unison.Socket.Media.MediaType.Image ? "[foto]" : type == Unison.Socket.Media.MediaType.Video ? "[vídeo]" : type == Unison.Socket.Media.MediaType.Ptt || type == Unison.Socket.Media.MediaType.Audio ? "[áudio]" : "[ficheiro] " + fileName;
+            OutboxEntry entry = new OutboxEntry
             {
-                MediaContent content = new MediaContent(jpeg, Unison.Socket.Media.MediaType.Image)
-                {
-                    Mimetype = "image/jpeg",
-                    Thumbnail = thumbnail,
-                    Width = width,
-                    Height = height,
-                    Caption = string.IsNullOrWhiteSpace(caption) ? null : caption.Trim()
-                };
-
-                MessageEnvelope sent = await SendReliablyAsync(jid, content).ConfigureAwait(false);
-
-                ZapMedia media = sent.Message != null ? MessageText.ExtractMedia(sent.Message) : null;
-                if (media == null)
-                {
-                    media = new ZapMedia { Kind = "image", MimeType = "image/jpeg", Caption = content.Caption };
-                }
-                if (thumbnail != null && thumbnail.Length > 0) media.Thumb = Convert.ToBase64String(thumbnail);
-
-                ZapMessage message = new ZapMessage
-                {
-                    Id = sent.Key.Id,
-                    ChatJid = jid,
-                    FromMe = true,
-                    SenderJid = MyJid,
-                    Text = string.IsNullOrEmpty(content.Caption) ? "[foto]" : "[foto] " + content.Caption,
-                    Timestamp = sent.MessageTimestamp > 0 ? sent.MessageTimestamp : DateTimeOffset.UtcNow.ToUnixTimeSeconds(),
-                    Status = "enviada",
-                    Media = media
-                };
-                _chats.AddMessage(message, false);
-                return message;
-            }
+                Id = MessageContent.GenerateMessageId(MyJid ?? string.Empty), ChatJid = jid, Text = words == null ? label : label + " " + words,
+                Created = DateTimeOffset.UtcNow.ToUnixTimeSeconds(), Typed = true,
+                MediaType = type, Mime = mime, FileName = fileName, Caption = words, Width = width, Height = height, Seconds = seconds, Pieces = SendQueue.PiecesOf(data),
+                Thumb = thumbnail != null && thumbnail.Length > 0 ? Convert.ToBase64String(thumbnail) : null
+            };
+            await _outbox.AddAsync(entry).ConfigureAwait(false);
+            Task kept = Task.Run(() => _outbox.KeepBytesAsync(entry.Id, data));   // beside the sending, not before it
+            Exception failed;
+            try { return await SendEntryAsync(entry, default(CancellationToken), data, kept).ConfigureAwait(false); }
+            catch (Exception ex) { failed = ex; }
+            try { await kept.ConfigureAwait(false); }
             catch (Exception ex)
             {
-                _log.Warn("Falha a enviar a foto", ex);
-                throw;
+                // not sent and not kept (a full phone): it cannot go later, and must not be said that it will
+                _log.Warn("fila: o ficheiro nao ficou guardado", ex);
+                await _outbox.RemoveAsync(entry.Id).ConfigureAwait(false);
+                throw new InvalidOperationException("sem ligação, e não coube no telemóvel para sair mais tarde");
             }
+            System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(failed).Throw();
+            return null;
         }
 
         /// <summary>Descarrega e decifra o anexo de uma mensagem (so quando a pessoa toca nele).</summary>
@@ -1827,86 +1892,19 @@ namespace Zap.Host
         }
 
         /// <summary>A video goes with its picture, size and length, so it does not arrive as a grey square.</summary>
-        public async Task<ZapMessage> SendFileAsync(string jid, byte[] data, string fileName, string mimeType, string caption, byte[] thumbnail, int width, int height, int seconds)
+        public Task<ZapMessage> SendFileAsync(string jid, byte[] data, string fileName, string mimeType, string caption, byte[] thumbnail, int width, int height, int seconds)
         {
-            if (data == null || data.Length == 0) return null;
-            // the connection is waited for in SendReliablyAsync: no failure here only because it is still opening
-            try
-            {
-                string mime = string.IsNullOrEmpty(mimeType) ? "application/octet-stream" : mimeType;
-                string type = mime.StartsWith("video/", StringComparison.OrdinalIgnoreCase) ? Unison.Socket.Media.MediaType.Video
-                    : mime.StartsWith("audio/", StringComparison.OrdinalIgnoreCase) ? Unison.Socket.Media.MediaType.Audio
-                    : Unison.Socket.Media.MediaType.Document;
-                MediaContent content = new MediaContent(data, type)
-                {
-                    Mimetype = mime,
-                    FileName = fileName,
-                    Thumbnail = thumbnail,
-                    Width = width,
-                    Height = height,
-                    Seconds = seconds,
-                    Caption = type == Unison.Socket.Media.MediaType.Audio || string.IsNullOrWhiteSpace(caption) ? null : caption.Trim()
-                };
-
-                MessageEnvelope sent = await SendReliablyAsync(jid, content).ConfigureAwait(false);
-
-                ZapMedia media = sent.Message != null ? MessageText.ExtractMedia(sent.Message) : null;
-                if (media == null) media = new ZapMedia { Kind = type, MimeType = mime, FileName = fileName, Caption = content.Caption };
-                string text = sent.Message != null ? MessageText.Describe(sent.Message) : null;
-
-                ZapMessage message = new ZapMessage
-                {
-                    Id = sent.Key.Id,
-                    ChatJid = jid,
-                    FromMe = true,
-                    SenderJid = MyJid,
-                    Text = text ?? ("[" + type + "] " + fileName),
-                    Timestamp = sent.MessageTimestamp > 0 ? sent.MessageTimestamp : DateTimeOffset.UtcNow.ToUnixTimeSeconds(),
-                    Status = "enviada",
-                    Media = media
-                };
-                _chats.AddMessage(message, false);
-                return message;
-            }
-            catch (Exception ex)
-            {
-                _log.Warn("Falha a enviar o ficheiro", ex);
-                throw;
-            }
+            string mime = string.IsNullOrEmpty(mimeType) ? "application/octet-stream" : mimeType;
+            string type = mime.StartsWith("video/", StringComparison.OrdinalIgnoreCase) ? Unison.Socket.Media.MediaType.Video
+                : mime.StartsWith("audio/", StringComparison.OrdinalIgnoreCase) ? Unison.Socket.Media.MediaType.Audio
+                : Unison.Socket.Media.MediaType.Document;
+            return SendMediaAsync(jid, data, type, mime, fileName, caption, thumbnail, width, height, seconds);
         }
 
         /// <summary>Envia uma nota de voz (Ogg/Opus, ver <see cref="OpusVoice.WavToOgg"/>).</summary>
-        public async Task<ZapMessage> SendVoiceAsync(string jid, byte[] ogg, int seconds)
+        public Task<ZapMessage> SendVoiceAsync(string jid, byte[] ogg, int seconds)
         {
-            if (ogg == null || ogg.Length == 0) return null;
-            // the connection is waited for in SendReliablyAsync: no failure here only because it is still opening
-            try
-            {
-                MediaContent content = new MediaContent(ogg, Unison.Socket.Media.MediaType.Ptt) { Mimetype = "audio/ogg; codecs=opus", Seconds = seconds };
-                MessageEnvelope sent = await SendReliablyAsync(jid, content).ConfigureAwait(false);
-
-                ZapMedia media = sent.Message != null ? MessageText.ExtractMedia(sent.Message) : null;
-                if (media == null) media = new ZapMedia { Kind = "audio", MimeType = content.Mimetype };
-                string text = sent.Message != null ? MessageText.Describe(sent.Message) : null;
-                ZapMessage message = new ZapMessage
-                {
-                    Id = sent.Key.Id,
-                    ChatJid = jid,
-                    FromMe = true,
-                    SenderJid = MyJid,
-                    Text = text ?? "[audio]",
-                    Timestamp = sent.MessageTimestamp > 0 ? sent.MessageTimestamp : DateTimeOffset.UtcNow.ToUnixTimeSeconds(),
-                    Status = "enviada",
-                    Media = media
-                };
-                _chats.AddMessage(message, false);
-                return message;
-            }
-            catch (Exception ex)
-            {
-                _log.Warn("Falha a enviar a nota de voz", ex);
-                throw;
-            }
+            return SendMediaAsync(jid, ogg, Unison.Socket.Media.MediaType.Ptt, "audio/ogg; codecs=opus", null, null, null, 0, 0, seconds);
         }
 
         private void ApplyHistory(MessagingHistorySet history)

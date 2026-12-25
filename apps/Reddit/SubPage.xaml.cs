@@ -41,12 +41,14 @@ namespace Reddit
         private async void Load()
         {
             _feed = string.IsNullOrEmpty(_args.Sub) ? new RFeed(after => RApi.SearchAsync(_args.Query, after)) : new RFeed(after => RApi.SubAsync(_args.Sub, _sort, after));
-            _feed.Busy = b => Busy.Visibility = b ? Visibility.Visible : Visibility.Collapsed;
-            _feed.Failed = PostView.Failed;
+            RFeed mine = _feed;   // a list left behind by a change of order says nothing any more
+            _feed.Busy = b => { if (mine == _feed) Busy.Visibility = b ? Visibility.Visible : Visibility.Collapsed; };
+            _feed.Failed = ex => { if (mine == _feed) PostView.Failed(ex); };
+            _feed.Note = s => { if (mine == _feed) Status.Text = s ?? string.Empty; };
             List.ItemsSource = _feed.Items;
             Status.Text = string.Empty;
-            await _feed.StartAsync();
-            if (_feed.Items.Count == 0 && Status.Text.Length == 0) Status.Text = "Nada aqui.";
+            await mine.StartAsync();
+            if (mine == _feed && _feed.Items.Count == 0 && Status.Text.Length == 0) Status.Text = "Nada aqui.";
         }
 
         private async System.Threading.Tasks.Task ShowJoinAsync()

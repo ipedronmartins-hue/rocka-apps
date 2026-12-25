@@ -148,7 +148,7 @@ namespace Fotos
             try
             {
                 IList<string> paths = Albums.Paths(Name);
-                Count = paths.Count == 0 ? "vazio" : paths.Count == 1 ? "1 item" : paths.Count + " itens";
+                Count = paths.Count == 0 ? Rocka.Lang.L("vazio") : paths.Count == 1 ? "1 item" : paths.Count + Rocka.Lang.L(" itens");
                 foreach (string path in paths)
                 {
                     StorageFile file;

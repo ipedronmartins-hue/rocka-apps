@@ -1,0 +1,137 @@
+No file came.	Es kam keine Datei.
+search	suchen
+address	Adresse
+change this phone's name	Namen dieses Handys ändern
+look and thanks	Aussehen und Dank
+Near you	In deiner Nähe
+choose files	Dateien wählen
+use the PC's browser	Browser des PCs benutzen
+It only works while the app is open. What you receive goes through your network without encryption: use it at home, not on public Wi-Fi.	Geht nur, solange die App offen ist. Empfangenes läuft unverschlüsselt durch dein Netz: nutze es zu Hause, nicht in öffentlichem WLAN.
+accept	annehmen
+decline	ablehnen
+With the PC's browser	Mit dem Browser des PCs
+On the PC, on the same network, open this address. Nothing to install.	Öffne am PC im selben Netz diese Adresse. Nichts zu installieren.
+To send from the PC to here, choose the files on the page and accept on this screen.	Um vom PC hierher zu senden, wähle die Dateien auf der Seite und nimm sie hier an.
+finish	beenden
+clear the chosen files	gewählte Dateien entfernen
+This phone:	Dieses Handy:
+Code to send here:	Code zum Senden hierher:
+stop asking for a code	keinen Code mehr verlangen
+ask senders for a code	von Sendern einen Code verlangen
+files	Dateien
+Touch the device it goes to.	Tippe auf das Gerät, an das es geht.
+Touch one to send it files.	Tippe auf eins, um ihm Dateien zu senden.
+I see none yet. Open LocalSend on the other device, or this app on another phone, on the same network. If you have neither, use the PC's browser.	Ich sehe noch keins. Öffne LocalSend auf dem anderen Gerät oder diese App auf einem anderen Handy im selben Netz. Sonst nimm den Browser des PCs.
+It does not fit: the phone has no room for these files.	Passt nicht: das Handy hat keinen Platz dafür.
+I could not open the door to receive:	Ich konnte den Empfang nicht öffnen:
+This phone is not on a Wi-Fi network. Connect it to the same network as the other device.	Dieses Handy ist in keinem WLAN. Verbinde es mit demselben Netz wie das andere Gerät.
+Address of the other device	Adresse des anderen Geräts
+That is not an address. It looks like this: 192.168.1.20	Das ist keine Adresse. Sie sieht so aus: 192.168.1.20
+Nobody answered at that address. Check that the app is open on the other device.	Unter dieser Adresse antwortet niemand. Prüfe, ob die App auf dem anderen Gerät offen ist.
+Waiting for	Warte auf
+Accept on the other device.	Nimm auf dem anderen Gerät an.
+The other device asks for a code	Das andere Gerät verlangt einen Code
+That code is wrong. Try again	Der Code ist falsch. Versuch es noch einmal
+Stopped.	Angehalten.
+declined.	hat abgelehnt.
+is busy with another transfer. Try in a moment.	ist mit einer anderen Übertragung beschäftigt. Versuch es gleich noch einmal.
+Too many tries. Open the app again on the other device.	Zu viele Versuche. Öffne die App auf dem anderen Gerät neu.
+It does not fit on the other device.	Passt nicht auf das andere Gerät.
+The other device answered with an error (	Das andere Gerät meldet einen Fehler (
+I could not reach	Nicht erreichbar:
+. Check that the app is still open there and that both are on the same network.	. Prüfe, ob die App dort noch offen ist und beide im selben Netz sind.
+wants to send you a file	will dir eine Datei senden
+wants to send you	will dir senden:
+They go to Downloads.	Sie kommen in „Downloads“.
+Receiving from	Empfange von
+The phone ran out of space.	Der Speicher des Handys ist voll.
+Arrived:	Angekommen:
+of	von
+. The rest stopped halfway and was deleted.	. Der Rest brach ab und wurde gelöscht.
+stop	stopp
+Sending to	Sende an
+arrived there	dort angekommen
+touch to open	zum Öffnen tippen
+arrived damaged, deleted	beschädigt angekommen, gelöscht
+did not go	ging nicht
+Done	Fertig
+Only part of it went	Nur ein Teil ging durch
+It did not go	Es ging nicht durch
+arrived.	angekommen.
+The file is on	Die Datei ist auf
+files are on	Dateien sind auf
+It is in Downloads, in the Passar folder.	Sie ist in „Downloads“, im Ordner Passar.
+close	schließen
+back	zurück
+No app on this phone opens this file. It is kept in Downloads.	Keine App auf diesem Handy öffnet diese Datei. Sie bleibt in „Downloads“.
+The door to receive is not open yet. Touch "search".	Der Empfang ist noch nicht offen. Tippe auf „Suchen“.
+(no Wi-Fi network)	(kein WLAN)
+waiting for whoever types this code on the page:	warte, bis jemand diesen Code auf der Seite eingibt:
+For the PC to fetch files from here, choose them first.	Damit der PC Dateien von hier holen kann, wähle sie zuerst.
+choose other files	andere Dateien wählen
+Name the others see	Name, den die anderen sehen
+cancel	abbrechen
+something failed on the phone	etwas ist auf dem Handy fehlgeschlagen
+That did not work. Try again.	Das hat nicht geklappt. Versuch es noch einmal.
+It took too long. Try again.	Es hat zu lange gedauert. Versuch es noch einmal.
+No connection. Check the internet and try again.	Keine Verbindung. Prüfe das Internet und versuch es noch einmal.
+The phone is out of space.	Der Speicher des Handys ist voll.
+The phone is out of memory. Close other apps.	Dem Handy fehlt Arbeitsspeicher. Schließe andere Apps.
+The server refused the request.	Der Server hat die Anfrage abgelehnt.
+This is no longer available.	Das gibt es nicht mehr.
+Too many requests. Wait a little.	Zu viele Anfragen. Warte ein wenig.
+The server has a problem. Try later.	Der Server hat ein Problem. Versuch es später.
+The file is no longer there.	Die Datei ist nicht mehr da.
+The phone said no. Check this app's permissions.	Das Handy hat es verweigert. Prüfe die Berechtigungen dieser App.
+What failed	Was fehlgeschlagen ist
+The app did not open properly.	Die App wurde nicht richtig geöffnet.
+try again	erneut versuchen
+today	heute
+yesterday	gestern
+FIRST STEPS	ERSTE SCHRITTE
+Everything is connected.	Alles ist verbunden.
+{0} of {1} done · each one brings more into your phone	{0} von {1} erledigt · jeder bringt mehr auf dein Handy
+the session ended: sign in again	die Sitzung ist beendet: melde dich wieder an
+sign in	anmelden
+look: theme and background picture	Aussehen: Design und Hintergrundbild
+look	Aussehen
+Theme	Design
+the phone's	die des Handys
+dark	dunkel
+light	Licht
+Background	Hintergrund
+no picture	kein Bild
+the app's picture	Bild der App
+the app's picture (none here)	Bild der App (hier keins)
+a photo of mine	ein Foto von mir
+Pick the photo below.	Wähle das Foto unten.
+choose photo	Foto wählen
+Photo set.	Foto gesetzt.
+Veil over the picture	Schleier über dem Bild
+medium	mittel
+strong	stark
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Gilt für alle Apps. Manche Teile ändern sich erst beim nächsten Öffnen. Die Sprache richtet sich nach dem Handy.
+No photo chosen.	Kein Foto gewählt.
+Could not use the photo:	Das Foto ließ sich nicht verwenden:
+screen	Bildschirm
+scale	Skalierung
+text	Text
+system:	System:
+your chats on this phone	deine Chats auf diesem Handy
+open	öffnen
+WhatsApp contacts in People	WhatsApp-Kontakte in Leute
+a message button on each contact card	eine Nachrichten-Schaltfläche auf jeder Kontaktkarte
+bring them	holen
+WhatsApp always connected	WhatsApp immer verbunden
+messages arrive at once, even with the screen locked	Nachrichten kommen sofort, auch bei gesperrtem Bildschirm
+turn on	einschalten
+the feed in Gram, messages in Direct, photos in social	der Feed in Gram, Nachrichten in Direct, Fotos in Social
+posts in social and mention alerts	Beiträge in Social und Erwähnungs-Meldungen
+your communities in social	deine Communities in Social
+Google account in YouTube	Google-Konto in YouTube
+your subscriptions and likes	deine Abos und Likes
+save	speichern
+thanks	danke
+The newspapers	Die Zeitungen
+The Windows 10 Mobile community	Die Windows-10-Mobile-Community
+Made by Rocka, not for profit.	Von Rocka gemacht, ohne Gewinn.

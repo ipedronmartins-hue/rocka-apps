@@ -58,9 +58,9 @@ namespace Cortana
             List<Item> next = items.Where(i => i.When > now).Take(3).ToList();
             List<string> parts = new List<string>();
             foreach (Item i in next) parts.Add(Rocka.Quando.Speak(i.When, now, Pt) + ", " + i.Text);
-            string head = items.Count == 1 ? L.T("Tens um lembrete", "You have one reminder") : L.T("Tens " + items.Count + " lembretes", "You have " + items.Count + " reminders");
+            string head = items.Count == 1 ? L.T("Tens um lembrete", "You have one reminder") : L.F("Tens {0} lembretes", "You have {0} reminders", items.Count);
             string body = parts.Count == 0 ? string.Empty : ": " + string.Join("; ", parts);
-            string behind = late.Count == 0 ? string.Empty : late.Count == 1 ? L.T(". Um ficou para trás: ", ". One is overdue: ") + late[0].Text : L.T(". " + late.Count + " ficaram para trás.", ". " + late.Count + " are overdue.");
+            string behind = late.Count == 0 ? string.Empty : late.Count == 1 ? L.T(". Um ficou para trás: ", ". One is overdue: ") + late[0].Text : L.F(". {0} ficaram para trás.", ". {0} are overdue.", late.Count);
             return head + body + behind + ".";
         }
 

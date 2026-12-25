@@ -1,0 +1,182 @@
+new	neu
+lock	sperren
+new group	neue Gruppe
+rename the group	Gruppe umbenennen
+delete the group	Gruppe löschen
+save a copy of the vault	Kopie des Tresors speichern
+look in the whole vault	im ganzen Tresor suchen
+entry	Eintrag
+entries	Einträge
+Nothing with those words.	Nichts mit diesen Wörtern.
+Nothing here yet. Touch new.	Hier ist noch nichts. Tippe auf Neu.
+(no name)	(ohne Namen)
+save	speichern
+cancel	abbrechen
+New group	Neue Gruppe
+Name of the group	Name der Gruppe
+Delete the group	Gruppe löschen
+and what is in it (	und was darin ist (
+Recycle Bin	Papierkorb
+Name	Name
+User or email	Benutzer oder E-Mail
+Password	Passwort
+make a password	Passwort erzeugen
+Size:	Länge:
+with signs	mit Zeichen
+Site	Seite
+Notes	Notizen
+New entry	Neuer Eintrag
+Edit	Bearbeiten
+Give it a name.	Gib ihm einen Namen.
+There are unsaved changes.	Es gibt ungespeicherte Änderungen.
+throw away	verwerfen
+show or hide	zeigen oder verbergen
+edit	bearbeiten
+open the site	Seite öffnen
+move to a group	in eine Gruppe verschieben
+delete	löschen
+user	Benutzer
+password	Passwort
+code	Code
+site	Seite
+notes	Notizen
+attachment, touch to save	Anhang, zum Speichern tippen
+earlier versions	frühere Versionen
+· touch to see them	· zum Ansehen tippen
+Touch a field to copy it.	Tippe auf ein Feld, um es zu kopieren.
+I could not copy it.	Ich konnte ihn nicht kopieren.
+Copied. It is cleared after 30 seconds, or when you come back to this app.	Kopiert. Wird nach 30 Sekunden gelöscht, oder wenn du in diese App zurückkommst.
+Copied:	Kopiert:
+Saved in	Gespeichert in
+. There it is no longer protected.	. Dort ist es nicht mehr geschützt.
+copy the password	Passwort kopieren
+copied	kopiert
+Earlier versions	Frühere Versionen
+close	schließen
+I could not open the site. Is Metro missing?	Ich konnte die Seite nicht öffnen. Fehlt Metro?
+Move to a group	In eine Gruppe verschieben
+move	verschieben
+Delete	Löschen
+It goes to the vault's bin.	Kommt in den Papierkorb des Tresors.
+This time it is for good.	Diesmal ist es endgültig.
+Vault	Tresor
+create	erstellen
+another vault	anderer Tresor
+key file	Schlüsseldatei
+restore a copy	Kopie wiederherstellen
+take off the list	aus der Liste nehmen
+look and thanks	Aussehen und Dank
+Name of the vault	Name des Tresors
+Password of the vault	Passwort des Tresors
+Again, to be sure	Noch einmal, zur Sicherheit
+stop	stopp
+opening…	öffne…
+If you forget it nobody can open the vault: not you, not this app. Write it on paper and keep it safe.	Vergisst du es, öffnet niemand den Tresor: weder du noch diese App. Schreib es auf Papier und bewahre es gut auf.
+This file is empty now. Use "restore a copy" in the menu.	Diese Datei ist jetzt leer. Nimm „Kopie wiederherstellen“ im Menü.
+This file is no longer where it was. Choose it again in "another vault". If it is lost, use "restore a copy" in the menu.	Diese Datei ist nicht mehr an ihrem Platz. Wähle sie neu unter „anderer Tresor“. Ist sie verloren, nimm „Kopie wiederherstellen“.
+The last save did not finish. If it does not open, use "restore a copy" in the menu.	Das letzte Speichern wurde nicht fertig. Geht es nicht auf, nimm „Kopie wiederherstellen“ im Menü.
+Keep your passwords here, in a file that is yours. It is KeePass' own format: it also opens in KeePassXC on a PC and KeePassDX on Android.\n\nTouch create, or another vault to open one you already have.	Bewahre deine Passwörter hier auf, in einer Datei, die dir gehört. Es ist das Format von KeePass: auch KeePassXC am PC und KeePassDX auf Android öffnen es.\n\nTippe auf Erstellen, oder auf „anderer Tresor“, um einen vorhandenen zu öffnen.
+This file is empty: choose the password of the new vault.	Diese Datei ist leer: wähle das Passwort des neuen Tresors.
+create the vault	Tresor erstellen
+open	öffnen
+With a key file.	Mit Schlüsseldatei.
+That file already has a vault. Choose another name.	In dieser Datei ist schon ein Tresor. Wähle einen anderen Namen.
+This vault now opens without a key file.	Dieser Tresor geht jetzt ohne Schlüsseldatei auf.
+This vault's file is no longer there. The app's copies are all that is left of it, and they are deleted for good. To get it back, use "restore a copy" instead.	Die Datei dieses Tresors ist weg. Die Kopien der App sind alles, was bleibt, und sie werden endgültig gelöscht. Um ihn zurückzuholen, nimm „Kopie wiederherstellen“.
+The file stays where it is, but the copies the app kept of this vault are deleted for good.	Die Datei bleibt, wo sie ist, aber die Kopien der App von diesem Tresor werden endgültig gelöscht.
+take off	entfernen
+Off the list.	Aus der Liste genommen.
+There are no copies of this vault yet.	Es gibt noch keine Kopien dieses Tresors.
+The file goes back to how it was at this time. The present one is kept as a copy too.	Die Datei wird wieder so wie zu dieser Zeit. Die jetzige bleibt auch als Kopie.
+Restore a copy	Kopie wiederherstellen
+restore	wiederherstellen
+Restored.	Wiederhergestellt.
+I could not restore the copy.	Ich konnte die Kopie nicht wiederherstellen.
+Use at least 8 letters or signs. A sentence is best.	Nimm mindestens 8 Buchstaben oder Zeichen. Am besten einen Satz.
+The two are not the same.	Die beiden sind nicht gleich.
+The key file is no longer where it was.	Die Schlüsseldatei ist nicht mehr an ihrem Platz.
+This vault is in a form this app only reads. To change it here, save it as KDBX 4 in KeePass or KeePassXC.	Diesen Tresor kann die App nur lesen. Um ihn hier zu ändern, speichere ihn in KeePass oder KeePassXC als KDBX 4.
+The vault opened, but I could not keep a safety copy of it. The phone may be out of room.	Der Tresor ist offen, aber ich konnte keine Sicherheitskopie anlegen. Vielleicht ist das Handy voll.
+An entry was left unsaved:	Ein Eintrag blieb ungespeichert:
+go on	weiter
+It did not open. The password is wrong, or the key file is missing.	Geht nicht auf. Das Passwort ist falsch, oder die Schlüsseldatei fehlt.
+This file is not a KeePass vault.	Diese Datei ist kein KeePass-Tresor.
+This vault is from a version of KeePass this app does not know.	Dieser Tresor ist von einer KeePass-Version, die ich nicht kenne.
+This vault uses a cipher this app does not have. In KeePassXC, change it to AES-256 or ChaCha20.	Dieser Tresor nutzt eine Verschlüsselung, die die App nicht hat. Stell in KeePassXC AES-256 oder ChaCha20 ein.
+This vault asks for more memory than the phone gives. In KeePassXC, lower the memory to 32 MB in the vault's security settings.	Dieser Tresor will mehr Speicher, als das Handy gibt. Senke ihn in KeePassXC in den Sicherheitseinstellungen auf 32 MB.
+The file is damaged or incomplete. In the menu, "restore a copy" brings the last one the app saw whole.	Die Datei ist beschädigt oder unvollständig. „Kopie wiederherstellen“ im Menü holt die letzte heile zurück.
+Lock this vault and open	Diesen Tresor sperren und öffnen:
+stay here	hier bleiben
+The file changed since you opened it, perhaps in another program. I did not write over it. To go on, lock the vault and open it again.	Die Datei hat sich geändert, seit du sie geöffnet hast, vielleicht in einem anderen Programm. Ich habe sie nicht überschrieben. Sperre den Tresor und öffne ihn neu.
+I could not make sure the change is in the file.	Ich bin nicht sicher, ob die Änderung in der Datei ist.
+save a copy	Kopie speichern
+try again	erneut versuchen
+undo	rückgängig
+I could not make that change. All is as it was.	Ich konnte das nicht ändern. Alles ist wie vorher.
+The copy is in	Die Kopie ist in
+I could not save the copy.	Ich konnte die Kopie nicht speichern.
+I already know a vault named	Ich kenne schon einen Tresor namens
+, which I cannot find. Is it this one, moved?	, den ich nicht finde. Ist es dieser, verschoben?
+the same	derselbe
+another	ein anderer
+something failed on the phone	etwas ist auf dem Handy fehlgeschlagen
+That did not work. Try again.	Das hat nicht geklappt. Versuch es noch einmal.
+It took too long. Try again.	Es hat zu lange gedauert. Versuch es noch einmal.
+No connection. Check the internet and try again.	Keine Verbindung. Prüfe das Internet und versuch es noch einmal.
+The phone is out of space.	Der Speicher des Handys ist voll.
+The phone is out of memory. Close other apps.	Dem Handy fehlt Arbeitsspeicher. Schließe andere Apps.
+The server refused the request.	Der Server hat die Anfrage abgelehnt.
+This is no longer available.	Das gibt es nicht mehr.
+Too many requests. Wait a little.	Zu viele Anfragen. Warte ein wenig.
+The server has a problem. Try later.	Der Server hat ein Problem. Versuch es später.
+The file is no longer there.	Die Datei ist nicht mehr da.
+The phone said no. Check this app's permissions.	Das Handy hat es verweigert. Prüfe die Berechtigungen dieser App.
+What failed	Was fehlgeschlagen ist
+The app did not open properly.	Die App wurde nicht richtig geöffnet.
+today	heute
+yesterday	gestern
+FIRST STEPS	ERSTE SCHRITTE
+Everything is connected.	Alles ist verbunden.
+{0} of {1} done · each one brings more into your phone	{0} von {1} erledigt · jeder bringt mehr auf dein Handy
+the session ended: sign in again	die Sitzung ist beendet: melde dich wieder an
+sign in	anmelden
+look: theme and background picture	Aussehen: Design und Hintergrundbild
+look	Aussehen
+Theme	Design
+the phone's	die des Handys
+dark	dunkel
+light	Licht
+Background	Hintergrund
+no picture	kein Bild
+the app's picture	Bild der App
+the app's picture (none here)	Bild der App (hier keins)
+a photo of mine	ein Foto von mir
+Pick the photo below.	Wähle das Foto unten.
+choose photo	Foto wählen
+Photo set.	Foto gesetzt.
+Veil over the picture	Schleier über dem Bild
+medium	mittel
+strong	stark
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Gilt für alle Apps. Manche Teile ändern sich erst beim nächsten Öffnen. Die Sprache richtet sich nach dem Handy.
+No photo chosen.	Kein Foto gewählt.
+Could not use the photo:	Das Foto ließ sich nicht verwenden:
+screen	Bildschirm
+scale	Skalierung
+text	Text
+system:	System:
+your chats on this phone	deine Chats auf diesem Handy
+WhatsApp contacts in People	WhatsApp-Kontakte in Leute
+a message button on each contact card	eine Nachrichten-Schaltfläche auf jeder Kontaktkarte
+bring them	holen
+WhatsApp always connected	WhatsApp immer verbunden
+messages arrive at once, even with the screen locked	Nachrichten kommen sofort, auch bei gesperrtem Bildschirm
+turn on	einschalten
+the feed in Gram, messages in Direct, photos in social	der Feed in Gram, Nachrichten in Direct, Fotos in Social
+posts in social and mention alerts	Beiträge in Social und Erwähnungs-Meldungen
+your communities in social	deine Communities in Social
+Google account in YouTube	Google-Konto in YouTube
+your subscriptions and likes	deine Abos und Likes
+thanks	danke
+The newspapers	Die Zeitungen
+The Windows 10 Mobile community	Die Windows-10-Mobile-Community
+Made by Rocka, not for profit.	Von Rocka gemacht, ohne Gewinn.

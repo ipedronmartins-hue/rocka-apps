@@ -162,7 +162,7 @@ namespace Cortana
             foreach (SuiteApp app in apps)
             {
                 Rocka.Resumo news = app.Summary == null ? null : _waiting.FirstOrDefault(r => r.App == app.Summary);
-                Grid sign = new Grid { Width = side, Height = side, Background = app.Back, VerticalAlignment = VerticalAlignment.Top, Opacity = app.Installed ? 1 : 0.45 };
+                Grid sign = new Grid { Width = side, Height = side, Background = SuiteApp.Plate, VerticalAlignment = VerticalAlignment.Top, Opacity = app.Installed ? 1 : 0.45 };
                 sign.Children.Add(new Image { Source = new Windows.UI.Xaml.Media.Imaging.BitmapImage(app.Picture), Width = side * 0.62, Height = side * 0.62 });
                 if (app.Installed && news != null) Rocka.Ui.HubTiles.Mark(sign, news.Count > 99 ? "99" : news.Count.ToString(), (Brush)Application.Current.Resources["BrandDeep"]);
                 Grid box = new Grid { Width = side, Height = side + 20 };
@@ -460,7 +460,7 @@ namespace Cortana
                 Grid row = new Grid { Padding = new Thickness(14, 10, 14, 10), Background = new SolidColorBrush(Windows.UI.Colors.Transparent) };
                 row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(48) });
                 row.ColumnDefinitions.Add(new ColumnDefinition());
-                Grid sign = new Grid { Width = 48, Height = 48, VerticalAlignment = VerticalAlignment.Top, Background = app != null ? app.Back : (Brush)Application.Current.Resources["Brand"] };
+                Grid sign = new Grid { Width = 48, Height = 48, VerticalAlignment = VerticalAlignment.Top, Background = app != null ? SuiteApp.Plate : (Brush)Application.Current.Resources["Brand"] };
                 if (app != null) sign.Children.Add(new Image { Source = new Windows.UI.Xaml.Media.Imaging.BitmapImage(app.Picture), Width = 30, Height = 30 });
                 row.Children.Add(sign);
                 StackPanel words = new StackPanel { Margin = new Thickness(12, 0, 0, 0) };

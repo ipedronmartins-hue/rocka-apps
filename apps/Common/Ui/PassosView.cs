@@ -29,7 +29,7 @@ namespace Rocka.Ui
             int done = 0;
             foreach (Rocka.Passo p in steps) if (p.Done) done++;
             Children.Add(new TextBlock { Text = Rocka.Lingua.T("PRIMEIROS PASSOS", "FIRST STEPS"), Style = (Style)Application.Current.Resources["RkAppName"], Foreground = accent, Margin = new Thickness(0, 0, 0, 2) });
-            Children.Add(new TextBlock { Text = done == steps.Count ? Rocka.Lingua.T("Está tudo ligado.", "Everything is connected.") : Rocka.Lingua.T(done + " de " + steps.Count + " feitos · cada um junta mais ao teu telemóvel", done + " of " + steps.Count + " done · each one brings more into your phone"), Style = (Style)Application.Current.Resources["RkMeta"], Margin = new Thickness(0, 0, 0, 8) });
+            Children.Add(new TextBlock { Text = done == steps.Count ? Rocka.Lingua.T("Está tudo ligado.", "Everything is connected.") : string.Format(Rocka.Lingua.T("{0} de {1} feitos · cada um junta mais ao teu telemóvel", "{0} of {1} done · each one brings more into your phone"), done, steps.Count), Style = (Style)Application.Current.Resources["RkMeta"], Margin = new Thickness(0, 0, 0, 8) });
             foreach (Rocka.Passo p in steps)
             {
                 Grid row = new Grid { MinHeight = 44, Margin = new Thickness(0, 4, 0, 4) };

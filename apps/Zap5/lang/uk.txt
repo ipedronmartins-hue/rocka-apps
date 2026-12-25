@@ -195,3 +195,155 @@ archived	архівовані
 Not connected.	Немає з’єднання.
 Connected.	З’єднано.
 Connected. Last message: {0}.	З’єднано. Останнє повідомлення: {0}.
+No connection: it is kept and goes by itself.	Немає з'єднання: збережено, надішлеться саме.
+It is already being sent.	Уже надсилається.
+no location permission: turn it on in Settings > Privacy > Location, for WhatsApp	немає дозволу на місцезнаходження: увімкни в Налаштування > Конфіденційність > Розташування
+Bring WhatsApp contacts into the People app? They get name, number and photo, and each contact card shows "message" via Relay.	Перенести контакти WhatsApp до «Людей»? Вони отримають ім'я, номер і фото, а в картці буде «повідомлення» через Relay.
+Keep WhatsApp always connected? Messages arrive instantly, even with the screen locked. It uses approximate network location (never GPS) only to keep the phone from putting Relay to sleep.	Тримати WhatsApp завжди на зв'язку? Повідомлення приходять одразу, навіть із заблокованим екраном. Приблизне місце за мережею (ніколи GPS) потрібне лише для того, щоб телефон не приспав Relay.
+WhatsApp contacts in the People app (	Контакти WhatsApp у «Людях» (
+updated). Each contact card has "message" via Relay.	оновлено). У кожній картці є «повідомлення» через Relay.
+MB, too big for this phone (max	МБ, завелике для телефона (макс.
+The phone refused background activity (	Телефон заборонив роботу у фоні (
+). See Settings > System > Battery > usage by app.	). Дивись Налаштування > Система > Батарея > використання застосунками.
+This audio went silent when converting (	Аудіо стало беззвучним після перетворення (
+s · audio volume	с · гучність
+The phone can't play this audio (	Телефон не може відтворити це аудіо (
+The phone has no app to open this file. Use "save to phone".	На телефоні немає застосунку для цього файлу. Скористайся «зберегти на телефон».
+The photo wasn't sent (	Фото не надіслано (
+This contact has no complete mobile number. Numbers saved without a country code are treated as Portuguese.	У контакта немає повного мобільного номера. Номери без коду країни вважаються португальськими.
+Type the number with the country code, for example 351 912 345 678.	Введи номер із кодом країни, наприклад 380 50 123 4567.
+Type your number with the country code and request an 8-letter code. On your main phone choose "Link with phone number".	Введи свій номер із кодом країни і запитай код із 8 літер. На основному телефоні вибери «Прив'язати за номером телефону».
+Uses location (network only, rarely) so the phone doesn't put the app to sleep. Uses more battery and shows the location icon. Battery saver or closing the app in the switcher turns it off until you open it again.	Використовує місцезнаходження (лише мережа, зрідка), щоб телефон не присипляв застосунок. Витрачає більше батареї. Економія енергії або закриття вимикає це, доки не відкриєш знову.
+Every 15 minutes, and when the internet comes back, the app connects briefly and alerts you to what arrived; you can reply to an alert without opening it. For instant messages, use "always connected" above.	Кожні 15 хвилин і коли повертається інтернет, застосунок коротко під'єднується і сповіщає про нове; на сповіщення можна відповісти. Для миттєвих повідомлень увімкни «завжди на зв'язку» вище.
+. Check the log in 30 s.	. Глянь журнал через 30 с.
+(empty log: the background task never ran)	(журнал порожній: фонове завдання не запускалося)
+Also from the last times Relay was open. It doesn't contain message text; it has numbers and chat identifiers, so share it only with me.	Також з останніх відкриттів Relay. Без тексту повідомлень, але з номерами та ідентифікаторами: ділись лише зі мною.
+· unofficial client, not affiliated with WhatsApp or Meta.	· неофіційний клієнт, не пов'язаний з WhatsApp чи Meta.
+Google News	Google News
+Continue reading	Читати далі
+Read more	Докладніше
+Learn more	Дізнатися більше
+WhatsApp contacts in People	контакти WhatsApp у Людях
+a message button on each contact card	кнопка повідомлення на кожній картці контакту
+bring them now	додати зараз
+WhatsApp always connected	WhatsApp завжди на зв'язку
+messages arrive instantly, even with the screen locked	повідомлення приходять миттєво, навіть із заблокованим екраном
+the feed in Shutter, messages in Ping and photos in social	стрічка в Shutter, повідомлення в Ping і фото в соцмережах
+posts in social and mention alerts	дописи в соцмережах і сповіщення про згадки
+your communities in social	твої спільноти в соцмережах
+Google account for YouTube	обліковий запис Google для YouTube
+your subscriptions and likes	твої підписки та вподобання
+at 8 ... at night	о 8 ... ввечері
+Friday at 9	У п'ятницю о 9
+o'clock	години
+at	о
+half an hour	пів години
+thirty	тридцять
+a quarter	чверть
+3 messages from Ana	3 повідомлення від Ани
+sign out	вийти
+Sign out?	Вийти?
+To come back, you'll have to sign in again.	Щоб повернутися, потрібно буде увійти знову.
+It doesn't contain message text.	Тут немає тексту повідомлень.
+this app	цей застосунок
+the phone's	телефону
+signing out...	виходжу...
+getting started	початок роботи
+what's left to connect in the ecosystem	що ще залишилося підключити в екосистемі
+Couldn't check the account:	Не вдалося перевірити обліковий запис:
+Everything is connected.	Усе підключено.
+of	з
+done · each one brings more into your phone	готово · кожен приносить у твій телефон більше
+audio	аудіо
+The reply has not gone out yet. It goes by itself once connected:	Відповідь ще не надіслано. Вона піде сама після з'єднання:
+The photo was not sent:	Фото не надіслано:
+I couldn't open the videos:	Не вдалося відкрити відео:
+preparing the video...	готую відео...
+The video is too large, even reduced.	Відео завелике, навіть зменшене.
+sending the video... (it waits for the connection if needed)	надсилаю відео... (за потреби чекає на з'єднання)
+The video was not sent:	Відео не надіслано:
+status	статус
+record video	записати відео
+video	відео
+From the last 24 hours. The people who posted them are not told you saw them.	За останні 24 години. Автори не дізнаються, що ти переглянув.
+No status yet. They show up here as your contacts post them, while the phone is connected to WhatsApp.	Статусів ще немає. Вони з'являються, коли контакти їх публікують, поки телефон на зв'язку з WhatsApp.
+open the chat	відкрити чат
+yours	твій
+I couldn't open it:	Не вдалося відкрити:
+This phone can't show this video.	Телефон не може показати це відео.
+The video is longer than 3 minutes: trim it in Photos first.	Відео довше за 3 хвилини: спершу обріж його у «Фото».
+This video can't be read. Try an MP4 from the camera.	Відео не читається. Спробуй MP4 з камери.
+This video can't be converted. Try an MP4 from the camera.	Відео не перетворюється. Спробуй MP4 з камери.
+new message	нове повідомлення
+1 message from	1 повідомлення від
+messages from	повідомлень від
+the app's picture (none here)	зображення застосунку (тут немає)
+the app's picture	зображення застосунку
+Pick the photo below.	Вибери фото нижче.
+choose photo	вибрати фото
+Theme	Тема
+look: theme and background picture	вигляд: тема і тло
+cancel	скасувати
+now	зараз
+look	вигляд
+on	увімкнено
+alerts	сповіщення
+account	обліковий запис
+diagnostics	діагностика
+about	про застосунок
+general	загальні
+The picture has a size I cannot read (	Зображення має розмір, який я не можу прочитати (
+something failed on the phone	щось не вийшло на телефоні
+That did not work. Try again.	Не вийшло. Спробуйте ще раз.
+It took too long. Try again.	Це тривало надто довго. Спробуй ще раз.
+No connection. Check the internet and try again.	Немає з'єднання. Перевір інтернет і спробуй ще раз.
+The phone is out of space.	На телефоні немає місця.
+The phone is out of memory. Close other apps.	Телефону бракує пам'яті. Закрий інші застосунки.
+The server refused the request.	Сервер відхилив запит.
+This is no longer available.	Це більше недоступно.
+Too many requests. Wait a little.	Забагато запитів. Зачекай трохи.
+The server has a problem. Try later.	На сервері проблема. Спробуй пізніше.
+The file is no longer there.	Файлу там більше немає.
+The phone said no. Check this app's permissions.	Телефон відмовив. Перевір дозволи застосунку.
+What failed	Що не вдалося
+The app did not open properly.	Програма відкрилася неправильно.
+This could not be read now. It was left as it was; try again.	Зараз це не вдалося прочитати. Усе лишилося як було; спробуй ще раз.
+The backup file is damaged or incomplete. Nothing was changed.	Файл копії пошкоджений або неповний. Нічого не змінено.
+One of the parts changed during the backup. Try again.	Одна з частин змінилася під час копіювання. Спробуй ще раз.
+This file is not a backup of these apps.	Цей файл не є копією цих застосунків.
+This backup was made by a newer version. Update this app first.	Цю копію зробила новіша версія. Спершу онови застосунок.
+The password does not open this backup.	Пароль не відкриває цю копію.
+This was kept by a newer version of this app. Update it first.	Це зберегла новіша версія застосунку. Спершу онови його.
+The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Запис попереднього відновлення пошкоджений, скасувати його вже не можна. Вибери «усе гаразд», щоб продовжити.
+One part was put back by another version of this app. Update it and try again.	Одну частину відновила інша версія застосунку. Онови його і спробуй ще раз.
+FIRST STEPS	ПЕРШІ КРОКИ
+{0} of {1} done · each one brings more into your phone	{0} з {1} готово · кожен додає щось до телефона
+the session ended: sign in again	сесія завершилась: увійди знову
+sign in	увійти
+dark	темна
+light	світло
+Background	Тло
+no picture	без зображення
+a photo of mine	моє фото
+Photo set.	Фото встановлено.
+Veil over the picture	Затемнення зображення
+medium	середній
+strong	сильне
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Діє для всіх застосунків. Дещо зміниться після повторного відкриття. Мова така, як у телефоні.
+No photo chosen.	Фото не вибрано.
+Could not use the photo:	Не вдалося використати фото:
+screen	екран
+scale	масштаб
+text	текст
+system:	система:
+your chats on this phone	твої чати на цьому телефоні
+bring them	перенести
+messages arrive at once, even with the screen locked	повідомлення приходять одразу, навіть із заблокованим екраном
+turn on	увімкнути
+the feed in Gram, messages in Direct, photos in social	стрічка в Gram, повідомлення в Direct, фото в Social
+Google account in YouTube	обліковий запис Google у YouTube
+thanks	подяки
+The newspapers	Газети
+The Windows 10 Mobile community	Спільнота Windows 10 Mobile
+Made by Rocka, not for profit.	Зробив Rocka, без прибутку.
+{0} WhatsApp contacts in the People app ({1} new, {2} updated). Each contact card has "message" via Relay.	Контактів WhatsApp у застосунку «Люди»: {0} (нових {1}, оновлених {2}). У картці кожного є «повідомлення» через Relay.

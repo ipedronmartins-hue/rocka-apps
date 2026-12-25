@@ -5,7 +5,7 @@
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   IgnorableNamespaces="uap mp">
 
-  <Identity Name="Rocka.Nuvem" Publisher="CN=Rocka" Version="1.0.3.0" />
+  <Identity Name="Rocka.Nuvem" Publisher="CN=Rocka" Version="1.0.6.0" />
   <mp:PhoneIdentity PhoneProductId="94ecfa03-ca8d-40b9-99f2-95935b35006c" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 
   <Properties>
@@ -24,14 +24,14 @@
 
   <Applications>
     <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="Nuvem.App">
-      <uap:VisualElements DisplayName="Nuvem" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" Description="Os teus ficheiros no Google Drive" BackgroundColor="#0063B1">
+      <uap:VisualElements DisplayName="Nuvem" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" Description="Os teus ficheiros no Google Drive" BackgroundColor="#1B2230">
         <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square71x71Logo="Assets\Square71x71Logo.png" ShortName="Nuvem">
           <uap:ShowNameOnTiles>
             <uap:ShowOn Tile="square150x150Logo" />
             <uap:ShowOn Tile="wide310x150Logo" />
           </uap:ShowNameOnTiles>
         </uap:DefaultTile>
-        <uap:SplashScreen Image="Assets\SplashScreen.png" BackgroundColor="#0063B1" />
+        <uap:SplashScreen Image="Assets\SplashScreen.png" BackgroundColor="#1B2230" />
       </uap:VisualElements>
       <Extensions>
         <uap:Extension Category="windows.protocol"><uap:Protocol Name="rocka-nuvem"><uap:DisplayName>Nuvem</uap:DisplayName></uap:Protocol></uap:Extension>

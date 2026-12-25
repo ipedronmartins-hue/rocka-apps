@@ -1,0 +1,134 @@
+You can block in the Phone app: in the calls, hold the number and choose block.	Du kannst in der Telefon-App sperren: halte die Nummer in der Anrufliste und wähle Sperren.
+block private numbers	private Nummern sperren
+block unknown numbers	unbekannte Nummern sperren
+on	an
+off	aus
+You may miss calls from people you have not saved: the hospital, the school, a delivery.	Du verpasst vielleicht Anrufe von nicht gespeicherten Nummern: Krankenhaus, Schule, Lieferung.
+number	Nummer
+block this number	diese Nummer sperren
+choose from recent calls	aus den letzten Anrufen wählen
+I could not read the saved list, so I leave it alone. Close the app and open it again.	Ich konnte die Liste nicht lesen und lasse sie in Ruhe. Schließe die App und öffne sie neu.
+Windows itself refuses the call, even with this app closed. The list here replaces the one you may have in the Phone app.	Windows selbst lehnt den Anruf ab, auch wenn diese App zu ist. Diese Liste ersetzt die der Telefon-App.
+This phone does not let apps block calls.	Dieses Handy lässt Apps keine Anrufe sperren.
+The phone did not accept the change.	Das Handy hat die Änderung nicht angenommen.
+The phone did not accept the list.	Das Handy hat die Liste nicht angenommen.
+The phone accepted it, but I could not save the list here. Check the free space and change it again.	Das Handy hat zugestimmt, aber ich konnte die Liste hier nicht speichern. Prüfe den freien Platz und ändere sie noch einmal.
+This does not look like a phone number.	Das sieht nicht wie eine Telefonnummer aus.
+unblock	entsperren
+The phone did not let me see the calls. Type the number.	Das Handy ließ mich die Anrufe nicht sehen. Gib die Nummer ein.
+There are no calls with a number.	Es gibt keine Anrufe mit Nummer.
+who stops calling?	wer soll nicht mehr anrufen?
+block	blockieren
+cancel	abbrechen
+swap the two	beide tauschen
+how much	wie viel
+I could not fetch the rates. Check the internet and touch check again.	Ich konnte die Kurse nicht holen. Prüfe das Internet und tippe noch einmal auf Prüfen.
+I could not fetch newer ones.	Ich konnte keine neueren holen.
+European Central Bank reference rate of	Referenzkurs der Europäischen Zentralbank vom
+. A bank or an exchange office always charges more.	. Eine Bank oder Wechselstube nimmt immer mehr.
+fetching the rates…	Kurse werden geholt…
+This phone does not show its compass to apps.	Dieses Handy zeigt Apps seinen Kompass nicht.
+waiting for the compass…	warte auf den Kompass…
+This phone does not show its tilt to apps.	Dieses Handy zeigt Apps seine Neigung nicht.
+north,north-east,east,south-east,south,south-west,west,north-west	Norden,Nordosten,Osten,Südosten,Süden,Südwesten,Westen,Nordwesten
+Not very sure: draw an eight in the air with the phone, away from metal.	Nicht sehr sicher: zeichne mit dem Handy eine Acht in die Luft, fern von Metall.
+where the top of the phone points	wohin die Oberkante des Handys zeigt
+lying: how far from flat	liegend: wie weit von der Waagerechten
+standing: how far its side is off	stehend: wie schief die Seite ist
+charging	lädt
+plugged in	angeschlossen
+in use	in Gebrauch
+about	über
+left	übrig
+holds	hält
+% of what it held when new	% von dem, was sie neu hielt
+battery	Akku
+free	frei
+of	von
+space on the phone	Platz auf dem Handy
+memory card	Speicherkarte
+network	Netz
+no internet	kein Internet
+mobile data	mobile Daten
+signal	Signal
+of 5	von 5
+mobile data this month	mobile Daten in diesem Monat
+Wi-Fi this month	WLAN in diesem Monat
+received	empfangen
+· sent	· gesendet
+phone	Handy
+· on for	· an seit
+Tools	Werkzeuge
+torch	Taschenlampe
+check again	noch einmal prüfen
+look and thanks	Aussehen und Dank
+convert	umrechnen
+measure	messen
+calls	Anrufe
+This phone's system does not show its light to apps. Windows' own torch is in the action centre.	Dieses System zeigt Apps sein Licht nicht. Die Taschenlampe von Windows ist im Info-Center.
+something failed on the phone	etwas ist auf dem Handy fehlgeschlagen
+That did not work. Try again.	Das hat nicht geklappt. Versuch es noch einmal.
+It took too long. Try again.	Es hat zu lange gedauert. Versuch es noch einmal.
+No connection. Check the internet and try again.	Keine Verbindung. Prüfe das Internet und versuch es noch einmal.
+The phone is out of space.	Der Speicher des Handys ist voll.
+The phone is out of memory. Close other apps.	Dem Handy fehlt Arbeitsspeicher. Schließe andere Apps.
+The server refused the request.	Der Server hat die Anfrage abgelehnt.
+This is no longer available.	Das gibt es nicht mehr.
+Too many requests. Wait a little.	Zu viele Anfragen. Warte ein wenig.
+The server has a problem. Try later.	Der Server hat ein Problem. Versuch es später.
+The file is no longer there.	Die Datei ist nicht mehr da.
+The phone said no. Check this app's permissions.	Das Handy hat es verweigert. Prüfe die Berechtigungen dieser App.
+What failed	Was fehlgeschlagen ist
+The app did not open properly.	Die App wurde nicht richtig geöffnet.
+try again	erneut versuchen
+around	etwa
+today	heute
+yesterday	gestern
+FIRST STEPS	ERSTE SCHRITTE
+Everything is connected.	Alles ist verbunden.
+{0} of {1} done · each one brings more into your phone	{0} von {1} erledigt · jeder bringt mehr auf dein Handy
+the session ended: sign in again	die Sitzung ist beendet: melde dich wieder an
+sign in	anmelden
+look: theme and background picture	Aussehen: Design und Hintergrundbild
+look	Aussehen
+Theme	Design
+the phone's	die des Handys
+dark	dunkel
+light	Licht
+Background	Hintergrund
+no picture	kein Bild
+the app's picture	Bild der App
+the app's picture (none here)	Bild der App (hier keins)
+a photo of mine	ein Foto von mir
+Pick the photo below.	Wähle das Foto unten.
+choose photo	Foto wählen
+Photo set.	Foto gesetzt.
+Veil over the picture	Schleier über dem Bild
+medium	mittel
+strong	stark
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Gilt für alle Apps. Manche Teile ändern sich erst beim nächsten Öffnen. Die Sprache richtet sich nach dem Handy.
+No photo chosen.	Kein Foto gewählt.
+Could not use the photo:	Das Foto ließ sich nicht verwenden:
+screen	Bildschirm
+scale	Skalierung
+text	Text
+system:	System:
+your chats on this phone	deine Chats auf diesem Handy
+open	öffnen
+WhatsApp contacts in People	WhatsApp-Kontakte in Leute
+a message button on each contact card	eine Nachrichten-Schaltfläche auf jeder Kontaktkarte
+bring them	holen
+WhatsApp always connected	WhatsApp immer verbunden
+messages arrive at once, even with the screen locked	Nachrichten kommen sofort, auch bei gesperrtem Bildschirm
+turn on	einschalten
+the feed in Gram, messages in Direct, photos in social	der Feed in Gram, Nachrichten in Direct, Fotos in Social
+posts in social and mention alerts	Beiträge in Social und Erwähnungs-Meldungen
+your communities in social	deine Communities in Social
+Google account in YouTube	Google-Konto in YouTube
+your subscriptions and likes	deine Abos und Likes
+save	speichern
+thanks	danke
+The newspapers	Die Zeitungen
+The Windows 10 Mobile community	Die Windows-10-Mobile-Community
+Made by Rocka, not for profit.	Von Rocka gemacht, ohne Gewinn.
+close	schließen

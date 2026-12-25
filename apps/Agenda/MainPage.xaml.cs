@@ -62,6 +62,13 @@ namespace Agenda
 
         private bool Back()
         {
+            if (Import.Visibility == Visibility.Visible)
+            {
+                if (_saving) return true;
+                _asked++;
+                Import.Visibility = Visibility.Collapsed; _brought = null; ImRows.Children.Clear();
+                Bar.Visibility = Editor.Visibility == Visibility.Visible || Details.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible; return true;
+            }
             if (Editor.Visibility == Visibility.Visible) { Editor.Visibility = Visibility.Collapsed; Bar.Visibility = Visibility.Visible; return true; }
             if (Details.Visibility == Visibility.Visible) { Details.Visibility = Visibility.Collapsed; Bar.Visibility = Visibility.Visible; return true; }
             return false;
@@ -86,6 +93,10 @@ namespace Agenda
                 List<Ev> next = await Cal.RangeAsync(DateTime.Today, Ahead);
                 ShowList(next);
                 await LoadMonthAsync();
+#if DEBUG
+                // to photograph the page of an .ics file: an invented one, left there by the test
+                if (!_loaded) { var demo = await Windows.Storage.ApplicationData.Current.LocalFolder.TryGetItemAsync("prova.ics") as Windows.Storage.StorageFile; if (demo != null) await OpenIcsAsync(demo); }
+#endif
                 _loaded = true;
                 var share = Cal.ShareAsync(next);
             }
@@ -281,7 +292,7 @@ namespace Agenda
 
         private void New_Click(object sender, RoutedEventArgs e)
         {
-            _editing = null;
+            _editing = null; Plain();
             EdHead.Text = Rocka.Lang.L("novo evento");
             EdTitle.Text = string.Empty;
             EdPlace.Text = string.Empty;
@@ -307,6 +318,7 @@ namespace Agenda
         /// <summary>A new event already filled in (from the Cortana): the owner checks it and saves.</summary>
         public void NewFrom(string title, DateTime? at)
         {
+            if (Editor.Visibility == Visibility.Visible && (EdTitle.Text + EdPlace.Text + EdNotes.Text).Trim().Length > 0) { EdStatus.Text = Rocka.Lang.L("Guarda ou fecha este evento primeiro. O outro não foi aberto."); return; }
             New_Click(null, null);
             EdTitle.Text = title ?? string.Empty;
             if (at.HasValue)
@@ -321,7 +333,7 @@ namespace Agenda
             if (_shown == null || !_shown.Mine) return;
             Appointment a = await Cal.GetMineAsync(_shown.Id);
             if (a == null) return;
-            _editing = _shown.Id;
+            _editing = _shown.Id; Plain(); _before = a;
             EdHead.Text = Rocka.Lang.L("editar evento");
             EdTitle.Text = a.Subject ?? string.Empty;
             EdPlace.Text = a.Location ?? string.Empty;
@@ -330,14 +342,64 @@ namespace Agenda
             EdStart.Time = a.StartTime.LocalDateTime.TimeOfDay;
             EdEnd.Time = (a.StartTime + a.Duration).LocalDateTime.TimeOfDay;
             EdAllDay.IsChecked = a.AllDay;
+            _openDay = EdDay.Date.Date; _openStart = EdStart.Time; _openEnd = EdEnd.Time;
+            AppointmentRecurrence rule = _before.Recurrence;
+            if (rule != null) { _openWeek = rule.DaysOfWeek; _openDate = rule.Day; _openMonth = rule.Month; }
             int r = Array.FindIndex(Reminders, x => x == a.Reminder);
-            EdReminder.SelectedIndex = r < 0 ? 0 : r;
-            EdRepeat.SelectedIndex = a.Recurrence == null ? 0 : a.Recurrence.Unit == AppointmentRecurrenceUnit.Daily ? 1 : a.Recurrence.Unit == AppointmentRecurrenceUnit.Weekly ? 2 : a.Recurrence.Unit == AppointmentRecurrenceUnit.Monthly ? 3 : 4;
+            // what these lists cannot say (a rule or a reminder that came in an .ics) stays as it is, unless another line is chosen
+            if (r < 0) { EdReminder.Items.Add(Rocka.Lang.L("como está")); r = Reminders.Length; }
+            EdReminder.SelectedIndex = r;
+int kind = Kind(a.Recurrence, a.StartTime.LocalDateTime);
+            if (kind < 0) { EdRepeat.Items.Add(Rocka.Lang.L("como está")); kind = RepeatNames.Length; }
+            EdRepeat.SelectedIndex = kind;
             EdWhere.SelectedIndex = 0;
             EdWhere.IsEnabled = false;
             EdStatus.Text = string.Empty;
             Details.Visibility = Visibility.Collapsed;
             Editor.Visibility = Visibility.Visible;
+        }
+
+        private DateTime _openDay;
+        private TimeSpan _openStart, _openEnd;
+        private AppointmentDaysOfWeek _openWeek;
+        private uint _openDate, _openMonth;
+
+        /// <summary>A rule kept "as it is" follows the event to its new day; false when only the owner can say what it becomes.</summary>
+        private bool Follow(AppointmentRecurrence r, DateTime day)
+        {
+            if (r == null || r.Unit == AppointmentRecurrenceUnit.Daily) return true;
+            // from the rule as it was opened: a try that was not saved may have moved it already
+            if (r.Unit == AppointmentRecurrenceUnit.Weekly) r.DaysOfWeek = _openWeek;
+            else if (r.Unit == AppointmentRecurrenceUnit.Monthly) r.Day = _openDate;
+            else if (r.Unit == AppointmentRecurrenceUnit.Yearly) { r.Day = _openDate; r.Month = _openMonth; }   // the "on day" kinds have no such fields
+            if (day == _openDay) return true;
+            if (r.Unit == AppointmentRecurrenceUnit.Weekly && (r.DaysOfWeek == Week(_openDay.DayOfWeek) || r.DaysOfWeek == Week(day.DayOfWeek))) { r.DaysOfWeek = Week(day.DayOfWeek); return true; }
+            if (r.Unit == AppointmentRecurrenceUnit.Monthly) { r.Day = (uint)day.Day; return true; }
+            if (r.Unit == AppointmentRecurrenceUnit.Yearly) { r.Day = (uint)day.Day; r.Month = (uint)day.Month; return true; }
+            return false;
+        }
+
+        private Appointment _before;   // the event being changed, as it is saved
+        private void Plain()
+        {
+            _before = null;
+            while (EdReminder.Items.Count > Reminders.Length) EdReminder.Items.RemoveAt(Reminders.Length);
+            while (EdRepeat.Items.Count > RepeatNames.Length) EdRepeat.Items.RemoveAt(RepeatNames.Length);
+        }
+
+        /// <summary>The line of the list that says this whole rule, or -1.</summary>
+        private static int Kind(AppointmentRecurrence r, DateTime start)
+        {
+            if (r == null) return 0;
+            if (r.Interval != 1 || r.Occurrences.HasValue || r.Until.HasValue) return -1;
+            switch (r.Unit)
+            {
+                case AppointmentRecurrenceUnit.Daily: return 1;
+                case AppointmentRecurrenceUnit.Weekly: return r.DaysOfWeek == Week(start.DayOfWeek) ? 2 : -1;
+                case AppointmentRecurrenceUnit.Monthly: return r.Day == start.Day ? 3 : -1;
+                case AppointmentRecurrenceUnit.Yearly: return r.Day == start.Day && r.Month == start.Month ? 4 : -1;
+                default: return -1;
+            }
         }
 
         private void EdAllDay_Changed(object sender, RoutedEventArgs e) { EdTimes.Visibility = EdAllDay.IsChecked == true ? Visibility.Collapsed : Visibility.Visible; }
@@ -346,6 +408,12 @@ namespace Agenda
         private TimeSpan _lastStart;
         private void EdStart_TimeChanged(object sender, TimeSpan oldTime)
         {
+            if (_before != null && !_before.AllDay)
+            {
+                // the same length on the clock, past midnight too; whole days are added when it is saved
+                EdEnd.Time = new TimeSpan(((EdStart.Time + EdEnd.Time - oldTime).Ticks % TimeSpan.TicksPerDay + TimeSpan.TicksPerDay) % TimeSpan.TicksPerDay);
+                _lastStart = EdStart.Time; return;
+            }
             TimeSpan len = EdEnd.Time - oldTime;
             if (len <= TimeSpan.Zero) len = TimeSpan.FromHours(1);
             TimeSpan end = EdStart.Time + len;
@@ -366,16 +434,31 @@ namespace Agenda
                 Details = EdNotes.Text,
                 AllDay = allDay
             };
-            if (allDay) { a.StartTime = new DateTimeOffset(day); a.Duration = TimeSpan.FromDays(1); }
+            if (allDay) { a.StartTime = new DateTimeOffset(day); a.Duration = _before != null && _before.AllDay && _before.Duration > TimeSpan.FromDays(1) ? _before.Duration : TimeSpan.FromDays(1); }
             else
             {
                 a.StartTime = new DateTimeOffset(day + EdStart.Time);
                 TimeSpan len = EdEnd.Time - EdStart.Time;
-                if (len <= TimeSpan.Zero) len += TimeSpan.FromDays(1);   // ends after midnight
+                bool timed = _before != null && !_before.AllDay;
+                // how long it was on the clock: the real length has one hour more or less when the hour changes in between
+                TimeSpan was = timed ? _before.StartTime.Add(_before.Duration).LocalDateTime - _before.StartTime.LocalDateTime : TimeSpan.Zero;
+                if (timed && was <= TimeSpan.Zero) was = _before.Duration;   // short, across the hour that comes twice
+                if (timed && (len - (_openEnd - _openStart)).Ticks % TimeSpan.TicksPerDay == 0) len = was;   // only moved: as long as it was
+                else
+                {
+                    if (len < TimeSpan.Zero || (len == TimeSpan.Zero && !(timed && was.Ticks % TimeSpan.TicksPerDay == 0))) len += TimeSpan.FromDays(1);   // ends after midnight
+                    if (timed) len += TimeSpan.FromDays(was.Days);   // one of several days keeps them: the page only shows the hours
+                }
+                TimeSpan real = new DateTimeOffset(day + EdStart.Time + len) - a.StartTime;   // from the clock back to real time
+                if (real > TimeSpan.Zero) len = real;   // not when it starts in the hour that is skipped
+                // nothing touched: the real length, that the clock does not tell when the hour changes in between
+                if (timed && day == _openDay && EdStart.Time == _openStart && EdEnd.Time == _openEnd) { a.StartTime = _before.StartTime; len = _before.Duration; }
                 a.Duration = len;
             }
-            if (EdReminder.SelectedIndex > 0) a.Reminder = Reminders[EdReminder.SelectedIndex];
-            if (EdRepeat.SelectedIndex > 0)
+            if (EdReminder.SelectedIndex >= Reminders.Length) a.Reminder = _before.Reminder;
+            else if (EdReminder.SelectedIndex > 0) a.Reminder = Reminders[EdReminder.SelectedIndex];
+            if (EdRepeat.SelectedIndex >= RepeatNames.Length) a.Recurrence = _before.Recurrence;
+            else if (EdRepeat.SelectedIndex > 0)
             {
                 AppointmentRecurrence r = new AppointmentRecurrence { Interval = 1 };
                 switch (EdRepeat.SelectedIndex)
@@ -407,9 +490,10 @@ namespace Agenda
         private async void EdSave_Click(object sender, RoutedEventArgs e)
         {
             if (EdTitle.Text.Trim().Length == 0) { EdStatus.Text = Rocka.Lang.L("Escreve o que é."); return; }
-            Appointment a = Build();
             try
             {
+                if (EdRepeat.SelectedIndex >= RepeatNames.Length && !Follow(_before.Recurrence, EdDay.Date.Date)) { EdStatus.Text = Rocka.Lang.L("Mudaste o dia: escolhe como repete."); return; }
+                Appointment a = Build();
                 if (EdWhere.SelectedIndex == 1 && _editing == null)
                 {
                     // the system's screen: the owner picks the account and confirms there
@@ -428,7 +512,80 @@ namespace Agenda
             _month = new DateTime(_picked.Year, _picked.Month, 1);
             Reload();
         }
-    
+
+        // ---- an .ics file: an invitation, or a whole calendar ----
+
+        private const int ShownRows = 60;
+        private List<Convite> _brought;
+        private bool _saving;
+        private int _asked;
+
+        public async Task OpenIcsAsync(Windows.Storage.StorageFile file)
+        {
+            if (_saving) { ImStatus.Text = Rocka.Lang.L("Ainda estou a guardar o anterior. Abre este outra vez depois."); return; }
+            int me = ++_asked; _brought = null; ImRows.Children.Clear(); ImStatus.Text = string.Empty; ImSave.Visibility = Visibility.Collapsed; ImSave.IsEnabled = true; ImClose.IsEnabled = true;
+            ImClose.Content = Rocka.Lang.L("fechar"); ImHead.Text = Rocka.Lang.L("a abrir…"); Import.Visibility = Visibility.Visible; Bar.Visibility = Visibility.Collapsed;
+            List<Convite> all;
+            try
+            {
+                ulong size = (await file.GetBasicPropertiesAsync()).Size; if (me != _asked) return;   // another file was opened meanwhile
+                if (size > 8 * 1024 * 1024) { ImHead.Text = Rocka.Lang.L("Este ficheiro é grande demais para um calendário."); return; }
+                byte[] bytes = System.Runtime.InteropServices.WindowsRuntime.WindowsRuntimeBufferExtensions.ToArray(await Windows.Storage.FileIO.ReadBufferAsync(file));
+                all = await Task.Run(() => Ics.Ler(bytes, TimeZoneInfo.Local)); if (me != _asked) return;
+            }
+            catch (Exception) when (me != _asked) { return; }
+            catch (FormatException) { ImHead.Text = Rocka.Lang.L("Este ficheiro não é um calendário."); return; }
+            catch (Exception ex) { ImHead.Text = Rocka.Lang.L("O ficheiro não abriu: ") + Rocka.Falhas.Say(ex); return; }
+            if (all.Count == 0) { ImHead.Text = Rocka.Lang.L("Este calendário não tem eventos."); return; }
+            _brought = all; bool gone = all.All(c => c.Cancelado); Convite one = all.Count == 1 ? all[0] : null;
+            ImHead.Text = one != null ? (one.Titulo.Length > 0 ? one.Titulo : Rocka.Lang.L("(sem título)")) : string.Format(Rocka.Lang.L("{0} eventos"), all.Count);
+            foreach (Convite c in all.Take(ShownRows)) Row(c, one != null);
+            if (all.Count > ShownRows) Line(string.Format(Rocka.Lang.L("e mais {0}"), all.Count - ShownRows), 15, false);
+            string note = gone ? Rocka.Lang.L("Foi cancelado por quem convidou.") : Rocka.Lang.L("Fica só neste telemóvel. Quem convidou não recebe resposta.");
+            if (all.Any(c => c.Incompleto && !c.Cancelado)) note += " " + Rocka.Lang.L("Há repetições que o Windows não sabe guardar por inteiro: confirma as datas.");
+            if (all.Any(c => c.UmDia)) note += " " + Rocka.Lang.L("É só um dia de uma série: se a série já estiver na agenda, o dia de antes continua lá e tens de o ver à mão.");
+            if (all.Any(c => c.HoraIncerta && !c.Cancelado)) note += " " + Rocka.Lang.L("Não conheço o fuso horário deste convite: confirma a hora.");
+            ImStatus.Text = note;
+            ImSave.Content = gone ? Rocka.Lang.L("tirar da agenda") : one != null ? Rocka.Lang.L("guardar") : string.Format(Rocka.Lang.L("guardar os {0}"), all.Count);
+            ImClose.Content = Rocka.Lang.L("cancelar"); ImSave.Visibility = Visibility.Visible;
+        }
+
+        private void Line(string text, double size, bool strong)
+        {
+            ImRows.Children.Add(new TextBlock { Text = text, FontFamily = new FontFamily("Segoe UI"), FontSize = size, TextWrapping = TextWrapping.Wrap, FontWeight = strong ? Windows.UI.Text.FontWeights.SemiBold : Windows.UI.Text.FontWeights.Normal, Margin = new Thickness(0, 0, 0, 4) });
+        }
+
+        private void Row(Convite c, bool whole)
+        {
+            CultureInfo say = Rocka.Lang.Dates; DateTime s = c.Inicio.DateTime, e = s + c.Duracao;
+            string when = s.ToString("dddd, d MMMM yyyy", say);
+            if (c.TodoDia) { if (c.Duracao.TotalDays > 1) when += " – " + e.AddDays(-1).ToString("d MMMM", say); }
+            else when += ", " + s.ToString("HH:mm") + (c.Duracao > TimeSpan.Zero ? " – " + (e.Date == s.Date ? string.Empty : e.ToString("d MMM ", say)) + e.ToString("HH:mm") : string.Empty);
+            if (c.Regra != null) when += " · " + Rocka.Lang.L("repete");
+            if (c.Cancelado) when += " · " + Rocka.Lang.L("cancelado");
+            if (!whole) Line(c.Titulo.Length > 0 ? c.Titulo : Rocka.Lang.L("(sem título)"), 17, false);
+            Line(when, whole ? 17 : 13, false);
+            if (whole && c.Local.Length > 0) Line(c.Local, 17, false);
+            if (whole && c.Notas.Length > 0) Line(c.Notas.Length > 4000 ? c.Notas.Substring(0, 4000) + "…" : c.Notas, 15, false);
+            ((FrameworkElement)ImRows.Children[ImRows.Children.Count - 1]).Margin = new Thickness(0, 0, 0, 14);
+        }
+
+        private async void ImSave_Click(object sender, RoutedEventArgs e)
+        {
+            if (_brought == null || _saving) return;
+            _saving = true; ImSave.IsEnabled = false; ImClose.IsEnabled = false; Busy.Visibility = Visibility.Visible; List<Convite> all = _brought; string problem = null; int done = 0; List<string> refused = new List<string>();
+            try { done = await Cal.ImportAsync(all, n => ImStatus.Text = string.Format(Rocka.Lang.L("{0} de {1}"), n, all.Count), refused); }
+            catch (Exception ex) { problem = Rocka.Lang.L("Não guardei tudo: ") + Rocka.Falhas.Say(ex) + " " + Rocka.Lang.L("Podes tentar outra vez."); }
+            _saving = false; ImSave.IsEnabled = true; ImClose.IsEnabled = true; Busy.Visibility = Visibility.Collapsed;
+            if (problem == null && refused.Count > 0) problem = string.Format(Rocka.Lang.L("Guardei {0}. O telemóvel recusou {1}: {2}"), done, refused.Count, refused[0]);
+            if (problem != null) { ImStatus.Text = problem; Reload(); return; }
+            Convite next = all.Where(c => !c.Cancelado).OrderBy(c => c.Inicio).FirstOrDefault(c => c.Inicio.DateTime.Date >= DateTime.Today) ?? all[0];
+            if (done == 0) { ImStatus.Text = all.Any(c => c.UmDia) ? Rocka.Lang.L("Nada mudou. O dia cancelado faz parte de uma série: se ela estiver na agenda, tira-o à mão.") : Rocka.Lang.L("Nada mudou: o que foi cancelado não estava na agenda."); ImSave.Visibility = Visibility.Collapsed; ImClose.Content = Rocka.Lang.L("fechar"); return; }
+            Back(); _picked = next.Inicio.DateTime.Date; _month = new DateTime(_picked.Year, _picked.Month, 1); Reload();
+        }
+
+        private void ImClose_Click(object sender, RoutedEventArgs e) { Back(); }
+
         /// <summary>The look every app shares: theme and background picture (docs/design-w10m-plano.md 3).</summary>
         private void Aspeto_Click(object sender, RoutedEventArgs e) { Rocka.Ui.Definicoes.MostrarAspeto(); }
     }

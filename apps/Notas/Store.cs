@@ -138,7 +138,7 @@ namespace Notas
         /// <summary>Adds a note, or changes the one with this id. Returns the note as kept.</summary>
         public static string Lines(string t) { return (t ?? string.Empty).Replace("\r\n", "\n").Replace('\r', '\n'); }
 
-        public static async Task<Nota> PutAsync(string id, string text, long when, int repeat)
+        public static async Task<Nota> PutAsync(string id, string text, long when, int repeat, string photo = null)
         {
             text = Lines(text);
             Nota kept;
@@ -158,6 +158,7 @@ namespace Notas
                 kept.Repeat = when > 0 ? repeat : Rocka.Quando.Never;
                 kept.Done = false;
                 kept.Updated = now;
+                if (photo != null) kept.Photo = photo;
                 await SaveAsync();
             }
             finally { Gate.Release(); }

@@ -1,0 +1,147 @@
+Transport	Verkehr
+nearby	in der Nähe
+saved	gespeichert
+lines	Linien
+timetables	Fahrpläne
+near me	in meiner Nähe
+look and thanks	Aussehen und Dank
+name of the stop	Name der Haltestelle
+stop	stopp
+network	Netz
+Touch near me, or look for a stop by its name.	Tippe auf „in der Nähe“ oder suche eine Haltestelle beim Namen.
+The stops you mark with the star stay here.	Haltestellen mit Stern bleiben hier.
+Without this the app asks over the internet and only knows STCP, Metro and CP. Keep here the timetables of the networks you use: they work offline. UNIR only shows if you keep it.	Ohne das fragt die App im Internet und kennt nur STCP, Metro und CP. Behalte hier die Fahrpläne deiner Netze: sie gehen offline. UNIR erscheint nur, wenn du es behältst.
+See in timetables:	Sieh in den Fahrplänen nach:
+has ended	ist abgelaufen
+has a new timetable	hat einen neuen Fahrplan
+ends on	endet am
+finding where you are…	ich suche, wo du bist…
+Location is off for this app. You can turn it on in the phone's settings, under Privacy, or look for the stop by its name.	Der Standort ist für diese App aus. Schalte ihn in den Einstellungen unter Datenschutz ein oder suche die Haltestelle beim Namen.
+I could not find where you are. Look for the stop by its name.	Ich finde nicht heraus, wo du bist. Suche die Haltestelle beim Namen.
+There are no stops within 800 metres.	Keine Haltestelle im Umkreis von 800 Metern.
+Write at least three letters.	Gib mindestens drei Buchstaben ein.
+looking…	suche…
+I found no stop with that name.	Keine Haltestelle mit diesem Namen.
+asking Porto Digital…	Porto Digital wird gefragt…
+I could not ask over the internet, and the phone has no stops that fit.	Internet-Anfrage nicht möglich, und auf dem Handy passt keine Haltestelle.
+No internet: only the networks kept on the phone.	Kein Internet: nur die Netze auf dem Handy.
+Not here:	Nicht hier:
+. Keep in timetables what you use.	. Behalte in den Fahrplänen, was du nutzt.
+Keep a network in timetables first. The lines and their stops come from there.	Behalte zuerst ein Netz in den Fahrplänen. Linien und Haltestellen kommen von dort.
+over the internet	über das Internet
+, live	, live
+· touch to keep	· zum Behalten tippen
+not kept · touch to keep	nicht behalten · tippen zum Behalten
+ended on	endete am
+· touch to update	· zum Aktualisieren tippen
+on the phone, good until	auf dem Handy, gültig bis
+The timetable of	Der Fahrplan von
+is good until	gilt bis
+update	aktualisieren
+remove	entfernen
+I could not remove the timetable now. Close the app and try again.	Ich konnte den Fahrplan jetzt nicht entfernen. Schließe die App und versuch es noch einmal.
+: checking the version…	: Version wird geprüft…
+The operator has no timetable in force published now.	Der Betreiber hat derzeit keinen gültigen Fahrplan veröffentlicht.
+You already have the newest.	Du hast schon den neuesten.
+You are not on Wi-Fi: this uses your data.	Du bist nicht im WLAN: das verbraucht dein Datenvolumen.
+It takes a little; keep the app open.	Es dauert etwas; lass die App offen.
+keep	behalten
+not now	jetzt nicht
+: keeping…	: wird gespeichert…
+The operator took too long to answer. Try again in a while.	Der Betreiber hat zu lange gebraucht. Versuch es später.
+The timetable the operator publishes already ended, on	Der veröffentlichte Fahrplan ist schon abgelaufen, am
+The new timetable only starts on	Der neue Fahrplan beginnt erst am
+. What you had stayed as it was.	. Was du hattest, blieb.
+The operator's file came broken or in a form I do not know. What you had stayed as it was.	Die Datei des Betreibers war kaputt oder unbekannt. Was du hattest, blieb.
+I could not keep the timetable. Check the internet and the free space. What you had stayed as it was.	Ich konnte den Fahrplan nicht speichern. Prüfe Internet und freien Platz. Was du hattest, blieb.
+looking at the way…	der Weg wird gesucht…
+to	an
+stops)	Haltestellen)
+This line has no trips in the next days.	Diese Linie fährt in den nächsten Tagen nicht.
+The hours are those of one trip, as an example. Touch a stop to see its departures.	Die Zeiten sind die einer Fahrt, als Beispiel. Tippe auf eine Haltestelle für ihre Abfahrten.
+There is no way for this trip.	Für diese Fahrt gibt es keinen Weg.
+Hours of the timetable, not live.	Zeiten aus dem Fahrplan, nicht live.
+I could not see the way.	Ich konnte den Weg nicht sehen.
+save	speichern
+refresh	aktualisieren
+Kept timetable, good until	Gespeicherter Fahrplan, gültig bis
+. It ends soon: see in timetables if there is another	. Er endet bald: sieh in den Fahrplänen nach einem neuen
+Porto Digital, at	Porto Digital, um
+Timetable, from Porto Digital	Fahrplan, von Porto Digital
+No live times now: kept timetable	Gerade keine Live-Zeiten: gespeicherter Fahrplan
+The kept timetable has ended. Update it in timetables.	Der gespeicherte Fahrplan ist abgelaufen. Aktualisiere ihn.
+I could not get the departures over the internet. If you keep this network in timetables, it works without it.	Ich konnte die Abfahrten nicht im Internet holen. Behältst du das Netz in den Fahrplänen, geht es ohne.
+This stop is not in the kept timetables. See in timetables if the network is there.	Diese Haltestelle ist in keinem gespeicherten Fahrplan. Sieh nach, ob das Netz da ist.
+No departures in the next hours.	Keine Abfahrten in den nächsten Stunden.
+· tomorrow	· morgen
+timetable	Fahrplan
+cancelled	abgesagt
+live	live
+min late	Min. später
+min early	Min. früher
+now	jetzt
+I could not save it. Check the free space.	Ich konnte es nicht speichern. Prüfe den freien Platz.
+something failed on the phone	etwas ist auf dem Handy fehlgeschlagen
+That did not work. Try again.	Das hat nicht geklappt. Versuch es noch einmal.
+It took too long. Try again.	Es hat zu lange gedauert. Versuch es noch einmal.
+No connection. Check the internet and try again.	Keine Verbindung. Prüfe das Internet und versuch es noch einmal.
+The phone is out of space.	Der Speicher des Handys ist voll.
+The phone is out of memory. Close other apps.	Dem Handy fehlt Arbeitsspeicher. Schließe andere Apps.
+The server refused the request.	Der Server hat die Anfrage abgelehnt.
+This is no longer available.	Das gibt es nicht mehr.
+Too many requests. Wait a little.	Zu viele Anfragen. Warte ein wenig.
+The server has a problem. Try later.	Der Server hat ein Problem. Versuch es später.
+The file is no longer there.	Die Datei ist nicht mehr da.
+The phone said no. Check this app's permissions.	Das Handy hat es verweigert. Prüfe die Berechtigungen dieser App.
+What failed	Was fehlgeschlagen ist
+The app did not open properly.	Die App wurde nicht richtig geöffnet.
+try again	erneut versuchen
+today	heute
+yesterday	gestern
+FIRST STEPS	ERSTE SCHRITTE
+Everything is connected.	Alles ist verbunden.
+{0} of {1} done · each one brings more into your phone	{0} von {1} erledigt · jeder bringt mehr auf dein Handy
+the session ended: sign in again	die Sitzung ist beendet: melde dich wieder an
+sign in	anmelden
+look: theme and background picture	Aussehen: Design und Hintergrundbild
+look	Aussehen
+Theme	Design
+the phone's	die des Handys
+dark	dunkel
+light	Licht
+Background	Hintergrund
+no picture	kein Bild
+the app's picture	Bild der App
+the app's picture (none here)	Bild der App (hier keins)
+a photo of mine	ein Foto von mir
+Pick the photo below.	Wähle das Foto unten.
+choose photo	Foto wählen
+Photo set.	Foto gesetzt.
+Veil over the picture	Schleier über dem Bild
+medium	mittel
+strong	stark
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Gilt für alle Apps. Manche Teile ändern sich erst beim nächsten Öffnen. Die Sprache richtet sich nach dem Handy.
+No photo chosen.	Kein Foto gewählt.
+Could not use the photo:	Das Foto ließ sich nicht verwenden:
+screen	Bildschirm
+scale	Skalierung
+text	Text
+system:	System:
+your chats on this phone	deine Chats auf diesem Handy
+open	öffnen
+WhatsApp contacts in People	WhatsApp-Kontakte in Leute
+a message button on each contact card	eine Nachrichten-Schaltfläche auf jeder Kontaktkarte
+bring them	holen
+WhatsApp always connected	WhatsApp immer verbunden
+messages arrive at once, even with the screen locked	Nachrichten kommen sofort, auch bei gesperrtem Bildschirm
+turn on	einschalten
+the feed in Gram, messages in Direct, photos in social	der Feed in Gram, Nachrichten in Direct, Fotos in Social
+posts in social and mention alerts	Beiträge in Social und Erwähnungs-Meldungen
+your communities in social	deine Communities in Social
+Google account in YouTube	Google-Konto in YouTube
+your subscriptions and likes	deine Abos und Likes
+thanks	danke
+The newspapers	Die Zeitungen
+The Windows 10 Mobile community	Die Windows-10-Mobile-Community
+Made by Rocka, not for profit.	Von Rocka gemacht, ohne Gewinn.
+close	schließen

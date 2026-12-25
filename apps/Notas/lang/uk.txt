@@ -1,0 +1,169 @@
+delete	видалити
+cancel	скасувати
+save in	зберегти в
+save	зберегти
+It did not work:	Не вийшло:
+Notifications while the app is closed	Сповіщення, коли застосунок закрито
+changing...	змінюю...
+Not changed:	Не змінено:
+Test notification sent. If it did not show up, this app's notifications are off in Windows settings.	Пробне сповіщення надіслано. Якщо воно не з'явилося, сповіщення цього застосунку вимкнені у Windows.
+check now	перевірити зараз
+asking...	запитую...
+The theme changes the next time you open the app.	Тема зміниться, коли ти наступного разу відкриєш застосунок.
+signing out...	виходжу...
+working...	працюю...
+gathering log...	збираю журнал...
+No account connected.	Жодного облікового запису не підключено.
+I couldn't read the account:	Не вдалося прочитати обліковий запис:
+Everything is connected.	Усе підключено.
+done · each one adds more to your phone	готово · кожен додає щось до телефона
+the app's picture (none here)	зображення застосунку (тут немає)
+the app's picture	зображення застосунку
+Pick the photo below.	Вибери фото нижче.
+choose photo	вибрати фото
+Theme	Тема
+look: theme and background picture	вигляд: тема і тло
+look	вигляд
+reminder	нагадування
+done	виконано
+close	закрити
+dictate	диктувати
+NOTES	НОТАТКИ
+Notes	Нотатки
+notes	нотатки
+on	увімкнено
+off	вимкнено
+alerts	сповіщення
+account	обліковий запис
+first steps	перші кроки
+diagnostics	діагностика
+about	про застосунок
+general	загальні
+this app	цей застосунок
+Written on the lock screen	Написано на екрані блокування
+Reminder	Нагадування
+· every day	· щодня
+· every week	· щотижня
+in 10 minutes	через 10 хвилин
+in 1 hour	через 1 годину
+tomorrow	завтра
+Done	Готово
+Reminders	Нагадування
+reminders	нагадувань
+No reminders. Write below, for example: “call Peter tomorrow at 9”.	Нагадувань немає. Напиши нижче, наприклад: «call Peter tomorrow at 9».
+No notes. What you write below stays here.	Нотаток немає. Написане нижче лишиться тут.
+note or reminder	нотатка або нагадування
+search notes	шукати нотатки
+undo	скасувати
+no time	без часу
+set	встановити
+once	один раз
+every day	щодня
+every week	щотижня
+The notes could not be read.	Не вдалося прочитати нотатки.
+Done:	Виконано:
+Not saved:	Не збережено:
+What you were writing is kept as a note.	Те, що ти писав, збережено як нотатку.
+No note has “	Немає нотатки з «
+edit	змінити
+Photo added to the note.	Фото додано до нотатки.
+The photo was not added:	Фото не додано:
+Not pinned:	Не закріплено:
+It is in the calendar.	Є в календарі.
+Not added to the calendar:	Не додано до календаря:
+Dictation is not available on this phone.	Диктування на цьому телефоні недоступне.
+Say the note	Скажи нотатку
+I did not get that. Dictation needs a connection and the speech language installed.	Не зрозумів. Для диктування потрібні інтернет і встановлена мова.
+Dictation does not work: check Settings > Privacy > Speech and the microphone.	Диктування не працює: перевір Налаштування > Конфіденційність > Мовлення і мікрофон.
+overdue ·	прострочено ·
+done ·	виконано ·
+now	зараз
+yesterday	учора
+Done. Back	Виконано. Назад
+mark not done	позначити невиконаним
+remind me in 1 hour	нагадати через годину
+remind me tomorrow at 9	нагадати завтра о 9
+make a checklist	зробити список справ
+add a photo from the gallery	додати фото з галереї
+take a photo	зробити фото
+open the photo	відкрити фото
+remove the photo	прибрати фото
+pin to Start	закріпити на початковому екрані
+add to the calendar too	додати й до календаря
+copy	копіювати
+Deleted:	Видалено:
+I'll remind you	Я нагадаю
+editing the note	редагування нотатки
+editing ·	редагування ·
+Note changed.	Нотатку змінено.
+remind me	нагадай мені
+today at 18:00	сьогодні о 18:00
+tomorrow at 18:00	завтра о 18:00
+tomorrow at 9:00	завтра о 9:00
+Could not undo:	Не вдалося скасувати:
+something failed on the phone	щось не вийшло на телефоні
+That did not work. Try again.	Не вийшло. Спробуйте ще раз.
+It took too long. Try again.	Це тривало надто довго. Спробуй ще раз.
+No connection. Check the internet and try again.	Немає з'єднання. Перевір інтернет і спробуй ще раз.
+The phone is out of space.	На телефоні немає місця.
+The phone is out of memory. Close other apps.	Телефону бракує пам'яті. Закрий інші застосунки.
+The server refused the request.	Сервер відхилив запит.
+This is no longer available.	Це більше недоступно.
+Too many requests. Wait a little.	Забагато запитів. Зачекай трохи.
+The server has a problem. Try later.	На сервері проблема. Спробуй пізніше.
+The file is no longer there.	Файлу там більше немає.
+The phone said no. Check this app's permissions.	Телефон відмовив. Перевір дозволи застосунку.
+What failed	Що не вдалося
+The app did not open properly.	Програма відкрилася неправильно.
+try again	спробувати ще раз
+Done. Again	Виконано. Знову
+today	сьогодні
+at {0} o'clock	о {0}
+at {0}	о {0}
+This could not be read now. It was left as it was; try again.	Зараз це не вдалося прочитати. Усе лишилося як було; спробуй ще раз.
+The backup file is damaged or incomplete. Nothing was changed.	Файл копії пошкоджений або неповний. Нічого не змінено.
+One of the parts changed during the backup. Try again.	Одна з частин змінилася під час копіювання. Спробуй ще раз.
+This file is not a backup of these apps.	Цей файл не є копією цих застосунків.
+This backup was made by a newer version. Update this app first.	Цю копію зробила новіша версія. Спершу онови застосунок.
+The password does not open this backup.	Пароль не відкриває цю копію.
+This was kept by a newer version of this app. Update it first.	Це зберегла новіша версія застосунку. Спершу онови його.
+The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Запис попереднього відновлення пошкоджений, скасувати його вже не можна. Вибери «усе гаразд», щоб продовжити.
+One part was put back by another version of this app. Update it and try again.	Одну частину відновила інша версія застосунку. Онови його і спробуй ще раз.
+FIRST STEPS	ПЕРШІ КРОКИ
+{0} of {1} done · each one brings more into your phone	{0} з {1} готово · кожен додає щось до телефона
+the session ended: sign in again	сесія завершилась: увійди знову
+sign in	увійти
+the phone's	телефону
+dark	темна
+light	світло
+Background	Тло
+no picture	без зображення
+a photo of mine	моє фото
+Photo set.	Фото встановлено.
+Veil over the picture	Затемнення зображення
+medium	середній
+strong	сильне
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Діє для всіх застосунків. Дещо зміниться після повторного відкриття. Мова така, як у телефоні.
+No photo chosen.	Фото не вибрано.
+Could not use the photo:	Не вдалося використати фото:
+screen	екран
+scale	масштаб
+text	текст
+system:	система:
+your chats on this phone	твої чати на цьому телефоні
+open	відкрити
+WhatsApp contacts in People	контакти WhatsApp у Людях
+a message button on each contact card	кнопка повідомлення на кожній картці контакту
+bring them	перенести
+WhatsApp always connected	WhatsApp завжди на зв'язку
+messages arrive at once, even with the screen locked	повідомлення приходять одразу, навіть із заблокованим екраном
+turn on	увімкнути
+the feed in Gram, messages in Direct, photos in social	стрічка в Gram, повідомлення в Direct, фото в Social
+posts in social and mention alerts	дописи в соцмережах і сповіщення про згадки
+your communities in social	твої спільноти в соцмережах
+Google account in YouTube	обліковий запис Google у YouTube
+your subscriptions and likes	твої підписки та вподобання
+thanks	подяки
+The newspapers	Газети
+The Windows 10 Mobile community	Спільнота Windows 10 Mobile
+Made by Rocka, not for profit.	Зробив Rocka, без прибутку.

@@ -72,9 +72,9 @@ namespace Fotos
                     foreach (StorageFile f in files) if (Matches(f, text)) _found.Add(new PhotoItem(f));
                 }
                 if (turn != _turn) return;
-                Hint.Text = _found.Count == 0 ? "Nada com \"" + QueryBox.Text.Trim() + "\"."
-                    : _found.Count >= Most ? "Os primeiros " + Most + ". Escreve mais para afinar."
-                    : _found.Count == 1 ? "1 resultado." : _found.Count + " resultados.";
+                Hint.Text = _found.Count == 0 ? Rocka.Lang.L("Nada com \"") + QueryBox.Text.Trim() + "\"."
+                    : _found.Count >= Most ? Most + Rocka.Lang.L(" ou mais. Escreve mais para afinar.")
+                    : _found.Count == 1 ? "1 resultado." : _found.Count + Rocka.Lang.L(" resultados.");
             }
             catch (Exception ex) { if (turn == _turn) Hint.Text = "Não consegui procurar: " + Rocka.Falhas.Say(ex); }
             if (turn == _turn) Busy.Visibility = Visibility.Collapsed;
@@ -85,7 +85,7 @@ namespace Fotos
         {
             if (f.Name.ToLowerInvariant().Contains(text)) return true;
             DateTimeOffset d = f.DateCreated;
-            string dates = d.ToString("yyyy-MM-dd yyyyMMdd yyyy-MM MMMM yyyy d 'de' MMMM 'de' yyyy", Pt).ToLowerInvariant();
+            string dates = d.ToString("yyyy-MM-dd yyyyMMdd yyyy-MM MMMM yyyy d 'de' MMMM 'de' yyyy", Pt).ToLowerInvariant() + " " + d.ToString("MMMM yyyy d MMMM yyyy").ToLowerInvariant();
             return dates.Contains(text);
         }
     }

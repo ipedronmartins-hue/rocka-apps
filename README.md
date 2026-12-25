@@ -1,8 +1,9 @@
 # Rocka apps for Windows 10 Mobile
 
-Native UWP apps for phones that still run Windows 10 Mobile, version 1709 (build 15254). Made for daily use, on a 5-inch screen, without
-background tricks and without notifications nobody asked for. English everywhere, Portuguese on Portuguese phones; several apps also speak
-Spanish, French, German, Italian and Ukrainian.
+Native UWP apps for phones that still run Windows 10 Mobile, 1703 or newer (1709, build 15254, is best). Made for daily use, on a 5-inch screen, without
+background tricks and without notifications nobody asked for. The apps follow the language of the phone: English, Portuguese, German, Spanish,
+French, Italian and Ukrainian (long set-up guides, the games and the camera probe stay in English or Portuguese; Loja is only in Portuguese). Corrections are welcome:
+`tools/linguas/tabela.txt` and each app's `lang` folder.
 
 | App | Folder | What it is |
 | --- | --- | --- |
@@ -20,7 +21,15 @@ Spanish, French, German, Italian and Ukrainian.
 | Tempo | `apps/Tempo` | weather (IPMA and Open-Meteo) |
 | Nuvem | `apps/Nuvem` | the files of a Google Drive (needs a Google Cloud client of your own) |
 | Fotos, Clipe | `apps/Fotos`, `apps/Clipe` | photos, and a video editor |
-| Loja | `apps/Loja` | installs and updates these apps |
+| Contactos | `apps/Contactos` | brings the contacts of an Android phone (.vcf) into People |
+| Passar | `apps/Passar` | files between phone, PC and other phones on the same Wi-Fi, as LocalSend or with a browser |
+| Codigos | `apps/Codigos` | two-step codes, store cards, QR and barcode reader |
+| Cofre | `apps/Cofre` | password vault in the format of KeePass |
+| Documentos | `apps/Documentos` | reads PDF, Word, Excel, PowerPoint and text; scans paper to PDF |
+| Ferramentas | `apps/Ferramentas` | torch, compass, level, units and currencies, blocked numbers, the state of the phone |
+| Fundos | `apps/Fundos` | wallpapers for the start and lock screens |
+| Transportes | `apps/Transportes` | public transport of the Porto area, Portugal |
+| Loja | `apps/Loja` | installs and updates apps from a private catalogue of your own; there is no public one, so it is not in the releases |
 | Pista 95, Costa Neon, Marginal | `apps/Pista`, `apps/Costa`, `apps/Marginal` | games |
 | Camera probe | `apps/Camara` | a small test of what a phone's camera really gives |
 | Relay | `apps/Zap5`, `apps/Zap`, `src/whatsapp` | WhatsApp; **not for commercial use**, see the licence of its engine |

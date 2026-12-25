@@ -31,6 +31,7 @@ namespace Fotos
         public ClipPage()
         {
             this.InitializeComponent();
+            NavigationCacheMode = NavigationCacheMode.Required;   // the frame decides when it loads the page: let go in OnNavigatedFrom
         }
 
         protected override void OnNavigatedTo(NavigationEventArgs e)
@@ -71,7 +72,7 @@ namespace Fotos
             LengthSlider.Maximum = MaxSeconds;
             LengthSlider.Value = 6;
             CutBox.Visibility = Visibility.Visible;
-            VideoNote.Text = file.Name + " · foto " + _width + "×" + _height + " · escolhe quantos segundos fica no ecrã";
+            VideoNote.Text = file.Name + " · foto " + _width + "×" + _height + Rocka.Lang.L(" · escolhe quantos segundos fica no ecrã");
             PreviewButton.IsEnabled = SaveButton.IsEnabled = true;
             ShareButton.Visibility = Visibility.Collapsed;
             Status.Text = string.Empty;
@@ -81,6 +82,7 @@ namespace Fotos
         protected override void OnNavigatedFrom(NavigationEventArgs e)
         {
             DataTransferManager.GetForCurrentView().DataRequested -= OnShare;
+            if (e.NavigationMode == NavigationMode.Back) NavigationCacheMode = NavigationCacheMode.Disabled;   // kept only while something is over it
         }
 
         // ---- video ----
@@ -97,7 +99,7 @@ namespace Fotos
                 StorageFile file = await camera.CaptureFileAsync(CameraCaptureUIMode.Video);
                 if (file != null) await TakeVideoAsync(file);
             }
-            catch (Exception ex) { Status.Text = "A câmara não abriu: " + Rocka.Falhas.Say(ex) + " Grava na app Câmara e escolhe o vídeo da galeria."; }
+            catch (Exception ex) { Status.Text = "A câmara não abriu: " + Rocka.Falhas.Say(ex) + Rocka.Lang.L(" Grava na app Câmara e escolhe o vídeo da galeria."); }
         }
 
         private async void PickVideo_Click(object sender, RoutedEventArgs e)
@@ -132,7 +134,7 @@ namespace Fotos
             LengthSlider.Value = LengthSlider.Maximum;
             CutBox.Visibility = Visibility.Visible;
             VideoNote.Text = file.Name + " · " + _videoSeconds.ToString("0.0") + " s · " + _width + "×" + _height
-                + (_videoSeconds > MaxSeconds ? " · só entram " + MaxSeconds + " segundos: escolhe onde começa" : string.Empty);
+                + (_videoSeconds > MaxSeconds ? Rocka.Lang.L(" · escolhe onde começa; segundos no máximo: ") + MaxSeconds : string.Empty);
             PreviewButton.IsEnabled = SaveButton.IsEnabled = true;
             ShareButton.Visibility = Visibility.Collapsed;
             Status.Text = string.Empty;
@@ -305,7 +307,7 @@ namespace Fotos
 
         private void OnShare(DataTransferManager sender, DataRequestedEventArgs args)
         {
-            if (_saved == null) { args.Request.FailWithDisplayText("Guarda primeiro o clipe."); return; }
+            if (_saved == null) { args.Request.FailWithDisplayText(Rocka.Lang.L("Guarda primeiro o clipe.")); return; }
             args.Request.Data.Properties.Title = "Clipe";
             args.Request.Data.SetStorageItems(new IStorageItem[] { _saved });
         }

@@ -104,3 +104,65 @@ video	відео
 ▼ later	▼ пізніше
 thanks	подяки
 look	вигляд
+The microphone failed:	Мікрофон не спрацював:
+Recording stopped because the app left the screen.	Запис зупинено, бо застосунок зник з екрана.
+something failed on the phone	щось не вийшло на телефоні
+That did not work. Try again.	Не вийшло. Спробуйте ще раз.
+It took too long. Try again.	Це тривало надто довго. Спробуй ще раз.
+No connection. Check the internet and try again.	Немає з'єднання. Перевір інтернет і спробуй ще раз.
+The phone is out of space.	На телефоні немає місця.
+The phone is out of memory. Close other apps.	Телефону бракує пам'яті. Закрий інші застосунки.
+The server refused the request.	Сервер відхилив запит.
+This is no longer available.	Це більше недоступно.
+Too many requests. Wait a little.	Забагато запитів. Зачекай трохи.
+The server has a problem. Try later.	На сервері проблема. Спробуй пізніше.
+The file is no longer there.	Файлу там більше немає.
+The phone said no. Check this app's permissions.	Телефон відмовив. Перевір дозволи застосунку.
+What failed	Що не вдалося
+The app did not open properly.	Програма відкрилася неправильно.
+try again	спробувати ще раз
+today	сьогодні
+yesterday	вчора
+FIRST STEPS	ПЕРШІ КРОКИ
+Everything is connected.	Усе підключено.
+{0} of {1} done · each one brings more into your phone	{0} з {1} готово · кожен додає щось до телефона
+the session ended: sign in again	сесія завершилась: увійди знову
+sign in	увійти
+look: theme and background picture	вигляд: тема і тло
+Theme	Тема
+the phone's	телефону
+dark	темна
+Background	Тло
+no picture	без зображення
+the app's picture	зображення застосунку
+the app's picture (none here)	зображення застосунку (тут немає)
+a photo of mine	моє фото
+Pick the photo below.	Вибери фото нижче.
+choose photo	вибрати фото
+Photo set.	Фото встановлено.
+Veil over the picture	Затемнення зображення
+medium	середній
+strong	сильне
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Діє для всіх застосунків. Дещо зміниться після повторного відкриття. Мова така, як у телефоні.
+No photo chosen.	Фото не вибрано.
+Could not use the photo:	Не вдалося використати фото:
+screen	екран
+scale	масштаб
+system:	система:
+your chats on this phone	твої чати на цьому телефоні
+open	відкрити
+WhatsApp contacts in People	контакти WhatsApp у Людях
+a message button on each contact card	кнопка повідомлення на кожній картці контакту
+bring them	перенести
+WhatsApp always connected	WhatsApp завжди на зв'язку
+messages arrive at once, even with the screen locked	повідомлення приходять одразу, навіть із заблокованим екраном
+turn on	увімкнути
+the feed in Gram, messages in Direct, photos in social	стрічка в Gram, повідомлення в Direct, фото в Social
+posts in social and mention alerts	дописи в соцмережах і сповіщення про згадки
+your communities in social	твої спільноти в соцмережах
+Google account in YouTube	обліковий запис Google у YouTube
+your subscriptions and likes	твої підписки та вподобання
+The newspapers	Газети
+The Windows 10 Mobile community	Спільнота Windows 10 Mobile
+Made by Rocka, not for profit.	Зробив Rocka, без прибутку.
+close	закрити

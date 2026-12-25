@@ -205,6 +205,10 @@
                         <ToggleSwitch x:Name="UseGps" Header="o tempo usa" OnContent="a minha localização" OffContent="a cidade escolhida" Toggled="Toggle_Toggled" />
                         <TextBox x:Name="CityBox" PlaceholderText="cidade (para quando a localização está desligada)" KeyDown="City_KeyDown" Margin="0,6,0,0" />
                         <Button x:Name="ProfileButton" Content="mudar o perfil (nome, país, clube, fontes)" HorizontalAlignment="Stretch" Margin="0,16,0,0" Click="Profile_Click" />
+                        <TextBlock x:Name="PinLabel" Text="no ecrã inicial do Windows" FontFamily="Segoe UI" FontSize="15" Margin="0,20,0,4" />
+                        <Button x:Name="PinTalk" Content="fixar: falar com a Aura" HorizontalAlignment="Stretch" BorderThickness="0" Margin="0,4,0,0" Click="Pin_Click" />
+                        <Button x:Name="PinDay" Content="fixar: o meu dia" HorizontalAlignment="Stretch" BorderThickness="0" Margin="0,4,0,0" Click="Pin_Click" />
+                        <Button x:Name="PinRead" Content="fixar: o que tenho por ler" HorizontalAlignment="Stretch" BorderThickness="0" Margin="0,4,0,0" Click="Pin_Click" />
                         <TextBlock x:Name="CityStatus" FontFamily="Segoe UI" FontSize="14" Foreground="{ThemeResource MutedText}" Margin="0,6,0,0" TextWrapping="Wrap" />
                     </StackPanel>
                 </ScrollViewer>

@@ -13,25 +13,26 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
         <Grid Height="48" VerticalAlignment="Top">
-            <TextBlock Text="entrar" Style="{StaticResource RkTitle}" Margin="12,0" VerticalAlignment="Center" MaxLines="1" TextTrimming="CharacterEllipsis" IsHitTestVisible="False" />
+            <TextBlock x:Name="TitleText" Style="{StaticResource RkTitle}" Margin="12,0" VerticalAlignment="Center" MaxLines="1" TextTrimming="CharacterEllipsis" IsHitTestVisible="False" />
         </Grid>
         <ScrollViewer Grid.Row="1">
             <StackPanel Margin="16,16,16,16">
                 <TextBlock Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" FontSize="48" Foreground="{StaticResource BrandSoft}" HorizontalAlignment="Center" Margin="0,0,0,8" IsHitTestVisible="False" />
 
-                <TextBlock TextWrapping="Wrap" FontFamily="Segoe UI" FontSize="15" Foreground="{ThemeResource RkInk}"
-                           Text="Entra com uma palavra-passe de aplicação, não com a palavra-passe da tua conta. Cria-a no Bluesky: Definições, Palavras-passe de aplicação, Adicionar. Podes apagá-la quando quiseres, e isso termina a sessão aqui." />
-                <TextBlock TextWrapping="Wrap" FontFamily="Segoe UI" FontSize="13" Foreground="{ThemeResource RkMuted}" Margin="0,10,0,0"
-                           Text="A app guarda só a sessão, no cofre do Windows. A palavra-passe não fica em lado nenhum." />
+                <TextBlock x:Name="WhyText" TextWrapping="Wrap" FontFamily="Segoe UI" FontSize="15" Foreground="{ThemeResource RkInk}" />
+                <Button Style="{StaticResource BrandButton}" x:Name="PageButton" HorizontalAlignment="Stretch" Margin="0,16,0,0" Click="Page_Click" />
+                <ProgressBar x:Name="Busy" Visibility="Collapsed" Margin="0,8,0,0" />
+                <TextBlock x:Name="StatusText" IsHitTestVisible="False" FontFamily="Segoe UI" FontSize="14" TextWrapping="Wrap" Margin="0,14,0,0" />
 
-                <TextBox x:Name="UserBox" PlaceholderText="utilizador (por exemplo nome.bsky.social)" InputScope="EmailSmtpAddress" Margin="0,16,0,0" />
-                <PasswordBox x:Name="PassBox" Margin="0,8,0,0" PlaceholderText="palavra-passe de aplicação" />
-                <Button Style="{StaticResource BrandButton}" x:Name="LoginButton" Content="entrar" HorizontalAlignment="Stretch" Margin="0,8,0,0" Click="Login_Click" />
-
-                <TextBlock IsHitTestVisible="False" x:Name="StatusText" FontFamily="Segoe UI" FontSize="14" TextWrapping="Wrap" Margin="0,14,0,0" />
-
-                <Button Style="{StaticResource W11Button}" Content="criar conta no Bluesky" HorizontalAlignment="Stretch" Margin="0,22,0,0" Click="Create_Click" />
-                <Button Style="{StaticResource W11Button}" Content="abrir as palavras-passe de aplicação" HorizontalAlignment="Stretch" Click="AppPasswords_Click" />
+                <Button Style="{StaticResource W11Button}" x:Name="OtherButton" HorizontalAlignment="Stretch" Margin="0,22,0,0" Click="Other_Click" />
+                <StackPanel x:Name="Other" Visibility="Collapsed" Margin="0,8,0,16">
+                    <TextBlock x:Name="OtherText" TextWrapping="Wrap" FontFamily="Segoe UI" FontSize="13" Foreground="{ThemeResource RkMuted}" />
+                    <TextBox x:Name="UserBox" InputScope="EmailSmtpAddress" Margin="0,12,0,0" />
+                    <PasswordBox x:Name="PassBox" Margin="0,8,0,0" />
+                    <Button Style="{StaticResource W11Button}" x:Name="LoginButton" HorizontalAlignment="Stretch" Margin="0,8,0,0" Click="Login_Click" />
+                    <Button Style="{StaticResource W11Button}" x:Name="AppPasswordsButton" HorizontalAlignment="Stretch" Margin="0,8,0,0" Click="AppPasswords_Click" />
+                </StackPanel>
+                <Button Style="{StaticResource W11Button}" x:Name="CreateButton" HorizontalAlignment="Stretch" Margin="0,8,0,0" Click="Create_Click" />
             </StackPanel>
         </ScrollViewer>
     </Grid>

@@ -1,94 +1,61 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using Windows.Data.Xml.Dom;
 using Windows.UI.Notifications;
 
 namespace Tempo
 {
-    // Mosaico dinamico no estilo do Windows Phone: o numero grande e desenhado pelo proprio sistema (Segoe UI Light), sobre a cor
-    // do mosaico, com a cidade e o tempo em texto. Tres mosaicos em rotacao: hoje, amanha e o dia seguinte.
+    /// <summary>
+    /// The live tile follows the day by itself: when the forecast comes, the tiles of the next two days are handed to the system, one for each
+    /// hour, and it changes them on time. Nothing runs in the background and no network is used.
+    /// </summary>
     internal static class TileService
     {
-        public static Task UpdateAsync(string city, List<Day> days, Dictionary<int, string> types)
+        private static readonly object One = new object();
+
+        public static void Update(string place, Weather w, Func<bool> still)
+        {
+            lock (One) if (still()) Write(place, w);
+        }
+
+        private static void Write(string place, Weather w)
         {
             try
             {
-                if (days.Count == 0) return Task.FromResult(0);
-
                 TileUpdater updater = TileUpdateManager.CreateTileUpdaterForApplication();
-                updater.EnableNotificationQueue(true);
-                updater.Clear();
-
-                System.Globalization.CultureInfo pt = new System.Globalization.CultureInfo("pt-PT");
-                int count = Math.Min(3, days.Count);
-                for (int i = 0; i < count; i++)
+                updater.EnableNotificationQueue(false);
+                foreach (ScheduledTileNotification old in updater.GetScheduledTileNotifications()) updater.RemoveFromSchedule(old);
+                for (int i = 0; i < Math.Min(48, w.Hours.Count - 4); i++)
                 {
-                    Day d = days[i];
-                    string label = i == 0 ? "hoje" : (i == 1 ? "amanhã" : d.Date.ToString("dddd", pt));
-                    string desc = Describe(types, d.Type);
-
                     XmlDocument xml = new XmlDocument();
-                    xml.LoadXml(Build(city, label, desc, d));
-                    TileNotification n = new TileNotification(xml);
-                    n.Tag = "dia" + i;
-                    n.ExpirationTime = DateTimeOffset.Now.AddHours(10);
-                    updater.Update(n);
+                    xml.LoadXml(Build(place, w, i));
+                    DateTimeOffset at = DateTimeOffset.Now.Add(w.Hours[i].At - w.Now), until = at.AddHours(1.2);
+                    if (i == 0 || at < DateTimeOffset.Now.AddSeconds(30)) updater.Update(new TileNotification(xml) { ExpirationTime = until });
+                    else updater.AddToSchedule(new ScheduledTileNotification(xml, at) { ExpirationTime = until });
                 }
             }
-            catch (Exception)
-            {
-                // o mosaico e um extra: nunca deve estragar a app
-            }
-            return Task.FromResult(0);
+            catch (Exception ex) { Rocka.Falhas.Write("mosaico", ex, null); }   // the tile is an extra: it never stops the app
         }
 
-        // largo: quatro linhas a esquerda e o numero grande a direita; quadrado: o numero grande e o nome do dia
-        private static string Build(string city, string label, string desc, Day d)
+        private static string Build(string place, Weather w, int i)
         {
-            string max = Short(d.Max);
-            string rain = "chuva " + Math.Round(d.RainProb).ToString("0") + "%";
-            string range = "máx " + max + "  mín " + Short(d.Min);
-
-            StringBuilder sb = new StringBuilder();
-            sb.Append("<tile><visual version=\"2\">");
-            sb.Append("<binding template=\"TileWide310x150BlockAndText01\" fallback=\"TileWideBlockAndText01\">");
-            sb.Append("<text id=\"1\">").Append(Esc(city)).Append("</text>");
-            sb.Append("<text id=\"2\">").Append(Esc(Cut(desc, 26))).Append("</text>");
-            sb.Append("<text id=\"3\">").Append(Esc(range)).Append("</text>");
-            sb.Append("<text id=\"4\">").Append(Esc(rain)).Append("</text>");
-            sb.Append("<text id=\"5\">").Append(Esc(max)).Append("</text>");
-            sb.Append("<text id=\"6\">").Append(Esc(label)).Append("</text>");
-            sb.Append("</binding>");
-            sb.Append("<binding template=\"TileSquare150x150Block\" fallback=\"TileSquareBlock\">");
-            sb.Append("<text id=\"1\">").Append(Esc(max)).Append("</text>");
-            sb.Append("<text id=\"2\">").Append(Esc(label + " · " + city)).Append("</text>");
-            sb.Append("</binding>");
-            sb.Append("</visual></tile>");
-            return sb.ToString();
+            Hour h = w.Hours[i];
+            Day d = w.Days.FirstOrDefault(x => x.Date == h.At.Date) ?? w.Days[0];
+            string temp = Esc(Clima.Short(h.Temp)), words = Esc(Clima.Words(h.Code)), range = Esc(Clima.Short(d.Max) + " / " + Clima.Short(d.Min));
+            StringBuilder next = new StringBuilder("<group>");
+            for (int k = i + 1; k <= i + 4 && k < w.Hours.Count; k++)
+                next.Append("<subgroup hint-weight=\"1\"><text hint-align=\"center\" hint-style=\"captionSubtle\">").Append(w.Hours[k].At.ToString("HH")).Append("h</text><text hint-align=\"center\">").Append(Esc(Clima.Short(w.Hours[k].Temp)))
+                    .Append("</text><text hint-align=\"center\" hint-style=\"captionSubtle\">").Append(Math.Round(w.Hours[k].Rain)).Append("%</text></subgroup>");
+            next.Append("</group>");
+            return "<tile><visual branding=\"none\">"
+                + "<binding template=\"TileSmall\" hint-textStacking=\"center\"><text hint-align=\"center\" hint-style=\"subtitle\">" + temp + "</text></binding>"
+                + "<binding template=\"TileMedium\"><text hint-style=\"caption\">" + Esc(place) + "</text><text hint-style=\"titleNumeral\">" + temp + "</text><text hint-style=\"caption\" hint-wrap=\"true\" hint-maxLines=\"2\">" + words + "</text><text hint-style=\"captionSubtle\">" + range + "</text></binding>"
+                + "<binding template=\"TileWide\"><text hint-style=\"body\">" + Esc(place) + " · " + temp + " · " + words + "</text>" + next + "</binding>"
+                + "</visual></tile>";
         }
 
-        private static string Cut(string s, int max)
-        {
-            if (s == null) return string.Empty;
-            return s.Length <= max ? s : s.Substring(0, max - 1).TrimEnd() + "…";
-        }
-
-        private static string Esc(string s)
-        {
-            return (s ?? string.Empty).Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("\"", "&quot;");
-        }
-
-        public static string Short(double t)
-        {
-            return Math.Round(t).ToString("0") + "°";
-        }
-
-        public static string Describe(Dictionary<int, string> types, int id)
-        {
-            string text;
-            return types != null && types.TryGetValue(id, out text) ? text : string.Empty;
-        }
+        private static string Esc(string s) { return (s ?? string.Empty).Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("\"", "&quot;"); }
     }
 }

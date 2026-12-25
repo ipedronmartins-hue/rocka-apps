@@ -18,7 +18,7 @@ namespace Reddit
             Rocka.Falhas.Hook(this, () => RApi.SignedIn ? typeof(MainPage) : typeof(LoginPage));
         }
 
-        // a package built for the owner may carry the session (session.txt, never in git): taken into the vault once, then unused
+        // an optional session.txt, for private test packages only and never published: taken into the vault once, then unused
         private static string Fingerprint(string text)
         {
             var hash = Windows.Security.Cryptography.Core.HashAlgorithmProvider.OpenAlgorithm("SHA256")

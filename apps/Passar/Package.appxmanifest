@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  IgnorableNamespaces="uap mp">
+
+  <Identity Name="Rocka.Passar" Publisher="CN=Rocka" Version="1.0.3.0" />
+  <mp:PhoneIdentity PhoneProductId="f6406347-7106-4f61-8c01-8efd8549bd1b" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
+
+  <Properties>
+    <DisplayName>Passar</DisplayName>
+    <PublisherDisplayName>Rocka</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Universal" MinVersion="10.0.15063.0" MaxVersionTested="10.0.22621.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="x-generate" />
+  </Resources>
+
+  <Applications>
+    <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="Passar.App">
+      <uap:VisualElements DisplayName="Passar" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" Description="Passa ficheiros entre aparelhos na mesma rede" BackgroundColor="#1B2230">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square71x71Logo="Assets\Square71x71Logo.png" ShortName="Passar">
+          <uap:ShowNameOnTiles>
+            <uap:ShowOn Tile="square150x150Logo" />
+            <uap:ShowOn Tile="wide310x150Logo" />
+          </uap:ShowNameOnTiles>
+        </uap:DefaultTile>
+        <uap:SplashScreen Image="Assets\SplashScreen.png" BackgroundColor="#1B2230" />
+      </uap:VisualElements>
+      <Extensions>
+        <uap:Extension Category="windows.protocol"><uap:Protocol Name="rocka-passar"><uap:DisplayName>Passar</uap:DisplayName></uap:Protocol></uap:Extension>
+        <uap:Extension Category="windows.shareTarget"><uap:ShareTarget Description="Passar para outro aparelho"><uap:SupportedFileTypes><uap:SupportsAnyFileType /></uap:SupportedFileTypes><uap:DataFormat>StorageItems</uap:DataFormat></uap:ShareTarget></uap:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <Capability Name="internetClient" />
+    <Capability Name="internetClientServer" />
+    <Capability Name="privateNetworkClientServer" />
+  </Capabilities>
+  <Extensions>
+    <Extension Category="windows.publisherCacheFolders"><PublisherCacheFolders><Folder Name="Rocka" /><Folder Name="resumos" /></PublisherCacheFolders></Extension>
+  </Extensions>
+</Package>

@@ -548,3 +548,102 @@ undo the restore	annuler la restauration
 {0} in the file, {1} to put back	{0} dans le fichier, {1} à restaurer
 {0} pictures put back	{0} images restaurées
 {0} put back	{0} restaurés
+your apps	tes apps
+how each app is doing	l'état de chaque app
+Reply to	Répondre à
+min read	min de lecture
+the app's picture (none here)	l'image de l'app (aucune ici)
+the app's picture	l'image de l'app
+Pick the photo below.	Choisis la photo en dessous.
+choose photo	choisir une photo
+Theme	Thème
+look: theme and background picture	aspect : thème et image de fond
+delete	supprimer
+account	compte
+diagnostics	diagnostic
+about	à propos
+general	général
+the session ended	la session est finie
+not installed	pas installée
+over 280 characters: make it shorter	plus de 280 caractères : raccourcis
+not sure it went: look in the chat before sending again	pas sûr que ce soit parti : regarde la discussion avant de renvoyer
+not sure it went: look on X before sending again	pas sûr que ce soit parti : regarde sur X avant de renvoyer
+football today	football aujourd'hui
+on Windows' start screen	sur l'écran d'accueil de Windows
+pin: talk to Aura	épingler : parler à Aura
+pin: my day	épingler : ma journée
+pin: what is unread	épingler : les non lus
+talk	parler
+my day	ma journée
+how is my day	comment est ma journée
+what is unread	qu'y a-t-il de non lu
+It is on the start screen.	C'est sur l'écran d'accueil.
+Not pinned.	Pas épinglé.
+I could not read the calendar.	Impossible de lire le calendrier.
+Nothing is booked.	Rien de prévu.
+Not installed: touch to look for it in the MetroStore	Pas installée : touche pour la chercher dans MetroStore
+stopped: open it to connect again	arrêtée : ouvre-la pour te reconnecter
+something failed on the phone	quelque chose a échoué sur le téléphone
+That did not work. Try again.	Cela n'a pas marché. Réessayez.
+It took too long. Try again.	C'était trop long. Réessaie.
+No connection. Check the internet and try again.	Pas de connexion. Vérifie internet et réessaie.
+The phone is out of space.	Le téléphone n'a plus d'espace.
+The phone is out of memory. Close other apps.	Le téléphone manque de mémoire. Ferme d'autres apps.
+The server refused the request.	Le serveur a refusé la demande.
+This is no longer available.	Ce n'est plus disponible.
+Too many requests. Wait a little.	Trop de demandes. Attends un peu.
+The server has a problem. Try later.	Le serveur a un problème. Réessaie plus tard.
+The file is no longer there.	Le fichier n'est plus là.
+The phone said no. Check this app's permissions.	Le téléphone a refusé. Vérifie les autorisations de cette app.
+What failed	Ce qui a échoué
+The app did not open properly.	L'app ne s'est pas bien ouverte.
+try again	réessayer
+in	dans
+at {0} o'clock	à {0} heures
+at {0}	à {0}
+You have {0} unread:	Tu as {0} non lus :
+I couldn't find “{0}” among your people.	Je n'ai pas trouvé « {0} » parmi tes proches.
+You have {0} reminders	Tu as {0} rappels
+. {0} are overdue.	. {0} sont en retard.
+This could not be read now. It was left as it was; try again.	Impossible de lire ceci maintenant. Rien n'a changé ; réessaie.
+The backup file is damaged or incomplete. Nothing was changed.	Le fichier de sauvegarde est abîmé ou incomplet. Rien n'a changé.
+One of the parts changed during the backup. Try again.	Une partie a changé pendant la sauvegarde. Réessaie.
+This file is not a backup of these apps.	Ce fichier n'est pas une sauvegarde de ces apps.
+This backup was made by a newer version. Update this app first.	Cette sauvegarde vient d'une version plus récente. Mets d'abord cette app à jour.
+The password does not open this backup.	Le mot de passe n'ouvre pas cette sauvegarde.
+This was kept by a newer version of this app. Update it first.	Ceci vient d'une version plus récente de cette app. Mets-la d'abord à jour.
+The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Le relevé de la restauration précédente est abîmé, elle ne peut plus être annulée. Choisis « c'est bon » pour continuer.
+One part was put back by another version of this app. Update it and try again.	Une partie a été restaurée par une autre version de l'app. Mets-la à jour et réessaie.
+FIRST STEPS	PREMIERS PAS
+{0} of {1} done · each one brings more into your phone	{0} sur {1} faits · chacun ajoute à ton téléphone
+the session ended: sign in again	la session est finie : reconnecte-toi
+sign in	se connecter
+dark	sombre
+light	lumière
+Background	Fond
+no picture	sans image
+a photo of mine	une photo à moi
+Photo set.	Photo mise.
+Veil over the picture	Voile sur l'image
+medium	moyen
+strong	fort
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Vaut pour toutes les apps. Certaines parties changent à la prochaine ouverture. La langue suit celle du téléphone.
+No photo chosen.	Aucune photo choisie.
+Could not use the photo:	Impossible d'utiliser la photo :
+screen	écran
+scale	échelle
+text	texte
+system:	système :
+your chats on this phone	tes discussions sur ce téléphone
+bring them	les amener
+messages arrive at once, even with the screen locked	les messages arrivent aussitôt, même écran verrouillé
+turn on	activer
+the feed in Gram, messages in Direct, photos in social	le fil dans Gram, les messages dans Direct, les photos dans Social
+Google account in YouTube	compte Google dans YouTube
+thanks	remerciements
+The newspapers	Les journaux
+The Windows 10 Mobile community	La communauté Windows 10 Mobile
+Made by Rocka, not for profit.	Fait par Rocka, sans but lucratif.
+close	fermer
+{0}: sign in again	{0} : reconnecte-toi
+{0}: {1} unread	{0} : {1} non lus

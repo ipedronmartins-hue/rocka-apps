@@ -18,7 +18,7 @@ namespace Costa
             this.InitializeComponent();
             // its own thread, so the page's layout work never steals frames from the game
             _view = new WebView(WebViewExecutionMode.SeparateThread);
-            _view.NavigationFailed += (s, e) => Show("O jogo não abriu: " + e.WebErrorStatus);
+            _view.NavigationFailed += (s, e) => Show(Rocka.Lingua.T("O jogo não abriu: ", "The game did not open: ") + e.WebErrorStatus);
             Root.Children.Insert(0, _view);
             _view.Navigate(new Uri("ms-appx-web:///Game/index.html"));
 

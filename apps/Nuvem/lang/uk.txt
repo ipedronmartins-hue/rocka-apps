@@ -1,0 +1,128 @@
+The Google sign-in ended. Sign in again.	Сеанс Google завершився. Увійди ще раз.
+The "Google Drive API" is not enabled in your project, at console.cloud.google.com > APIs & services > Library.	«Google Drive API» не ввімкнено у твоєму проєкті: console.cloud.google.com > APIs & services > Library.
+Your Drive is full.	Твій Drive заповнений.
+The Drive permission is missing. Sign in with Google again and leave it ticked.	Бракує дозволу Drive. Увійди через Google ще раз і залиш його позначеним.
+This file is no longer in the Drive.	Цього файлу в Drive більше немає.
+Google refused the request (	Google відхилив запит (
+Google did not say where to send it.	Google не вказав, куди надіслати.
+The file changed while it was being sent.	Файл змінився під час надсилання.
+Google is not taking the file. Try later.	Google не приймає файл. Спробуй пізніше.
+The file did not come whole. Try again.	Файл надійшов не повністю. Спробуй ще раз.
+photo	фото
+file	файл
+refresh	оновити
+look and thanks	вигляд і подяки
+Google account	обліковий запис Google
+The photos and files you send from the phone stay in your Google Drive. This app only sees what our apps put there.	Надіслані фото і файли лишаються у твоєму Google Drive. Застосунок бачить лише те, що поклали туди наші застосунки.
+sign in with Google	увійти через Google
+Nothing yet. Send a photo or a file, or share to Nuvem from another app.	Поки нічого. Надішли фото чи файл або поділися з Nuvem з іншого застосунку.
+try again	спробувати ще раз
+Sent before it:	Надіслано раніше:
+A file is still on its way. Wait for it.	Файл ще в дорозі. Зачекай.
+No file came.	Жодного файлу не надійшло.
+Open Nuvem first and sign in with Google. Then share again.	Спершу відкрий Nuvem і ввійди через Google. Потім поділися ще раз.
+Sending to your Drive.	Надсилаю на твій Drive.
+Sent.	Надіслано.
+Not everything was sent.	Надіслано не все.
+open	відкрити
+save on the phone	зберегти на телефоні
+move to the Drive's bin	перемістити до кошика Drive
+No app on the phone opens this kind of file.	Жоден застосунок не відкриває такі файли.
+Saved:	Збережено:
+It goes to your Google Drive's bin, where it stays for 30 days.	Піде до кошика Google Drive і лежатиме там 30 днів.
+move to the bin	до кошика
+cancel	скасувати
+something failed on the phone	щось не вийшло на телефоні
+That did not work. Try again.	Не вийшло. Спробуйте ще раз.
+It took too long. Try again.	Це тривало надто довго. Спробуй ще раз.
+No connection. Check the internet and try again.	Немає з'єднання. Перевір інтернет і спробуй ще раз.
+The phone is out of space.	На телефоні немає місця.
+The phone is out of memory. Close other apps.	Телефону бракує пам'яті. Закрий інші застосунки.
+The server refused the request.	Сервер відхилив запит.
+This is no longer available.	Це більше недоступно.
+Too many requests. Wait a little.	Забагато запитів. Зачекай трохи.
+The server has a problem. Try later.	На сервері проблема. Спробуй пізніше.
+The file is no longer there.	Файлу там більше немає.
+The phone said no. Check this app's permissions.	Телефон відмовив. Перевір дозволи застосунку.
+What failed	Що не вдалося
+The app did not open properly.	Програма відкрилася неправильно.
+Google does not know this client. Check that it is the right file and that the client is of the type "Desktop app". Touch sign in again to choose it again.	Google не знає цього клієнта. Перевір, чи це правильний файл і чи клієнт типу «Desktop app». Торкнись входу ще раз, щоб вибрати його знову.
+Google refused. Most likely your project is in "Testing" and your email is not on its list. In Google Auth Platform > Audience, add it to "Test users" or publish the app. Then try again.	Google відмовив. Мабуть, твій проєкт у стані «Testing», а твоєї пошти немає в списку. У Google Auth Platform > Audience додай її до «Test users» або опублікуй застосунок. Потім спробуй ще раз.
+The code expired or was used already. Touch sign in again for a new one.	Код застарів або вже використаний. Торкнись входу ще раз, щоб отримати новий.
+This client only takes the organisation's accounts. In Google Auth Platform > Audience, choose "External".	Цей клієнт приймає лише облікові записи організації. У Google Auth Platform > Audience вибери «External».
+An administrator's rule on this Google account blocks the app.	Правило адміністратора цього облікового запису Google блокує застосунок.
+Google answered:	Google відповів:
+Google answered something unexpected (	Google дав несподівану відповідь (
+Google accepted, but did not give a lasting sign-in. Try again.	Google погодився, але не дав тривалого входу. Спробуй ще раз.
+To sign in with your email and password you need our browser, Metro (5.2.2 or newer). Install it and touch sign in again.	Щоб увійти з поштою і паролем, потрібен наш браузер Metro (5.2.2 або новіший). Встанови його і торкнись входу ще раз.
+Sign in on Google's page, open in Metro, with your email and password, and leave everything ticked. At the end you come back here by yourself.	Увійди на сторінці Google, відкритій у Metro, з поштою і паролем, і залиш усе позначеним. Наприкінці ти сам повернешся сюди.
+If Google says it has not verified the app, that is because it is your own project: touch Advanced and go on. If Metro stops at a page that does not open, you need Metro 5.2.2 or newer.	Якщо Google каже, що не перевірив застосунок, це тому, що проєкт твій власний: торкнись «Додатково» і продовжуй. Якщо Metro зупиняється на сторінці, що не відкривається, потрібен Metro 5.2.2 або новіший.
+Sign in with Google	Увійти через Google
+The sign-in did not finish. Try again.	Вхід не завершено. Спробуй ще раз.
+You are in, but without the permission this app needs. Sign in again and leave everything ticked on Google's page.	Ти ввійшов, але без потрібного дозволу. Увійди знову і залиш усе позначеним на сторінці Google.
+You are signed in, in all our apps. Signing out here signs out of all of them.	Ти ввійшов у всіх наших застосунках. Вихід тут — вихід з усіх.
+sign out	вийти
+stay	залишитися
+The file you gave before is only for YouTube and Drive. Mail needs one of the type "Desktop app", which then works for everything.	Попередній файл підходить лише для YouTube і Drive. Для пошти потрібен типу «Desktop app», він підійде для всього.
+Just this once, Google asks for your own client. If you have the .json file, open it here.	Лише цього разу Google просить твій власний клієнт. Якщо маєш файл .json, відкрий його тут.
+open Google's file (.json)	відкрити файл Google (.json)
+Google client	клієнт Google
+next	далі
+that is not the client's. Choose another	це не файл клієнта. Вибери інший
+read: touch next	прочитано: торкнись «далі»
+To get it, on a PC, at console.cloud.google.com:	Щоб отримати його, на ПК, на console.cloud.google.com:
+1. APIs & services > Library: enable "Gmail API", "YouTube Data API v3" and "Google Drive API".	1. APIs & services > Library: увімкни «Gmail API», «YouTube Data API v3» і «Google Drive API».
+Scan it with another phone's camera and accept there.	Скануй камерою іншого телефона і підтверди там.
+waiting for you to accept	очікую на підтвердження
+sign in on this phone	увійти на цьому телефоні
+The code is copied: paste it on the page, accept and come back.	Код скопійовано: встав його на сторінці, підтверди і повернись.
+The code expired. Touch sign in again.	Код застарів. Торкнись входу ще раз.
+today	сьогодні
+yesterday	вчора
+FIRST STEPS	ПЕРШІ КРОКИ
+Everything is connected.	Усе підключено.
+{0} of {1} done · each one brings more into your phone	{0} з {1} готово · кожен додає щось до телефона
+the session ended: sign in again	сесія завершилась: увійди знову
+sign in	увійти
+look: theme and background picture	вигляд: тема і тло
+look	вигляд
+Theme	Тема
+the phone's	телефону
+dark	темна
+light	світло
+Background	Тло
+no picture	без зображення
+the app's picture	зображення застосунку
+the app's picture (none here)	зображення застосунку (тут немає)
+a photo of mine	моє фото
+Pick the photo below.	Вибери фото нижче.
+choose photo	вибрати фото
+Photo set.	Фото встановлено.
+Veil over the picture	Затемнення зображення
+medium	середній
+strong	сильне
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Діє для всіх застосунків. Дещо зміниться після повторного відкриття. Мова така, як у телефоні.
+No photo chosen.	Фото не вибрано.
+Could not use the photo:	Не вдалося використати фото:
+screen	екран
+scale	масштаб
+text	текст
+system:	система:
+your chats on this phone	твої чати на цьому телефоні
+WhatsApp contacts in People	контакти WhatsApp у Людях
+a message button on each contact card	кнопка повідомлення на кожній картці контакту
+bring them	перенести
+WhatsApp always connected	WhatsApp завжди на зв'язку
+messages arrive at once, even with the screen locked	повідомлення приходять одразу, навіть із заблокованим екраном
+turn on	увімкнути
+the feed in Gram, messages in Direct, photos in social	стрічка в Gram, повідомлення в Direct, фото в Social
+posts in social and mention alerts	дописи в соцмережах і сповіщення про згадки
+your communities in social	твої спільноти в соцмережах
+Google account in YouTube	обліковий запис Google у YouTube
+your subscriptions and likes	твої підписки та вподобання
+save	зберегти
+thanks	подяки
+The newspapers	Газети
+The Windows 10 Mobile community	Спільнота Windows 10 Mobile
+Made by Rocka, not for profit.	Зробив Rocka, без прибутку.
+close	закрити

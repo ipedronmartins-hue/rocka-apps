@@ -3,7 +3,7 @@ saving…	guardando…
 Only web pages (links) can be saved to read later.	Solo se pueden guardar páginas web (enlaces) para leer más tarde.
 Not saved: 	No guardado: 
 Nothing unread. You're all caught up.	Nada sin leer. Estás al día.
-on	en
+on	activado
 You have 1 unread message: 	Tienes 1 mensaje sin leer: 
 You have 	Tienes 
  unread: 	 sin leer: 
@@ -548,3 +548,102 @@ undo the restore	deshacer la restauración
 {0} in the file, {1} to put back	{0} en el archivo, {1} por restaurar
 {0} pictures put back	{0} imágenes restauradas
 {0} put back	{0} restaurados
+your apps	tus apps
+how each app is doing	cómo está cada app
+Reply to	Responder a
+min read	min de lectura
+the app's picture (none here)	la imagen de la app (aquí no hay)
+the app's picture	la imagen de la app
+Pick the photo below.	Elige la foto abajo.
+choose photo	elegir foto
+Theme	Tema
+look: theme and background picture	aspecto: tema e imagen de fondo
+delete	borrar
+account	cuenta
+diagnostics	diagnóstico
+about	acerca de
+general	general
+the session ended	la sesión terminó
+not installed	no instalada
+over 280 characters: make it shorter	más de 280 caracteres: acórtalo
+not sure it went: look in the chat before sending again	no es seguro que saliera: mira el chat antes de enviarlo otra vez
+not sure it went: look on X before sending again	no es seguro que saliera: míralo en X antes de enviarlo otra vez
+football today	fútbol hoy
+on Windows' start screen	en la pantalla de inicio de Windows
+pin: talk to Aura	anclar: hablar con Aura
+pin: my day	anclar: mi día
+pin: what is unread	anclar: lo no leído
+talk	hablar
+my day	mi día
+how is my day	cómo es mi día
+what is unread	qué hay sin leer
+It is on the start screen.	Está en la pantalla de inicio.
+Not pinned.	No anclado.
+I could not read the calendar.	No pude leer el calendario.
+Nothing is booked.	No hay nada previsto.
+Not installed: touch to look for it in the MetroStore	No instalada: toca para buscarla en MetroStore
+stopped: open it to connect again	detenida: ábrela para conectar otra vez
+something failed on the phone	algo falló en el teléfono
+That did not work. Try again.	No ha funcionado. Inténtalo otra vez.
+It took too long. Try again.	Tardó demasiado. Inténtalo de nuevo.
+No connection. Check the internet and try again.	Sin conexión. Comprueba internet e inténtalo de nuevo.
+The phone is out of space.	El teléfono no tiene espacio.
+The phone is out of memory. Close other apps.	El teléfono no tiene memoria. Cierra otras apps.
+The server refused the request.	El servidor rechazó la petición.
+This is no longer available.	Esto ya no está disponible.
+Too many requests. Wait a little.	Demasiadas peticiones. Espera un poco.
+The server has a problem. Try later.	El servidor tiene un problema. Inténtalo más tarde.
+The file is no longer there.	El archivo ya no está ahí.
+The phone said no. Check this app's permissions.	El teléfono dijo que no. Revisa los permisos de esta app.
+What failed	Qué falló
+The app did not open properly.	La app no se abrió bien.
+try again	intentar de nuevo
+in	en
+at {0} o'clock	a las {0}
+at {0}	a las {0}
+You have {0} unread:	Tienes {0} sin leer:
+I couldn't find “{0}” among your people.	No encontré «{0}» entre tu gente.
+You have {0} reminders	Tienes {0} recordatorios
+. {0} are overdue.	. {0} están atrasados.
+This could not be read now. It was left as it was; try again.	No se pudo leer ahora. Quedó como estaba; inténtalo de nuevo.
+The backup file is damaged or incomplete. Nothing was changed.	El archivo de copia está dañado o incompleto. No se cambió nada.
+One of the parts changed during the backup. Try again.	Una de las partes cambió durante la copia. Inténtalo de nuevo.
+This file is not a backup of these apps.	Este archivo no es una copia de estas apps.
+This backup was made by a newer version. Update this app first.	Esta copia la hizo una versión más nueva. Actualiza primero esta app.
+The password does not open this backup.	La contraseña no abre esta copia.
+This was kept by a newer version of this app. Update it first.	Esto lo guardó una versión más nueva de esta app. Actualízala primero.
+The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	El registro de la restauración anterior está dañado y ya no se puede deshacer. Elige «está bien así» para seguir.
+One part was put back by another version of this app. Update it and try again.	Una parte la restauró otra versión de esta app. Actualízala e inténtalo de nuevo.
+FIRST STEPS	PRIMEROS PASOS
+{0} of {1} done · each one brings more into your phone	{0} de {1} hechos · cada uno añade algo más a tu teléfono
+the session ended: sign in again	la sesión terminó: entra otra vez
+sign in	iniciar sesión
+dark	oscuro
+light	luz
+Background	Fondo
+no picture	sin imagen
+a photo of mine	una foto mía
+Photo set.	Foto puesta.
+Veil over the picture	Velo sobre la imagen
+medium	mediano
+strong	fuerte
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Vale para todas las apps. Algunas partes cambian al volver a abrirlas. El idioma sigue al del teléfono.
+No photo chosen.	Ninguna foto elegida.
+Could not use the photo:	No se pudo usar la foto:
+screen	pantalla
+scale	escala
+text	texto
+system:	sistema:
+your chats on this phone	tus chats en este teléfono
+bring them	traerlos
+messages arrive at once, even with the screen locked	los mensajes llegan al momento, aun con la pantalla bloqueada
+turn on	activar
+the feed in Gram, messages in Direct, photos in social	el inicio en Gram, los mensajes en Direct, las fotos en Social
+Google account in YouTube	cuenta de Google en YouTube
+thanks	agradecimientos
+The newspapers	Los periódicos
+The Windows 10 Mobile community	La comunidad de Windows 10 Mobile
+Made by Rocka, not for profit.	Hecho por Rocka, sin ánimo de lucro.
+close	cerrar
+{0}: sign in again	{0}: vuelve a iniciar sesión
+{0}: {1} unread	{0}: {1} sin leer

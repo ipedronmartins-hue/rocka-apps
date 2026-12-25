@@ -1,0 +1,123 @@
+refresh	actualiser
+alerts	alertes
+alerts: on	alertes : activées
+alerts: off	alertes : désactivées
+sign out	se déconnecter
+look	apparence
+look and thanks	aspect et remerciements
+home	accueil
+notifications	notifications
+local	local
+federated	fédéré
+post	publier
+new post	nouvelle publication
+content warning (optional)	avertissement (facultatif)
+what's happening?	quoi de neuf ?
+who sees it	qui la voit
+public	publique
+unlisted	non listée
+followers only	abonnés seulement
+mentioned only	mentionnés seulement
+reply	répondre
+open on the site	ouvrir sur le site
+conversation	conversation
+Loading the conversation...	Chargement de la conversation...
+Write something.	Écris quelque chose.
+The text is over the limit of characters:	Le texte dépasse la limite de caractères :
+posting...	publication...
+I could not post:	Impossible de publier :
+The post was not sent and is kept in "write".	La publication n'est pas partie et reste dans « écrire ».
+Choose the server where you have your account. You sign in on its page, and the app never sees your password.	Choisis le serveur où tu as ton compte. Tu te connectes sur sa page, et l'app ne voit jamais ton mot de passe.
+server, for example mastodon.social	serveur, par exemple mastodon.social
+Sign in	Se connecter
+some common servers	quelques serveurs courants
+The server showed you a code. Paste it here.	Le serveur t'a montré un code. Colle-le ici.
+code	code
+Confirm	Confirmer
+Write the server, for example mastodon.social.	Écris le serveur, par exemple mastodon.social.
+I could not open the browser. Install Metro and try again.	Impossible d'ouvrir le navigateur. Installe Metro et réessaie.
+Sign in on the server, allow it, copy the code and come back here.	Connecte-toi au serveur, autorise, copie le code et reviens ici.
+It was not possible:	Impossible :
+The code was not accepted:	Le code n'a pas été accepté :
+No posts here yet.	Pas encore de publications ici.
+Could not load:	Chargement impossible :
+No notifications.	Aucune notification.
+sensitive content:	contenu sensible :
+picture(s)	image(s)
+pictures	images
+has a video (opens in the browser)	contient une vidéo (s'ouvre dans le navigateur)
+liked your post	a aimé ta publication
+boosted your post	a partagé ta publication
+followed you	te suit maintenant
+wants to follow you	veut te suivre
+mentioned you	t'a mentionné
+A poll has ended	Un sondage est terminé
+posted	a publié
+now	maintenant
+it took too long. Touch sign in again.	c'était trop long. Touche à nouveau la connexion.
+the server did not allow it.	le serveur ne l'a pas autorisé.
+Sign in on the server's page, in Metro, and allow it. You come back here by yourself.	Connecte-toi sur la page du serveur, dans Metro, et autorise. Tu reviens ici tout seul.
+something failed on the phone	quelque chose a échoué sur le téléphone
+That did not work. Try again.	Cela n'a pas marché. Réessayez.
+It took too long. Try again.	C'était trop long. Réessaie.
+No connection. Check the internet and try again.	Pas de connexion. Vérifie internet et réessaie.
+The phone is out of space.	Le téléphone n'a plus d'espace.
+The phone is out of memory. Close other apps.	Le téléphone manque de mémoire. Ferme d'autres apps.
+The server refused the request.	Le serveur a refusé la demande.
+This is no longer available.	Ce n'est plus disponible.
+Too many requests. Wait a little.	Trop de demandes. Attends un peu.
+The server has a problem. Try later.	Le serveur a un problème. Réessaie plus tard.
+The file is no longer there.	Le fichier n'est plus là.
+The phone said no. Check this app's permissions.	Le téléphone a refusé. Vérifie les autorisations de cette app.
+What failed	Ce qui a échoué
+The app did not open properly.	L'app ne s'est pas bien ouverte.
+try again	réessayer
+today	aujourd'hui
+yesterday	hier
+FIRST STEPS	PREMIERS PAS
+Everything is connected.	Tout est connecté.
+{0} of {1} done · each one brings more into your phone	{0} sur {1} faits · chacun ajoute à ton téléphone
+the session ended: sign in again	la session est finie : reconnecte-toi
+sign in	se connecter
+look: theme and background picture	aspect : thème et image de fond
+Theme	Thème
+the phone's	du téléphone
+dark	sombre
+light	lumière
+Background	Fond
+no picture	sans image
+the app's picture	l'image de l'app
+the app's picture (none here)	l'image de l'app (aucune ici)
+a photo of mine	une photo à moi
+Pick the photo below.	Choisis la photo en dessous.
+choose photo	choisir une photo
+Photo set.	Photo mise.
+Veil over the picture	Voile sur l'image
+medium	moyen
+strong	fort
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Vaut pour toutes les apps. Certaines parties changent à la prochaine ouverture. La langue suit celle du téléphone.
+No photo chosen.	Aucune photo choisie.
+Could not use the photo:	Impossible d'utiliser la photo :
+screen	écran
+scale	échelle
+text	texte
+system:	système :
+your chats on this phone	tes discussions sur ce téléphone
+open	ouvrir
+WhatsApp contacts in People	contacts WhatsApp dans Contacts
+a message button on each contact card	un bouton message sur chaque fiche contact
+bring them	les amener
+WhatsApp always connected	WhatsApp toujours connecté
+messages arrive at once, even with the screen locked	les messages arrivent aussitôt, même écran verrouillé
+turn on	activer
+the feed in Gram, messages in Direct, photos in social	le fil dans Gram, les messages dans Direct, les photos dans Social
+posts in social and mention alerts	posts dans social et alertes de mentions
+your communities in social	tes communautés dans social
+Google account in YouTube	compte Google dans YouTube
+your subscriptions and likes	tes abonnements et tes mentions J'aime
+save	enregistrer
+thanks	remerciements
+The newspapers	Les journaux
+The Windows 10 Mobile community	La communauté Windows 10 Mobile
+Made by Rocka, not for profit.	Fait par Rocka, sans but lucratif.
+close	fermer

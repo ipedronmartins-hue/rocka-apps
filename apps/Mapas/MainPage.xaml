@@ -7,18 +7,20 @@
     <Page.BottomAppBar>
         <CommandBar x:Name="Bar" ClosedDisplayMode="Compact">
             <AppBarToggleButton x:Name="FollowButton" Icon="Target" Label="seguir-me" Click="Follow_Click" />
-            <AppBarButton Icon="Find" Label="procurar" Click="Find_Click" />
-            <AppBarButton Icon="Favorite" Label="lugares" Click="Places_Click" />
+            <AppBarButton x:Name="FindButton" Icon="Find" Label="procurar" Click="Find_Click" />
+            <AppBarButton x:Name="PlacesButton" Icon="Favorite" Label="lugares" Click="Places_Click" />
             <AppBarToggleButton x:Name="RecordButton" Label="gravar" Click="Record_Click">
                 <AppBarToggleButton.Icon><FontIcon Glyph="&#xE7C8;" /></AppBarToggleButton.Icon>
             </AppBarToggleButton>
             <CommandBar.SecondaryCommands>
                 <AppBarButton x:Name="CompassButton" Label="rodar o mapa com a bússola" Click="Compass_Click" />
                 <AppBarButton Label="percursos gravados" Click="Tracks_Click" />
+                <AppBarButton Label="caminhos guardados" Click="Ways_Click" />
                 <AppBarButton Label="partilhar onde estou" Click="ShareMe_Click" />
                 <AppBarButton Label="limpar o mapa" Click="Clear_Click" />
                 <AppBarButton x:Name="TilesButton" Label="usar os mapas do telemóvel" Click="Tiles_Click" />
                 <AppBarButton Label="mapas offline do telemóvel" Click="Offline_Click" />
+                <AppBarButton Label="apagar o mapa já visto" Click="Forget_Click" />
                 <AppBarButton x:Name="VoiceButton" Label="voz: ligada" Click="Voice_Click" />
                 <AppBarButton Label="aspeto" Click="Aspeto_Click" />
                 <AppBarButton Label="agradecimentos" Click="Thanks_Click" />
@@ -27,10 +29,17 @@
     </Page.BottomAppBar>
 
     <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
         <maps:MapControl x:Name="Map" MapServiceToken="rocka-osm" ZoomInteractionMode="GestureAndControl" TiltInteractionMode="Disabled" RotateInteractionMode="GestureOnly"
                          LandmarksVisible="False" PedestrianFeaturesVisible="False" MapHolding="Map_Holding" />
 
-        <TextBlock x:Name="Credit" Text="© OpenStreetMap" FontFamily="Segoe UI" FontSize="13" Foreground="#FF333333" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,6,4" IsHitTestVisible="False" />
+        <!-- under the map and never covered, as OpenStreetMap asks -->
+        <Border x:Name="Credit" Grid.Row="1" Background="{ThemeResource W11Base}" Padding="0,2,8,4" Tapped="Credit_Tapped">
+            <TextBlock Text="© OpenStreetMap contributors" FontFamily="Segoe UI" FontSize="12" HorizontalAlignment="Right" />
+        </Border>
 
         <!-- the next manoeuvre, while guiding -->
         <Grid x:Name="NavCard" Visibility="Collapsed" VerticalAlignment="Top" Background="{StaticResource Brand}" Padding="12,10">
@@ -100,6 +109,7 @@
                     <Button x:Name="BikeButton" Style="{StaticResource W11Button}" Grid.Column="2" Content="bicicleta" Tag="bike" HorizontalAlignment="Stretch" MinHeight="44" Margin="4,0,0,0" Click="Route_Click" />
                 </Grid>
                 <Button x:Name="GoButton" Visibility="Collapsed" Style="{StaticResource BrandButton}" Content="ir" HorizontalAlignment="Stretch" MinHeight="44" Margin="0,8,0,0" Click="Go_Click" />
+                <Button x:Name="FarButton" Visibility="Collapsed" Style="{StaticResource BrandButton}" Content="ver o percurso no Metro" HorizontalAlignment="Stretch" MinHeight="44" Margin="0,8,0,0" Click="Far_Click" />
             </StackPanel>
         </Border>
 
@@ -117,7 +127,7 @@
         </Grid>
 
         <!-- saved places and recorded tracks -->
-        <Grid x:Name="Sheet" Visibility="Collapsed" Background="{ThemeResource W11Base}">
+        <Grid x:Name="Sheet" Grid.RowSpan="2" Visibility="Collapsed" Background="{ThemeResource W11Base}">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />

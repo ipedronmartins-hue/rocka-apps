@@ -20,6 +20,7 @@ namespace Fotos
         protected override async void OnNavigatedTo(NavigationEventArgs e)
         {
             if (Current == null) return;
+            Rocka.Lang.SetSkip(TitleText, true);   // the name a person gave
             TitleText.Text = Current.Name;
             try
             {

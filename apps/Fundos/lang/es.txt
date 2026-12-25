@@ -1,0 +1,118 @@
+black,night blue,blue,turquoise,teal,green,olive green,yellow,orange,red,burgundy,magenta,purple,grey,light grey,white	negro,azul noche,azul,turquesa,verde azulado,verde,verde oliva,amarillo,naranja,rojo,burdeos,magenta,morado,gris,gris claro,blanco
+use	usar
+view with	ver con
+another	otra
+on the start screen	en la pantalla de inicio
+on the lock screen	en la pantalla de bloqueo
+on both	en las dos
+just keep it in the app	solo guardarlo en la app
+blur	desenfocar
+darken	oscurecer
+kind of drawing	tipo de dibujo
+plain colour	color liso
+gradient	degradado
+waves	ondas
+circles	círculos
+colour 1	color 1
+colour 2	color 2
+Photo	Foto
+Draw	Dibujar
+dddd, d MMMM	dddd, d 'de' MMMM
+en-GB	es-ES
+opening the photo…	abriendo la foto…
+I could not open this photo. The phone may not know its format.	No pude abrir esta foto. Quizá el teléfono no conozca su formato.
+blur:	desenfoque:
+darken:	oscurecer:
+making the background…	haciendo el fondo…
+Kept in the app.	Guardado en la app.
+The photo is too big for the phone's memory.	La foto es demasiado grande para la memoria del teléfono.
+This phone does not let apps change the backgrounds. Save the picture and choose it in Settings, Personalization.	Este teléfono no deja a las apps cambiar los fondos. Guarda la imagen y elígela en Configuración, Personalización.
+On the start screen.	En la pantalla de inicio.
+The phone refused the start screen's picture. Save it and choose it in Settings, Personalization.	El teléfono rechazó la imagen de inicio. Guárdala y elígela en Configuración, Personalización.
+On the lock screen.	En la pantalla de bloqueo.
+The phone refused the lock screen's picture.	El teléfono rechazó la imagen de bloqueo.
+But the Bloqueio app is on and will put its own cards back there. Turn it off to keep this background.	Pero la app Bloqueio está activa y volverá a poner allí sus tarjetas. Desactívala para mantener este fondo.
+Background	Fondo
+Saved in	Guardado en
+background	fondo
+Backgrounds	Fondos
+photo	foto
+draw	dibujar
+look and thanks	aspecto y agradecimientos
+start and lock	inicio y bloqueo
+start	empezar
+lock	bloquear
+Touch a background to use it again.	Toca un fondo para usarlo otra vez.
+Make backgrounds for the start and lock screens.\n\nTouch photo to use one of yours, or draw to make one from two colours.	Haz fondos para las pantallas de inicio y bloqueo.\n\nToca foto para usar una tuya, o dibujar para hacer uno con dos colores.
+set on the start screen	puesto en la pantalla de inicio
+set on the lock screen	puesto en la pantalla de bloqueo
+set on both	puesto en las dos
+save to a folder	guardar en una carpeta
+delete	borrar
+This background is in use. If you delete it, the phone may be left without a picture on that screen.	Este fondo está en uso. Si lo borras, el teléfono puede quedar sin imagen en esa pantalla.
+Delete this background?	¿Eliminar este fondo?
+cancel	cancelar
+something failed on the phone	algo falló en el teléfono
+That did not work. Try again.	No ha funcionado. Inténtalo otra vez.
+It took too long. Try again.	Tardó demasiado. Inténtalo de nuevo.
+No connection. Check the internet and try again.	Sin conexión. Comprueba internet e inténtalo de nuevo.
+The phone is out of space.	El teléfono no tiene espacio.
+The phone is out of memory. Close other apps.	El teléfono no tiene memoria. Cierra otras apps.
+The server refused the request.	El servidor rechazó la petición.
+This is no longer available.	Esto ya no está disponible.
+Too many requests. Wait a little.	Demasiadas peticiones. Espera un poco.
+The server has a problem. Try later.	El servidor tiene un problema. Inténtalo más tarde.
+The file is no longer there.	El archivo ya no está ahí.
+The phone said no. Check this app's permissions.	El teléfono dijo que no. Revisa los permisos de esta app.
+What failed	Qué falló
+The app did not open properly.	La app no se abrió bien.
+try again	intentar de nuevo
+today	hoy
+yesterday	ayer
+FIRST STEPS	PRIMEROS PASOS
+Everything is connected.	Todo está conectado.
+{0} of {1} done · each one brings more into your phone	{0} de {1} hechos · cada uno añade algo más a tu teléfono
+the session ended: sign in again	la sesión terminó: entra otra vez
+sign in	iniciar sesión
+look: theme and background picture	aspecto: tema e imagen de fondo
+look	aspecto
+Theme	Tema
+the phone's	el del teléfono
+dark	oscuro
+light	luz
+no picture	sin imagen
+the app's picture	la imagen de la app
+the app's picture (none here)	la imagen de la app (aquí no hay)
+a photo of mine	una foto mía
+Pick the photo below.	Elige la foto abajo.
+choose photo	elegir foto
+Photo set.	Foto puesta.
+Veil over the picture	Velo sobre la imagen
+medium	mediano
+strong	fuerte
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Vale para todas las apps. Algunas partes cambian al volver a abrirlas. El idioma sigue al del teléfono.
+No photo chosen.	Ninguna foto elegida.
+Could not use the photo:	No se pudo usar la foto:
+screen	pantalla
+scale	escala
+text	texto
+system:	sistema:
+your chats on this phone	tus chats en este teléfono
+open	abrir
+WhatsApp contacts in People	Contactos de WhatsApp en Personas
+a message button on each contact card	un botón de mensaje en cada ficha de contacto
+bring them	traerlos
+WhatsApp always connected	WhatsApp siempre conectado
+messages arrive at once, even with the screen locked	los mensajes llegan al momento, aun con la pantalla bloqueada
+turn on	activar
+the feed in Gram, messages in Direct, photos in social	el inicio en Gram, los mensajes en Direct, las fotos en Social
+posts in social and mention alerts	publicaciones en social y avisos de menciones
+your communities in social	tus comunidades en social
+Google account in YouTube	cuenta de Google en YouTube
+your subscriptions and likes	tus suscripciones y me gusta
+save	guardar
+thanks	agradecimientos
+The newspapers	Los periódicos
+The Windows 10 Mobile community	La comunidad de Windows 10 Mobile
+Made by Rocka, not for profit.	Hecho por Rocka, sin ánimo de lucro.
+close	cerrar

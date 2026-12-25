@@ -69,7 +69,7 @@
     <Compile Include="MinhaCopia.cs" />
     <Compile Include="App.xaml.cs"><DependentUpon>App.xaml</DependentUpon></Compile>
     <Compile Include="MainPage.xaml.cs"><DependentUpon>MainPage.xaml</DependentUpon></Compile>
-    <Compile Include="Store.cs" />
+    <Compile Include="Store.cs" /><Compile Include="Escritas.cs" />
     <Compile Include="Lembretes.cs" />
     <Compile Include="..\Common\Lang.cs"><Link>Common\Lang.cs</Link></Compile>
     <Compile Include="..\Common\Quando.cs"><Link>Common\Quando.cs</Link></Compile>
@@ -102,6 +102,13 @@
     <ApplicationDefinition Include="App.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></ApplicationDefinition>
     <Page Include="..\Common\Theme.xaml"><Link>Theme.xaml</Link><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
     <Page Include="MainPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="lang\de.txt" />
+    <Content Include="lang\es.txt" />
+    <Content Include="lang\fr.txt" />
+    <Content Include="lang\it.txt" />
+    <Content Include="lang\uk.txt" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NETCore.UniversalWindowsPlatform"><Version>6.2.14</Version></PackageReference>

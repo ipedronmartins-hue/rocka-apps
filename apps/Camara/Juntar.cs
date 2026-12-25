@@ -17,11 +17,15 @@ namespace Camara
     /// </summary>
     public static class Juntar
     {
+        // one core is left for the picture on the screen and for the moment before the next photograph
+        private static readonly ParallelOptions Quase = new ParallelOptions { MaxDegreeOfParallelism = Math.Max(1, Environment.ProcessorCount - 1) };
         private const int Tile = 128, Cell = 8, Full = 16;   // sizes in pixels of the whole picture; Full: weight of a picture that agrees
 
-        public static Quadro Merge(Quadro[] all, out string how)
+        public static Quadro Merge(Quadro[] all, out string how) { int best; return Merge(all, out how, out best); }
+
+        public static Quadro Merge(Quadro[] all, out string how, out int best)
         {
-            int best = 0; double top = -1;
+            best = 0; double top = -1;
             for (int i = 0; i < all.Length; i++) { double s = Sharpness(all[i]); if (s > top) { top = s; best = i; } }
             Quadro r = all[best];
             int w = r.W, h = r.H, cw = (w + Cell - 1) / Cell, ch = (h + Cell - 1) / Cell;
@@ -46,12 +50,12 @@ namespace Camara
                 used++;
             }
             Quadro o = new Quadro(w, h);
-            Parallel.For(0, h, row =>
+            Parallel.For(0, h, Quase, row =>
             {
                 int c = row / Cell * cw, at = row * w;
                 for (int x = 0; x < w; x++) { int s = sum[c + x / Cell]; o.Y[at + x] = (byte)((y[at + x] + s / 2) / s); }
             });
-            Parallel.For(0, h / 2, row =>
+            Parallel.For(0, h / 2, Quase, row =>
             {
                 int c = row * 2 / Cell * cw, at = row * w;
                 for (int x = 0; x < w; x++) { int s = sum[c + x / Cell]; o.UV[at + x] = (byte)((uv[at + x] + s / 2) / s); }
@@ -65,7 +69,7 @@ namespace Camara
         {
             int dw = w / 4, dh = h / 4;
             byte[] d = new byte[dw * dh];
-            Parallel.For(0, dh, y =>
+            Parallel.For(0, dh, Quase, y =>
             {
                 for (int x = 0; x < dw; x++)
                 {
@@ -98,7 +102,7 @@ namespace Camara
             lost = R >= 2 && (Math.Abs(bx) == R || Math.Abs(by) == R);
             int tw = (w + Tile - 1) / Tile, th = (h + Tile - 1) / Tile, x0 = bx * 4, y0 = by * 4;
             short[] m = new short[tw * th * 2];
-            Parallel.For(0, th, ty =>
+            Parallel.For(0, th, Quase, ty =>
             {
                 for (int tx = 0; tx < tw; tx++)
                 {
@@ -148,7 +152,7 @@ namespace Camara
             int w = r.W, h = r.H, tw = (w + Tile - 1) / Tile;
             const int Out = 10000;
             int[] diff = new int[cw * ch];   // mean difference of a cell, times 16
-            Parallel.For(0, ch, cy =>
+            Parallel.For(0, ch, Quase, cy =>
             {
                 for (int cx = 0; cx < cw; cx++)
                 {
@@ -169,7 +173,7 @@ namespace Camara
             }
             int add = shift >= 0 ? (shift + 8) / 16 : -((8 - shift) / 16);
             long used = 0; object gate = new object();
-            Parallel.For(0, ch, cy =>
+            Parallel.For(0, ch, Quase, cy =>
             {
                 long mine = 0;
                 for (int cx = 0; cx < cw; cx++)
@@ -212,6 +216,55 @@ namespace Camara
             return 0;
         }
 
+        /// <summary>
+        /// The fine texture that averaging took away, back from the sharpest picture: only where that picture has clearly more going on than on its
+        /// quietest parts (cloth and leaves, not walls), so the noise the joining removed stays out.
+        /// </summary>
+        public static Quadro Texture(Quadro m, Quadro r, double amount = 0.7)
+        {
+            const int C = 16;
+            int w = m.W, h = m.H, cw = (w + C - 1) / C, ch = (h + C - 1) / C;
+            float[] rms = new float[cw * ch];
+            Parallel.For(0, ch, Quase, cy =>
+            {
+                for (int cx = 0; cx < cw; cx++)
+                {
+                    int s = 0, n = 0;
+                    for (int y = Math.Max(1, cy * C); y < Math.Min(h - 1, cy * C + C); y += 2)
+                        for (int x = Math.Max(1, cx * C); x < Math.Min(w - 1, cx * C + C); x++) { int d = High(r.Y, y * w + x, w); s += d * d; n++; }
+                    rms[cy * cw + cx] = n == 0 ? 0 : (float)Math.Sqrt((double)s / n);
+                }
+            });
+            float[] by = (float[])rms.Clone(); Array.Sort(by);
+            float quiet = Math.Max(4f, by[by.Length / 5]);   // sixteenths of a step: how lively the calm fifth of the picture is, which is its noise
+            int[] k = new int[cw * ch];
+            for (int i = 0; i < k.Length; i++) k[i] = (int)(256 * amount * Math.Max(0, Math.Min(1, (rms[i] / quiet - 1.8f) / 1.5f)));
+            Quadro o = new Quadro(w, h);
+            Array.Copy(m.UV, o.UV, m.UV.Length);
+            Parallel.For(0, h, Quase, y =>
+            {
+                int at = y * w;
+                if (y == 0 || y == h - 1) { Array.Copy(m.Y, at, o.Y, at, w); return; }
+                // between the middles of the cells the amount goes over smoothly: no squares are seen
+                int gy = Math.Max(0, y - C / 2), c0 = Math.Min(ch - 1, gy / C), c1 = y < C / 2 ? c0 : Math.Min(ch - 1, c0 + 1), fy = y < C / 2 ? 0 : gy % C;
+                for (int x = 0; x < w; x++)
+                {
+                    int i = at + x, v = m.Y[i];
+                    if (x > 0 && x < w - 1)
+                    {
+                        int gx = Math.Max(0, x - C / 2), d0 = Math.Min(cw - 1, gx / C), d1 = x < C / 2 ? d0 : Math.Min(cw - 1, d0 + 1), fx = x < C / 2 ? 0 : gx % C;
+                        int t = ((k[c0 * cw + d0] * (C - fx) + k[c0 * cw + d1] * fx) * (C - fy) + (k[c1 * cw + d0] * (C - fx) + k[c1 * cw + d1] * fx) * fy) / (C * C);
+                        if (t > 0) v += (r.Y[i] - v) * t / 256;   // the sharpest one alone counts more here: its noise does not show among the detail
+                    }
+                    o.Y[i] = (byte)(v < 0 ? 0 : v > 255 ? 255 : v);
+                }
+            });
+            return o;
+        }
+
+        // how much a point differs from those around it, in sixteenths
+        private static int High(byte[] s, int i, int w) { return 12 * s[i] - 2 * (s[i - 1] + s[i + 1] + s[i - w] + s[i + w]) - (s[i - w - 1] + s[i - w + 1] + s[i + w - 1] + s[i + w + 1]); }
+
         /// <summary>A little edge back, only where it is stronger than what is left of the noise.</summary>
         public static Quadro Sharpen(Quadro q, double amount)
         {
@@ -219,7 +272,7 @@ namespace Camara
             Quadro o = new Quadro(w, h);
             Array.Copy(q.UV, o.UV, q.UV.Length);
             byte[] s = q.Y;
-            Parallel.For(0, h, y =>
+            Parallel.For(0, h, Quase, y =>
             {
                 int at = y * w;
                 if (y < 2 || y >= h - 2) { Array.Copy(s, at, o.Y, at, w); return; }
@@ -279,7 +332,7 @@ namespace Camara
             int ky = full ? 65536 : 76309, off = full ? 0 : 16;
             double c = full ? 1 : 255.0 / 224;
             int rv = (int)(1.402 * c * 65536), gu = (int)(0.344136 * c * 65536), gv = (int)(0.714136 * c * 65536), bu = (int)(1.772 * c * 65536);
-            Parallel.For(0, q.H, y =>
+            Parallel.For(0, q.H, Quase, y =>
             {
                 int a = y * w, p = a * 4, uvAt = Math.Min(y / 2, q.H / 2 - 1) * w;
                 for (int x = 0; x < w; x++, p += 4)

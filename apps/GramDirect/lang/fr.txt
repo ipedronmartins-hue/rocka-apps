@@ -70,3 +70,422 @@ message from	message de
 Can't reach Instagram. Check your internet and try again.	Impossible de joindre Instagram. Vérifie ta connexion et réessaie.
 Instagram asked to wait a few minutes due to too many requests.	Instagram demande d'attendre quelques minutes (trop de requêtes).
 Session ended. Sign in again.	Session expirée. Reconnecte-toi.
+and the text	et le texte
+send	envoyer
+to:	à :
+The conversation leaves your inbox on all your devices and won't come back. The other person still has it.	La conversation quitte ta boîte sur tous tes appareils et ne reviendra pas. L'autre personne la garde.
+Only photos can be posted.	Seules les photos peuvent être publiées.
+Open Instagram once with your account.	Ouvre Instagram une fois avec ton compte.
+Instagram didn't accept the old session for this version. You need to sign in once.	Instagram n'a pas accepté l'ancienne session pour cette version. Tu dois te connecter une fois.
+Couldn't confirm the saved session (	Impossible de confirmer la session enregistrée (
+). Open the app again with a connection.	). Rouvre l'app avec une connexion.
+Instagram didn't accept your previous session for this version, which talks like the phone app. You need to sign in once. (	Instagram n'a pas accepté ta session précédente pour cette version, qui parle comme l'app mobile. Tu dois te connecter une fois. (
+unread,	non lus,
+notifications	notifications
+stories by	stories de
+in total	au total
+unlike	je n'aime plus
+remove from saved	retirer des enregistrés
+Couldn't find that profile.	Profil introuvable.
+profile posts	publications du profil
+unfollow	ne plus suivre
+open	ouvrir
+of	sur
+tap	touche
+Sign in	Se connecter
+other devices	autres appareils
+Instagram wants to confirm it's you. Do that on your main phone and come back.	Instagram veut confirmer que c'est toi. Fais-le sur ton téléphone principal et reviens.
+Instagram blocked this action for now. Wait a few hours and try again.	Instagram a bloqué cette action pour l'instant. Attends quelques heures et réessaie.
+Instagram found the request suspicious and refused it. Wait a bit before trying.	Instagram a jugé la requête suspecte et l'a refusée. Attends un peu avant de réessayer.
+This no longer exists on Instagram.	Ceci n'existe plus sur Instagram.
+Instagram denied access.	Instagram a refusé l'accès.
+Instagram is having problems right now. Try again shortly.	Instagram rencontre des problèmes. Réessaie bientôt.
+Instagram didn't accept the request. It's usually our fault: the log has the details.	Instagram n'a pas accepté la requête. C'est souvent notre faute : le journal a les détails.
+Instagram refused the request.	Instagram a refusé la requête.
+Couldn't sign in.	Connexion impossible.
+started following you.	a commencé à te suivre.
+liked your post.	a aimé ta publication.
+liked your photo.	a aimé ta photo.
+liked your video.	a aimé ta vidéo.
+liked your reel.	a aimé ton reel.
+liked your story.	a aimé ta story.
+liked your comment:	a aimé ton commentaire :
+commented:	a commenté :
+mentioned you in a comment:	t'a mentionné dans un commentaire :
+mentioned you in their story.	t'a mentionné dans sa story.
+tagged you in a post.	t'a identifié dans une publication.
+requested to follow you.	demande à te suivre.
+and others	et d'autres
+Suggested on Threads by	Suggéré sur Threads par
+following	abonnements
+profile reels	reels du profil
+highlight	à la une
+accept message request	accepter la demande de message
+decline message request	refuser la demande de message
+accept follower	accepter l'abonné
+decline follower	refuser l'abonné
+send link	envoyer le lien
+Video stories aren't possible in this app yet.	Les stories vidéo ne sont pas encore possibles dans cette app.
+Uploading video...	Envoi de la vidéo...
+Instagram only accepts profile photos between 4:5 (portrait) and 1.91:1 (landscape). Crop the photo in the Photos app and pick it again.	Instagram n'accepte que des photos entre 4:5 (portrait) et 1.91:1 (paysage). Recadre-la dans l'app Photos et choisis-la à nouveau.
+Uploading photo...	Envoi de la photo...
+post story	publier la story
+Couldn't load conversations (	Impossible de charger les conversations (
+): you can only copy or share the link.	) : tu peux seulement copier ou partager le lien.
+(the link, which Instagram shows as a preview).	(le lien, qu'Instagram affiche en aperçu).
+No log yet.	Pas encore de journal.
+Saved to Pictures > Navegador logs > Gram.log. Delete it there when no longer needed.	Enregistré dans Images > Navegador logs > Gram.log. Supprime-le quand tu n'en as plus besoin.
+Couldn't save:	Impossible d'enregistrer :
+min	min
+like	aimer
+likes	j'aime
+view 1 comment	voir 1 commentaire
+view all	voir les
+comments	commentaires
+post	publier
+Where	Où
+profile post	publication sur le profil
+story (24 hours)	story (24 heures)
+from gallery	de la galerie
+take photo	prendre une photo
+Caption	Légende
+write a caption	écris une légende
+Close friends only	Amis proches uniquement
+choose photo	choisir une photo
+other folders	autres dossiers
+Video stories aren't possible in this app yet: the engine can only post video to the profile. Choose a photo, or switch to post.	Les stories vidéo ne sont pas encore possibles : la vidéo ne peut aller que sur le profil. Choisis une photo ou passe en publication.
+No photos found in the pictures library	Aucune photo trouvée dans la bibliothèque d'images
+. Use "other folders".	. Utilise « autres dossiers ».
+Couldn't open the file:	Impossible d'ouvrir le fichier :
+The camera didn't open:	L'appareil photo ne s'est pas ouvert :
+Take the photo in the Camera app and pick it from the gallery.	Prends la photo avec l'app Appareil photo et choisis-la dans la galerie.
+· video of 3 to 60 seconds; on a low-memory phone preparing can take minutes	· vidéo de 3 à 60 secondes ; sur un téléphone avec peu de mémoire, la préparation peut prendre des minutes
+Preparing video...	Préparation de la vidéo...
+Preparing photo...	Préparation de la photo...
+Story posted.	Story publiée.
+Before trying again, check your profile in case it was posted.	Avant de réessayer, vérifie ton profil au cas où c'est déjà publié.
+Not posted:	Non publié :
+Nothing to show.	Rien à afficher.
+The list didn't load:	La liste ne s'est pas chargée :
+Sign in with your Instagram account	Connecte-toi avec ton compte Instagram
+1. Enter your Instagram username (or email, or phone) and password.\n2. If you have two-step verification, Instagram asks for a code: from an authenticator, by SMS, by WhatsApp or a backup code. You can choose how to receive it.\n3. If Instagram asks you to confirm it's you, approve on your other phone or in the Instagram app and tap "I've confirmed".\n\nYou only sign in once: Ping (messages) uses this same connection.\nYour password goes only to Instagram and is not stored. Shutter is not an official Instagram app: use it at your own risk.	1. Entre ton nom d'utilisateur Instagram (ou e-mail, ou téléphone) et ton mot de passe.\n2. Avec la validation en deux étapes, Instagram demande un code. Tu choisis comment le recevoir.\n3. Si Instagram demande de confirmer que c'est toi, accepte sur ton autre téléphone ou dans l'app Instagram et touche « J'ai confirmé ».\n\nTu te connectes une seule fois : Ping utilise la même connexion.\nTon mot de passe ne va qu'à Instagram et n'est pas gardé. Shutter n'est pas une app officielle d'Instagram : à tes risques.
+username, email or phone	nom d'utilisateur, e-mail ou téléphone
+password	mot de passe
+code	code
+Confirm	Confirmer
+request new code	demander un nouveau code
+receive the code by	recevoir le code par
+authenticator	authentificateur
+backup	sauvegarde
+send code by email	envoyer le code par e-mail
+send code by SMS	envoyer le code par SMS
+I have a code (WhatsApp or SMS)	J'ai un code (WhatsApp ou SMS)
+open the Instagram page	ouvrir la page Instagram
+I've confirmed	J'ai confirmé
+try again with the accepted session (no new code)	réessayer avec la session acceptée (sans nouveau code)
+start over	recommencer
+version	version
+Sign-in ERROR:	ERREUR de connexion :
+Couldn't complete:	Impossible de terminer :
+Enter your username and password.	Saisis ton nom d'utilisateur et ton mot de passe.
+Instagram requested two-step verification in a format this app couldn't read.	Instagram a demandé une validation en deux étapes dans un format illisible pour cette app.
+If your account has SMS or WhatsApp enabled besides the authenticator app, keep only the authenticator app.	Si ton compte a SMS ou WhatsApp en plus de l'app d'authentification, garde uniquement l'app d'authentification.
+Don't try again: send me the log. [unreadable 2FA:	Ne réessaie pas : envoie-moi le journal. [2FA illisible :
+Incorrect password.	Mot de passe incorrect.
+Instagram didn't accept sign-in for this account from here. It doesn't mean the password is wrong; don't retry repeatedly.	Instagram n'a pas accepté la connexion de ce compte depuis ici. Ça ne veut pas dire que le mot de passe est faux ; ne réessaie pas en boucle.
+Account not found. Check the username or use the account email.	Compte introuvable. Vérifie le nom d'utilisateur ou utilise l'e-mail du compte.
+Temporary limit. Wait a bit before trying again.	Limite temporaire. Attends un peu avant de réessayer.
+The account is suspended by Instagram.	Le compte est suspendu par Instagram.
+Enter the 6-digit code from Microsoft Authenticator. It changes every 30 seconds: use the one on screen now.	Saisis le code à 6 chiffres de Microsoft Authenticator. Il change toutes les 30 secondes : utilise celui affiché maintenant.
+Enter the code sent by SMS	Saisis le code reçu par SMS
+to	à
+Enter the code sent by WhatsApp	Saisis le code reçu par WhatsApp
+If several messages arrived, use the latest.	Si plusieurs messages sont arrivés, utilise le dernier.
+Enter one of the account's backup codes.	Saisis un des codes de secours du compte.
+Enter the current code from the authenticator app.	Saisis le code actuel de l'app d'authentification.
+New code requested. Use the latest message.	Nouveau code demandé. Utilise le dernier message.
+Instagram didn't send a new code (	Instagram n'a pas envoyé de nouveau code (
+). Path:	). Chemin :
+Instagram sent an "is this you trying to sign in?" alert to your other devices or instagram.com. Approve it there first, then tap "I've confirmed". If you got a code instead (WhatsApp or SMS), tap "I have a code".	Instagram a envoyé une alerte « est-ce toi ? » à tes autres appareils. Accepte-la là-bas, puis touche « J'ai confirmé ». Si tu as reçu un code, touche « J'ai un code ».
+Instagram sent a code to your email. Enter it here.	Instagram a envoyé un code à ton e-mail. Saisis-le ici.
+Instagram asked for a confirmation that must be done on its page. Finish there, come back and tap "I've confirmed".	Instagram demande une confirmation sur sa page. Termine là-bas, reviens et touche « J'ai confirmé ».
+Instagram wants to confirm it's you. Choose how to receive the code	Instagram veut confirmer que c'est toi. Choisis comment recevoir le code
+· email	· e-mail
+Incorrect code. Check it and try again.	Code incorrect. Vérifie-le et réessaie.
+Enter the code Instagram sent.	Saisis le code envoyé par Instagram.
+If you've finished verification, tap "I've confirmed" to continue.	Si tu as fini la vérification, touche « J'ai confirmé » pour continuer.
+This step must be completed on the Instagram page. Finish there, come back and tap "I've confirmed".	Cette étape se fait sur la page d'Instagram. Termine là-bas, reviens et touche « J'ai confirmé ».
+Requesting code...	Demande du code...
+Enter the full code.	Saisis le code complet.
+The code wasn't accepted.	Le code n'a pas été accepté.
+Use the code currently shown in Microsoft Authenticator (it changes every 30 seconds). (path:	Utilise le code affiché maintenant dans Microsoft Authenticator (il change toutes les 30 secondes). (chemin :
+Sign in again with your username and password.	Reconnecte-toi avec ton nom d'utilisateur et ton mot de passe.
+Instagram didn't accept this path.	Instagram n'a pas accepté ce chemin.
+Couldn't build the link to the Instagram page.	Impossible de créer le lien vers la page Instagram.
+no result	aucun résultat
+The original attempt is no longer available. Sign in again with your username and password.	La tentative d'origine n'est plus disponible. Reconnecte-toi avec ton nom d'utilisateur et ton mot de passe.
+messages	messages
+activity	activité
+reels	reels
+saved	enregistré
+archive	archives
+suggestions	suggestions
+settings	paramètres
+message notifications	notifications de messages
+lock screen photos: on	photos sur l'écran de verrouillage : oui
+diagnostics	diagnostic
+sign out	se déconnecter
+add	ajouter
+home	accueil
+your story	ta story
+more options	plus d'options
+share	partager
+search people by name	chercher des personnes par nom
+profile	profil
+lock screen photos: off	photos sur l'écran de verrouillage : non
+message notifications: on	notifications de messages : oui
+message notifications: off	notifications de messages : non
+refreshing...	actualisation...
+Last time the app closed at:	La dernière fois, l'app s'est fermée à :
+. Send me a photo of this.	. Envoie-moi une photo de ceci.
+Instagram returned no posts. Tap refresh in a moment.	Instagram n'a renvoyé aucune publication. Touche actualiser dans un instant.
+"Messages" tile created on Start.	Vignette « Messages » créée sur l'accueil.
+The tile wasn't created.	La vignette n'a pas été créée.
+Couldn't create the tile:	Impossible de créer la vignette :
+I don't know your username. Sign out and sign in again.	Je ne connais pas ton nom d'utilisateur. Déconnecte-toi et reconnecte-toi.
+view profile	voir le profil
+open in browser	ouvrir dans le navigateur
+On the next feed refresh, one of its photos goes to the lock screen.	À la prochaine actualisation du fil, une de ses photos ira sur l'écran de verrouillage.
+Shutter stops changing the lock screen.	Shutter arrête de changer l'écran de verrouillage.
+Every 15 minutes, a new message arrives as a notification, and you can reply from there.	Toutes les 15 minutes, un nouveau message arrive en notification et tu peux répondre depuis celle-ci.
+No message notifications.	Pas de notifications de messages.
+comment	commenter
+loading comments...	chargement des commentaires...
+no comments	aucun commentaire
+Comments didn't load:	Les commentaires ne se sont pas chargés :
+The phone couldn't play this video.	Le téléphone n'a pas pu lire cette vidéo.
+posts	publications
+followers	abonnés
+message	message
+tagged	identifié
+block	bloquer
+Private account. Follow it to see posts.	Compte privé. Abonne-toi pour voir les publications.
+No posts.	Aucune publication.
+The profile didn't load:	Le profil ne s'est pas chargé :
+tagged ·	identifié ·
+reels ·	reels ·
+They'll no longer see your profile or be able to message you. To unblock, you'll need to use Instagram on another device.	Cette personne ne verra plus ton profil et ne pourra plus t'écrire. Pour débloquer, utilise Instagram sur un autre appareil.
+Block	Bloquer
+Not blocked:	Non bloqué :
+requested	demandé
+follow back	suivre en retour
+A feed photo on the lock screen	Une photo du fil sur l'écran de verrouillage
+With the Bloqueio app installed, the photo goes behind its cards; without it, it becomes the lock screen image.	Avec l'app Bloqueio installée, la photo passe derrière ses cartes ; sinon, elle devient l'image de verrouillage.
+lock screen	écran de verrouillage
+On: the first check is within 15 minutes.	Activé : la première vérification a lieu dans les 15 minutes.
+Off: Instagram won't notify you of anything.	Désactivé : Instagram ne te notifiera rien.
+Off by default. When on, every 15 minutes with the app closed, a new Direct message arrives as a notification.	Désactivé par défaut. Activé, toutes les 15 minutes app fermée, un nouveau message Direct arrive en notification.
+Signed in as @	Connecté en tant que @
+To come back, you'll need to sign in again, and Instagram may ask for verification.	Pour revenir, tu devras te reconnecter, et Instagram peut demander une vérification.
+· unofficial client, not affiliated with Instagram or Meta.	· client non officiel, sans lien avec Instagram ou Meta.
+save the log to Pictures (for the computer)	enregistrer le journal dans Images (pour l'ordinateur)
+create the messages tile	créer la vignette des messages
+loading...	chargement...
+No stories to show.	Aucune story à afficher.
+Stories didn't load:	Les stories ne se sont pas chargées :
+This story didn't open. Tap for the next one.	Cette story ne s'est pas ouverte. Touche pour la suivante.
+camera	appareil photo
+Write the first message.	Écris le premier message.
+Didn't load:	Non chargé :
+Send a text message first; then you can send photos.	Envoie d'abord un message texte ; ensuite tu pourras envoyer des photos.
+Photo not sent.	Photo non envoyée.
+The camera didn't open or the photo wasn't sent:	L'appareil photo ne s'est pas ouvert ou la photo n'a pas été envoyée :
+Photo not sent:	Photo non envoyée :
+opening...	ouverture...
+Couldn't open the link.	Impossible d'ouvrir le lien.
+Google News	Google News
+Continue reading	Continuer la lecture
+Read more	Lire la suite
+Learn more	En savoir plus
+WhatsApp contacts in People	contacts WhatsApp dans Contacts
+a message button on each contact card	un bouton message sur chaque fiche contact
+bring them now	les importer maintenant
+WhatsApp always connected	WhatsApp toujours connecté
+messages arrive instantly, even with the screen locked	les messages arrivent instantanément, même écran verrouillé
+the feed in Shutter, messages in Ping and photos in social	le fil dans Shutter, les messages dans Ping et les photos dans social
+posts in social and mention alerts	posts dans social et alertes de mentions
+your communities in social	tes communautés dans social
+Google account for YouTube	compte Google pour YouTube
+your subscriptions and likes	tes abonnements et tes mentions J'aime
+at 8 ... at night	à 8 h ... la nuit
+Friday at 9	Vendredi à 9 h
+today	aujourd'hui
+tomorrow	demain
+yesterday	hier
+o'clock	heures
+at	à
+half an hour	une demi-heure
+thirty	trente
+a quarter	un quart
+3 messages from Ana	3 messages d'Ana
+Sign out?	Te déconnecter ?
+To come back, you'll have to sign in again.	Pour revenir, tu devras te reconnecter.
+It doesn't contain message text.	Il ne contient pas de texte de message.
+Didn't work:	Ça n'a pas marché :
+this app	cette appli
+Alerts with the app closed	Alertes avec l'appli fermée
+changing...	modification...
+Not changed:	Non modifié :
+send a test alert	envoyer une alerte de test
+Test alert sent. If it didn't show up, this app's alerts are off in Windows settings.	Alerte de test envoyée. Si elle n'est pas apparue, les alertes de cette appli sont désactivées dans les paramètres Windows.
+check now	vérifier maintenant
+requesting...	demande en cours...
+alerts in Windows settings	alertes dans les paramètres Windows
+the phone's	du téléphone
+The theme changes the next time you open the app.	Le thème change à la prochaine ouverture de l'appli.
+The language follows the phone's.	La langue suit celle du téléphone.
+checking...	vérification...
+signing out...	déconnexion...
+getting started	premiers pas
+what's left to connect in the ecosystem	ce qu'il reste à connecter dans l'écosystème
+working...	en cours...
+view log	voir le journal
+copy log	copier le journal
+gathering log...	collecte du journal...
+Log copied.	Journal copié.
+No account connected.	Aucun compte connecté.
+Couldn't check the account:	Impossible de vérifier le compte :
+Everything is connected.	Tout est connecté.
+done · each one brings more into your phone	fait · chacun apporte plus à ton téléphone
+remove reaction	retirer la réaction
+· memory	· mémoire
+notify again	réactiver les alertes
+This story can't be answered or shared.	On ne peut ni répondre à cette story ni la partager.
+like the story	aimer la story
+unlike the story	ne plus aimer la story
+voice note	note vocale
+playing	lecture
+picture	image
+recording	enregistrement
+record a voice note	enregistrer une note vocale
+Write a message first to open the chat.	Écris d'abord un message pour ouvrir la discussion.
+The microphone did not start:	Le micro n'a pas démarré :
+Recording interrupted.	Enregistrement interrompu.
+Voice note too short.	Note vocale trop courte.
+sending the voice note...	envoi de la note vocale...
+Voice note not sent.	Note vocale non envoyée.
+Voice note not sent:	Note vocale non envoyée :
+I couldn't play the voice note.	Impossible de lire la note vocale.
+The photo is too large for the phone's memory. Make it smaller in Photos and try again.	La photo est trop grande pour la mémoire du téléphone. Réduis-la dans Photos et réessaie.
+reply to	répondre à
+reacting...	réaction...
+The like did not stay:	Le « j'aime » n'est pas resté :
+Voice message	Message vocal
+Shared a post	A partagé une publication
+Shared a reel	A partagé un reel
+Shared a video	A partagé une vidéo
+Shared a story	A partagé une story
+Replied to your story	A répondu à ta story
+Sent a disappearing photo	A envoyé une photo éphémère
+Sent a GIF	A envoyé un GIF
+Sent a link	A envoyé un lien
+Video call	Appel vidéo
+Message unavailable	Message indisponible
+Instagram took too long to answer.	Instagram a mis trop de temps à répondre.
+Instagram took too long to answer. It may have been sent: check before trying again.	Instagram a mis trop de temps. C'est peut-être parti : vérifie avant de réessayer.
+Instagram said there were too many requests. Wait a while.	Instagram signale trop de demandes. Attends un moment.
+Instagram has limited what this account can do for now.	Instagram a limité pour l'instant ce que ce compte peut faire.
+The video was not sent.	La vidéo n'a pas été envoyée.
+The voice note was not sent.	La note vocale n'a pas été envoyée.
+The picture was not sent.	L'image n'a pas été envoyée.
+The picture was not uploaded.	L'image n'a pas été mise en ligne.
+The video was not uploaded.	La vidéo n'a pas été mise en ligne.
+A group needs at least two people.	Un groupe demande au moins deux personnes.
+Enter the verification code.	Entre le code de vérification.
+Enter the code you received.	Entre le code reçu.
+Enter the user name.	Entre le nom d'utilisateur.
+Enter the password.	Entre le mot de passe.
+The code was not accepted. Check it and try again.	Le code n'a pas été accepté. Vérifie-le et réessaie.
+The code was not accepted. Get a new one from the authenticator and try again.	Le code n'a pas été accepté. Prends-en un nouveau dans l'authentificateur et réessaie.
+Wrong code. Check it in the authenticator app and try again.	Code faux. Vérifie-le dans l'authentificateur et réessaie.
+Instagram asked to wait before trying again.	Instagram demande d'attendre avant de réessayer.
+Instagram wants a confirmation that only its own page can take. Open the official page, finish there and come back.	Instagram veut une confirmation que seule sa page accepte. Ouvre la page officielle, termine là-bas et reviens.
+Instagram asked for a security check. Enter the code, or open the official page.	Instagram demande un contrôle de sécurité. Entre le code ou ouvre la page officielle.
+Instagram did not finish the check here. Open the official page and finish there.	Instagram n'a pas fini le contrôle ici. Ouvre la page officielle et termine là-bas.
+Ping shows your Instagram messages, but has no sign-in of its own.\n\n1. Open Shutter and sign in to Instagram.\n2. Come back to Ping: it uses that same connection and asks for nothing else.	Ping montre tes messages Instagram, mais n'a pas sa propre connexion.\n\n1. Ouvre Shutter et connecte-toi à Instagram.\n2. Reviens dans Ping : il utilise la même connexion et ne demande rien d'autre.
+new	nouveau
+new message	nouveau message
+mute (no notifications)	mettre en silencieux (sans alertes)
+Chat muted: messages still arrive, without a notification.	Discussion en silencieux : les messages arrivent toujours, sans alerte.
+Notifications for this chat are back on.	Les alertes de cette discussion sont de retour.
+group name (optional)	nom du groupe (facultatif)
+Nobody by that name.	Personne de ce nom.
+An Instagram group takes 32 people at most.	Un groupe Instagram prend 32 personnes au plus.
+create the group	créer le groupe
+open the chat	ouvrir la discussion
+Add someone else to make a group.	Ajoute quelqu'un d'autre pour faire un groupe.
+the app's picture (none here)	l'image de l'app (aucune ici)
+the app's picture	l'image de l'app
+Pick the photo below.	Choisis la photo en dessous.
+Theme	Thème
+look: theme and background picture	aspect : thème et image de fond
+delete	supprimer
+save	enregistrer
+now	maintenant
+name or username	nom ou nom d'utilisateur
+reply...	répondre...
+sound	son
+look	apparence
+on	activé
+off	désactivé
+alerts	alertes
+account	compte
+about	à propos
+yes	oui
+no	non
+something failed on the phone	quelque chose a échoué sur le téléphone
+That did not work. Try again.	Cela n'a pas marché. Réessayez.
+It took too long. Try again.	C'était trop long. Réessaie.
+No connection. Check the internet and try again.	Pas de connexion. Vérifie internet et réessaie.
+The phone is out of space.	Le téléphone n'a plus d'espace.
+The phone is out of memory. Close other apps.	Le téléphone manque de mémoire. Ferme d'autres apps.
+The server refused the request.	Le serveur a refusé la demande.
+This is no longer available.	Ce n'est plus disponible.
+Too many requests. Wait a little.	Trop de demandes. Attends un peu.
+The server has a problem. Try later.	Le serveur a un problème. Réessaie plus tard.
+The file is no longer there.	Le fichier n'est plus là.
+The phone said no. Check this app's permissions.	Le téléphone a refusé. Vérifie les autorisations de cette app.
+What failed	Ce qui a échoué
+The app did not open properly.	L'app ne s'est pas bien ouverte.
+try again	réessayer
+FIRST STEPS	PREMIERS PAS
+{0} of {1} done · each one brings more into your phone	{0} sur {1} faits · chacun ajoute à ton téléphone
+the session ended: sign in again	la session est finie : reconnecte-toi
+sign in	se connecter
+dark	sombre
+light	lumière
+Background	Fond
+no picture	sans image
+a photo of mine	une photo à moi
+Photo set.	Photo mise.
+Veil over the picture	Voile sur l'image
+medium	moyen
+strong	fort
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Vaut pour toutes les apps. Certaines parties changent à la prochaine ouverture. La langue suit celle du téléphone.
+No photo chosen.	Aucune photo choisie.
+Could not use the photo:	Impossible d'utiliser la photo :
+screen	écran
+scale	échelle
+text	texte
+system:	système :
+your chats on this phone	tes discussions sur ce téléphone
+bring them	les amener
+messages arrive at once, even with the screen locked	les messages arrivent aussitôt, même écran verrouillé
+turn on	activer
+the feed in Gram, messages in Direct, photos in social	le fil dans Gram, les messages dans Direct, les photos dans Social
+Google account in YouTube	compte Google dans YouTube
+thanks	remerciements
+The newspapers	Les journaux
+The Windows 10 Mobile community	La communauté Windows 10 Mobile
+Made by Rocka, not for profit.	Fait par Rocka, sans but lucratif.
+close	fermer

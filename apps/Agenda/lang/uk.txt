@@ -54,3 +54,123 @@ repeat	повторювати
 notes	нотатки
 save in	зберегти в
 save	зберегти
+It did not work:	Не вийшло:
+Notifications while the app is closed	Сповіщення, коли застосунок закрито
+changing...	змінюю...
+Not changed:	Не змінено:
+Test notification sent. If it did not show up, this app's notifications are off in Windows settings.	Пробне сповіщення надіслано. Якщо воно не з'явилося, сповіщення цього застосунку вимкнені у Windows.
+check now	перевірити зараз
+asking...	запитую...
+The theme changes the next time you open the app.	Тема зміниться, коли ти наступного разу відкриєш застосунок.
+signing out...	виходжу...
+working...	працюю...
+gathering log...	збираю журнал...
+No account connected.	Жодного облікового запису не підключено.
+I couldn't read the account:	Не вдалося прочитати обліковий запис:
+Everything is connected.	Усе підключено.
+done · each one adds more to your phone	готово · кожен додає щось до телефона
+the app's picture (none here)	зображення застосунку (тут немає)
+the app's picture	зображення застосунку
+Pick the photo below.	Вибери фото нижче.
+choose photo	вибрати фото
+Theme	Тема
+look: theme and background picture	вигляд: тема і тло
+look	вигляд
+on	увімкнено
+off	вимкнено
+alerts	сповіщення
+account	обліковий запис
+first steps	перші кроки
+diagnostics	діагностика
+about	про застосунок
+general	загальні
+this app	цей застосунок
+close	закрити
+opening…	відкриваю…
+This file is too big for a calendar.	Цей файл завеликий для календаря.
+This file is not a calendar.	Цей файл не є календарем.
+The file did not open:	Файл не відкрився:
+This calendar has no events.	У цьому календарі немає подій.
+{0} events	подій: {0}
+and {0} more	і ще {0}
+Cancelled by whoever invited you.	Скасовано тим, хто запросив.
+Kept on this phone only. Whoever invited you gets no answer.	Лише на цьому телефоні. Той, хто запросив, не отримає відповіді.
+Some repeats are more than Windows can keep: check the dates.	Деякі повтори Windows не може зберегти: перевір дати.
+take it out	прибрати
+save all {0}	зберегти всі {0}
+cancelled	скасовано
+{0} of {1}	{0} з {1}
+Not everything was saved:	Збережено не все:
+You can try again.	Можеш спробувати ще раз.
+Nothing changed: what was cancelled was not in the agenda.	Нічого не змінено: скасованого в календарі не було.
+as it is	як є
+Still saving the last one. Open this one again later.	Ще зберігаю попередній. Відкрий цей пізніше.
+It is only one day of a series: if the series is in the agenda, the old day stays there and you must see to it yourself.	Це лише один день серії: якщо вона в календарі, старий день там залишиться і його треба виправити самому.
+I do not know the time zone of this invitation: check the hour.	Не знаю часового поясу цього запрошення: перевір час.
+Saved {0}. The phone refused {1}: {2}	Збережено {0}. Телефон відхилив {1}: {2}
+Nothing changed. The cancelled day is part of a series: if it is in the agenda, take that day out yourself.	Нічого не змінено. Скасований день — частина серії: якщо вона в календарі, прибери цей день сам.
+You changed the day: choose how it repeats.	Ти змінив день: вибери, як повторювати.
+The phone gave no access to the calendar.	Телефон не дав доступу до календаря.
+something failed on the phone	щось не вийшло на телефоні
+That did not work. Try again.	Не вийшло. Спробуйте ще раз.
+It took too long. Try again.	Це тривало надто довго. Спробуй ще раз.
+No connection. Check the internet and try again.	Немає з'єднання. Перевір інтернет і спробуй ще раз.
+The phone is out of space.	На телефоні немає місця.
+The phone is out of memory. Close other apps.	Телефону бракує пам'яті. Закрий інші застосунки.
+The server refused the request.	Сервер відхилив запит.
+This is no longer available.	Це більше недоступно.
+Too many requests. Wait a little.	Забагато запитів. Зачекай трохи.
+The server has a problem. Try later.	На сервері проблема. Спробуй пізніше.
+The file is no longer there.	Файлу там більше немає.
+The phone said no. Check this app's permissions.	Телефон відмовив. Перевір дозволи застосунку.
+What failed	Що не вдалося
+The app did not open properly.	Програма відкрилася неправильно.
+try again	спробувати ще раз
+yesterday	вчора
+FIRST STEPS	ПЕРШІ КРОКИ
+{0} of {1} done · each one brings more into your phone	{0} з {1} готово · кожен додає щось до телефона
+the session ended: sign in again	сесія завершилась: увійди знову
+sign in	увійти
+the phone's	телефону
+dark	темна
+light	світло
+Background	Тло
+no picture	без зображення
+a photo of mine	моє фото
+Photo set.	Фото встановлено.
+Veil over the picture	Затемнення зображення
+medium	середній
+strong	сильне
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Діє для всіх застосунків. Дещо зміниться після повторного відкриття. Мова така, як у телефоні.
+No photo chosen.	Фото не вибрано.
+Could not use the photo:	Не вдалося використати фото:
+screen	екран
+scale	масштаб
+text	текст
+system:	система:
+your chats on this phone	твої чати на цьому телефоні
+open	відкрити
+WhatsApp contacts in People	контакти WhatsApp у Людях
+a message button on each contact card	кнопка повідомлення на кожній картці контакту
+bring them	перенести
+WhatsApp always connected	WhatsApp завжди на зв'язку
+messages arrive at once, even with the screen locked	повідомлення приходять одразу, навіть із заблокованим екраном
+turn on	увімкнути
+the feed in Gram, messages in Direct, photos in social	стрічка в Gram, повідомлення в Direct, фото в Social
+posts in social and mention alerts	дописи в соцмережах і сповіщення про згадки
+your communities in social	твої спільноти в соцмережах
+Google account in YouTube	обліковий запис Google у YouTube
+your subscriptions and likes	твої підписки та вподобання
+thanks	подяки
+The newspapers	Газети
+The Windows 10 Mobile community	Спільнота Windows 10 Mobile
+Made by Rocka, not for profit.	Зробив Rocka, без прибутку.
+This could not be read now. It was left as it was; try again.	Зараз це не вдалося прочитати. Усе лишилося як було; спробуй ще раз.
+The backup file is damaged or incomplete. Nothing was changed.	Файл копії пошкоджений або неповний. Нічого не змінено.
+One of the parts changed during the backup. Try again.	Одна з частин змінилася під час копіювання. Спробуй ще раз.
+This file is not a backup of these apps.	Цей файл не є копією цих застосунків.
+This backup was made by a newer version. Update this app first.	Цю копію зробила новіша версія. Спершу онови застосунок.
+The password does not open this backup.	Пароль не відкриває цю копію.
+This was kept by a newer version of this app. Update it first.	Це зберегла новіша версія застосунку. Спершу онови його.
+The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Запис попереднього відновлення пошкоджений, скасувати його вже не можна. Вибери «усе гаразд», щоб продовжити.
+One part was put back by another version of this app. Update it and try again.	Одну частину відновила інша версія застосунку. Онови його і спробуй ще раз.

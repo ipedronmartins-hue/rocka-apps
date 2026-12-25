@@ -1,0 +1,50 @@
+<Page
+    x:Class="Documentos.DigitalizarPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="using:Rocka.Ui"
+    Background="{ThemeResource W11Base}">
+    <Page.BottomAppBar>
+        <CommandBar x:Name="Bar">
+            <AppBarButton x:Name="ShootButton" Icon="Camera" Click="Shoot_Click" />
+            <AppBarButton x:Name="PickButton" Icon="Pictures" Click="Pick_Click" />
+            <AppBarButton x:Name="SaveButton" Icon="Save" Click="Save_Click" />
+            <CommandBar.SecondaryCommands><AppBarButton x:Name="ClearButton" Click="Clear_Click" /></CommandBar.SecondaryCommands>
+        </CommandBar>
+    </Page.BottomAppBar>
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+        <ui:AppHeader x:Name="Head" />
+        <GridView x:Name="Sheets" Grid.Row="1" Padding="8" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Sheet_Click" CanReorderItems="True" AllowDrop="True" CanDragItems="True" DragItemsCompleted="Sheets_Moved">
+            <GridView.Header><TextBlock x:Name="Say" Style="{ThemeResource RkBody}" Foreground="{ThemeResource RkMuted}" TextWrapping="Wrap" Margin="4,8,4,12" /></GridView.Header>
+            <GridView.ItemTemplate><DataTemplate>
+                <Grid Width="104" Height="146" Margin="2" Background="{ThemeResource RkCard}">
+                    <Image Source="{Binding Miniatura}" Stretch="Uniform" />
+                    <Border Background="#CC000000" HorizontalAlignment="Left" VerticalAlignment="Bottom" Padding="8,2"><TextBlock Text="{Binding Numero}" FontFamily="Segoe UI" FontSize="14" Foreground="White" /></Border>
+                </Grid>
+            </DataTemplate></GridView.ItemTemplate>
+        </GridView>
+
+        <!-- one sheet: its corners, and then how it looks -->
+        <Grid x:Name="Editor" Grid.RowSpan="2" Background="{ThemeResource W11Base}" Visibility="Collapsed">
+            <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+            <TextBlock x:Name="Tell" Style="{ThemeResource RkBody}" TextWrapping="Wrap" Margin="12" />
+            <Grid x:Name="Table" Grid.Row="1" Margin="24,0" SizeChanged="Table_SizeChanged">
+                <Image x:Name="Photo" Stretch="Uniform" />
+                <Canvas x:Name="Corners">
+                    <Polygon x:Name="Line" Stroke="{StaticResource Brand}" StrokeThickness="3" Fill="#22FFFFFF" IsHitTestVisible="False" />
+                </Canvas>
+            </Grid>
+            <StackPanel Grid.Row="2" Margin="12,12,12,16">
+                <ComboBox x:Name="Looks" HorizontalAlignment="Stretch" SelectionChanged="Looks_Changed" Margin="0,0,0,8" />
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="8" /><ColumnDefinition /><ColumnDefinition Width="8" /><ColumnDefinition /></Grid.ColumnDefinitions>
+                    <Button x:Name="LeftButton" Style="{StaticResource W11Button}" MinHeight="48" HorizontalAlignment="Stretch" Click="Left_Click" />
+                    <Button x:Name="MidButton" Grid.Column="2" Style="{StaticResource W11Button}" MinHeight="48" HorizontalAlignment="Stretch" Click="Mid_Click" />
+                    <Button x:Name="RightButton" Grid.Column="4" Style="{StaticResource BrandButton}" MinHeight="48" HorizontalAlignment="Stretch" Click="Right_Click" />
+                </Grid>
+            </StackPanel>
+        </Grid>
+        <Grid x:Name="Wait" Grid.RowSpan="2" Background="#66000000" Visibility="Collapsed"><ProgressRing x:Name="Ring" Width="56" Height="56" Foreground="White" /></Grid>
+    </Grid>
+</Page>

@@ -17,6 +17,7 @@ namespace Reddit
         public bool Started;
         public Action<bool> Busy = b => { };
         public Action<Exception> Failed = e => { };
+        public Action<string> Note = s => { };   // null: nothing to say
 
         public RFeed(Func<string, Task<RPage<RPost>>> fetch, bool keep = false) { _fetch = fetch; _keep = keep; }
 
@@ -41,6 +42,7 @@ namespace Reddit
                 Items.Clear(); _ids.Clear();
                 foreach (RPost p in page.Items) if (_ids.Add(p.Id)) Items.Add(p);
                 _after = page.After;
+                Note(page.Note);
                 if (_keep)
                 {
                     Task keep = RApi.KeepAsync(Items);
@@ -81,6 +83,7 @@ namespace Reddit
             try
             {
                 RPage<RPost> page = await _fetch(null);
+                if (page.Note != null) return;   // "hot" instead of the order asked for: not mixed into this list
                 int at = 0;
                 foreach (RPost p in page.Items) if (_ids.Add(p.Id)) Items.Insert(at++, p);
             }

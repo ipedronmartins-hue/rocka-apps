@@ -269,8 +269,41 @@ namespace Navegador
         // instead of the links showing for a moment and Google replacing them
         private bool _homeReached;
 
+        // the answer of a sign-in one of our apps asked for (Common\ContaGoogle.cs, Return): it goes back to that app, and its tab closes. Only the app that asked can use it.
+        private static readonly System.Text.RegularExpressions.Regex Answer = new System.Text.RegularExpressions.Regex(@"^http://127\.0\.0\.1:53682/(rocka-[a-z0-9]{2,20})\?([^#\s]+)");
+        private static readonly System.Text.RegularExpressions.Regex State = new System.Text.RegularExpressions.Regex(@"[?&]state=([A-Za-z0-9_\-]{20,})");
+        /// <summary>An app asked for Google's page: only the answer to this question goes back, and once. Kept on the disk, as Metro may be closed in the middle.</summary>
+        internal static void SignInAsked(string url)
+        {
+            if (!url.StartsWith("https://accounts.google.com/o/oauth2/v2/auth?", StringComparison.Ordinal) || url.IndexOf(Uri.EscapeDataString("http://127.0.0.1:53682/"), StringComparison.OrdinalIgnoreCase) < 0) return;
+            var m = State.Match(url); if (m.Success) ApplicationData.Current.LocalSettings.Values["entrar"] = m.Groups[1].Value;
+        }
+        private static bool SignIn(string url) { return url.StartsWith("https://accounts.google.com/", StringComparison.OrdinalIgnoreCase) || url.StartsWith("http://127.0.0.1:53682/", StringComparison.Ordinal); }
+        private string _answered;
+        private bool HandBack(int id, string url)
+        {
+            var m = Answer.Match(url);
+            if (!m.Success) return false;
+            if (_answered == url) return true;   // the same tab, saying it again
+            var state = State.Match(url); string asked = ApplicationData.Current.LocalSettings.Values["entrar"] as string;
+            if (!state.Success || asked == null || state.Groups[1].Value != asked) return false;   // no app of ours asked for this
+            ApplicationData.Current.LocalSettings.Values.Remove("entrar");
+            _answered = url;
+            var go = HandBackAsync(id, new Uri(m.Groups[1].Value + ":entrar-google?" + m.Groups[2].Value));
+            return true;
+        }
+        private async Task HandBackAsync(int id, Uri to)
+        {
+            // first the tab: once the other app is in front, this one may stop
+            if (_started) Engine.venetium_w10m_tab_close(id);
+            bool ok = false;
+            try { ok = await Launcher.LaunchUriAsync(to); } catch (Exception) { }
+            if (!ok) ShowNotice(Rocka.Lingua.T("Não consegui voltar à app. Abre-a tu e toca outra vez em entrar.", "I could not go back to the app. Open it yourself and touch sign in again."));
+        }
+
         private void TabState(int id, string url, string title, float progress, bool loading, bool forward)
         {
+            if (HandBack(id, url)) return;
             Tab t = FindOrAdd(id);
             if (url.StartsWith("javascript:", StringComparison.OrdinalIgnoreCase)) url = t.Url;   // an order to the page (MainPage.Page.cs), not a place
             if (t == _current && t.Url != url) ClosePageBars();
@@ -297,8 +330,8 @@ namespace Navegador
             if (!loading)
             {
                 if (IsWeb(t.Url)) Greet();
-                RecordRecent(t);
-                if (!Browser.IsSite && !t.IsBlank && t.Url.StartsWith("http", StringComparison.OrdinalIgnoreCase))
+                if (!SignIn(t.Url)) RecordRecent(t);   // the way into an account is not a place to come back to
+                if (!SignIn(t.Url) && !Browser.IsSite && !t.IsBlank && t.Url.StartsWith("http", StringComparison.OrdinalIgnoreCase))
                 {
                     Library.Visit(t.Url, t.Title);
                     Browser.LastUrl = t.Url;
@@ -332,7 +365,7 @@ namespace Navegador
         {
             if (Browser.IsSite || t.IsBlank) return;
             string u = t.Url;
-            if (!u.StartsWith("http", StringComparison.OrdinalIgnoreCase) || u.Contains("/search?")) return;
+            if (!u.StartsWith("http", StringComparison.OrdinalIgnoreCase) || u.Contains("/search?") || u.Length > 600) return;   // the settings hold 8 KB in all
             string title = string.IsNullOrWhiteSpace(t.Title) ? t.Host : t.Title;
             if (_recents.Count > 0 && _recents[0].Url == u && _recents[0].Title == title) return;
             for (int i = _recents.Count - 1; i >= 0; i--) if (_recents[i].Url == u) _recents.RemoveAt(i);

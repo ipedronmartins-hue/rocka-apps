@@ -180,3 +180,5 @@ esse ficheiro não é o do cliente. Escolher outro = that file is not the client
 lido: toca em seguinte = read: tap next
 Lê este QR com a câmara de outro telemóvel e aceita lá. = Scan this QR with another phone and accept there.
 Se a página pedir o código, ou sem câmara, abre: = If the page asks for the code, or without a camera, open:
+Entra primeiro com a Google e deixa a permissão do YouTube marcada. = Sign in with Google first and leave the YouTube permission ticked.
+Falta ativar a \"YouTube Data API v3\" no teu projeto da Google. Até lá, toca em atualizar: mostro o que o YouTube dá sem conta. = \"YouTube Data API v3\" is not enabled in your Google project yet. Until then, tap refresh: you get what YouTube gives without an account.

@@ -50,6 +50,7 @@ namespace Navegador
 
         private static void Open(string url)
         {
+            MainPage.SignInAsked(url);
             Frame root = Window.Current.Content as Frame;
             if (root == null)
             {

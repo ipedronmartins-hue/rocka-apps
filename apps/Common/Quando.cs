@@ -204,14 +204,20 @@ namespace Rocka
             return next;
         }
 
+        /// <summary>An app with more languages puts here how it says the English words of Say and Speak, and the names of its days.</summary>
+        public static Func<string, string> Words;
+        public static Func<CultureInfo> Calendar;
+        private static string W(string en) { return Words == null ? en : Words(en); }
+        private static CultureInfo Names(bool pt) { return pt ? new CultureInfo("pt-PT") : Calendar == null ? new CultureInfo("en-GB") : Calendar(); }
+
         /// <summary>A moment said short: "hoje 09:00", "amanhã 18:30", "sex 12 dez 10:00".</summary>
         public static string Say(DateTime when, DateTime now, bool pt)
         {
             string hm = when.ToString("HH:mm", CultureInfo.InvariantCulture);
-            if (when.Date == now.Date) return (pt ? "hoje " : "today ") + hm;
-            if (when.Date == now.Date.AddDays(1)) return (pt ? "amanhã " : "tomorrow ") + hm;
-            if (when.Date == now.Date.AddDays(-1)) return (pt ? "ontem " : "yesterday ") + hm;
-            CultureInfo c = new CultureInfo(pt ? "pt-PT" : "en-GB");
+            if (when.Date == now.Date) return (pt ? "hoje" : W("today")) + " " + hm;
+            if (when.Date == now.Date.AddDays(1)) return (pt ? "amanhã" : W("tomorrow")) + " " + hm;
+            if (when.Date == now.Date.AddDays(-1)) return (pt ? "ontem" : W("yesterday")) + " " + hm;
+            CultureInfo c = Names(pt);
             string day = when.ToString("ddd d MMM", c).Replace(".", string.Empty).ToLowerInvariant();
             if (when.Year != now.Year) day += " " + when.Year;
             return day + " " + hm;
@@ -220,12 +226,12 @@ namespace Rocka
         /// <summary>The same moment as a full sentence, to be spoken: "amanhã às 9:00".</summary>
         public static string Speak(DateTime when, DateTime now, bool pt)
         {
-            string hm = when.Minute == 0 ? when.Hour.ToString(CultureInfo.InvariantCulture) + (pt ? " horas" : " o'clock") : when.ToString("H:mm", CultureInfo.InvariantCulture);
-            string at = pt ? (when.Hour == 1 ? "à " : "às ") : "at ";
-            if (when.Date == now.Date) return (pt ? "hoje " : "today ") + at + hm;
-            if (when.Date == now.Date.AddDays(1)) return (pt ? "amanhã " : "tomorrow ") + at + hm;
-            CultureInfo c = new CultureInfo(pt ? "pt-PT" : "en-GB");
-            return when.ToString(pt ? "dddd, d 'de' MMMM" : "dddd d MMMM", c) + " " + at + hm;
+            string hm = when.Minute == 0 ? when.Hour.ToString(CultureInfo.InvariantCulture) + (pt ? " horas" : string.Empty) : when.ToString("H:mm", CultureInfo.InvariantCulture);
+            string at = pt ? (when.Hour == 1 ? "à " : "às ") + hm : string.Format(CultureInfo.InvariantCulture, when.Minute == 0 ? W("at {0} o'clock") : W("at {0}"), hm);
+            if (when.Date == now.Date) return (pt ? "hoje" : W("today")) + " " + at;
+            if (when.Date == now.Date.AddDays(1)) return (pt ? "amanhã" : W("tomorrow")) + " " + at;
+            CultureInfo c = Names(pt);
+            return when.ToString(pt ? "dddd, d 'de' MMMM" : "dddd d MMMM", c) + " " + at;
         }
 
         // ---- pieces ----

@@ -36,7 +36,7 @@ namespace Rocka
             if (_phone == null || _phone == "en" || _phone == "pt") return en;
             if (_own == null)
             {
-                _own = new Dictionary<string, string>(StringComparer.Ordinal);
+                Dictionary<string, string> own = new Dictionary<string, string>(StringComparer.Ordinal);
                 try
                 {
                     string path = System.IO.Path.Combine(Windows.ApplicationModel.Package.Current.InstalledLocation.Path, "lang", _phone + ".txt");
@@ -44,10 +44,11 @@ namespace Rocka
                         foreach (string raw in System.IO.File.ReadAllLines(path, System.Text.Encoding.UTF8))
                         {
                             int tab = raw.IndexOf('\t');
-                            if (tab > 0) _own[raw.Substring(0, tab).Replace("\\n", "\n")] = raw.Substring(tab + 1).Replace("\\n", "\n");
+                            if (tab > 0) own[raw.Substring(0, tab).Replace("\\n", "\n")] = raw.Substring(tab + 1).Replace("\\n", "\n");
                         }
                 }
                 catch (Exception) { }
+                _own = own;
             }
             string mine;
             if (_own.TryGetValue(en, out mine)) return mine;
@@ -106,8 +107,8 @@ namespace Rocka
                     try { asked = Windows.Storage.ApplicationData.Current.LocalSettings.Values["demo-lang"]; } catch (Exception) { }   // the pictures made on the PC (Retratos)
                     if (asked is string) first = (string)asked;
 #endif
-                    _isEnglish = !first.StartsWith("pt", StringComparison.OrdinalIgnoreCase);
                     _phone = first.Length >= 2 ? first.Substring(0, 2).ToLowerInvariant() : "en";
+                    _isEnglish = !first.StartsWith("pt", StringComparison.OrdinalIgnoreCase);
                 }
                 return _isEnglish.Value;
             }
@@ -340,7 +341,7 @@ namespace Rocka
         /// <summary>Only a plain text set on the element itself: a binding, a template binding or a style is left alone.</summary>
         private static void SwapLocal(DependencyObject d, DependencyProperty p)
         {
-            if (_setting) return;
+            if (_setting || GetSkip(d)) return;
             string text = d.ReadLocalValue(p) as string;
             if (string.IsNullOrEmpty(text)) return;
             string en = L(text);
@@ -372,9 +373,10 @@ namespace Rocka
         private static void Load()
         {
             if (_table != null) return;
-            _table = new Dictionary<string, string>(StringComparer.Ordinal);
-            _english = new HashSet<string>(StringComparer.Ordinal);
-            _prefixes = new List<KeyValuePair<string, string>>();
+            // filled first and shown last: a background task may ask while the page is still reading it
+            Dictionary<string, string> table = new Dictionary<string, string>(StringComparer.Ordinal);
+            HashSet<string> english = new HashSet<string>(StringComparer.Ordinal);
+            List<KeyValuePair<string, string>> prefixes = new List<KeyValuePair<string, string>>();
             try
             {
                 string path = System.IO.Path.Combine(Windows.ApplicationModel.Package.Current.InstalledLocation.Path, "en.txt");
@@ -388,18 +390,19 @@ namespace Rocka
                     string pt = raw.Substring(0, at).Replace("\\n", "\n").Replace("\\\"", "\"");
                     string en = raw.Substring(at + 3).Replace("\\n", "\n").Replace("\\\"", "\"");
                     if (en.Length == 0 || en == pt) continue;
-                    _table[pt] = en;
-                    _english.Add(en);
+                    table[pt] = en;
+                    english.Add(en);
                     // a text that ends in a space, a colon or an open bracket is the start of a longer one the code builds
                     char last = pt[pt.Length - 1];
                     if (pt.Length >= 6 && (last == ' ' || last == ':' || last == '('))
-                        _prefixes.Add(new KeyValuePair<string, string>(pt, en));
+                        prefixes.Add(new KeyValuePair<string, string>(pt, en));
                 }
-                foreach (string en in _english) _table.Remove(en);   // never a cycle: an English text is not a key
-                _prefixes.RemoveAll(p => !_table.ContainsKey(p.Key));
-                _prefixes.Sort((a, b) => b.Key.Length.CompareTo(a.Key.Length));
+                foreach (string en in english) table.Remove(en);   // never a cycle: an English text is not a key
+                prefixes.RemoveAll(p => !table.ContainsKey(p.Key));
+                prefixes.Sort((a, b) => b.Key.Length.CompareTo(a.Key.Length));
             }
             catch (Exception) { }
+            finally { _english = english; _prefixes = prefixes; _table = table; }
         }
     }
 }

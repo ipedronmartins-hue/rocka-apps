@@ -1,6 +1,7 @@
 """Which Portuguese texts of an app have no English in its en.txt (and which English ones have no other language).
 Usage: python tools/check_lang.py [App ...]   Reads the files listed in the app's csproj, shared ones included."""
 import os, re, sys, html
+if hasattr(sys.stdout, 'reconfigure'): sys.stdout.reconfigure(encoding='utf-8')
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'apps')
 SUITE = 'Cortana Zap5 Xis Gram GramDirect Reddit Notas Agenda Tubo'.split()
 XAML = re.compile(r'\b(?:Text|Content|Label|PlaceholderText|Header|OnContent|OffContent|Title|Line|AppName|ActionText|AutomationProperties\.Name)="([^"{][^"]*)"')

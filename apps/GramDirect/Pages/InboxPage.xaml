@@ -33,7 +33,7 @@
             <ListView.ItemTemplate>
                 <!-- the shared row of every app (Rocka.Ui.PersonRow), the same as the Zap's conversations -->
                 <DataTemplate x:DataType="local:Thread">
-                    <ui:PersonRow PersonName="{x:Bind Title}" Line="{x:Bind Preview}" Time="{x:Bind When}" Unread="{x:Bind UnreadMark}" PhotoUrl="{x:Bind Photo}" Holding="Thread_Holding" RightTapped="Thread_RightTapped" />
+                    <ui:PersonRow PersonName="{x:Bind Title}" Line="{x:Bind Preview}" Time="{x:Bind When}" Unread="{x:Bind UnreadMark}" Quiet="{x:Bind Muted}" PhotoUrl="{x:Bind Photo}" Holding="Thread_Holding" RightTapped="Thread_RightTapped" />
                 </DataTemplate>
             </ListView.ItemTemplate>
             <ListView.Footer><Grid Height="72" /></ListView.Footer>

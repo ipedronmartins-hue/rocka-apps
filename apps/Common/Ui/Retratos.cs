@@ -20,7 +20,7 @@ namespace Rocka.Ui
     /// <summary>
     /// Pictures of the app on the PC, only in Debug builds: with LocalState\demo.txt there (tools\shots.py writes it) the app takes the
     /// theme and the language asked for, follows the script one line at a time and leaves PNG files in LocalState\shots. Lines:
-    /// theme=1 dark, 2 light | lang=en | wait=ms | shot=name | panel=n | tap=name or text | slide=name,value | page=Type or Type,text | back | scroll=px.
+    /// theme=1 dark, 2 light | lang=en | wait=ms | shot=name | panel=n | tap=name or text | slide=name,value | page=Type or Type,text | back | scroll=px | size=width,height.
     /// The words of the invented rows are swapped with LocalState\demo-words.txt ("português TAB English") just before each picture.
     /// </summary>
     public static class Retratos
@@ -76,9 +76,19 @@ namespace Rocka.Ui
                     else if (verb == "panel") Panel(frame, int.Parse(what));
                     else if (verb == "tap") Tap(what);
                     else if (verb == "slide") { string[] s = what.Split(','); All(Window.Current.Content).OfType<Slider>().First(x => x.Name == s[0]).Value = double.Parse(s[1]); }
+                    else if (verb == "size") { string[] s = what.Split(','); view.TryResizeView(new Windows.Foundation.Size(double.Parse(s[0]), 600)); frame.HorizontalAlignment = HorizontalAlignment.Left; frame.VerticalAlignment = VerticalAlignment.Top; frame.Width = double.Parse(s[0]); frame.Height = double.Parse(s[1]); }
                     else if (verb == "row") Row(what);
                     else if (verb == "type") { string[] s = what.Split(new[] { ',' }, 2); All(Window.Current.Content).OfType<TextBox>().First(x => x.Name == s[0]).Text = s[1]; }
                     else if (verb == "file") { string[] s = what.Split(new[] { ',' }, 2); File.WriteAllText(Path.Combine(Dir, s[0]), s[1]); }
+                    // item=ListName,2 : a touch on the third row of that list, as the system's own accessibility does it
+                    else if (verb == "item")
+                    {
+                        string[] s = what.Split(new[] { ',' }, 2);
+                        ListView list = All(Window.Current.Content).OfType<ListView>().First(x => x.Name == s[0]);
+                        var peer = Windows.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer.CreatePeerForElement(list).GetChildren().OfType<Windows.UI.Xaml.Automation.Peers.ListViewItemDataAutomationPeer>().Skip(int.Parse(s[1])).First();
+                        ((Windows.UI.Xaml.Automation.Provider.IInvokeProvider)peer.GetPattern(Windows.UI.Xaml.Automation.Peers.PatternInterface.Invoke)).Invoke();
+                    }
+                    else if (verb == "open") await Windows.System.Launcher.LaunchUriAsync(new Uri(what));   // as another app would ask
                     else if (verb == "back") { if (frame.CanGoBack) frame.GoBack(); }
                     else if (verb == "scroll") VisualTreeHelper.GetOpenPopups(Window.Current).Select(p => p.Child).OfType<Grid>().Cast<UIElement>().Concat(new[] { Window.Current.Content }).SelectMany(All).OfType<ScrollViewer>().Where(s => s.ScrollableHeight > 0).OrderByDescending(s => s.ActualHeight).FirstOrDefault()?.ChangeView(null, double.Parse(what), null, true);
                     else if (verb == "page")

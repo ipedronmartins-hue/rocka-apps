@@ -71,6 +71,13 @@ namespace Cortana
             Dictionary<string, string> words = Words(lang);
             string t;
             if (words.TryGetValue(en, out t)) return t;
+            // a piece the code builds around: the spaces stay where they were
+            string core = en.Trim();
+            if (core.Length > 0 && core.Length != en.Length && words.TryGetValue(core, out t))
+            {
+                int at = en.IndexOf(core, StringComparison.Ordinal);
+                return en.Substring(0, at) + t + en.Substring(at + core.Length);
+            }
             // the same sentence with another capital letter (a word that starts a line in one place and sits mid-sentence in another)
             foreach (KeyValuePair<string, string> w in words)
                 if (string.Equals(w.Key, en, StringComparison.OrdinalIgnoreCase))

@@ -1,0 +1,182 @@
+new	нова
+lock	заблокувати
+new group	нова група
+rename the group	перейменувати групу
+delete the group	видалити групу
+save a copy of the vault	зберегти копію сховища
+look in the whole vault	шукати в усьому сховищі
+entry	запис
+entries	записів
+Nothing with those words.	Нічого з такими словами.
+Nothing here yet. Touch new.	Тут поки нічого. Торкнись «новий».
+(no name)	(без назви)
+save	зберегти
+cancel	скасувати
+New group	Нова група
+Name of the group	Назва групи
+Delete the group	Видалити групу
+and what is in it (	і те, що в ній (
+Recycle Bin	Кошик
+Name	Назва
+User or email	Користувач або пошта
+Password	Пароль
+make a password	створити пароль
+Size:	Довжина:
+with signs	зі знаками
+Site	Сайт
+Notes	Нотатки
+New entry	Новий запис
+Edit	Редагувати
+Give it a name.	Дай назву.
+There are unsaved changes.	Є незбережені зміни.
+throw away	відкинути
+show or hide	показати або сховати
+edit	змінити
+open the site	відкрити сайт
+move to a group	перемістити до групи
+delete	видалити
+user	користувач
+password	пароль
+code	код
+site	сайт
+notes	нотатки
+attachment, touch to save	вкладення, торкнись, щоб зберегти
+earlier versions	попередні версії
+· touch to see them	· торкнись, щоб переглянути
+Touch a field to copy it.	Торкнись поля, щоб скопіювати.
+I could not copy it.	Не вдалося скопіювати.
+Copied. It is cleared after 30 seconds, or when you come back to this app.	Скопійовано. Зітреться через 30 секунд або коли повернешся сюди.
+Copied:	Скопійовано:
+Saved in	Збережено в
+. There it is no longer protected.	. Там воно вже не захищене.
+copy the password	скопіювати пароль
+copied	скопійовано
+Earlier versions	Попередні версії
+close	закрити
+I could not open the site. Is Metro missing?	Не вдалося відкрити сайт. Чи встановлено Metro?
+Move to a group	Перемістити до групи
+move	перемістити
+Delete	Видалити
+It goes to the vault's bin.	Піде до кошика сховища.
+This time it is for good.	Цього разу назавжди.
+Vault	Сховище
+create	створити
+another vault	інше сховище
+key file	файл-ключ
+restore a copy	відновити копію
+take off the list	прибрати зі списку
+look and thanks	вигляд і подяки
+Name of the vault	Назва сховища
+Password of the vault	Пароль сховища
+Again, to be sure	Ще раз, для певності
+stop	зупинити
+opening…	відкриваю…
+If you forget it nobody can open the vault: not you, not this app. Write it on paper and keep it safe.	Якщо забудеш, сховище не відкриє ніхто: ні ти, ні застосунок. Запиши на папері й бережи.
+This file is empty now. Use "restore a copy" in the menu.	Цей файл тепер порожній. Скористайся «відновити копію» в меню.
+This file is no longer where it was. Choose it again in "another vault". If it is lost, use "restore a copy" in the menu.	Файлу немає на місці. Вибери його знову в «інше сховище». Якщо втрачено, скористайся «відновити копію» в меню.
+The last save did not finish. If it does not open, use "restore a copy" in the menu.	Останнє збереження не завершилось. Якщо не відкривається, скористайся «відновити копію» в меню.
+Keep your passwords here, in a file that is yours. It is KeePass' own format: it also opens in KeePassXC on a PC and KeePassDX on Android.\n\nTouch create, or another vault to open one you already have.	Зберігай паролі тут, у файлі, що належить тобі. Це формат KeePass: його відкривають і KeePassXC на ПК, і KeePassDX на Android.\n\nТоркнись «створити» або «інше сховище», щоб відкрити наявне.
+This file is empty: choose the password of the new vault.	Цей файл порожній: вибери пароль нового сховища.
+create the vault	створити сховище
+open	відкрити
+With a key file.	З файлом-ключем.
+That file already has a vault. Choose another name.	У цьому файлі вже є сховище. Вибери іншу назву.
+This vault now opens without a key file.	Це сховище тепер відкривається без файла-ключа.
+This vault's file is no longer there. The app's copies are all that is left of it, and they are deleted for good. To get it back, use "restore a copy" instead.	Файлу цього сховища немає. Копії застосунку — усе, що лишилося, і їх буде видалено назавжди. Щоб повернути його, скористайся «відновити копію».
+The file stays where it is, but the copies the app kept of this vault are deleted for good.	Файл лишається на місці, але копії цього сховища в застосунку буде видалено назавжди.
+take off	прибрати
+Off the list.	Прибрано зі списку.
+There are no copies of this vault yet.	Копій цього сховища ще немає.
+The file goes back to how it was at this time. The present one is kept as a copy too.	Файл стане таким, як був тоді. Теперішній теж збережеться як копія.
+Restore a copy	Відновити копію
+restore	відновити
+Restored.	Відновлено.
+I could not restore the copy.	Не вдалося відновити копію.
+Use at least 8 letters or signs. A sentence is best.	Щонайменше 8 літер або знаків. Найкраще — речення.
+The two are not the same.	Вони не збігаються.
+The key file is no longer where it was.	Файла-ключа немає на місці.
+This vault is in a form this app only reads. To change it here, save it as KDBX 4 in KeePass or KeePassXC.	Це сховище застосунок може лише читати. Щоб змінювати його тут, збережи як KDBX 4 у KeePass або KeePassXC.
+The vault opened, but I could not keep a safety copy of it. The phone may be out of room.	Сховище відкрите, але зберегти резервну копію не вдалося. Можливо, немає місця.
+An entry was left unsaved:	Запис лишився незбереженим:
+go on	продовжити
+It did not open. The password is wrong, or the key file is missing.	Не відкрилося. Пароль неправильний або бракує файла-ключа.
+This file is not a KeePass vault.	Цей файл не є сховищем KeePass.
+This vault is from a version of KeePass this app does not know.	Це сховище з версії KeePass, якої застосунок не знає.
+This vault uses a cipher this app does not have. In KeePassXC, change it to AES-256 or ChaCha20.	Сховище використовує шифр, якого немає в застосунку. У KeePassXC зміни на AES-256 або ChaCha20.
+This vault asks for more memory than the phone gives. In KeePassXC, lower the memory to 32 MB in the vault's security settings.	Сховище потребує більше пам'яті, ніж дає телефон. У KeePassXC зменш її до 32 МБ у налаштуваннях безпеки.
+The file is damaged or incomplete. In the menu, "restore a copy" brings the last one the app saw whole.	Файл пошкоджений або неповний. «Відновити копію» в меню поверне останній цілий.
+Lock this vault and open	Заблокувати це сховище і відкрити
+stay here	залишитися тут
+The file changed since you opened it, perhaps in another program. I did not write over it. To go on, lock the vault and open it again.	Файл змінився після відкриття, можливо, в іншій програмі. Я його не перезаписав. Щоб продовжити, заблокуй сховище і відкрий знову.
+I could not make sure the change is in the file.	Не вдалося переконатися, що зміна є у файлі.
+save a copy	зберегти копію
+try again	спробувати ще раз
+undo	скасувати
+I could not make that change. All is as it was.	Не вдалося змінити. Усе як було.
+The copy is in	Копія в
+I could not save the copy.	Не вдалося зберегти копію.
+I already know a vault named	Я вже знаю сховище з назвою
+, which I cannot find. Is it this one, moved?	, якого не знаходжу. Це воно, переміщене?
+the same	те саме
+another	інше
+something failed on the phone	щось не вийшло на телефоні
+That did not work. Try again.	Не вийшло. Спробуйте ще раз.
+It took too long. Try again.	Це тривало надто довго. Спробуй ще раз.
+No connection. Check the internet and try again.	Немає з'єднання. Перевір інтернет і спробуй ще раз.
+The phone is out of space.	На телефоні немає місця.
+The phone is out of memory. Close other apps.	Телефону бракує пам'яті. Закрий інші застосунки.
+The server refused the request.	Сервер відхилив запит.
+This is no longer available.	Це більше недоступно.
+Too many requests. Wait a little.	Забагато запитів. Зачекай трохи.
+The server has a problem. Try later.	На сервері проблема. Спробуй пізніше.
+The file is no longer there.	Файлу там більше немає.
+The phone said no. Check this app's permissions.	Телефон відмовив. Перевір дозволи застосунку.
+What failed	Що не вдалося
+The app did not open properly.	Програма відкрилася неправильно.
+today	сьогодні
+yesterday	вчора
+FIRST STEPS	ПЕРШІ КРОКИ
+Everything is connected.	Усе підключено.
+{0} of {1} done · each one brings more into your phone	{0} з {1} готово · кожен додає щось до телефона
+the session ended: sign in again	сесія завершилась: увійди знову
+sign in	увійти
+look: theme and background picture	вигляд: тема і тло
+look	вигляд
+Theme	Тема
+the phone's	телефону
+dark	темна
+light	світло
+Background	Тло
+no picture	без зображення
+the app's picture	зображення застосунку
+the app's picture (none here)	зображення застосунку (тут немає)
+a photo of mine	моє фото
+Pick the photo below.	Вибери фото нижче.
+choose photo	вибрати фото
+Photo set.	Фото встановлено.
+Veil over the picture	Затемнення зображення
+medium	середній
+strong	сильне
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Діє для всіх застосунків. Дещо зміниться після повторного відкриття. Мова така, як у телефоні.
+No photo chosen.	Фото не вибрано.
+Could not use the photo:	Не вдалося використати фото:
+screen	екран
+scale	масштаб
+text	текст
+system:	система:
+your chats on this phone	твої чати на цьому телефоні
+WhatsApp contacts in People	контакти WhatsApp у Людях
+a message button on each contact card	кнопка повідомлення на кожній картці контакту
+bring them	перенести
+WhatsApp always connected	WhatsApp завжди на зв'язку
+messages arrive at once, even with the screen locked	повідомлення приходять одразу, навіть із заблокованим екраном
+turn on	увімкнути
+the feed in Gram, messages in Direct, photos in social	стрічка в Gram, повідомлення в Direct, фото в Social
+posts in social and mention alerts	дописи в соцмережах і сповіщення про згадки
+your communities in social	твої спільноти в соцмережах
+Google account in YouTube	обліковий запис Google у YouTube
+your subscriptions and likes	твої підписки та вподобання
+thanks	подяки
+The newspapers	Газети
+The Windows 10 Mobile community	Спільнота Windows 10 Mobile
+Made by Rocka, not for profit.	Зробив Rocka, без прибутку.

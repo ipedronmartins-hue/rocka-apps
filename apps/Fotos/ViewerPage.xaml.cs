@@ -20,6 +20,7 @@ namespace Fotos
         public ViewerPage()
         {
             this.InitializeComponent();
+            SizeChanged += (s, e) => { if (Items != null) foreach (PhotoItem p in Items) p.Resized(); };   // turned, or back from a video lying down
         }
 
         private PhotoItem Current { get { return Flip.SelectedItem as PhotoItem; } }
@@ -90,9 +91,9 @@ namespace Fotos
         {
             PhotoItem p = Current;
             if (p == null) return;
-            MessageDialog dialog = new MessageDialog((p.IsVideo ? "O vídeo \"" : "A fotografia \"") + p.Name + "\" é apagado" + (p.IsVideo ? "" : "a") + " do telemóvel.", "Apagar?");
-            dialog.Commands.Add(new UICommand("apagar", null, true));
-            dialog.Commands.Add(new UICommand("cancelar", null, false));
+            MessageDialog dialog = new MessageDialog(Rocka.Lang.L(p.IsVideo ? "Este vídeo é apagado do telemóvel:" : "Esta fotografia é apagada do telemóvel:") + "\n" + p.Name, Rocka.Lang.L("Apagar?"));
+            dialog.Commands.Add(new UICommand(Rocka.Lang.L("apagar"), null, true));
+            dialog.Commands.Add(new UICommand(Rocka.Lang.L("cancelar"), null, false));
             dialog.DefaultCommandIndex = 1;
             dialog.CancelCommandIndex = 1;
             IUICommand choice = await dialog.ShowAsync();
@@ -141,11 +142,11 @@ namespace Fotos
                 }
                 text += "\n" + shape
                     + "\n" + (basic.Size / 1024.0 / 1024.0).ToString("0.0", pt) + " MB"
-                    + "\n" + when.ToString("d 'de' MMMM 'de' yyyy, HH:mm", pt)
+                    + "\n" + (Rocka.Lingua.Pt ? when.ToString("d 'de' MMMM 'de' yyyy, HH:mm", pt) : when.ToString("D", Rocka.Lingua.Culture) + ", " + when.ToString("HH:mm"))
                     + "\n" + p.File.Path;
             }
             catch (Exception) { }
-            await new MessageDialog(text, "Informações").ShowAsync();
+            await new MessageDialog(text, Rocka.Lang.L("Informações")).ShowAsync();
         }
 
         private async void OpenWith_Click(object sender, RoutedEventArgs e)
@@ -175,13 +176,13 @@ namespace Fotos
             catch (Exception ex) { StatusText.Text = Rocka.Falhas.Say(ex); }
         }
 
-        // a touch on a video plays it in the phone's own player
-        private async void Media_Tapped(object sender, Windows.UI.Xaml.Input.TappedRoutedEventArgs e)
+        // a touch on a video plays it
+        private void Media_Tapped(object sender, Windows.UI.Xaml.Input.TappedRoutedEventArgs e)
         {
             FrameworkElement element = sender as FrameworkElement;
             PhotoItem p = element != null ? element.DataContext as PhotoItem : null;
             if (p == null || !p.IsVideo) return;
-            try { await Windows.System.Launcher.LaunchFileAsync(p.File); }
+            try { Start = Flip.SelectedIndex; VideoPage.Next = p.File; Frame.Navigate(typeof(VideoPage)); }
             catch (Exception ex) { StatusText.Text = "Não consegui abrir o vídeo: " + Rocka.Falhas.Say(ex); }
         }
 
@@ -189,7 +190,8 @@ namespace Fotos
         private void Clip_Click(object sender, RoutedEventArgs e)
         {
             PhotoItem p = Current;
-            if (p != null && p.File != null) Frame.Navigate(typeof(ClipPage), p.File);
+            if (p == null || p.File == null) return;
+            Start = Flip.SelectedIndex; Frame.Navigate(typeof(ClipPage), p.File);
         }
     }
 }

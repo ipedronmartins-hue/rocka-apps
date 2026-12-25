@@ -54,3 +54,123 @@ repeat	wiederholen
 notes	Notizen
 save in	speichern in
 save	speichern
+It did not work:	Es ging nicht:
+Notifications while the app is closed	Meldungen bei geschlossener App
+changing...	ändere...
+Not changed:	Nicht geändert:
+Test notification sent. If it did not show up, this app's notifications are off in Windows settings.	Testmeldung gesendet. Wenn sie nicht kam, sind die Meldungen dieser App in Windows aus.
+check now	jetzt prüfen
+asking...	frage an...
+The theme changes the next time you open the app.	Das Design ändert sich beim nächsten Öffnen der App.
+signing out...	melde ab...
+working...	arbeite...
+gathering log...	sammle Protokoll...
+No account connected.	Kein Konto verbunden.
+I couldn't read the account:	Ich konnte das Konto nicht lesen:
+Everything is connected.	Alles ist verbunden.
+done · each one adds more to your phone	erledigt · jeder bringt mehr auf dein Handy
+the app's picture (none here)	Bild der App (hier keins)
+the app's picture	Bild der App
+Pick the photo below.	Wähle das Foto unten.
+choose photo	Foto wählen
+Theme	Design
+look: theme and background picture	Aussehen: Design und Hintergrundbild
+look	Aussehen
+on	an
+off	aus
+alerts	Meldungen
+account	Konto
+first steps	erste Schritte
+diagnostics	Diagnose
+about	über
+general	Weitere
+this app	diese App
+close	schließen
+opening…	öffne…
+This file is too big for a calendar.	Diese Datei ist zu groß für einen Kalender.
+This file is not a calendar.	Diese Datei ist kein Kalender.
+The file did not open:	Die Datei ging nicht auf:
+This calendar has no events.	Dieser Kalender hat keine Termine.
+{0} events	{0} Termine
+and {0} more	und {0} weitere
+Cancelled by whoever invited you.	Vom Einladenden abgesagt.
+Kept on this phone only. Whoever invited you gets no answer.	Bleibt nur auf diesem Handy. Wer dich eingeladen hat, bekommt keine Antwort.
+Some repeats are more than Windows can keep: check the dates.	Manche Wiederholungen kann Windows nicht speichern: prüfe die Tage.
+take it out	herausnehmen
+save all {0}	alle {0} speichern
+cancelled	abgesagt
+{0} of {1}	{0} von {1}
+Not everything was saved:	Nicht alles wurde gespeichert:
+You can try again.	Du kannst es noch einmal versuchen.
+Nothing changed: what was cancelled was not in the agenda.	Nichts geändert: das Abgesagte stand nicht im Kalender.
+as it is	wie es ist
+Still saving the last one. Open this one again later.	Das Letzte wird noch gespeichert. Öffne dies später noch einmal.
+It is only one day of a series: if the series is in the agenda, the old day stays there and you must see to it yourself.	Das ist nur ein Tag einer Serie: steht sie im Kalender, bleibt der alte Tag dort und du musst ihn selbst ändern.
+I do not know the time zone of this invitation: check the hour.	Ich kenne die Zeitzone dieser Einladung nicht: prüfe die Uhrzeit.
+Saved {0}. The phone refused {1}: {2}	{0} gespeichert. Das Handy hat {1} abgelehnt: {2}
+Nothing changed. The cancelled day is part of a series: if it is in the agenda, take that day out yourself.	Nichts geändert. Der abgesagte Tag gehört zu einer Serie: steht sie im Kalender, nimm den Tag selbst heraus.
+You changed the day: choose how it repeats.	Du hast den Tag geändert: wähle, wie es sich wiederholt.
+The phone gave no access to the calendar.	Das Handy gab keinen Zugriff auf den Kalender.
+something failed on the phone	etwas ist auf dem Handy fehlgeschlagen
+That did not work. Try again.	Das hat nicht geklappt. Versuch es noch einmal.
+It took too long. Try again.	Es hat zu lange gedauert. Versuch es noch einmal.
+No connection. Check the internet and try again.	Keine Verbindung. Prüfe das Internet und versuch es noch einmal.
+The phone is out of space.	Der Speicher des Handys ist voll.
+The phone is out of memory. Close other apps.	Dem Handy fehlt Arbeitsspeicher. Schließe andere Apps.
+The server refused the request.	Der Server hat die Anfrage abgelehnt.
+This is no longer available.	Das gibt es nicht mehr.
+Too many requests. Wait a little.	Zu viele Anfragen. Warte ein wenig.
+The server has a problem. Try later.	Der Server hat ein Problem. Versuch es später.
+The file is no longer there.	Die Datei ist nicht mehr da.
+The phone said no. Check this app's permissions.	Das Handy hat es verweigert. Prüfe die Berechtigungen dieser App.
+What failed	Was fehlgeschlagen ist
+The app did not open properly.	Die App wurde nicht richtig geöffnet.
+try again	erneut versuchen
+yesterday	gestern
+FIRST STEPS	ERSTE SCHRITTE
+{0} of {1} done · each one brings more into your phone	{0} von {1} erledigt · jeder bringt mehr auf dein Handy
+the session ended: sign in again	die Sitzung ist beendet: melde dich wieder an
+sign in	anmelden
+the phone's	die des Handys
+dark	dunkel
+light	Licht
+Background	Hintergrund
+no picture	kein Bild
+a photo of mine	ein Foto von mir
+Photo set.	Foto gesetzt.
+Veil over the picture	Schleier über dem Bild
+medium	mittel
+strong	stark
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Gilt für alle Apps. Manche Teile ändern sich erst beim nächsten Öffnen. Die Sprache richtet sich nach dem Handy.
+No photo chosen.	Kein Foto gewählt.
+Could not use the photo:	Das Foto ließ sich nicht verwenden:
+screen	Bildschirm
+scale	Skalierung
+text	Text
+system:	System:
+your chats on this phone	deine Chats auf diesem Handy
+open	öffnen
+WhatsApp contacts in People	WhatsApp-Kontakte in Leute
+a message button on each contact card	eine Nachrichten-Schaltfläche auf jeder Kontaktkarte
+bring them	holen
+WhatsApp always connected	WhatsApp immer verbunden
+messages arrive at once, even with the screen locked	Nachrichten kommen sofort, auch bei gesperrtem Bildschirm
+turn on	einschalten
+the feed in Gram, messages in Direct, photos in social	der Feed in Gram, Nachrichten in Direct, Fotos in Social
+posts in social and mention alerts	Beiträge in Social und Erwähnungs-Meldungen
+your communities in social	deine Communities in Social
+Google account in YouTube	Google-Konto in YouTube
+your subscriptions and likes	deine Abos und Likes
+thanks	danke
+The newspapers	Die Zeitungen
+The Windows 10 Mobile community	Die Windows-10-Mobile-Community
+Made by Rocka, not for profit.	Von Rocka gemacht, ohne Gewinn.
+This could not be read now. It was left as it was; try again.	Das ließ sich jetzt nicht lesen. Es blieb, wie es war; versuch es noch einmal.
+The backup file is damaged or incomplete. Nothing was changed.	Die Sicherungsdatei ist beschädigt oder unvollständig. Nichts wurde geändert.
+One of the parts changed during the backup. Try again.	Ein Teil hat sich während der Sicherung geändert. Versuch es noch einmal.
+This file is not a backup of these apps.	Diese Datei ist keine Sicherung dieser Apps.
+This backup was made by a newer version. Update this app first.	Diese Sicherung stammt von einer neueren Version. Aktualisiere zuerst diese App.
+The password does not open this backup.	Das Passwort öffnet diese Sicherung nicht.
+This was kept by a newer version of this app. Update it first.	Das stammt von einer neueren Version dieser App. Aktualisiere sie zuerst.
+The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Der Eintrag der vorigen Wiederherstellung ist beschädigt und lässt sich nicht mehr rückgängig machen. Wähle „passt so“.
+One part was put back by another version of this app. Update it and try again.	Ein Teil wurde von einer anderen Version dieser App wiederhergestellt. Aktualisiere sie und versuch es noch einmal.

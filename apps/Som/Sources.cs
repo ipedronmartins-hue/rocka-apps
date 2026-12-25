@@ -12,7 +12,7 @@ using Windows.Web.Http;
 
 namespace Som
 {
-    public enum Kind { Radio, Archive, Local, YouTube }
+    public enum Kind { Radio, Archive, Local, YouTube, Episode, Show }   // kept as numbers in the files: new ones go last
 
     /// <summary>One thing that plays: a station, a song file (from the Internet Archive or the phone) or a YouTube song.</summary>
     public sealed class Track
@@ -25,8 +25,16 @@ namespace Som
         public string Cover;
         public string Length { get; set; }
         public StorageFile File;  // a song of the phone
+        public string Feed;       // the podcast's own address (a podcast, or one of its episodes)
+        public long Date;         // when an episode came out
+        public int Seconds;       // how long an episode says it is
+        public string Note;       // said before the rest of the second line ("faltam 12 min")
 
-        public string Sub { get { return string.IsNullOrEmpty(Length) ? Artist : Artist + " · " + Length; } }
+        public string Sub { get
+            {
+                string day = Kind == Kind.Episode && Date > 0 ? DateTimeOffset.FromUnixTimeSeconds(Date).ToLocalTime().ToString("dd/MM") : null;
+                return string.Join(" · ", new[] { Note, day, Length, Artist == Title ? null : Artist }.Where(x => !string.IsNullOrEmpty(x)));
+            } }
         public ImageSource Picture
         {
             get
@@ -37,7 +45,7 @@ namespace Som
             }
         }
         public Visibility PictureVisibility { get { return string.IsNullOrEmpty(Cover) ? Visibility.Collapsed : Visibility.Visible; } }
-        public string Glyph { get { return Kind == Kind.Radio ? "" : Kind == Kind.Local ? "" : Kind == Kind.Archive ? "" : ""; } }
+        public string Glyph { get { return Kind == Kind.Episode || Kind == Kind.Show ? "\uE720" : Kind == Kind.Radio ? "" : Kind == Kind.Local ? "" : Kind == Kind.Archive ? "" : ""; } }
 
         public JsonObject ToJson()
         {
@@ -49,6 +57,9 @@ namespace Som
             o["a"] = JsonValue.CreateStringValue(Artist ?? string.Empty);
             o["c"] = JsonValue.CreateStringValue(Cover ?? string.Empty);
             o["l"] = JsonValue.CreateStringValue(Length ?? string.Empty);
+            if (!string.IsNullOrEmpty(Feed)) o["f"] = JsonValue.CreateStringValue(Feed);
+            if (Date > 0) o["d"] = JsonValue.CreateNumberValue(Date);
+            if (Seconds > 0) o["s"] = JsonValue.CreateNumberValue(Seconds);
             return o;
         }
 
@@ -62,7 +73,10 @@ namespace Som
                 Title = o.GetNamedString("t", string.Empty),
                 Artist = o.GetNamedString("a", string.Empty),
                 Cover = o.GetNamedString("c", string.Empty),
-                Length = o.GetNamedString("l", string.Empty)
+                Length = o.GetNamedString("l", string.Empty),
+                Feed = o.GetNamedString("f", string.Empty),
+                Date = (long)o.GetNamedNumber("d", 0),
+                Seconds = (int)o.GetNamedNumber("s", 0)
             };
         }
     }
@@ -224,20 +238,23 @@ namespace Som
             q.FolderDepth = Windows.Storage.Search.FolderDepth.Deep;
             q.SetPropertyPrefetch(Windows.Storage.FileProperties.PropertyPrefetchOptions.MusicProperties, null);
             IReadOnlyList<StorageFile> files = await KnownFolders.MusicLibrary.CreateFileQueryWithOptions(q).GetFilesAsync(0, 2000);
-            foreach (StorageFile f in files)
-            {
-                string title = f.DisplayName, artist = string.Empty, length = string.Empty;
-                try
-                {
-                    Windows.Storage.FileProperties.MusicProperties m = await f.Properties.GetMusicPropertiesAsync();
-                    if (!string.IsNullOrWhiteSpace(m.Title)) title = m.Title;
-                    artist = !string.IsNullOrWhiteSpace(m.Artist) ? m.Artist : m.AlbumArtist ?? string.Empty;
-                    if (m.Duration.TotalSeconds > 0) length = (int)m.Duration.TotalMinutes + ":" + m.Duration.Seconds.ToString("00");
-                }
-                catch (Exception) { }
-                list.Add(new Track { Kind = Kind.Local, Id = f.Path, Title = title, Artist = artist, Length = length, File = f });
-            }
+            foreach (StorageFile f in files) list.Add(await TrackAsync(f));
             return list;
+        }
+
+        /// <summary>A song file, with the name, the artist and the length written in it.</summary>
+        public static async Task<Track> TrackAsync(StorageFile f)
+        {
+            string title = f.DisplayName, artist = string.Empty, length = string.Empty;
+            try
+            {
+                Windows.Storage.FileProperties.MusicProperties m = await f.Properties.GetMusicPropertiesAsync();
+                if (!string.IsNullOrWhiteSpace(m.Title)) title = m.Title;
+                artist = !string.IsNullOrWhiteSpace(m.Artist) ? m.Artist : m.AlbumArtist ?? string.Empty;
+                if (m.Duration.TotalSeconds > 0) length = (int)m.Duration.TotalMinutes + ":" + m.Duration.Seconds.ToString("00");
+            }
+            catch (Exception) { }
+            return new Track { Kind = Kind.Local, Id = f.Path, Title = title, Artist = artist, Length = length, File = f };
         }
 
         // ---- favourites and playlists, kept on the phone ----

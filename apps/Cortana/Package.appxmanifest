@@ -5,7 +5,7 @@
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   IgnorableNamespaces="uap mp">
 
-  <Identity Name="Rocka.Cortana" Publisher="CN=Rocka" Version="1.6.84.0" />
+  <Identity Name="Rocka.Cortana" Publisher="CN=Rocka" Version="1.6.88.0" />
   <mp:PhoneIdentity PhoneProductId="ab469b19-9932-4ae4-b0a9-87bbf8863777" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 
   <Properties>
@@ -24,19 +24,22 @@
 
   <Applications>
     <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="Cortana.App">
-      <uap:VisualElements DisplayName="Aura" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" Description="Tempo, noticias, desporto e agenda, com voz" BackgroundColor="#101014">
+      <uap:VisualElements DisplayName="Aura" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" Description="Tempo, noticias, desporto e agenda, com voz" BackgroundColor="#1B2230">
         <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square71x71Logo="Assets\Square71x71Logo.png" ShortName="Aura">
           <uap:ShowNameOnTiles>
             <uap:ShowOn Tile="square150x150Logo" />
             <uap:ShowOn Tile="wide310x150Logo" />
           </uap:ShowNameOnTiles>
         </uap:DefaultTile>
-        <uap:SplashScreen Image="Assets\SplashScreen.png" BackgroundColor="#101014" />
+        <uap:SplashScreen Image="Assets\SplashScreen.png" BackgroundColor="#1B2230" />
         <uap:InitialRotationPreference>
           <uap:Rotation Preference="portrait" />
         </uap:InitialRotationPreference>
       </uap:VisualElements>
       <Extensions>
+        <uap:Extension Category="windows.protocol"><uap:Protocol Name="rocka-aura"><uap:DisplayName>Aura</uap:DisplayName></uap:Protocol></uap:Extension>
+        <!-- what other apps ask the phone's own Cortana (docs/auditoria-shell.md): the words are never read, she only opens -->
+        <uap:Extension Category="windows.protocol"><uap:Protocol Name="ms-cortana"><uap:DisplayName>Aura</uap:DisplayName></uap:Protocol></uap:Extension>
         <uap:Extension Category="windows.shareTarget"><uap:ShareTarget Description="Guardar para ler mais tarde"><uap:DataFormat>URI</uap:DataFormat><uap:DataFormat>Text</uap:DataFormat></uap:ShareTarget></uap:Extension>
       </Extensions>
     </Application>

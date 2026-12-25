@@ -1,0 +1,252 @@
+add	hinzufügen
+Type a subreddit name, for example windowsphone or r/cycling.	Gib einen Subreddit-Namen ein, z. B. windowsphone oder r/cycling.
+That doesn't look like a subreddit name (letters, numbers and _; 2 to 21 characters).	Das sieht nicht wie ein Subreddit aus (Buchstaben, Zahlen und _; 2 bis 21 Zeichen).
+is already in the list.	ist schon in der Liste.
+Open Reddit once with your account.	Öffne Reddit einmal mit deinem Konto.
+Posted on Reddit.	Auf Reddit veröffentlicht.
+Didn't post:	Nicht gepostet:
+Something went wrong	Etwas ist schiefgelaufen
+open on the site	auf der Seite öffnen
+COMMENT	KOMMENTAR
+replies	Antworten
+Nothing to show.	Nichts anzuzeigen.
+loading replies...	Antworten werden geladen...
+no connection (	keine Verbindung (
+Couldn't load replies:	Antworten nicht geladen:
+replies (	Antworten (
+This comment has no replies yet.	Dieser Kommentar hat noch keine Antworten.
+Your communities	Deine Communitys
+You haven't joined any communities yet. Find one with the search icon on the home page.	Du bist noch in keiner Community. Suche eine mit der Lupe auf der Startseite.
+Inbox	Posteingang
+mark all as read	alle als gelesen markieren
+Inbox empty.	Posteingang leer.
+All marked as read.	Alles als gelesen markiert.
+Sign in to Reddit	Bei Reddit anmelden
+Reddit no longer allows reading without an account. The app uses the session from a browser where you're signed in; it stores only that session, in the phone's vault.	Reddit erlaubt kein Lesen ohne Konto mehr. Die App nutzt die Sitzung eines Browsers, in dem du angemeldet bist; sie speichert nur diese Sitzung, im Tresor des Handys.
+1. On a PC	1. Am PC
+Open reddit.com signed in. Press F12 and open Application › Cookies › https://www.reddit.com. Copy the reddit_session value into a text file (reddit_sessao.txt), like this:	Öffne reddit.com angemeldet. Drücke F12 und öffne Application › Cookies › https://www.reddit.com. Kopiere den Wert reddit_session in eine Textdatei (reddit_sessao.txt), so:
+Put the file in the phone's Documents (via cable). If Reddit ever asks you to sign in again, repeat these steps.	Leg die Datei in die Dokumente des Handys (per Kabel). Will Reddit wieder eine Anmeldung, wiederhole diese Schritte.
+2. Here	2. Hier
+open the session file	Sitzungsdatei öffnen
+Once read, the file is deleted from the phone.	Nach dem Lesen wird die Datei vom Handy gelöscht.
+Or paste the value	Oder füge den Wert ein
+sign in	anmelden
+Couldn't find reddit_session in that file. One line: reddit_session=...	In dieser Datei ist kein reddit_session. Eine Zeile: reddit_session=...
+Couldn't read the file:	Datei nicht lesbar:
+That value is too short. It's a long string of letters and numbers.	Dieser Wert ist zu kurz. Es ist eine lange Folge aus Buchstaben und Zahlen.
+checking with Reddit...	Reddit wird gefragt...
+Couldn't check with Reddit:	Prüfung bei Reddit nicht möglich:
+The session is kept, you don't need to copy it again.	Die Sitzung bleibt, du musst sie nicht noch einmal kopieren.
+try again	erneut versuchen
+No connection to Reddit.	Keine Verbindung zu Reddit.
+Reddit didn't accept this session (	Reddit hat diese Sitzung nicht angenommen (
+). Check you copied reddit_session from reddit.com while signed in.	). Prüfe, ob du reddit_session von reddit.com kopiert hast, während du angemeldet warst.
+best ▾	beste ▾
+search	suchen
+home	Start
+communities	Communitys
+you	du
+reply	antworten
+upvote	hochstimmen
+downvote	runterstimmen
+Add a comment	Kommentar schreiben
+send	senden
+Post not found.	Beitrag nicht gefunden.
+No comments yet. Be the first.	Noch keine Kommentare. Schreib den ersten.
+This video plays without sound on this phone.	Dieses Video läuft auf diesem Handy ohne Ton.
+replying to	Antwort an
+Comment posted.	Kommentar veröffentlicht.
+share	teilen
+e.g. portugal	z. B. deutschland
+text or link (optional)	Text oder Link (optional)
+Post to Reddit	Auf Reddit veröffentlichen
+Community or title missing.	Community oder Titel fehlt.
+posting...	wird veröffentlicht...
+Not posted:	Nicht gepostet:
+more	mehr
+continue this thread	diesen Strang fortsetzen
+members	Mitglieder
+Reddit didn't recognise the session. Sign in again.	Reddit hat die Sitzung nicht erkannt. Melde dich wieder an.
+Sign in to your Reddit account.	Melde dich mit deinem Reddit-Konto an.
+The Reddit session ended. Sign in again.	Die Reddit-Sitzung ist beendet. Melde dich wieder an.
+Reddit asked for a break. Try again in a minute.	Reddit will eine Pause. Versuch es in einer Minute.
+Reddit redirected to another page (	Reddit hat auf eine andere Seite geleitet (
+): the session may have ended.	): vielleicht ist die Sitzung beendet.
+Reddit refused (	Reddit hat abgelehnt (
+Reddit sent an unexpected response.	Reddit gab eine unerwartete Antwort.
+Reddit refused.	Reddit hat abgelehnt.
+Reddit does not let the app read this (403).	Reddit lässt die App das nicht lesen (403).
+Reason:	Grund:
+Reddit refused this order (403): you are seeing hot.	Reddit hat diese Sortierung abgelehnt (403): du siehst „angesagt“.
+hot	angesagt
+top today	top heute
+min	Min.
+open in browser	im Browser öffnen
+Invalid link.	Ungültiger Link.
+loading...	lade...
+Couldn't load:	Nicht geladen:
+view replies	Antworten ansehen
+top this week	top diese Woche
+top this month	top diesen Monat
+didn't respond in time	hat nicht rechtzeitig geantwortet
+asked to wait (too many requests); try again in a minute	bittet zu warten (zu viele Anfragen); versuch es in einer Minute
+this page doesn't exist, is private or can't be read	diese Seite gibt es nicht, ist privat oder nicht lesbar
+responded with error	antwortete mit Fehler
+the site	die Seite
+couldn't find readable text on this page (use 'open link')	kein lesbarer Text auf dieser Seite („Link öffnen“ benutzen)
+unexpected response from Reddit (maybe a network portal)	unerwartete Antwort von Reddit (vielleicht ein Netzwerk-Portal)
+Search Reddit	Reddit durchsuchen
+see posts about “	Beiträge ansehen über „
+No community with that name.	Keine Community mit diesem Namen.
+settings	Einstellungen
+The Reddit session is deleted from this phone.	Die Reddit-Sitzung wird von diesem Handy gelöscht.
+· unofficial client, not affiliated with Reddit.	· inoffizieller Client, nicht mit Reddit verbunden.
+hot ▾	angesagt ▾
+Nothing here.	Hier ist nichts.
+Google News	Google News
+Continue reading	Weiterlesen
+Read more	Mehr lesen
+Learn more	Mehr erfahren
+WhatsApp contacts in People	WhatsApp-Kontakte in Leute
+a message button on each contact card	eine Nachrichten-Schaltfläche auf jeder Kontaktkarte
+bring them now	jetzt importieren
+WhatsApp always connected	WhatsApp immer verbunden
+messages arrive instantly, even with the screen locked	Nachrichten kommen sofort an, auch bei gesperrtem Bildschirm
+the feed in Shutter, messages in Ping and photos in social	der Feed in Shutter, Nachrichten in Ping und Fotos in Social
+posts in social and mention alerts	Beiträge in Social und Erwähnungs-Meldungen
+your communities in social	deine Communities in Social
+Google account for YouTube	Google-Konto für YouTube
+your subscriptions and likes	deine Abos und Likes
+at 8 ... at night	um 8 ... nachts
+Friday at 9	Freitag um 9
+today	heute
+tomorrow	morgen
+yesterday	gestern
+o'clock	Uhr
+at	um
+half an hour	eine halbe Stunde
+thirty	dreißig
+a quarter	ein Viertel
+3 messages from Ana	3 Nachrichten von Ana
+copy link	Link kopieren
+Link copied.	Link kopiert.
+sign out	abmelden
+Sign out?	Abmelden?
+To come back, you'll have to sign in again.	Um zurückzukehren, musst du dich erneut anmelden.
+It doesn't contain message text.	Sie enthält keinen Nachrichtentext.
+Didn't work:	Hat nicht funktioniert:
+this app	diese App
+Alerts with the app closed	Meldungen bei geschlossener App
+changing...	ändere...
+Not changed:	Nicht geändert:
+send a test alert	Testmeldung senden
+Test alert sent. If it didn't show up, this app's alerts are off in Windows settings.	Testmeldung gesendet. Falls sie nicht erschienen ist, sind die Meldungen dieser App in den Windows-Einstellungen ausgeschaltet.
+check now	jetzt prüfen
+requesting...	frage an...
+alerts in Windows settings	Meldungen in den Windows-Einstellungen
+the phone's	die des Handys
+The theme changes the next time you open the app.	Das Design ändert sich beim nächsten Öffnen der App.
+The language follows the phone's.	Die Sprache folgt der des Handys.
+checking...	prüfe...
+signing out...	melde ab...
+getting started	erste Schritte
+what's left to connect in the ecosystem	was im Ökosystem noch zu verbinden ist
+working...	arbeite...
+view log	Protokoll ansehen
+copy log	Protokoll kopieren
+gathering log...	sammle Protokoll...
+Log copied.	Protokoll kopiert.
+No account connected.	Kein Konto verbunden.
+Couldn't check the account:	Konto konnte nicht geprüft werden:
+Everything is connected.	Alles ist verbunden.
+of	von
+done · each one brings more into your phone	erledigt · jedes bringt mehr auf dein Handy
+sign in on Reddit's page	auf der Reddit-Seite anmelden
+The easy way: sign in on Reddit's own page, inside the app. Your password goes only to Reddit. If the page does not open well on this phone, use the steps below.	Der einfache Weg: melde dich in der App auf der Seite von Reddit an. Dein Passwort geht nur an Reddit. Geht die Seite auf diesem Handy nicht gut, folge den Schritten unten.
+Or, with a PC	Oder mit einem PC
+Sign in on Reddit's page, as in a browser. Your password goes only to Reddit: the app never sees it.	Melde dich auf der Reddit-Seite an, wie im Browser. Dein Passwort geht nur an Reddit: die App sieht es nie.
+Could not open Reddit's page (	Die Reddit-Seite ging nicht auf (
+Go back and use the session file.	Geh zurück und nimm die Sitzungsdatei.
+Reddit did not accept the sign-in (	Reddit hat die Anmeldung nicht angenommen (
+Try again, or use the session file.	Versuch es noch einmal oder nimm die Sitzungsdatei.
+title	Titel
+Not refreshed: this is the saved list.	Nicht aktualisiert: das ist die gespeicherte Liste.
+). Go back and use the session file.	). Geh zurück und nimm die Sitzungsdatei.
+). Try again, or use the session file.	). Versuch es noch einmal oder nimm die Sitzungsdatei.
+the app's picture (none here)	Bild der App (hier keins)
+the app's picture	Bild der App
+Pick the photo below.	Wähle das Foto unten.
+choose photo	Foto wählen
+Theme	Design
+look: theme and background picture	Aussehen: Design und Hintergrundbild
+cancel	abbrechen
+delete	löschen
+save	speichern
+now	jetzt
+inbox	Posteingang
+look	Aussehen
+on	an
+off	aus
+alerts	Meldungen
+account	Konto
+diagnostics	Diagnose
+about	über
+general	Weitere
+Reddit's sign-in page does not work on this phone's web engine. Go back: you can open Reddit in Metro, or bring the session from a PC.	Die Anmeldeseite von Reddit geht auf diesem Handy nicht. Geh zurück: öffne Reddit in Metro oder bring die Sitzung vom PC.
+open Reddit in Metro	Reddit in Metro öffnen
+Metro is our browser and opens the whole of Reddit, with or without an account.	Metro ist unser Browser und öffnet ganz Reddit, mit oder ohne Konto.
+Could not open the browser.	Der Browser ging nicht auf.
+something failed on the phone	etwas ist auf dem Handy fehlgeschlagen
+That did not work. Try again.	Das hat nicht geklappt. Versuch es noch einmal.
+It took too long. Try again.	Es hat zu lange gedauert. Versuch es noch einmal.
+No connection. Check the internet and try again.	Keine Verbindung. Prüfe das Internet und versuch es noch einmal.
+The phone is out of space.	Der Speicher des Handys ist voll.
+The phone is out of memory. Close other apps.	Dem Handy fehlt Arbeitsspeicher. Schließe andere Apps.
+The server refused the request.	Der Server hat die Anfrage abgelehnt.
+This is no longer available.	Das gibt es nicht mehr.
+Too many requests. Wait a little.	Zu viele Anfragen. Warte ein wenig.
+The server has a problem. Try later.	Der Server hat ein Problem. Versuch es später.
+The file is no longer there.	Die Datei ist nicht mehr da.
+The phone said no. Check this app's permissions.	Das Handy hat es verweigert. Prüfe die Berechtigungen dieser App.
+What failed	Was fehlgeschlagen ist
+The app did not open properly.	Die App wurde nicht richtig geöffnet.
+This could not be read now. It was left as it was; try again.	Das ließ sich jetzt nicht lesen. Es blieb, wie es war; versuch es noch einmal.
+The backup file is damaged or incomplete. Nothing was changed.	Die Sicherungsdatei ist beschädigt oder unvollständig. Nichts wurde geändert.
+One of the parts changed during the backup. Try again.	Ein Teil hat sich während der Sicherung geändert. Versuch es noch einmal.
+This file is not a backup of these apps.	Diese Datei ist keine Sicherung dieser Apps.
+This backup was made by a newer version. Update this app first.	Diese Sicherung stammt von einer neueren Version. Aktualisiere zuerst diese App.
+The password does not open this backup.	Das Passwort öffnet diese Sicherung nicht.
+This was kept by a newer version of this app. Update it first.	Das stammt von einer neueren Version dieser App. Aktualisiere sie zuerst.
+The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Der Eintrag der vorigen Wiederherstellung ist beschädigt und lässt sich nicht mehr rückgängig machen. Wähle „passt so“.
+One part was put back by another version of this app. Update it and try again.	Ein Teil wurde von einer anderen Version dieser App wiederhergestellt. Aktualisiere sie und versuch es noch einmal.
+FIRST STEPS	ERSTE SCHRITTE
+{0} of {1} done · each one brings more into your phone	{0} von {1} erledigt · jeder bringt mehr auf dein Handy
+the session ended: sign in again	die Sitzung ist beendet: melde dich wieder an
+dark	dunkel
+light	Licht
+Background	Hintergrund
+no picture	kein Bild
+a photo of mine	ein Foto von mir
+Photo set.	Foto gesetzt.
+Veil over the picture	Schleier über dem Bild
+medium	mittel
+strong	stark
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Gilt für alle Apps. Manche Teile ändern sich erst beim nächsten Öffnen. Die Sprache richtet sich nach dem Handy.
+No photo chosen.	Kein Foto gewählt.
+Could not use the photo:	Das Foto ließ sich nicht verwenden:
+screen	Bildschirm
+scale	Skalierung
+text	Text
+system:	System:
+your chats on this phone	deine Chats auf diesem Handy
+open	öffnen
+bring them	holen
+messages arrive at once, even with the screen locked	Nachrichten kommen sofort, auch bei gesperrtem Bildschirm
+turn on	einschalten
+the feed in Gram, messages in Direct, photos in social	der Feed in Gram, Nachrichten in Direct, Fotos in Social
+Google account in YouTube	Google-Konto in YouTube
+thanks	danke
+The newspapers	Die Zeitungen
+The Windows 10 Mobile community	Die Windows-10-Mobile-Community
+Made by Rocka, not for profit.	Von Rocka gemacht, ohne Gewinn.
+close	schließen

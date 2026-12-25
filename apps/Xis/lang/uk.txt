@@ -98,3 +98,170 @@ X didn't send this post's replies.	X не надіслав відповіді н
 more replies	більше відповідей
 see the replies in the browser	переглянути відповіді в браузері
 try again	спробувати ще раз
+The app uses the X session from a browser where you're already signed in. It stores only that session, in the phone's vault; never your password.	Застосунок використовує сесію X з браузера, де ти вже ввійшов. Зберігає лише її, у сховищі телефона; ніколи не пароль.
+1. On a PC	1. На ПК
+Open x.com in Chrome or Edge, signed in. Press F12 and open Application › Cookies › https://x.com. Copy the auth_token and ct0 values into a text file (for example x_sessao.txt), like this:	Відкрий x.com у Chrome або Edge з виконаним входом. Натисни F12 і відкрий Application › Cookies › https://x.com. Скопіюй значення auth_token і ct0 у текстовий файл (наприклад x_sessao.txt), ось так:
+Put the file in the phone's Documents (via cable). If X ever asks you to sign in again, repeat these steps: the browser session changed.	Поклади файл у «Документи» телефона (кабелем). Якщо X знову попросить увійти, повтори ці кроки: сесія браузера змінилася.
+2. Here	2. Тут
+Once read, the file is deleted from the phone.	Після читання файл видаляється з телефона.
+Or type both values	Або введи обидва значення
+Couldn't find auth_token and ct0 in that file. One per line: auth_token=... and ct0=...	У файлі немає auth_token і ct0. По одному в рядку: auth_token=... і ct0=...
+Couldn't read the file:	Не вдалося прочитати файл:
+Both values are long (dozens of letters and numbers). Check you copied the right ones.	Обидва значення довгі (десятки літер і цифр). Перевір, чи скопіював правильні.
+On: X is checked every 15 minutes.	Увімкнено: X перевіряється кожні 15 хвилин.
+With the app closed, X is checked every 15 minutes; a reply or mention arrives as an alert, and you can reply or like from there.	Коли застосунок закрито, X перевіряється кожні 15 хвилин; відповідь чи згадка приходить сповіщенням, і звідти можна відповісти.
+The session is yours, stored only on this phone.	Сесія твоя і зберігається лише на цьому телефоні.
+· unofficial client, not affiliated with X.	· неофіційний клієнт, не пов'язаний з X.
+on X	у X
+. Send me the log.	. Надішли мені журнал.
+X sent an unexpected response (	X дав несподівану відповідь (
+X refused (	X відхилив (
+X didn't return notifications (	X не повернув сповіщень (
+min	хв
+no session	немає сесії
+1 new notification	1 нове сповіщення
+new notifications	нових сповіщень
+1 unread message	1 непрочитане повідомлення
+unread messages	непрочитаних повідомлень
+1 notification	1 сповіщення
+notifications	сповіщень
+1 message	1 повідомлення
+messages	повідомлення
+notifications,	сповіщень,
+only Rocka apps can request this	лише застосунки Rocka можуть це запитувати
+X has no session	X без сесії
+incomplete request	неповний запит
+Google News	Google News
+Continue reading	Читати далі
+Read more	Докладніше
+Learn more	Дізнатися більше
+WhatsApp contacts in People	контакти WhatsApp у Людях
+a message button on each contact card	кнопка повідомлення на кожній картці контакту
+bring them now	додати зараз
+WhatsApp always connected	WhatsApp завжди на зв'язку
+messages arrive instantly, even with the screen locked	повідомлення приходять миттєво, навіть із заблокованим екраном
+the feed in Shutter, messages in Ping and photos in social	стрічка в Shutter, повідомлення в Ping і фото в соцмережах
+posts in social and mention alerts	дописи в соцмережах і сповіщення про згадки
+your communities in social	твої спільноти в соцмережах
+Google account for YouTube	обліковий запис Google для YouTube
+your subscriptions and likes	твої підписки та вподобання
+at 8 ... at night	о 8 ... ввечері
+Friday at 9	У п'ятницю о 9
+tomorrow	завтра
+o'clock	години
+at	о
+half an hour	пів години
+thirty	тридцять
+a quarter	чверть
+3 messages from Ana	3 повідомлення від Ани
+To come back, you'll have to sign in again.	Щоб повернутися, потрібно буде увійти знову.
+It doesn't contain message text.	Тут немає тексту повідомлень.
+this app	цей застосунок
+changing...	змінюю...
+Not changed:	Не змінено:
+Test alert sent. If it didn't show up, this app's alerts are off in Windows settings.	Тестове сповіщення надіслано. Якщо воно не з'явилося, сповіщення цього застосунку вимкнено в налаштуваннях Windows.
+requesting...	запитую...
+alerts in Windows settings	сповіщення в налаштуваннях Windows
+the phone's	телефону
+The theme changes the next time you open the app.	Тема зміниться, коли ти наступного разу відкриєш застосунок.
+The language follows the phone's.	Мова відповідає мові телефону.
+checking...	перевіряю...
+what's left to connect in the ecosystem	що ще залишилося підключити в екосистемі
+working...	працюю...
+gathering log...	збираю журнал...
+No account connected.	Жодного облікового запису не підключено.
+Couldn't check the account:	Не вдалося перевірити обліковий запис:
+Everything is connected.	Усе підключено.
+of	з
+done · each one brings more into your phone	готово · кожен приносить у твій телефон більше
+You need: a PC and about 3 minutes	Потрібні: ПК і близько 3 хвилин
+X does not let you sign in from this phone, so the session comes from a PC where you are already signed in. Your password never goes through the app.	X не дозволяє вхід з цього телефона, тож сесія береться з ПК, де ти вже ввійшов. Пароль ніколи не проходить через застосунок.
+send these steps to the PC	надіслати кроки на ПК
+f) Move the file to the Documents folder on the phone (USB cable, OneDrive or email). If X ever asks you to sign in again, repeat everything: the session changed.	f) Перенеси файл у папку «Документи» телефона (USB, OneDrive або пошта). Якщо X знову попросить увійти, повтори все: сесія змінилася.
+a) Open x.com in Chrome or Edge and sign in to your account.	a) Відкрий x.com у Chrome або Edge і ввійди у свій запис.
+b) Press F12 and open the Application tab.	b) Натисни F12 і відкрий вкладку Application.
+c) On the left: Cookies › https://x.com.	c) Ліворуч: Cookies › https://x.com.
+d) Copy the value of auth_token and of ct0 (double-click the value, Ctrl+C).	d) Скопіюй значення auth_token і ct0 (подвійний клац на значенні, Ctrl+C).
+e) In Notepad write two lines and save as x_sessao.txt:	e) У Блокноті напиши два рядки і збережи як x_sessao.txt:
+What do you say about this?	Що скажеш про це?
+add a photo	додати фото
+remove the photo	прибрати фото
+sending...	надсилання...
+repost	репостнути
+quote...	цитувати...
+X did not accept the photo.	X не прийняв фото.
+X did not accept the photo. Try another one.	X не прийняв фото. Спробуй інше.
+the app's picture (none here)	зображення застосунку (тут немає)
+the app's picture	зображення застосунку
+Pick the photo below.	Вибери фото нижче.
+choose photo	вибрати фото
+Theme	Тема
+look: theme and background picture	вигляд: тема і тло
+delete	видалити
+now	зараз
+look	вигляд
+on	увімкнено
+off	вимкнено
+account	обліковий запис
+diagnostics	діагностика
+about	про застосунок
+general	загальні
+the reply is over 280 characters	відповідь довша за 280 знаків
+send	надіслати
+like	вподобати
+Not sure the reply went: check before sending it again.	Не певен, що відповідь пішла: перевір, перш ніж надсилати знову.
+Not sure it went: the connection dropped halfway. Look on X before sending it again.	Не певен, що надіслано: зв'язок обірвався. Перевір у X, перш ніж надсилати знову.
+something failed on the phone	щось не вийшло на телефоні
+That did not work. Try again.	Не вийшло. Спробуйте ще раз.
+It took too long. Try again.	Це тривало надто довго. Спробуй ще раз.
+No connection. Check the internet and try again.	Немає з'єднання. Перевір інтернет і спробуй ще раз.
+The phone is out of space.	На телефоні немає місця.
+The phone is out of memory. Close other apps.	Телефону бракує пам'яті. Закрий інші застосунки.
+The server refused the request.	Сервер відхилив запит.
+This is no longer available.	Це більше недоступно.
+Too many requests. Wait a little.	Забагато запитів. Зачекай трохи.
+The server has a problem. Try later.	На сервері проблема. Спробуй пізніше.
+The file is no longer there.	Файлу там більше немає.
+The phone said no. Check this app's permissions.	Телефон відмовив. Перевір дозволи застосунку.
+What failed	Що не вдалося
+The app did not open properly.	Програма відкрилася неправильно.
+This could not be read now. It was left as it was; try again.	Зараз це не вдалося прочитати. Усе лишилося як було; спробуй ще раз.
+The backup file is damaged or incomplete. Nothing was changed.	Файл копії пошкоджений або неповний. Нічого не змінено.
+One of the parts changed during the backup. Try again.	Одна з частин змінилася під час копіювання. Спробуй ще раз.
+This file is not a backup of these apps.	Цей файл не є копією цих застосунків.
+This backup was made by a newer version. Update this app first.	Цю копію зробила новіша версія. Спершу онови застосунок.
+The password does not open this backup.	Пароль не відкриває цю копію.
+This was kept by a newer version of this app. Update it first.	Це зберегла новіша версія застосунку. Спершу онови його.
+The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Запис попереднього відновлення пошкоджений, скасувати його вже не можна. Вибери «усе гаразд», щоб продовжити.
+One part was put back by another version of this app. Update it and try again.	Одну частину відновила інша версія застосунку. Онови його і спробуй ще раз.
+FIRST STEPS	ПЕРШІ КРОКИ
+{0} of {1} done · each one brings more into your phone	{0} з {1} готово · кожен додає щось до телефона
+the session ended: sign in again	сесія завершилась: увійди знову
+dark	темна
+light	світло
+Background	Тло
+no picture	без зображення
+a photo of mine	моє фото
+Photo set.	Фото встановлено.
+Veil over the picture	Затемнення зображення
+medium	середній
+strong	сильне
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Діє для всіх застосунків. Дещо зміниться після повторного відкриття. Мова така, як у телефоні.
+No photo chosen.	Фото не вибрано.
+Could not use the photo:	Не вдалося використати фото:
+screen	екран
+scale	масштаб
+text	текст
+system:	система:
+your chats on this phone	твої чати на цьому телефоні
+open	відкрити
+bring them	перенести
+messages arrive at once, even with the screen locked	повідомлення приходять одразу, навіть із заблокованим екраном
+turn on	увімкнути
+the feed in Gram, messages in Direct, photos in social	стрічка в Gram, повідомлення в Direct, фото в Social
+Google account in YouTube	обліковий запис Google у YouTube
+thanks	подяки
+The newspapers	Газети
+The Windows 10 Mobile community	Спільнота Windows 10 Mobile
+Made by Rocka, not for profit.	Зробив Rocka, без прибутку.
+close	закрити

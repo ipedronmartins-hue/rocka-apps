@@ -102,7 +102,7 @@ namespace Notas
                 catch (Exception) { }
             };
             // the minute turns: "atrasado" and "hoje" must be true when the app comes back
-            Window.Current.VisibilityChanged += async (s, e) => { if (e.Visible) await ReloadAsync(); };
+            Window.Current.VisibilityChanged += async (s, e) => { if (e.Visible) { await Escritas.RecolherAsync(); await ReloadAsync(); } };
         }
 
         protected override async void OnNavigatedTo(NavigationEventArgs e)
@@ -115,6 +115,7 @@ namespace Notas
             if (unread != null) { Rocka.Falhas.Tell(Lingua.T("Não consegui ler as notas. ", "The notes could not be read. ") + Rocka.Falhas.Say(unread), unread); return; }
             // the reminders scheduled again and the summary renewed, after the first screen is drawn
             await Task.Delay(800);
+            await Escritas.RecolherAsync();   // what was written on the lock screen
             await Store.RefreshAsync();
         }
 
@@ -123,6 +124,7 @@ namespace Notas
         {
             if (p == null) return;
             if (p.Share != null) _share = p.Share;
+            if (string.IsNullOrEmpty(p.DoneId) && !await KeepWordsAsync()) return;
             if (!string.IsNullOrEmpty(p.DoneId))
             {
                 Nota n = _all.FirstOrDefault(x => x.Id == p.DoneId);
@@ -139,7 +141,7 @@ namespace Notas
             if (p.Text != null || p.When > 0)
             {
                 Clear();
-                Box.Text = p.Text ?? string.Empty;
+                Box.Text = p.Text ?? string.Empty; _put = Box.Text;
                 if (p.When > 0)
                 {
                     _manualWhen = DateTimeOffset.FromUnixTimeSeconds(p.When).LocalDateTime;
@@ -150,6 +152,18 @@ namespace Notas
                 Box.Focus(FocusState.Programmatic);
                 Box.SelectionStart = Box.Text.Length;
             }
+        }
+
+        private string _put;   // the words the box was opened with (a note, or what another app sent): not written by the person here
+
+        // another app asks for the box while something is written in it: the words are kept first, as a note of their own. False: they could not be, and stay in the box
+        private async Task<bool> KeepWordsAsync()
+        {
+            string words = Store.Lines(Box.Text).Trim(); if (words.Length == 0 || words == Store.Lines(_put).Trim()) return true;
+            DateTime? at = _manualWhen ?? (_read != null ? _read.When : null);
+            try { await Store.PutAsync(null, words, at.HasValue && at.Value > DateTime.Now ? Nota.Unix(at.Value) : 0, at.HasValue && at.Value > DateTime.Now && _manualWhen != null ? _manualRepeat : at.HasValue && at.Value > DateTime.Now ? _read.Repeat : Quando.Never); }
+            catch (Exception ex) { Say(Lingua.T("Não guardei: ", "Not saved: ") + Rocka.Falhas.Say(ex), null, null); return false; }
+            Say(Lingua.T("Guardei numa nota o que estavas a escrever.", "What you were writing is kept as a note."), null, null); return true;
         }
 
         /// <summary>The back key: out of a change first, then out of the app.</summary>
@@ -338,7 +352,7 @@ namespace Notas
             try
             {
                 Windows.Media.SpeechRecognition.SpeechRecognizer sr;
-                try { sr = new Windows.Media.SpeechRecognition.SpeechRecognizer(new Windows.Globalization.Language(Lingua.Pt ? "pt-PT" : "en-GB")); }
+                try { sr = new Windows.Media.SpeechRecognition.SpeechRecognizer(new Windows.Globalization.Language(Lingua.Pt ? "pt-PT" : Windows.System.UserProfile.GlobalizationPreferences.Languages[0])); }
                 catch (Exception) { sr = new Windows.Media.SpeechRecognition.SpeechRecognizer(); }
                 using (sr)
                 {
@@ -405,7 +419,7 @@ namespace Notas
             if (d.TotalHours < 1) return (int)d.TotalMinutes + " min";
             if (t.Date == now.Date) return (int)d.TotalHours + " h";
             if (t.Date == now.Date.AddDays(-1)) return Lingua.T("ontem", "yesterday");
-            return t.ToString(t.Year == now.Year ? "d MMM" : "d MMM yyyy", new System.Globalization.CultureInfo(Lingua.Pt ? "pt-PT" : "en-GB")).Replace(".", string.Empty).ToLowerInvariant();
+            return t.ToString(t.Year == now.Year ? "d MMM" : "d MMM yyyy", Lingua.Culture).Replace(".", string.Empty).ToLowerInvariant();
         }
 
         private void Row_Click(object sender, ItemClickEventArgs e)
@@ -426,7 +440,7 @@ namespace Notas
             _undoNote = Copy(n);
             _undoKind = "feito";
             await Store.DoneAsync(id, done);
-            if (done) Say(n.Repeat != Quando.Never && n.IsReminder ? Lingua.T("Feito. Volta ", "Done. Back ") + Quando.Say(Quando.Next(n.WhenLocal, n.Repeat, DateTime.Now.AddMinutes(1)), DateTime.Now, Lingua.Pt) : Lingua.T("Feito: ", "Done: ") + Short(n.Text), Lingua.T("desfazer", "undo"), "feito");
+            if (done) Say(n.Repeat != Quando.Never && n.IsReminder ? Lingua.T("Feito. Volta ", "Done. Again ") + Quando.Say(Quando.Next(n.WhenLocal, n.Repeat, DateTime.Now.AddMinutes(1)), DateTime.Now, Lingua.Pt) : Lingua.T("Feito: ", "Done: ") + Short(n.Text), Lingua.T("desfazer", "undo"), "feito");
         }
 
         // holding a row (or the right button): done, later, tomorrow morning, delete
@@ -575,7 +589,7 @@ namespace Notas
         {
             Clear();
             _editing = n.Id;
-            Box.Text = n.Text;
+            Box.Text = n.Text; _put = n.Text;
             if (n.IsReminder && !n.Done) { _manualWhen = n.WhenLocal; _manualRepeat = n.Repeat; }
             else _whenCleared = true;   // a plain note stays plain unless a time is set by hand
             _read = null;
@@ -587,7 +601,7 @@ namespace Notas
 
         private void Clear()
         {
-            _editing = null;
+            _editing = null; _put = null;
             _manualWhen = null;
             _manualRepeat = Quando.Never;
             _read = null;

@@ -66,11 +66,17 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="..\Common\Falhas.cs"><Link>Shared\Falhas.cs</Link></Compile>
+    <Compile Include="ProvaPage.xaml.cs"><DependentUpon>ProvaPage.xaml</DependentUpon></Compile>
+    <Compile Include="VerPage.xaml.cs"><DependentUpon>VerPage.xaml</DependentUpon></Compile>
+    <Compile Include="Maquina.cs" />
+    <Compile Include="Guardar.cs" />
+    <Compile Include="Viva.cs" />
     <Compile Include="App.xaml.cs"><DependentUpon>App.xaml</DependentUpon></Compile>
     <Compile Include="MainPage.xaml.cs"><DependentUpon>MainPage.xaml</DependentUpon></Compile>
     <Compile Include="Juntar.cs" />
     <Compile Include="Prova.cs" />
     <Compile Include="..\Common\Lang.cs"><Link>Common\Lang.cs</Link></Compile>
+    <Compile Include="..\Common\Links.cs"><Link>Common\Links.cs</Link></Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Properties\Camara.rd.xml" />
   </ItemGroup>
@@ -97,16 +103,19 @@
     <ApplicationDefinition Include="App.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></ApplicationDefinition>
     <Page Include="..\Common\Theme.xaml"><Link>Theme.xaml</Link><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
     <Page Include="MainPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="ProvaPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="VerPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NETCore.UniversalWindowsPlatform"><Version>6.2.14</Version></PackageReference>
-    <PackageReference Include="Win2D.uwp"><Version>1.21.0</Version></PackageReference>
   </ItemGroup>
   <ItemGroup>
   </ItemGroup>
   <ItemGroup>
-
+    <!-- the camera button at the side of the Lumia 950 -->
+    <SDKReference Include="WindowsMobile, Version=10.0.22621.0"><Name>Windows Mobile Extensions for the UWP</Name></SDKReference>
   </ItemGroup>
+  <Import Project="..\Common\Ui\Rocka.Ui.targets" />
   <PropertyGroup Condition=" '$(VisualStudioVersion)' == '' or '$(VisualStudioVersion)' &lt; '14.0' ">
     <VisualStudioVersion>14.0</VisualStudioVersion>
   </PropertyGroup>

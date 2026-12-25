@@ -1,0 +1,136 @@
+sheet	аркуш
+scan	сканувати
+photograph	сфотографувати
+from pictures	із зображень
+save PDF	зберегти PDF
+throw the sheets away	викинути аркуші
+clean, in colour	чистий, кольоровий
+as in the photograph	як на фото
+greys	сірий
+black and white	чорно-білий
+top left corner	верхній лівий кут
+top right corner	верхній правий кут
+bottom right corner	нижній правий кут
+bottom left corner	нижній лівий кут
+Put the sheet on something darker than it is, in good light, and photograph it from above. The app finds the corners, straightens it and cleans the shadows.\n\nYou can put several sheets in the same PDF.	Поклади аркуш на щось темніше, за доброго світла, і сфотографуй згори. Застосунок знайде кути, вирівняє і прибере тіні.\n\nВ один PDF можна додати кілька аркушів.
+Touch a sheet to change it. To change the order, hold it and drag.	Торкнись аркуша, щоб змінити. Щоб змінити порядок, утримуй і тягни.
+Drag the circles to the corners of the sheet.	Перетягни кружечки на кути аркуша.
+cancel	скасувати
+whole	цілий
+next	далі
+Check that it reads well. You can change the look and turn it.	Перевір, чи добре читається. Можна змінити вигляд і повернути.
+corners	кути
+turn	повернути
+use	використати
+Like this the corners cross. Put each circle on its own corner.	Так кути перетинаються. Постав кожен кружечок на свій кут.
+Throw this photograph away?	Викинути це фото?
+throw away	відкинути
+stay	залишитися
+Leave the sheet as it was, or take it out?	Лишити аркуш як був чи прибрати?
+leave	лишити
+take out	прибрати
+Scan	Сканувати
+I am not sure the PDF was saved. The sheets are still here: check that it is there, or save it somewhere else.	Не певен, що PDF збережено. Аркуші ще тут: перевір або збережи в іншому місці.
+PDF saved. The sheets are still here, in case you want to change one.	PDF збережено. Аркуші ще тут, якщо захочеш щось змінити.
+clear and open	очистити й відкрити
+Throw away the sheets that are here? The PDFs you already saved stay.	Викинути ці аркуші? Збережені PDF лишаться.
+open	відкрити
+look and thanks	вигляд і подяки
+Documents	Документи
+recent	нещодавні
+Open a PDF, Word, Excel, PowerPoint or text file: touch open. You can also touch an attachment in the mail and choose Documents.\n\nTo make a PDF out of a sheet of paper, touch scan.	Відкрий файл PDF, Word, Excel, PowerPoint або текст: торкнись «відкрити». Можна також торкнутися вкладення в пошті й вибрати Documentos.\n\nЩоб зробити PDF з паперу, торкнись «сканувати».
+This document is no longer where it was: it was deleted or moved, or the app that lent it cleaned it.	Документа немає на місці: видалений, переміщений або його прибрав інший застосунок.
+This is an old Office file, which the app cannot read. Ask for it as a PDF or in the new format (.docx, .xlsx, .pptx).	Це старий файл Office, застосунок його не читає. Попроси PDF або новий формат (.docx, .xlsx, .pptx).
+more	більше
+share	поділитися
+take off the list	прибрати зі списку
+page	сторінка
+go to	перейти
+copy this page's text	скопіювати текст сторінки
+save a copy	зберегти копію
+I could not open this PDF. It may be broken or incomplete.	Не вдалося відкрити PDF. Можливо, він пошкоджений або неповний.
+This PDF has a password.	Цей PDF захищений паролем.
+That is not it. Try again.	Не той. Спробуй ще раз.
+(of	(з
+go to page	перейти до сторінки
+go	їхати
+I am not sure the copy was saved. Check that it is there.	Не певен, що копію збережено. Перевір.
+today	сьогодні
+yesterday	учора
+of	з
+The phone has no language installed that can read text.	На телефоні немає мови, що вміє читати текст.
+I found no letters here.	Літер тут не знайдено.
+Text copied. Check it, because the reading can have mistakes.	Текст скопійовано. Перевір, можуть бути помилки.
+letters	літери
+copy the text	скопіювати текст
+The file is very big: only its beginning is here.	Файл дуже великий: тут лише початок.
+There is no text in this file.	У файлі немає тексту.
+This file has a password. Only Office opens it.	Файл захищений паролем. Його відкриває лише Office.
+This file is too big for the phone.	Файл завеликий для телефона.
+I could not read this file. It may be broken or incomplete.	Не вдалося прочитати файл. Можливо, він пошкоджений або неповний.
+slide	слайд
+[picture the phone cannot show]	[зображення, яке телефон не може показати]
+This sheet is empty.	Цей аркуш порожній.
+Text copied.	Текст скопійовано.
+something failed on the phone	щось не вийшло на телефоні
+That did not work. Try again.	Не вийшло. Спробуйте ще раз.
+It took too long. Try again.	Це тривало надто довго. Спробуй ще раз.
+No connection. Check the internet and try again.	Немає з'єднання. Перевір інтернет і спробуй ще раз.
+The phone is out of space.	На телефоні немає місця.
+The phone is out of memory. Close other apps.	Телефону бракує пам'яті. Закрий інші застосунки.
+The server refused the request.	Сервер відхилив запит.
+This is no longer available.	Це більше недоступно.
+Too many requests. Wait a little.	Забагато запитів. Зачекай трохи.
+The server has a problem. Try later.	На сервері проблема. Спробуй пізніше.
+The file is no longer there.	Файлу там більше немає.
+The phone said no. Check this app's permissions.	Телефон відмовив. Перевір дозволи застосунку.
+What failed	Що не вдалося
+The app did not open properly.	Програма відкрилася неправильно.
+try again	спробувати ще раз
+FIRST STEPS	ПЕРШІ КРОКИ
+Everything is connected.	Усе підключено.
+{0} of {1} done · each one brings more into your phone	{0} з {1} готово · кожен додає щось до телефона
+the session ended: sign in again	сесія завершилась: увійди знову
+sign in	увійти
+look: theme and background picture	вигляд: тема і тло
+look	вигляд
+Theme	Тема
+the phone's	телефону
+dark	темна
+light	світло
+Background	Тло
+no picture	без зображення
+the app's picture	зображення застосунку
+the app's picture (none here)	зображення застосунку (тут немає)
+a photo of mine	моє фото
+Pick the photo below.	Вибери фото нижче.
+choose photo	вибрати фото
+Photo set.	Фото встановлено.
+Veil over the picture	Затемнення зображення
+medium	середній
+strong	сильне
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Діє для всіх застосунків. Дещо зміниться після повторного відкриття. Мова така, як у телефоні.
+No photo chosen.	Фото не вибрано.
+Could not use the photo:	Не вдалося використати фото:
+screen	екран
+scale	масштаб
+text	текст
+system:	система:
+your chats on this phone	твої чати на цьому телефоні
+WhatsApp contacts in People	контакти WhatsApp у Людях
+a message button on each contact card	кнопка повідомлення на кожній картці контакту
+bring them	перенести
+WhatsApp always connected	WhatsApp завжди на зв'язку
+messages arrive at once, even with the screen locked	повідомлення приходять одразу, навіть із заблокованим екраном
+turn on	увімкнути
+the feed in Gram, messages in Direct, photos in social	стрічка в Gram, повідомлення в Direct, фото в Social
+posts in social and mention alerts	дописи в соцмережах і сповіщення про згадки
+your communities in social	твої спільноти в соцмережах
+Google account in YouTube	обліковий запис Google у YouTube
+your subscriptions and likes	твої підписки та вподобання
+save	зберегти
+thanks	подяки
+The newspapers	Газети
+The Windows 10 Mobile community	Спільнота Windows 10 Mobile
+Made by Rocka, not for profit.	Зробив Rocka, без прибутку.
+close	закрити

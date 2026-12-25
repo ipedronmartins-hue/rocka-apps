@@ -11,7 +11,7 @@ using Windows.Media.SpeechSynthesis;
 namespace Cortana
 {
     // What was asked, by voice or typed: a small set of intents in every language of the app, and the rest goes to a web search.
-    internal enum Intent { Weather, News, Sport, Agenda, Call, Message, Search, Home, Unread, FromPerson, Remind, Reminders, NewEvent, Radio, Music, Video, Navigate, WhereAmI, Clip }
+    internal enum Intent { Weather, News, Sport, Agenda, Call, Message, Search, Home, Unread, FromPerson, Remind, Reminders, NewEvent, Radio, Music, Video, Navigate, WhereAmI, Clip, Day }
 
     internal sealed class Ask
     {
@@ -56,6 +56,7 @@ namespace Cortana
             if (Has(t, "lembretes", "o que tenho de fazer", "o que tenho para fazer", "tarefas", "as minhas notas", "minhas notas", "reminders", "my notes", "to do list", "todo list", "recordatorios", "mis notas", "tareas", "rappels", "mes notes", "taches", "erinnerungen", "meine notizen", "aufgaben", "promemoria", "le mie note", "compiti", "нагадування", "мої нотатки", "завдання")) return new Ask { Intent = Intent.Reminders };
             // the brain of the set (docs/ecossistema.md 2.4): what is unread in every app, and what one person said, in PT and EN
             if (After(t, new[] { "mensagens do ", "mensagens da ", "mensagens de ", "o que disse o ", "o que disse a ", "o que disse ", "novidades do ", "novidades da ", "messages from ", "what did ", "news from ", "mensajes de ", "que dijo ", "messages de ", "qu'a dit ", "nachrichten von ", "messaggi di ", "cosa ha detto ", "повідомлення від ", "що сказав ", "що сказала " }, out rest)) return new Ask { Intent = Intent.FromPerson, Subject = rest.Replace(" say", string.Empty).Trim() };
+            if (Has(t, "o meu dia", "meu dia", "resumo do dia", "como vai ser o dia", "my day", "mi dia", "ma journee", "mein tag", "la mia giornata", "мій день")) return new Ask { Intent = Intent.Day };
             if (Has(t, "por ler", "tenho mensagens", "ha mensagens", "mensagens novas", "o que ha de novo", "que ha de novo", "o que perdi", "unread", "what's new", "whats new", "any messages", "new messages", "sin leer", "mensajes nuevos", "que hay de nuevo", "non lus", "nouveaux messages", "quoi de neuf", "ungelesen", "neue nachrichten", "was gibt es neues", "non letti", "nuovi messaggi", "novita", "непрочитан", "нові повідомлення", "що нового")) return new Ask { Intent = Intent.Unread };
             // the other apps of the set: opened where the ask points (before calls: "liga a rádio" is not a call)
             if (Starts(t, new[] { "marca ", "marcar ", "cria um evento ", "novo evento ", "agendar ", "agenda um ", "agenda uma ", "schedule ", "add an event ", "add event ", "book ", "crea un evento ", "planifie ", "ajoute un rendez-vous ", "termin fur ", "fissa ", "запланувати ", "заплануй " }, out rest)) return new Ask { Intent = Intent.NewEvent, Subject = said.Trim() };

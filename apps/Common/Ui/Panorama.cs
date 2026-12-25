@@ -52,7 +52,18 @@ namespace Rocka.Ui
         public Action<string> Trace = s => { };
 
         /// <summary>The width inside a panel: the window, less the next panel's edge and the 14 px of the left margin.</summary>
-        public static double ColumnWidth { get { return Math.Max(200, Window.Current.Bounds.Width - Peek - 14); } }
+        public static double ColumnWidth { get { return Math.Max(200, WindowWidth - Peek - 14); } }
+        private static double WindowWidth
+        {
+            get
+            {
+#if DEBUG
+                FrameworkElement all = Window.Current.Content as FrameworkElement;   // the photo tours make a phone's width inside a larger window
+                if (all != null && !double.IsNaN(all.Width)) return all.Width;
+#endif
+                return Window.Current.Bounds.Width;
+            }
+        }
 
         /// <param name="pano">A ScrollViewer with a horizontal StackPanel of the panels; its snap points are set here.</param>
         /// <param name="sky">The picture, in a Canvas behind everything.</param>
@@ -317,6 +328,46 @@ namespace Rocka.Ui
             }
             if (isNew) Mark(box, null, accent);
             return Touchable(box, head + (string.IsNullOrEmpty(line) ? string.Empty : ", " + line));
+        }
+
+        /// <summary>A person: a round picture (the initial on the colour until it comes) inside a ring when there is one, the words under it, a dot when something is new.</summary>
+        public static Button Round(ImageSource picture, double size, string head, string line, Brush ring, double thick, Brush back, Brush dot)
+        {
+            head = head ?? string.Empty;
+            bool large = size > 110;
+            double gap = ring == null ? 0 : large ? 7 : 5;
+            Grid face = new Grid { Width = size, Height = size };
+            if (ring != null) face.Children.Add(new Ellipse { Stroke = ring, StrokeThickness = thick });
+            face.Children.Add(new Ellipse { Fill = back, Margin = new Thickness(gap) });
+            face.Children.Add(new TextBlock
+            {
+                Text = head.Length == 0 ? string.Empty : head.Substring(0, char.IsHighSurrogate(head[0]) && head.Length > 1 ? 2 : 1).ToUpperInvariant(),
+                FontFamily = Segoe, FontWeight = Windows.UI.Text.FontWeights.Light, FontSize = size * 0.38, Foreground = White, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center
+            });
+            if (picture != null) face.Children.Add(new Ellipse { Fill = new ImageBrush { ImageSource = picture, Stretch = Stretch.UniformToFill }, Margin = new Thickness(gap) });
+            if (dot != null) face.Children.Add(new Ellipse { Fill = dot, Width = 20, Height = 20, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, size * 0.07, size * 0.07, 0) });
+            return Under(face, size, head, line, head + (string.IsNullOrEmpty(line) ? string.Empty : ", " + line), dot != null);
+        }
+
+        /// <summary>A sign on a round colour, with a word under it.</summary>
+        public static Button RoundSign(double size, string text, double letters, Brush back, string word, string name)
+        {
+            Grid face = new Grid { Width = size, Height = size };
+            face.Children.Add(new Ellipse { Fill = back, Margin = new Thickness(5) });
+            face.Children.Add(new TextBlock { Text = text, FontFamily = Segoe, FontWeight = Windows.UI.Text.FontWeights.Light, FontSize = letters, Foreground = White, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 0, 4) });
+            return Under(face, size, word, null, name, false);
+        }
+
+        private static Button Under(Grid face, double size, string head, string line, string name, bool strong)
+        {
+            StackPanel all = new StackPanel { Children = { face } };
+            all.Children.Add(new TextBlock
+            {
+                Text = head, FontFamily = Segoe, FontSize = size > 110 ? 16 : 13, FontWeight = strong ? Windows.UI.Text.FontWeights.SemiBold : Windows.UI.Text.FontWeights.Normal,
+                MaxLines = 1, TextTrimming = TextTrimming.CharacterEllipsis, TextAlignment = TextAlignment.Center, Margin = new Thickness(0, 1, 0, 0)
+            });
+            if (!string.IsNullOrEmpty(line)) all.Children.Add(new TextBlock { Text = line, FontFamily = Segoe, FontSize = 14, Opacity = 0.75, MaxLines = 1, TextTrimming = TextTrimming.CharacterEllipsis, TextAlignment = TextAlignment.Center });
+            return Touchable(new Grid { Width = size, Children = { all } }, name);
         }
 
         /// <summary>The accent in the corner: a plain square, or the count when there is one.</summary>

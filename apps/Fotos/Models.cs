@@ -47,6 +47,7 @@ namespace Fotos
         // the viewer shows each picture at the size of the screen (the zoom works on top of that)
         public double ViewWidth { get { return Window.Current.Bounds.Width; } }
         public double ViewHeight { get { return Window.Current.Bounds.Height; } }
+        internal void Resized() { Notify("ViewWidth"); Notify("ViewHeight"); }
 
         public async void EnsureThumb()
         {
@@ -138,12 +139,12 @@ namespace Fotos
 
     internal static class Library
     {
-        public static readonly string[] Types = { ".jpg", ".jpeg", ".png", ".bmp", ".gif", ".mp4", ".mov", ".m4v", ".wmv" };
+        public static readonly string[] Types = { ".jpg", ".jpeg", ".png", ".bmp", ".gif", ".mp4", ".mov", ".m4v", ".wmv", ".3gp", ".3g2", ".avi", ".mkv" };
 
         public static bool IsVideoFile(StorageFile f)
         {
             string e = (f.FileType ?? string.Empty).ToLowerInvariant();
-            return e == ".mp4" || e == ".mov" || e == ".m4v" || e == ".wmv";
+            return e == ".mp4" || e == ".mov" || e == ".m4v" || e == ".wmv" || e == ".3gp" || e == ".3g2" || e == ".avi" || e == ".mkv";
         }
 
         public static StorageFileQueryResult Query(StorageFolder folder, bool deep)
@@ -221,7 +222,7 @@ namespace Fotos
             {
                 StorageFileQueryResult q = await Library.OpenAsync(Folder, true);
                 uint n = await q.GetItemCountAsync();
-                Count = n == 1 ? "1 item" : n + " itens";
+                Count = n == 1 ? "1 item" : n + Rocka.Lang.L(" itens");
                 if (n == 0) return;
                 IReadOnlyList<StorageFile> first = await q.GetFilesAsync(0, 1);
                 if (first.Count == 0) return;

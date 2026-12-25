@@ -1,0 +1,118 @@
+black,night blue,blue,turquoise,teal,green,olive green,yellow,orange,red,burgundy,magenta,purple,grey,light grey,white	noir,bleu nuit,bleu,turquoise,bleu canard,vert,vert olive,jaune,orange,rouge,bordeaux,magenta,violet,gris,gris clair,blanc
+use	utiliser
+view with	voir avec
+another	un autre
+on the start screen	sur l'écran d'accueil
+on the lock screen	sur l'écran de verrouillage
+on both	sur les deux
+just keep it in the app	juste le garder dans l'app
+blur	flouter
+darken	assombrir
+kind of drawing	type de dessin
+plain colour	couleur unie
+gradient	dégradé
+waves	vagues
+circles	cercles
+colour 1	couleur 1
+colour 2	couleur 2
+Photo	Photo
+Draw	Dessiner
+dddd, d MMMM	dddd d MMMM
+en-GB	fr-FR
+opening the photo…	ouverture de la photo…
+I could not open this photo. The phone may not know its format.	Impossible d'ouvrir cette photo. Le téléphone ne connaît peut-être pas son format.
+blur:	flou :
+darken:	assombrir :
+making the background…	création du fond…
+Kept in the app.	Gardé dans l'app.
+The photo is too big for the phone's memory.	La photo est trop grande pour la mémoire du téléphone.
+This phone does not let apps change the backgrounds. Save the picture and choose it in Settings, Personalization.	Ce téléphone ne laisse pas les apps changer les fonds. Enregistre l'image et choisis-la dans Paramètres, Personnalisation.
+On the start screen.	Sur l'écran d'accueil.
+The phone refused the start screen's picture. Save it and choose it in Settings, Personalization.	Le téléphone a refusé l'image d'accueil. Enregistre-la et choisis-la dans Paramètres, Personnalisation.
+On the lock screen.	Sur l'écran de verrouillage.
+The phone refused the lock screen's picture.	Le téléphone a refusé l'image de verrouillage.
+But the Bloqueio app is on and will put its own cards back there. Turn it off to keep this background.	Mais l'app Bloqueio est active et y remettra ses cartes. Désactive-la pour garder ce fond.
+Background	Fond
+Saved in	Enregistré dans
+background	fond
+Backgrounds	Fonds
+photo	photo
+draw	dessiner
+look and thanks	aspect et remerciements
+start and lock	accueil et verrouillage
+start	commencer
+lock	verrouiller
+Touch a background to use it again.	Touche un fond pour l'utiliser à nouveau.
+Make backgrounds for the start and lock screens.\n\nTouch photo to use one of yours, or draw to make one from two colours.	Fais des fonds pour l'accueil et le verrouillage.\n\nTouche photo pour utiliser une des tiennes, ou dessiner pour en faire un avec deux couleurs.
+set on the start screen	mis sur l'écran d'accueil
+set on the lock screen	mis sur l'écran de verrouillage
+set on both	mis sur les deux
+save to a folder	enregistrer dans un dossier
+delete	supprimer
+This background is in use. If you delete it, the phone may be left without a picture on that screen.	Ce fond est utilisé. Si tu le supprimes, cet écran peut rester sans image.
+Delete this background?	Supprimer ce fond ?
+cancel	annuler
+something failed on the phone	quelque chose a échoué sur le téléphone
+That did not work. Try again.	Cela n'a pas marché. Réessayez.
+It took too long. Try again.	C'était trop long. Réessaie.
+No connection. Check the internet and try again.	Pas de connexion. Vérifie internet et réessaie.
+The phone is out of space.	Le téléphone n'a plus d'espace.
+The phone is out of memory. Close other apps.	Le téléphone manque de mémoire. Ferme d'autres apps.
+The server refused the request.	Le serveur a refusé la demande.
+This is no longer available.	Ce n'est plus disponible.
+Too many requests. Wait a little.	Trop de demandes. Attends un peu.
+The server has a problem. Try later.	Le serveur a un problème. Réessaie plus tard.
+The file is no longer there.	Le fichier n'est plus là.
+The phone said no. Check this app's permissions.	Le téléphone a refusé. Vérifie les autorisations de cette app.
+What failed	Ce qui a échoué
+The app did not open properly.	L'app ne s'est pas bien ouverte.
+try again	réessayer
+today	aujourd'hui
+yesterday	hier
+FIRST STEPS	PREMIERS PAS
+Everything is connected.	Tout est connecté.
+{0} of {1} done · each one brings more into your phone	{0} sur {1} faits · chacun ajoute à ton téléphone
+the session ended: sign in again	la session est finie : reconnecte-toi
+sign in	se connecter
+look: theme and background picture	aspect : thème et image de fond
+look	apparence
+Theme	Thème
+the phone's	du téléphone
+dark	sombre
+light	lumière
+no picture	sans image
+the app's picture	l'image de l'app
+the app's picture (none here)	l'image de l'app (aucune ici)
+a photo of mine	une photo à moi
+Pick the photo below.	Choisis la photo en dessous.
+choose photo	choisir une photo
+Photo set.	Photo mise.
+Veil over the picture	Voile sur l'image
+medium	moyen
+strong	fort
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Vaut pour toutes les apps. Certaines parties changent à la prochaine ouverture. La langue suit celle du téléphone.
+No photo chosen.	Aucune photo choisie.
+Could not use the photo:	Impossible d'utiliser la photo :
+screen	écran
+scale	échelle
+text	texte
+system:	système :
+your chats on this phone	tes discussions sur ce téléphone
+open	ouvrir
+WhatsApp contacts in People	contacts WhatsApp dans Contacts
+a message button on each contact card	un bouton message sur chaque fiche contact
+bring them	les amener
+WhatsApp always connected	WhatsApp toujours connecté
+messages arrive at once, even with the screen locked	les messages arrivent aussitôt, même écran verrouillé
+turn on	activer
+the feed in Gram, messages in Direct, photos in social	le fil dans Gram, les messages dans Direct, les photos dans Social
+posts in social and mention alerts	posts dans social et alertes de mentions
+your communities in social	tes communautés dans social
+Google account in YouTube	compte Google dans YouTube
+your subscriptions and likes	tes abonnements et tes mentions J'aime
+save	enregistrer
+thanks	remerciements
+The newspapers	Les journaux
+The Windows 10 Mobile community	La communauté Windows 10 Mobile
+Made by Rocka, not for profit.	Fait par Rocka, sans but lucratif.
+close	fermer

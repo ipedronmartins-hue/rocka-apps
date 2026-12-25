@@ -45,6 +45,14 @@ namespace Rocka
             catch (Exception) { return false; }
         }
 
+        /// <summary>Opens in our browser and nowhere else; false when it is not on the phone.</summary>
+        public static async Task<bool> MetroAsync(string address)
+        {
+            Uri uri = new Uri(address);
+            try { return await Installed(uri, Ours) && await Launcher.LaunchUriAsync(uri, new LauncherOptions { TargetApplicationPackageFamilyName = Ours }); }
+            catch (Exception) { return false; }
+        }
+
         public static Task<bool> OpenAsync(Uri uri) { return OpenAsync(uri, true); }
 
         /// <param name="youtubeApp">False to open a YouTube address in the browser instead of the YouTube app (used by that app itself).</param>

@@ -421,7 +421,7 @@ namespace Zap
                 ShowSub("Sem ligação ao WhatsApp: a mensagem ficou na caixa.");
                 return;
             }
-            OutboxEntry entry = client.Queue(_jid, text, replyTo);
+            OutboxEntry entry = client.Queue(_jid, text, replyTo, false, true);
             Task cleared = client.SetDraftAsync(_jid, null);
             Watch(Task.Run(() => client.SendEntryAsync(entry)));
         }
@@ -436,8 +436,17 @@ namespace Zap
         {
             ZapClient client = AppCore.Client;
             if (client == null) return;
+            if (client.IsSending(id)) { ShowSub("Já está a ser enviada."); Rebuild(false); return; }   // too late to take back
             await client.DiscardAsync(id);
             Rebuild(false);
+        }
+
+        // kept on the phone, to go by itself: said as that, not as a failure
+        private bool Later(Exception ex)
+        {
+            if (!(ex is ZapClient.SendLaterException)) return false;
+            ShowSub("Sem ligação: ficou guardada e sai sozinha.");
+            return true;
         }
 
         // shows the row as waiting at once, and again when it is sent or has failed
@@ -446,7 +455,7 @@ namespace Zap
             await Task.Delay(50);
             Rebuild(true);
             try { await sending; }
-            catch (Exception ex) { ShowSub("Não enviada: " + Rocka.Falhas.Say(ex)); }
+            catch (Exception ex) { if (!Later(ex)) ShowSub("Não enviada: " + Rocka.Falhas.Say(ex)); }
             Rebuild(true);
         }
 
@@ -464,7 +473,7 @@ namespace Zap
             }
             catch (Exception ex)
             {
-                ShowSub("Não deu: " + Rocka.Falhas.Say(ex));
+                if (!Later(ex)) ShowSub("Não deu: " + Rocka.Falhas.Say(ex));
                 AppCore.Log.Warn("conversa: " + doing, ex);
             }
         }
@@ -631,7 +640,7 @@ namespace Zap
                 }
                 ShowSub(null);
             }
-            catch (Exception ex) { ShowSub("Não reencaminhei: " + Rocka.Falhas.Say(ex)); }
+            catch (Exception ex) { if (!Later(ex)) ShowSub("Não reencaminhei: " + Rocka.Falhas.Say(ex)); }
         }
 
         // ---- attachments of a message ----
@@ -942,7 +951,8 @@ namespace Zap
             catch (Exception ex)
             {
                 string why = Rocka.Falhas.Say(ex);
-                ShowSub("A foto não foi enviada: " + why);
+                if (Later(ex)) { if (typed.Length > 0 && caption == typed && Input.Text.Trim() == typed) Input.Text = string.Empty; Rebuild(true); }
+                else ShowSub("A foto não foi enviada: " + why);
                 AppCore.Log.Warn("foto: envio falhou (" + file.FileType + ", " + why + ")", ex);
             }
         }
@@ -998,6 +1008,11 @@ namespace Zap
                 ShowSub(null);
                 Rebuild(true);
             }
+            catch (ZapClient.SendLaterException later)
+            {
+                AppCore.Log.Warn("video: fica para depois", later);
+                if (_jid == jid) { Later(later); if (typed.Length > 0 && caption == typed && Input.Text.Trim() == typed) Input.Text = string.Empty; Rebuild(true); }
+            }
             catch (VideoPrep.Refused no) { if (_visible && _jid == jid) ShowSub(no.Message); else Notify.NotSent(jid, no.Message); }
             catch (Exception ex)
             {
@@ -1033,7 +1048,7 @@ namespace Zap
             }
             catch (Exception ex)
             {
-                ShowSub("O ficheiro não foi enviado: " + Rocka.Falhas.Say(ex));
+                if (Later(ex)) Rebuild(true); else ShowSub("O ficheiro não foi enviado: " + Rocka.Falhas.Say(ex));
                 AppCore.Log.Warn("ficheiro: envio falhou", ex);
             }
         }
@@ -1100,7 +1115,7 @@ namespace Zap
             }
             catch (Exception ex)
             {
-                ShowSub("A nota de voz não foi enviada: " + Rocka.Falhas.Say(ex));
+                if (Later(ex)) Rebuild(true); else ShowSub("A nota de voz não foi enviada: " + Rocka.Falhas.Say(ex));
                 AppCore.Log.Warn("voz: falhou", ex);
             }
         }

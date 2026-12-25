@@ -37,7 +37,7 @@ namespace Bluesky
             if (_replyTo != null)
             {
                 TitleText.Text = "responder";
-                ReplyText.Text = "a " + _replyTo.Name + ": " + _replyTo.Text;
+                ReplyText.Text = Rocka.Lang.L("a responder a ") + _replyTo.Name + ": " + _replyTo.Text;
                 ReplyText.Visibility = Visibility.Visible;
                 SendButton.Label = "responder";
             }
@@ -76,7 +76,7 @@ namespace Bluesky
                 {
                     _unsent = text;
                     _unsentTo = _replyTo;
-                    Rocka.Falhas.Tell("A publicação não seguiu e está em \"escrever\". " + error, ex);
+                    Rocka.Falhas.Tell(Rocka.Lang.L("A publicação não seguiu e está em \"escrever\". ") + error, ex);
                 }
             }
             _sending = false;

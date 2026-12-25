@@ -604,17 +604,13 @@ namespace Tubo
         public static string Ago(DateTimeOffset when)
         {
             TimeSpan t = DateTimeOffset.UtcNow - when;
-            if (Rocka.Lang.English)   // "3 days ago": the other way round
-            {
-                int n = Math.Max(1, (int)(t.TotalMinutes < 60 ? t.TotalMinutes : t.TotalHours < 24 ? t.TotalHours : t.TotalDays < 30 ? t.TotalDays : t.TotalDays < 365 ? t.TotalDays / 30 : t.TotalDays / 365));
-                string unit = t.TotalMinutes < 60 ? "minute" : t.TotalHours < 24 ? "hour" : t.TotalDays < 30 ? "day" : t.TotalDays < 365 ? "month" : "year";
-                return n + " " + unit + (n == 1 ? " ago" : "s ago");
-            }
-            if (t.TotalMinutes < 60) return "há " + Math.Max(1, (int)t.TotalMinutes) + " min";
-            if (t.TotalHours < 24) return "há " + (int)t.TotalHours + " h";
-            if (t.TotalDays < 30) return "há " + (int)t.TotalDays + (t.TotalDays < 2 ? " dia" : " dias");
-            if (t.TotalDays < 365) return "há " + (int)(t.TotalDays / 30) + ((int)(t.TotalDays / 30) == 1 ? " mês" : " meses");
-            return "há " + (int)(t.TotalDays / 365) + ((int)(t.TotalDays / 365) == 1 ? " ano" : " anos");
+            int n = Math.Max(1, (int)(t.TotalMinutes < 60 ? t.TotalMinutes : t.TotalHours < 24 ? t.TotalHours : t.TotalDays < 30 ? t.TotalDays : t.TotalDays < 365 ? t.TotalDays / 30 : t.TotalDays / 365));
+            string said = t.TotalMinutes < 60 ? (n == 1 ? Rocka.Lingua.T("há {0} min", "{0} minute ago") : Rocka.Lingua.T("há {0} min", "{0} minutes ago"))
+                : t.TotalHours < 24 ? (n == 1 ? Rocka.Lingua.T("há {0} h", "{0} hour ago") : Rocka.Lingua.T("há {0} h", "{0} hours ago"))
+                : t.TotalDays < 30 ? (n == 1 ? Rocka.Lingua.T("há {0} dia", "{0} day ago") : Rocka.Lingua.T("há {0} dias", "{0} days ago"))
+                : t.TotalDays < 365 ? (n == 1 ? Rocka.Lingua.T("há {0} mês", "{0} month ago") : Rocka.Lingua.T("há {0} meses", "{0} months ago"))
+                : n == 1 ? Rocka.Lingua.T("há {0} ano", "{0} year ago") : Rocka.Lingua.T("há {0} anos", "{0} years ago");
+            return string.Format(said, n);
         }
     }
 }

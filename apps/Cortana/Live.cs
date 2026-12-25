@@ -48,7 +48,7 @@ namespace Cortana
                 try { news = await Data.FeedsAsync(Data.NewsFeeds, 30); Data.Keep("news", Data.Pack(news)); } catch (Exception) { }
                 try { sport = await Data.FeedsAsync(Data.SportFeeds, 30); Data.Keep("sport", Data.Pack(sport)); } catch (Exception) { }
                 List<Appt> agenda = await Data.AgendaAsync(2);
-                Tile(w, news, sport, agenda);
+                Tile(w, news, sport, agenda, null, await WaitingAsync());
                 Alerts(w, news, sport, agenda);
                 await WarningsAsync(w);
                 await ShareAsync(w, sport, agenda);
@@ -82,7 +82,7 @@ namespace Cortana
 
         // ---- the tile: frames that turn, as Windows tiles do ----
 
-        public static void Tile(WeatherNow w, List<Headline> news, List<Headline> sport, List<Appt> agenda, List<string> games = null)
+        public static void Tile(WeatherNow w, List<Headline> news, List<Headline> sport, List<Appt> agenda, List<string> games = null, List<Rocka.Resumo> waiting = null)
         {
             try
             {
@@ -90,6 +90,8 @@ namespace Cortana
                 t.EnableNotificationQueue(true);
                 t.Clear();
                 List<string> frames = new List<string>();
+                Badge(waiting);
+                if (waiting != null && waiting.Count > 0) frames.Add(WaitingFrame(waiting));
                 if (w != null) frames.Add(WeatherFrame(w));
                 Appt next = Appt.Next(agenda);
                 if (next != null)
@@ -106,6 +108,61 @@ namespace Cortana
                 }
             }
             catch (Exception) { }
+        }
+
+        // ---- what waits in every app, on Windows' own start screen: numbers and icons only, never who or what ----
+
+        private static readonly Dictionary<string, string> Icons = new Dictionary<string, string> { { "zap", "Zap5" }, { "gmail", "Gmail" }, { "gram", "Gram" }, { "x", "Xis" }, { "reddit", "Reddit" }, { "bluesky", "Bluesky" }, { "mastodon", "Mastodon" } };
+
+        private static async Task<bool> ThereAsync(string scheme, string app)
+        {
+            try { return await Windows.System.Launcher.QueryUriSupportAsync(new Uri(scheme), Windows.System.LaunchQuerySupportType.Uri, "Rocka." + app + "_dq4cmwdyh1fdt") == Windows.System.LaunchQuerySupportStatus.Available; }
+            catch (Exception) { return true; }   // cannot tell: counted
+        }
+
+        public static async Task<List<Rocka.Resumo>> WaitingAsync()
+        {
+#if DEBUG
+            if (Rocka.Ui.Retratos.On) return Fakes.Summaries();
+#endif
+            try
+            {
+                // the folder outlives the apps: one that is gone, or silent for days, is not counted
+                List<Rocka.Resumo> l = new List<Rocka.Resumo>();
+                foreach (Rocka.Resumo r in await Rocka.Resumo.ReadAllAsync())
+                    if (r.Count > 0 && Icons.ContainsKey(r.App) && (DateTimeOffset.UtcNow - r.Updated).TotalDays < 3
+                        && (await ThereAsync("rocka-" + r.App + ":", Icons[r.App]) || r.App == "gram" && await ThereAsync("rocka-gramdirect:", "GramDirect"))) l.Add(r);   // the Ping writes in the Gram's place
+                return l.OrderByDescending(r => r.Count).ToList();
+            }
+            catch (Exception) { return new List<Rocka.Resumo>(); }
+        }
+
+        private static void Badge(List<Rocka.Resumo> waiting)
+        {
+            if (waiting == null) return;
+            BadgeUpdater b = BadgeUpdateManager.CreateBadgeUpdaterForApplication(); int total = waiting.Sum(r => r.Count);
+            if (total == 0) { b.Clear(); return; }
+            XmlDocument x = new XmlDocument(); x.LoadXml("<badge value=\"" + total + "\"/>"); b.Update(new BadgeNotification(x));
+        }
+
+        private static string WaitingFrame(List<Rocka.Resumo> waiting)
+        {
+            int total = waiting.Sum(r => r.Count); string kind = E(L.T("por ler", "unread")), head = E(total + " " + L.T("por ler", "unread"));
+            Func<int, string> cols = most => "<group>" + string.Concat(waiting.Take(most).Select(r => "<subgroup hint-weight=\"1\"><image src=\"ms-appx:///Assets/Suite/" + Icons[r.App] + ".png\" hint-removeMargin=\"true\"/><text hint-align=\"center\" hint-style=\"body\">" + r.Count + "</text></subgroup>"))
+                + string.Concat(Enumerable.Repeat("<subgroup hint-weight=\"1\"/>", Math.Max(0, most - waiting.Count))) + "</group>";
+            return "<tile><visual branding=\"name\"><binding template=\"TileMedium\" displayName=\"" + kind + "\"><text hint-style=\"caption\">" + head + "</text>" + cols(3) + "</binding>"
+                + "<binding template=\"TileWide\" displayName=\"" + kind + "\"><text hint-style=\"body\">" + head + "</text>" + cols(6) + "</binding>"
+                + "<binding template=\"TileLarge\" displayName=\"" + kind + "\"><text hint-style=\"title\">" + head + "</text>" + cols(4) + "</binding></visual></tile>";
+        }
+
+        /// <summary>A tile of hers on Windows' start screen, that goes straight to one thing. The phone asks the person.</summary>
+        public static async Task<bool> PinAsync(string id, string name, string arguments, string picture)
+        {
+            if (Windows.UI.StartScreen.SecondaryTile.Exists(id)) return true;
+            Uri logo = new Uri("ms-appx:///Assets/" + picture);
+            Windows.UI.StartScreen.SecondaryTile t = new Windows.UI.StartScreen.SecondaryTile(id, name, arguments, logo, Windows.UI.StartScreen.TileSize.Square150x150);
+            t.VisualElements.BackgroundColor = Windows.UI.Color.FromArgb(255, 27, 34, 48); t.VisualElements.Square71x71Logo = logo; t.VisualElements.ShowNameOnSquare150x150Logo = true; t.VisualElements.ForegroundText = Windows.UI.StartScreen.ForegroundText.Light;
+            return await t.RequestCreateAsync();
         }
 
         private static string E(string s)

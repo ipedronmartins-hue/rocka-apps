@@ -65,7 +65,7 @@ namespace Zap
             int linked = await AnnotateAsync(list);
             await WritePeopleAsync(book);
             AppCore.Log.Info("contactos: " + added + " novos, " + changed + " atualizados, " + linked + " com botao, " + book.Count + " na agenda");
-            return book.Count + " contactos do WhatsApp na app Pessoas (" + added + " novos, " + changed + " atualizados). Na ficha de cada um há \"mensagem\" pelo Zap.";
+            return string.Format(Rocka.Lingua.T("{0} contactos do WhatsApp na app Pessoas ({1} novos, {2} atualizados). Na ficha de cada um há \"mensagem\" pelo Zap.", "{0} WhatsApp contacts in the People app ({1} new, {2} updated). Each contact card has \"message\" via Relay."), book.Count, added, changed);
         }
 
         /// <summary>

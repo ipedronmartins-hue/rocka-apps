@@ -22,12 +22,28 @@ namespace Zap.Host.Models
         public bool Failed { get; set; }
         /// <summary>Answered from an alert or from the Cortana: "enviar" was touched there and no page is open to touch again.</summary>
         public bool Auto { get; set; }
+        /// <summary>Sent by the person in a conversation: a failure of the network does not ask for a second touch.</summary>
+        public bool Typed { get; set; }
+        public int Tries { get; set; }
+        public long Since { get; set; }   // touched to go again at this time: the day counts from here
+
+        // a photo, film, file or voice note: what goes with it. Its bytes are beside the queue, in pieces ("fila-...").
+        public string MediaType { get; set; }
+        public string Mime { get; set; }
+        public string FileName { get; set; }
+        public string Caption { get; set; }
+        public string Thumb { get; set; }
+        public int Width { get; set; }
+        public int Height { get; set; }
+        public int Seconds { get; set; }
+        public int Pieces { get; set; }
     }
 
     /// <summary>
     /// What waits to be sent, and the half-written drafts, kept on the phone (encrypted, like the messages) so leaving a
     /// conversation or closing the app loses nothing. What was interrupted comes back as "failed" and goes only when the person asks,
-    /// except a reply given in an alert (Auto): that one is tried again by itself for a while, always with the same id.
+    /// except a reply given in an alert (Auto) and what was sent in a conversation (Typed): those are tried again by themselves for a
+    /// while, always with the same id, unless WhatsApp itself refused them.
     /// </summary>
     public sealed class SendQueue
     {
@@ -60,7 +76,7 @@ namespace Zap.Host.Models
                 if (json != null) dto = JsonConvert.DeserializeObject<Dto>(json);
             }
             catch (Exception) { _unreadable = true; return; }
-            if (dto == null) return;
+            if (dto == null) { await SweepAsync().ConfigureAwait(false); return; }
             lock (_gate)
             {
                 foreach (OutboxEntry e in dto.Entries ?? new List<OutboxEntry>())
@@ -71,6 +87,53 @@ namespace Zap.Host.Models
                 }
                 foreach (KeyValuePair<string, string> d in dto.Drafts ?? new Dictionary<string, string>()) _drafts[d.Key] = d.Value;
             }
+            await SweepAsync().ConfigureAwait(false);
+        }
+
+        // ---- the bytes of a photo or a note that waits ----
+
+        private const string PiecePrefix = "fila-";
+        private const int PieceBytes = 384 * 1024;   // small, so that a film never needs several times its size in memory
+        private static string PieceName(string id, int n) { return PiecePrefix + NameCodec.Encode(id) + "." + n; }
+        public static int PiecesOf(byte[] data) { return (data.Length + PieceBytes - 1) / PieceBytes; }
+
+        public async Task KeepBytesAsync(string id, byte[] data)
+        {
+            for (int n = 0; n < PiecesOf(data); n++)
+            {
+                if (Find(id) == null) return;   // gone meanwhile (sent, or given up)
+                int from = n * PieceBytes;
+                await _storage.WriteTextAsync(PieceName(id, n), Convert.ToBase64String(data, from, Math.Min(PieceBytes, data.Length - from))).ConfigureAwait(false);
+            }
+        }
+
+        /// <summary>Null when a piece is missing: the app was closed while it was being written.</summary>
+        public async Task<byte[]> BytesAsync(OutboxEntry entry)
+        {
+            System.IO.MemoryStream all = new System.IO.MemoryStream();
+            for (int n = 0; n < entry.Pieces; n++)
+            {
+                string piece = await _storage.ReadTextAsync(PieceName(entry.Id, n)).ConfigureAwait(false);   // one that fails to be read may be read later: thrown
+                if (piece == null) return null;
+                byte[] part = Convert.FromBase64String(piece);
+                all.Write(part, 0, part.Length);
+            }
+            return all.Length == 0 ? null : all.ToArray();
+        }
+
+        // pieces whose message is no longer in the queue
+        private async Task SweepAsync()
+        {
+            try
+            {
+                foreach (string name in (await _storage.ListAsync(PiecePrefix).ConfigureAwait(false)).ToList())
+                {
+                    int dot = name.LastIndexOf('.');
+                    if (dot > PiecePrefix.Length && Find(NameCodec.Decode(name.Substring(PiecePrefix.Length, dot - PiecePrefix.Length))) != null) continue;
+                    await _storage.DeleteAsync(name).ConfigureAwait(false);
+                }
+            }
+            catch (Exception) { }   // tidying only: the next start tries again
         }
 
         public List<OutboxEntry> For(string chatJid)
@@ -90,7 +153,62 @@ namespace Zap.Host.Models
         /// <summary>The replies given in an alert that did not get through and are still recent enough to make sense.</summary>
         public List<OutboxEntry> Due(long now, long maxAgeSeconds)
         {
-            lock (_gate) return _entries.Where(e => e.Auto && e.Failed && now - e.Created <= maxAgeSeconds).OrderBy(e => e.Created).Select(Copy).ToList();
+            lock (_gate) return _entries.Where(e => e.Failed && (e.Auto && e.Tries < MaxTries && now - e.Created <= maxAgeSeconds || Goes(e, now))).OrderBy(e => e.Created).Select(Copy).ToList();
+        }
+
+        private static bool Goes(OutboxEntry e, long now) { return e.Typed && e.Tries < (e.MediaType == null ? MaxTries : MediaTries) && now - Math.Max(e.Created, e.Since) <= TypedSeconds; }
+
+        /// <summary>True when that message will still be tried without a touch.</summary>
+        public bool WillGo(string id, long now)
+        {
+            lock (_gate) { OutboxEntry e = _entries.FirstOrDefault(x => x.Id == id); return e != null && Goes(e, now); }
+        }
+
+        /// <summary>
+        /// A try begins. It is counted now and not when it fails: one that takes the app down with it must not be tried for ever.
+        /// False when the message is no longer in the queue (given up meanwhile).
+        /// </summary>
+        public async Task<bool> BeginAsync(string id)
+        {
+            lock (_gate)
+            {
+                OutboxEntry e = _entries.FirstOrDefault(x => x.Id == id);
+                if (e == null) return false;
+                e.Failed = false;
+                e.Tries++;
+            }
+            await SaveAsync().ConfigureAwait(false);
+            return true;
+        }
+
+        private const int MaxTries = 30, MediaTries = 8;
+        private const long TypedSeconds = 24 * 60 * 60;
+
+        /// <summary>WhatsApp refused it, or its file is gone: it waits for a touch.</summary>
+        public Task StopAsync(string id)
+        {
+            lock (_gate)
+            {
+                OutboxEntry e = _entries.FirstOrDefault(x => x.Id == id);
+                if (e == null) return Task.FromResult(true);
+                e.Failed = true;
+                e.Auto = e.Typed = false;
+            }
+            return SaveAsync();
+        }
+
+        /// <summary>Touched to go again: from here on it is tried as when it was new.</summary>
+        public Task AgainAsync(string id, long now)
+        {
+            lock (_gate)
+            {
+                OutboxEntry e = _entries.FirstOrDefault(x => x.Id == id);
+                if (e == null) return Task.FromResult(true);
+                e.Typed = true;
+                e.Tries = 0;
+                e.Since = now;
+            }
+            return SaveAsync();
         }
 
         public Task AddAsync(OutboxEntry entry)
@@ -114,13 +232,17 @@ namespace Zap.Host.Models
             return SaveAsync();
         }
 
-        public Task RemoveAsync(string id)
+        public async Task RemoveAsync(string id)
         {
-            lock (_gate)
+            OutboxEntry e = Find(id);
+            if (e == null) return;
+            lock (_gate) _entries.RemoveAll(x => x.Id == id);
+            await SaveAsync().ConfigureAwait(false);
+            for (int n = 0; n < e.Pieces; n++)
             {
-                if (_entries.RemoveAll(x => x.Id == id) == 0) return Task.FromResult(true);
+                try { await _storage.DeleteAsync(PieceName(id, n)).ConfigureAwait(false); }
+                catch (Exception) { }   // swept at the next start
             }
-            return SaveAsync();
         }
 
         public string Draft(string chatJid)
@@ -162,20 +284,25 @@ namespace Zap.Host.Models
                 await _storage.DeleteAsync(FileName).ConfigureAwait(false);
             }
             finally { _writeGate.Release(); }
+            await SweepAsync().ConfigureAwait(false);   // the bytes that waited, too
         }
+
+        /// <summary>False when the last change is only in memory (a full phone): nothing may be promised for later.</summary>
+        public bool Safe { get; private set; } = true;
 
         // written whole, one write at a time; the snapshot is taken inside the gate so an older one never lands last
         private async Task SaveAsync()
         {
-            if (_unreadable) return;
+            if (_unreadable) { Safe = false; return; }
             await _writeGate.WaitAsync().ConfigureAwait(false);
             try
             {
                 string json;
                 lock (_gate) json = JsonConvert.SerializeObject(new Dto { Entries = _entries.Select(Copy).ToList(), Drafts = new Dictionary<string, string>(_drafts) });
                 await _storage.WriteTextAsync(FileName, json).ConfigureAwait(false);
+                Safe = true;
             }
-            catch (Exception) { /* kept in memory; the next change writes it again */ }
+            catch (Exception) { Safe = false; /* kept in memory; the next change writes it again */ }
             finally { _writeGate.Release(); }
         }
 
@@ -184,7 +311,9 @@ namespace Zap.Host.Models
             return new OutboxEntry
             {
                 Id = e.Id, ChatJid = e.ChatJid, Text = e.Text, QuotedId = e.QuotedId, QuotedSender = e.QuotedSender,
-                QuotedText = e.QuotedText, QuotedFromMe = e.QuotedFromMe, Created = e.Created, Failed = e.Failed, Auto = e.Auto
+                QuotedText = e.QuotedText, QuotedFromMe = e.QuotedFromMe, Created = e.Created, Failed = e.Failed, Auto = e.Auto,
+                Typed = e.Typed, Tries = e.Tries, Since = e.Since, MediaType = e.MediaType, Mime = e.Mime, FileName = e.FileName, Caption = e.Caption, Thumb = e.Thumb,
+                Width = e.Width, Height = e.Height, Seconds = e.Seconds, Pieces = e.Pieces
             };
         }
     }

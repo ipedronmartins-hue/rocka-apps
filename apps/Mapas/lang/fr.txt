@@ -87,3 +87,91 @@ The place you received opens when you stop navigating.	Le lieu reçu s'ouvrira q
 Your destination is in	La destination est à
 thanks	remerciements
 look	apparence
+OpenStreetMap: with no internet it only shows the areas you have already seen.	OpenStreetMap : sans internet, seules les zones déjà vues s'affichent.
+saved routes	itinéraires gardés
+delete the map already seen	effacer la carte déjà vue
+Delete the map already seen?	Effacer la carte déjà vue ?
+The areas you have seen stay on the phone, to open quickly and when the network fails. They now take	Les zones déjà vues restent sur le téléphone, pour s'ouvrir vite et quand le réseau manque. Elles occupent
+saved and recent	gardés et récents
+No answer from the internet: only your saved and recent places.	Pas de réponse d'internet : seulement tes lieux gardés et récents.
+No internet: a route kept from before.	Pas d'internet : itinéraire gardé d'une autre fois.
+You are off the route and there is no internet to draw another: follow the blue line.	Tu es hors de l'itinéraire et sans internet pour en tracer un autre : suis la ligne bleue.
+routes	itinéraires
+Every route you draw stays here, to follow with no internet.	Chaque itinéraire tracé reste ici, pour le suivre sans internet.
+The last routes you drew: they guide you with no internet. Hold to delete.	Tes derniers itinéraires : ils te guident sans internet. Maintiens pour effacer.
+This route cannot be read: draw it again.	Cet itinéraire est illisible : trace-le à nouveau.
+kept on	gardé le
+see the route in Metro	voir l'itinéraire dans Metro
+Too far for this app's route service. Metro shows the way on the OpenStreetMap site, without voice directions.	Trop loin pour le service d'itinéraires de cette app. Metro montre le chemin sur le site d'OpenStreetMap, sans indications vocales.
+The route service is busy. Try again in a minute.	Le service d'itinéraires est occupé. Réessaie dans une minute.
+something failed on the phone	quelque chose a échoué sur le téléphone
+That did not work. Try again.	Cela n'a pas marché. Réessayez.
+It took too long. Try again.	C'était trop long. Réessaie.
+No connection. Check the internet and try again.	Pas de connexion. Vérifie internet et réessaie.
+The phone is out of space.	Le téléphone n'a plus d'espace.
+The phone is out of memory. Close other apps.	Le téléphone manque de mémoire. Ferme d'autres apps.
+The server refused the request.	Le serveur a refusé la demande.
+This is no longer available.	Ce n'est plus disponible.
+Too many requests. Wait a little.	Trop de demandes. Attends un peu.
+The server has a problem. Try later.	Le serveur a un problème. Réessaie plus tard.
+The file is no longer there.	Le fichier n'est plus là.
+The phone said no. Check this app's permissions.	Le téléphone a refusé. Vérifie les autorisations de cette app.
+What failed	Ce qui a échoué
+The app did not open properly.	L'app ne s'est pas bien ouverte.
+try again	réessayer
+today	aujourd'hui
+yesterday	hier
+FIRST STEPS	PREMIERS PAS
+Everything is connected.	Tout est connecté.
+{0} of {1} done · each one brings more into your phone	{0} sur {1} faits · chacun ajoute à ton téléphone
+the session ended: sign in again	la session est finie : reconnecte-toi
+sign in	se connecter
+look: theme and background picture	aspect : thème et image de fond
+Theme	Thème
+the phone's	du téléphone
+dark	sombre
+light	lumière
+Background	Fond
+no picture	sans image
+the app's picture	l'image de l'app
+the app's picture (none here)	l'image de l'app (aucune ici)
+a photo of mine	une photo à moi
+Pick the photo below.	Choisis la photo en dessous.
+choose photo	choisir une photo
+Photo set.	Photo mise.
+Veil over the picture	Voile sur l'image
+medium	moyen
+strong	fort
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Vaut pour toutes les apps. Certaines parties changent à la prochaine ouverture. La langue suit celle du téléphone.
+No photo chosen.	Aucune photo choisie.
+Could not use the photo:	Impossible d'utiliser la photo :
+screen	écran
+scale	échelle
+text	texte
+system:	système :
+your chats on this phone	tes discussions sur ce téléphone
+open	ouvrir
+WhatsApp contacts in People	contacts WhatsApp dans Contacts
+a message button on each contact card	un bouton message sur chaque fiche contact
+bring them	les amener
+WhatsApp always connected	WhatsApp toujours connecté
+messages arrive at once, even with the screen locked	les messages arrivent aussitôt, même écran verrouillé
+turn on	activer
+the feed in Gram, messages in Direct, photos in social	le fil dans Gram, les messages dans Direct, les photos dans Social
+posts in social and mention alerts	posts dans social et alertes de mentions
+your communities in social	tes communautés dans social
+Google account in YouTube	compte Google dans YouTube
+your subscriptions and likes	tes abonnements et tes mentions J'aime
+The newspapers	Les journaux
+The Windows 10 Mobile community	La communauté Windows 10 Mobile
+Made by Rocka, not for profit.	Fait par Rocka, sans but lucratif.
+close	fermer
+This could not be read now. It was left as it was; try again.	Impossible de lire ceci maintenant. Rien n'a changé ; réessaie.
+The backup file is damaged or incomplete. Nothing was changed.	Le fichier de sauvegarde est abîmé ou incomplet. Rien n'a changé.
+One of the parts changed during the backup. Try again.	Une partie a changé pendant la sauvegarde. Réessaie.
+This file is not a backup of these apps.	Ce fichier n'est pas une sauvegarde de ces apps.
+This backup was made by a newer version. Update this app first.	Cette sauvegarde vient d'une version plus récente. Mets d'abord cette app à jour.
+The password does not open this backup.	Le mot de passe n'ouvre pas cette sauvegarde.
+This was kept by a newer version of this app. Update it first.	Ceci vient d'une version plus récente de cette app. Mets-la d'abord à jour.
+The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Le relevé de la restauration précédente est abîmé, elle ne peut plus être annulée. Choisis « c'est bon » pour continuer.
+One part was put back by another version of this app. Update it and try again.	Une partie a été restaurée par une autre version de l'app. Mets-la à jour et réessaie.

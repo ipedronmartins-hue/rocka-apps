@@ -441,7 +441,7 @@ namespace Gram
         public static DirectItem DayLine(long seconds)
         {
             DateTime day = DateTimeOffset.FromUnixTimeSeconds(Unix(seconds)).LocalDateTime.Date;
-            return new DirectItem { Id = "day:" + day.ToString("yyyyMMdd"), IsDay = true, Day = Rocka.Ui.Conversa.DayLine(day, DateTime.Today, true), Seconds = seconds };
+            return new DirectItem { Id = "day:" + day.ToString("yyyyMMdd"), IsDay = true, Day = Rocka.Ui.Conversa.DayLine(day, DateTime.Today), Seconds = seconds };
         }
 
         /// <summary>Instagram gives some times in microseconds: seconds, always.</summary>

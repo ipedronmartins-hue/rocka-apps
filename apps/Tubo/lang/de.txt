@@ -1,0 +1,258 @@
+views	Aufrufe
+The Google key is missing. Tap "..." then "Google key".	Der Google-Schlüssel fehlt. Tippe auf „...“ und „Google-Schlüssel“.
+Google took too long to respond. Try again.	Google hat zu lange gebraucht. Versuch es noch einmal.
+Google sent an unexpected response (	Google gab eine unerwartete Antwort (
+Your key's daily quota is used up. Come back tomorrow (it resets at 8am Lisbon time).	Das Tageslimit deines Schlüssels ist aufgebraucht. Komm morgen wieder.
+The key isn't valid. Check it in "Google key".	Der Schlüssel ist ungültig. Prüfe ihn unter „Google-Schlüssel“.
+"YouTube Data API v3" isn't enabled in that key's project. Enable it in the Google Cloud console.	„YouTube Data API v3“ ist im Projekt dieses Schlüssels nicht aktiviert. Aktiviere sie in der Google-Cloud-Konsole.
+Google refused the request (	Google hat die Anfrage abgelehnt (
+To like, sign in with your Google account ("..." > sign in with QR).	Für „Gefällt mir“ melde dich mit deinem Google-Konto an („...“ > mit QR anmelden).
+min	Min.
+day	Tag
+days	Tage
+month	Monat
+months	Monate
+year	Jahr
+years	Jahre
+Something went wrong	Etwas ist schiefgelaufen
+The code expired or was already used. Tap "sign in with QR" again to get a new code.	Der Code ist abgelaufen oder schon benutzt. Tippe noch einmal auf „mit QR anmelden“.
+This client only accepts organisation accounts. In Google Auth Platform > Audience, choose "External".	Dieser Client nimmt nur Konten der Organisation. Wähle in Google Auth Platform > Zielgruppe „Extern“.
+The Google account has an admin rule that blocks this app.	Eine Regel des Administrators blockiert die App in diesem Google-Konto.
+Google didn't accept the YouTube permission. Check that "YouTube Data API v3" is enabled in the project.	Google hat die YouTube-Erlaubnis nicht angenommen. Prüfe, ob „YouTube Data API v3“ im Projekt aktiviert ist.
+Google replied:	Google antwortete:
+refresh	aktualisieren
+Google key	Google-Schlüssel
+sign in with Google	mit Google anmelden
+clear watched	Gesehenes löschen
+trending	im Trend
+search	suchen
+search videos	Videos suchen
+channels	Kanäle
+watched	gesehen
+Couldn't reach YouTube:	YouTube nicht erreichbar:
+YouTube returned no videos.	YouTube gab keine Videos.
+Videos you open appear here, only on this phone.	Geöffnete Videos erscheinen hier, nur auf diesem Handy.
+You don't follow any channels yet. Press and hold a video and choose "follow channel". Channels are saved only on this phone.	Du folgst noch keinem Kanal. Halte ein Video gedrückt und wähle „Kanal folgen“. Das bleibt nur auf diesem Handy.
+The channels you follow have no recent videos.	Die Kanäle, denen du folgst, haben keine neuen Videos.
+Nothing found.	Nichts gefunden.
+unfollow	nicht mehr folgen
+follow channel	Kanal folgen
+copy link	Link kopieren
+open the Google console	Google-Konsole öffnen
+(already saved: type another to replace it)	(schon gespeichert: gib einen anderen ein, um ihn zu ersetzen)
+not now	jetzt nicht
+Google account	Google-Konto
+You're signed in. Sign out?	Du bist angemeldet. Abmelden?
+client secret	Clientschlüssel
+Google client	Google-Client
+and enter the code:	und gib den Code ein:
+sign in on this phone	auf diesem Handy anmelden
+The code is copied: on the page, sign in with your Google email and password, paste the code and accept. Then come back here.	Der Code ist kopiert: melde dich auf der Seite mit Google-E-Mail und Passwort an, füge den Code ein und bestätige. Komm dann zurück.
+waiting for you to accept...	warte auf deine Zustimmung...
+The code expired. Tap "sign in with QR" again.	Der Code ist abgelaufen. Tippe noch einmal auf „mit QR anmelden“.
+Signed in.	Angemeldet.
+subscriptions moved to "channels"; likes now go to your account.	Abos sind jetzt unter „Kanäle“; „Gefällt mir“ geht an dein Konto.
+Signed in, but subscriptions didn't come through:	Angemeldet, aber die Abos kamen nicht mit:
+open in Metro	in Metro öffnen
+share	teilen
+like	gefällt mir
+Description	Beschreibung
+more	mehr
+This link isn't a video.	Dieser Link ist kein Video.
+Without the Google key there's no title or description; the video still plays.	Ohne Google-Schlüssel gibt es keinen Titel und keine Beschreibung; das Video läuft trotzdem.
+The player didn't open (	Der Player ging nicht auf (
+). Tap "open in Metro" to watch in the browser.	). Tippe auf „in Metro öffnen“, um im Browser zu schauen.
+Google News	Google News
+Continue reading	Weiterlesen
+Read more	Mehr lesen
+Learn more	Mehr erfahren
+WhatsApp contacts in People	WhatsApp-Kontakte in Leute
+a message button on each contact card	eine Nachrichten-Schaltfläche auf jeder Kontaktkarte
+bring them now	jetzt importieren
+WhatsApp always connected	WhatsApp immer verbunden
+messages arrive instantly, even with the screen locked	Nachrichten kommen sofort an, auch bei gesperrtem Bildschirm
+the feed in Shutter, messages in Ping and photos in social	der Feed in Shutter, Nachrichten in Ping und Fotos in Social
+posts in social and mention alerts	Beiträge in Social und Erwähnungs-Meldungen
+your communities in social	deine Communities in Social
+Google account for YouTube	Google-Konto für YouTube
+your subscriptions and likes	deine Abos und Likes
+at 8 ... at night	um 8 ... nachts
+Friday at 9	Freitag um 9
+today	heute
+tomorrow	morgen
+yesterday	gestern
+o'clock	Uhr
+at	um
+half an hour	eine halbe Stunde
+thirty	dreißig
+a quarter	ein Viertel
+3 messages from Ana	3 Nachrichten von Ana
+Link copied.	Link kopiert.
+sign out	abmelden
+Sign out?	Abmelden?
+To come back, you'll have to sign in again.	Um zurückzukehren, musst du dich erneut anmelden.
+It doesn't contain message text.	Sie enthält keinen Nachrichtentext.
+Didn't work:	Hat nicht funktioniert:
+this app	diese App
+Alerts with the app closed	Meldungen bei geschlossener App
+changing...	ändere...
+Not changed:	Nicht geändert:
+send a test alert	Testmeldung senden
+Test alert sent. If it didn't show up, this app's alerts are off in Windows settings.	Testmeldung gesendet. Falls sie nicht erschienen ist, sind die Meldungen dieser App in den Windows-Einstellungen ausgeschaltet.
+check now	jetzt prüfen
+requesting...	frage an...
+alerts in Windows settings	Meldungen in den Windows-Einstellungen
+the phone's	die des Handys
+The theme changes the next time you open the app.	Das Design ändert sich beim nächsten Öffnen der App.
+The language follows the phone's.	Die Sprache folgt der des Handys.
+checking...	prüfe...
+signing out...	melde ab...
+getting started	erste Schritte
+what's left to connect in the ecosystem	was im Ökosystem noch zu verbinden ist
+working...	arbeite...
+view log	Protokoll ansehen
+copy log	Protokoll kopieren
+gathering log...	sammle Protokoll...
+Log copied.	Protokoll kopiert.
+No account connected.	Kein Konto verbunden.
+Couldn't check the account:	Konto konnte nicht geprüft werden:
+Everything is connected.	Alles ist verbunden.
+of	von
+done · each one brings more into your phone	erledigt · jedes bringt mehr auf dein Handy
+Hold a video and choose "watch later". It stays on this phone only.	Halte ein Video und wähle „später ansehen“. Es bleibt nur auf diesem Handy.
+New channels followed:	Neu gefolgte Kanäle:
+No new channels in that file. Is it the subscriptions.csv from Google Takeout?	Keine neuen Kanäle in dieser Datei. Ist es die subscriptions.csv aus Google Takeout?
+Not imported	Nicht importiert
+remove from watch later	aus „später ansehen“ entfernen
+watch later	später ansehen
+import subscriptions (Google Takeout)	Abos importieren (Google Takeout)
+Google key (optional)	Google-Schlüssel (optional)
+sign in with QR (Google account)	mit QR anmelden (Google-Konto)
+won't start? watch in the browser	startet nicht? im Browser ansehen
+YouTube did not answer as expected (	YouTube gab eine unerwartete Antwort (
+YouTube did not answer:	YouTube hat nicht geantwortet:
+Sign in with Google	Mit Google anmelden
+won't start? watch in Metro	startet nicht? in Metro ansehen
+Videos need the Metro browser app. Install it and open the video again; the phone's own browser hardly ever plays them.	Videos brauchen den Browser Metro. Installiere ihn und öffne das Video neu; der Browser des Handys spielt sie kaum.
+The YouTube player does not start on this phone, so I opened the video in Metro.	Der YouTube-Player startet auf diesem Handy nicht, darum habe ich das Video in Metro geöffnet.
+the app's picture (none here)	Bild der App (hier keins)
+the app's picture	Bild der App
+Pick the photo below.	Wähle das Foto unten.
+choose photo	Foto wählen
+Theme	Design
+look: theme and background picture	Aussehen: Design und Hintergrundbild
+cancel	abbrechen
+delete	löschen
+save	speichern
+look	Aussehen
+on	an
+off	aus
+alerts	Meldungen
+account	Konto
+diagnostics	Diagnose
+about	über
+general	Weitere
+YouTube's player didn't start; the video was opened in Metro.	Der YouTube-Player startete nicht; das Video wurde in Metro geöffnet.
+YouTube's player didn't start on this phone.	Der YouTube-Player startete auf diesem Handy nicht.
+The player didn't open. Check the internet and try again.	Der Player ging nicht auf. Prüfe das Internet und versuch es noch einmal.
+open the Google file (.json)	Google-Datei öffnen (.json)
+that file is not the client one. Choose another	das ist nicht die Datei des Clients. Wähle eine andere
+read: tap next	gelesen: tippe auf Weiter
+Scan this QR with another phone and accept there.	Scanne diesen QR mit einem anderen Handy und bestätige dort.
+If the page asks for the code, or without a camera, open:	Will die Seite den Code, oder ohne Kamera, öffne:
+Sign in with Google first and leave the YouTube permission ticked.	Melde dich zuerst bei Google an und lass die YouTube-Erlaubnis angehakt.
+"YouTube Data API v3" is not enabled in your Google project yet. Until then, tap refresh: you get what YouTube gives without an account.	„YouTube Data API v3“ ist in deinem Google-Projekt noch nicht aktiviert. Tippe bis dahin auf Aktualisieren: du bekommst, was YouTube ohne Konto gibt.
+The followed channels could not be read.	Die abonnierten Kanäle ließen sich nicht lesen.
+something failed on the phone	etwas ist auf dem Handy fehlgeschlagen
+That did not work. Try again.	Das hat nicht geklappt. Versuch es noch einmal.
+It took too long. Try again.	Es hat zu lange gedauert. Versuch es noch einmal.
+No connection. Check the internet and try again.	Keine Verbindung. Prüfe das Internet und versuch es noch einmal.
+The phone is out of space.	Der Speicher des Handys ist voll.
+The phone is out of memory. Close other apps.	Dem Handy fehlt Arbeitsspeicher. Schließe andere Apps.
+The server refused the request.	Der Server hat die Anfrage abgelehnt.
+This is no longer available.	Das gibt es nicht mehr.
+Too many requests. Wait a little.	Zu viele Anfragen. Warte ein wenig.
+The server has a problem. Try later.	Der Server hat ein Problem. Versuch es später.
+The file is no longer there.	Die Datei ist nicht mehr da.
+The phone said no. Check this app's permissions.	Das Handy hat es verweigert. Prüfe die Berechtigungen dieser App.
+What failed	Was fehlgeschlagen ist
+The app did not open properly.	Die App wurde nicht richtig geöffnet.
+try again	erneut versuchen
+This could not be read now. It was left as it was; try again.	Das ließ sich jetzt nicht lesen. Es blieb, wie es war; versuch es noch einmal.
+The backup file is damaged or incomplete. Nothing was changed.	Die Sicherungsdatei ist beschädigt oder unvollständig. Nichts wurde geändert.
+One of the parts changed during the backup. Try again.	Ein Teil hat sich während der Sicherung geändert. Versuch es noch einmal.
+This file is not a backup of these apps.	Diese Datei ist keine Sicherung dieser Apps.
+This backup was made by a newer version. Update this app first.	Diese Sicherung stammt von einer neueren Version. Aktualisiere zuerst diese App.
+The password does not open this backup.	Das Passwort öffnet diese Sicherung nicht.
+This was kept by a newer version of this app. Update it first.	Das stammt von einer neueren Version dieser App. Aktualisiere sie zuerst.
+The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Der Eintrag der vorigen Wiederherstellung ist beschädigt und lässt sich nicht mehr rückgängig machen. Wähle „passt so“.
+One part was put back by another version of this app. Update it and try again.	Ein Teil wurde von einer anderen Version dieser App wiederhergestellt. Aktualisiere sie und versuch es noch einmal.
+Google does not know this client. Check that it is the right file and that the client is of the type "Desktop app". Touch sign in again to choose it again.	Google kennt diesen Client nicht. Prüfe, ob es die richtige Datei ist und der Client vom Typ „Desktop app“ ist. Tippe noch einmal auf Anmelden, um sie neu zu wählen.
+Google refused. Most likely your project is in "Testing" and your email is not on its list. In Google Auth Platform > Audience, add it to "Test users" or publish the app. Then try again.	Google hat abgelehnt. Wahrscheinlich steht dein Projekt auf „Testing“ und deine E-Mail nicht auf der Liste. Trage sie in Google Auth Platform > Zielgruppe unter „Test users“ ein oder veröffentliche die App. Versuch es dann noch einmal.
+The code expired or was used already. Touch sign in again for a new one.	Der Code ist abgelaufen oder schon benutzt. Tippe noch einmal auf Anmelden.
+This client only takes the organisation's accounts. In Google Auth Platform > Audience, choose "External".	Dieser Client nimmt nur Konten der Organisation. Wähle in Google Auth Platform > Zielgruppe „Extern“.
+An administrator's rule on this Google account blocks the app.	Eine Regel des Administrators blockiert die App in diesem Google-Konto.
+Google answered:	Google antwortete:
+Google answered something unexpected (	Google antwortete etwas Unerwartetes (
+Google accepted, but did not give a lasting sign-in. Try again.	Google hat zugestimmt, aber keine dauerhafte Anmeldung gegeben. Versuch es noch einmal.
+To sign in with your email and password you need our browser, Metro (5.2.2 or newer). Install it and touch sign in again.	Für die Anmeldung mit E-Mail und Passwort brauchst du unseren Browser Metro (5.2.2 oder neuer). Installiere ihn und tippe noch einmal auf Anmelden.
+Sign in on Google's page, open in Metro, with your email and password, and leave everything ticked. At the end you come back here by yourself.	Melde dich auf der Google-Seite in Metro mit E-Mail und Passwort an und lass alles angehakt. Danach kommst du von selbst hierher zurück.
+If Google says it has not verified the app, that is because it is your own project: touch Advanced and go on. If Metro stops at a page that does not open, you need Metro 5.2.2 or newer.	Sagt Google, dass es die App nicht überprüft hat, liegt das daran, dass es dein eigenes Projekt ist: tippe auf Erweitert und mach weiter. Bleibt Metro auf einer Seite stehen, brauchst du Metro 5.2.2 oder neuer.
+The sign-in did not finish. Try again.	Die Anmeldung wurde nicht beendet. Versuch es noch einmal.
+You are in, but without the permission this app needs. Sign in again and leave everything ticked on Google's page.	Du bist angemeldet, aber ohne die nötige Erlaubnis. Melde dich noch einmal an und lass auf der Google-Seite alles angehakt.
+You are signed in, in all our apps. Signing out here signs out of all of them.	Du bist in allen unseren Apps angemeldet. Hier abmelden heißt überall abmelden.
+stay	bleiben
+The file you gave before is only for YouTube and Drive. Mail needs one of the type "Desktop app", which then works for everything.	Die frühere Datei gilt nur für YouTube und Drive. Für Mail brauchst du eine vom Typ „Desktop app“, die dann für alles gilt.
+Just this once, Google asks for your own client. If you have the .json file, open it here.	Nur dieses eine Mal verlangt Google einen eigenen Client. Wenn du die .json-Datei hast, öffne sie hier.
+open Google's file (.json)	Google-Datei öffnen (.json)
+next	weiter
+that is not the client's. Choose another	das ist nicht die des Clients. Wähle eine andere
+read: touch next	gelesen: tippe auf Weiter
+To get it, on a PC, at console.cloud.google.com:	Um sie zu bekommen, am PC, auf console.cloud.google.com:
+1. APIs & services > Library: enable "Gmail API", "YouTube Data API v3" and "Google Drive API".	1. APIs & services > Library: aktiviere „Gmail API“, „YouTube Data API v3“ und „Google Drive API“.
+Scan it with another phone's camera and accept there.	Scanne ihn mit der Kamera eines anderen Handys und bestätige dort.
+waiting for you to accept	warte auf deine Zustimmung
+The code is copied: paste it on the page, accept and come back.	Der Code ist kopiert: füge ihn auf der Seite ein, bestätige und komm zurück.
+The code expired. Touch sign in again.	Der Code ist abgelaufen. Tippe noch einmal auf Anmelden.
+FIRST STEPS	ERSTE SCHRITTE
+{0} of {1} done · each one brings more into your phone	{0} von {1} erledigt · jeder bringt mehr auf dein Handy
+the session ended: sign in again	die Sitzung ist beendet: melde dich wieder an
+sign in	anmelden
+dark	dunkel
+light	Licht
+Background	Hintergrund
+no picture	kein Bild
+a photo of mine	ein Foto von mir
+Photo set.	Foto gesetzt.
+Veil over the picture	Schleier über dem Bild
+medium	mittel
+strong	stark
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Gilt für alle Apps. Manche Teile ändern sich erst beim nächsten Öffnen. Die Sprache richtet sich nach dem Handy.
+No photo chosen.	Kein Foto gewählt.
+Could not use the photo:	Das Foto ließ sich nicht verwenden:
+screen	Bildschirm
+scale	Skalierung
+text	Text
+system:	System:
+your chats on this phone	deine Chats auf diesem Handy
+open	öffnen
+bring them	holen
+messages arrive at once, even with the screen locked	Nachrichten kommen sofort, auch bei gesperrtem Bildschirm
+turn on	einschalten
+the feed in Gram, messages in Direct, photos in social	der Feed in Gram, Nachrichten in Direct, Fotos in Social
+Google account in YouTube	Google-Konto in YouTube
+thanks	danke
+The newspapers	Die Zeitungen
+The Windows 10 Mobile community	Die Windows-10-Mobile-Community
+Made by Rocka, not for profit.	Von Rocka gemacht, ohne Gewinn.
+close	schließen
+{0} minute ago	vor {0} Minute
+{0} minutes ago	vor {0} Minuten
+{0} hour ago	vor {0} Stunde
+{0} hours ago	vor {0} Stunden
+{0} day ago	vor {0} Tag
+{0} days ago	vor {0} Tagen
+{0} month ago	vor {0} Monat
+{0} months ago	vor {0} Monaten
+{0} year ago	vor {0} Jahr
+{0} years ago	vor {0} Jahren

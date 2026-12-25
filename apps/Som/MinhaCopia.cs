@@ -18,7 +18,8 @@ namespace Som
                 Name = "som",
                 Sections = new List<CopiaSeccao>
                 {
-                    Copia.FileList("guardadas", "guardadas.json", o => (int)o.GetNamedNumber("k", 0) + ":" + o.GetNamedString("id", string.Empty))
+                    Copia.FileList("guardadas", "guardadas.json", o => (int)o.GetNamedNumber("k", 0) + ":" + o.GetNamedString("id", string.Empty)),
+                    Copia.FileList("podcasts", "podcasts.json", o => o.GetNamedString("id", string.Empty))
                 }
             };
         }

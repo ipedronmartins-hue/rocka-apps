@@ -1,0 +1,169 @@
+delete	borrar
+cancel	cancelar
+save in	guardar en
+save	guardar
+It did not work:	No funcionó:
+Notifications while the app is closed	Avisos con la app cerrada
+changing...	cambiando...
+Not changed:	No cambiado:
+Test notification sent. If it did not show up, this app's notifications are off in Windows settings.	Aviso de prueba enviado. Si no apareció, los avisos de esta app están desactivados en Windows.
+check now	comprobar ahora
+asking...	pidiendo...
+The theme changes the next time you open the app.	El tema cambia la próxima vez que abras la app.
+signing out...	cerrando sesión...
+working...	trabajando...
+gathering log...	reuniendo el registro...
+No account connected.	Ninguna cuenta conectada.
+I couldn't read the account:	No pude leer la cuenta:
+Everything is connected.	Todo está conectado.
+done · each one adds more to your phone	hechos · cada uno añade algo más a tu teléfono
+the app's picture (none here)	la imagen de la app (aquí no hay)
+the app's picture	la imagen de la app
+Pick the photo below.	Elige la foto abajo.
+choose photo	elegir foto
+Theme	Tema
+look: theme and background picture	aspecto: tema e imagen de fondo
+look	aspecto
+reminder	recordatorio
+done	hecho
+close	cerrar
+dictate	dictar
+NOTES	NOTAS
+Notes	Notas
+notes	notas
+on	activado
+off	desactivado
+alerts	alertas
+account	cuenta
+first steps	primeros pasos
+diagnostics	diagnóstico
+about	acerca de
+general	general
+this app	esta app
+Written on the lock screen	Escrito en la pantalla de bloqueo
+Reminder	Recordatorio
+· every day	· cada día
+· every week	· cada semana
+in 10 minutes	en 10 minutos
+in 1 hour	en 1 hora
+tomorrow	mañana
+Done	Listo
+Reminders	Recordatorios
+reminders	recordatorios
+No reminders. Write below, for example: “call Peter tomorrow at 9”.	No hay recordatorios. Escribe abajo, por ejemplo: «call Peter tomorrow at 9».
+No notes. What you write below stays here.	No hay notas. Lo que escribas abajo queda aquí.
+note or reminder	nota o recordatorio
+search notes	buscar notas
+undo	deshacer
+no time	sin hora
+set	poner
+once	una vez
+every day	todos los días
+every week	cada semana
+The notes could not be read.	No se pudieron leer las notas.
+Done:	Hecho:
+Not saved:	No guardé:
+What you were writing is kept as a note.	Lo que escribías queda como nota.
+No note has “	Ninguna nota tiene “
+edit	editar
+Photo added to the note.	Foto añadida a la nota.
+The photo was not added:	La foto no se añadió:
+Not pinned:	No anclada:
+It is in the calendar.	Está en el calendario.
+Not added to the calendar:	No se añadió al calendario:
+Dictation is not available on this phone.	El dictado no está disponible en este teléfono.
+Say the note	Di la nota
+I did not get that. Dictation needs a connection and the speech language installed.	No lo entendí. El dictado necesita conexión y el idioma de voz instalado.
+Dictation does not work: check Settings > Privacy > Speech and the microphone.	El dictado no funciona: revisa Configuración > Privacidad > Voz y el micrófono.
+overdue ·	atrasado ·
+done ·	hecho ·
+now	ahora
+yesterday	ayer
+Done. Back	Hecho. Volver
+mark not done	marcar sin hacer
+remind me in 1 hour	recordármelo en 1 hora
+remind me tomorrow at 9	recordármelo mañana a las 9
+make a checklist	hacer una lista de tareas
+add a photo from the gallery	añadir una foto de la galería
+take a photo	hacer una foto
+open the photo	abrir la foto
+remove the photo	quitar la foto
+pin to Start	anclar a Inicio
+add to the calendar too	añadir también al calendario
+copy	copiar
+Deleted:	Eliminada:
+I'll remind you	Te lo recordaré
+editing the note	editando la nota
+editing ·	editando ·
+Note changed.	Nota cambiada.
+remind me	recuérdamelo
+today at 18:00	hoy a las 18:00
+tomorrow at 18:00	mañana a las 18:00
+tomorrow at 9:00	mañana a las 9:00
+Could not undo:	No se pudo deshacer:
+something failed on the phone	algo falló en el teléfono
+That did not work. Try again.	No ha funcionado. Inténtalo otra vez.
+It took too long. Try again.	Tardó demasiado. Inténtalo de nuevo.
+No connection. Check the internet and try again.	Sin conexión. Comprueba internet e inténtalo de nuevo.
+The phone is out of space.	El teléfono no tiene espacio.
+The phone is out of memory. Close other apps.	El teléfono no tiene memoria. Cierra otras apps.
+The server refused the request.	El servidor rechazó la petición.
+This is no longer available.	Esto ya no está disponible.
+Too many requests. Wait a little.	Demasiadas peticiones. Espera un poco.
+The server has a problem. Try later.	El servidor tiene un problema. Inténtalo más tarde.
+The file is no longer there.	El archivo ya no está ahí.
+The phone said no. Check this app's permissions.	El teléfono dijo que no. Revisa los permisos de esta app.
+What failed	Qué falló
+The app did not open properly.	La app no se abrió bien.
+try again	intentar de nuevo
+Done. Again	Hecho. Vuelve
+today	hoy
+at {0} o'clock	a las {0}
+at {0}	a las {0}
+This could not be read now. It was left as it was; try again.	No se pudo leer ahora. Quedó como estaba; inténtalo de nuevo.
+The backup file is damaged or incomplete. Nothing was changed.	El archivo de copia está dañado o incompleto. No se cambió nada.
+One of the parts changed during the backup. Try again.	Una de las partes cambió durante la copia. Inténtalo de nuevo.
+This file is not a backup of these apps.	Este archivo no es una copia de estas apps.
+This backup was made by a newer version. Update this app first.	Esta copia la hizo una versión más nueva. Actualiza primero esta app.
+The password does not open this backup.	La contraseña no abre esta copia.
+This was kept by a newer version of this app. Update it first.	Esto lo guardó una versión más nueva de esta app. Actualízala primero.
+The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	El registro de la restauración anterior está dañado y ya no se puede deshacer. Elige «está bien así» para seguir.
+One part was put back by another version of this app. Update it and try again.	Una parte la restauró otra versión de esta app. Actualízala e inténtalo de nuevo.
+FIRST STEPS	PRIMEROS PASOS
+{0} of {1} done · each one brings more into your phone	{0} de {1} hechos · cada uno añade algo más a tu teléfono
+the session ended: sign in again	la sesión terminó: entra otra vez
+sign in	iniciar sesión
+the phone's	el del teléfono
+dark	oscuro
+light	luz
+Background	Fondo
+no picture	sin imagen
+a photo of mine	una foto mía
+Photo set.	Foto puesta.
+Veil over the picture	Velo sobre la imagen
+medium	mediano
+strong	fuerte
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Vale para todas las apps. Algunas partes cambian al volver a abrirlas. El idioma sigue al del teléfono.
+No photo chosen.	Ninguna foto elegida.
+Could not use the photo:	No se pudo usar la foto:
+screen	pantalla
+scale	escala
+text	texto
+system:	sistema:
+your chats on this phone	tus chats en este teléfono
+open	abrir
+WhatsApp contacts in People	Contactos de WhatsApp en Personas
+a message button on each contact card	un botón de mensaje en cada ficha de contacto
+bring them	traerlos
+WhatsApp always connected	WhatsApp siempre conectado
+messages arrive at once, even with the screen locked	los mensajes llegan al momento, aun con la pantalla bloqueada
+turn on	activar
+the feed in Gram, messages in Direct, photos in social	el inicio en Gram, los mensajes en Direct, las fotos en Social
+posts in social and mention alerts	publicaciones en social y avisos de menciones
+your communities in social	tus comunidades en social
+Google account in YouTube	cuenta de Google en YouTube
+your subscriptions and likes	tus suscripciones y me gusta
+thanks	agradecimientos
+The newspapers	Los periódicos
+The Windows 10 Mobile community	La comunidad de Windows 10 Mobile
+Made by Rocka, not for profit.	Hecho por Rocka, sin ánimo de lucro.

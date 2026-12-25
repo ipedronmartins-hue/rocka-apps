@@ -32,6 +32,15 @@ namespace Agenda
             main.NewFrom(title, at);
         }
 
+        // an invitation or a calendar (.ics), from the mail or the files: shown first, saved only when the owner says so
+        protected override async void OnFileActivated(FileActivatedEventArgs args)
+        {
+            OnLaunched(null);
+            MainPage main = (Window.Current.Content as Frame)?.Content as MainPage;
+            Windows.Storage.StorageFile f = System.Linq.Enumerable.FirstOrDefault(System.Linq.Enumerable.OfType<Windows.Storage.StorageFile>(args.Files));
+            if (main != null && f != null) await main.OpenIcsAsync(f);
+        }
+
         // rocka-<app>:?a=b&c — what the Cortana (or another app) asks this app to open
         private static System.Collections.Generic.Dictionary<string, string> Query(Uri u)
         {

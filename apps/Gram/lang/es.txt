@@ -174,7 +174,7 @@ send code by email	enviar código por correo
 send code by SMS	enviar código por SMS
 I have a code (WhatsApp or SMS)	Tengo un código (WhatsApp o SMS)
 open the Instagram page	abrir la página de Instagram
-I've confirmed	Ya lo confirmé
+I've confirmed	Ya confirmé
 try again with the accepted session (no new code)	reintentar con la sesión aceptada (sin código nuevo)
 start over	empezar de nuevo
 version	versión
@@ -349,3 +349,154 @@ pin the Direct tile	anclar el icono Direct
 more stories	más historias
 Instagram sent no reels. Try again in a while.	Instagram no envió reels. Inténtalo en un rato.
 save	guardar
+min	min
+. Use "other folders".	. Usa «otras carpetas».
+1. Enter your Instagram username (or email, or phone) and password.\n2. If you have two-step verification, Instagram asks for a code: from an authenticator, by SMS, by WhatsApp or a backup code. You can choose how to receive it.\n3. If Instagram asks you to confirm it's you, approve on your other phone or in the Instagram app and tap "I've confirmed".\n\nYou only sign in once: Ping (messages) uses this same connection.\nYour password goes only to Instagram and is not stored. Shutter is not an official Instagram app: use it at your own risk.	1. Escribe tu usuario de Instagram (o correo, o teléfono) y la contraseña.\n2. Si tienes verificación en dos pasos, Instagram pide un código. Puedes elegir cómo recibirlo.\n3. Si Instagram pide que confirmes que eres tú, acepta en tu otro teléfono o en la app de Instagram y toca «Ya confirmé».\n\nSolo entras una vez: Ping usa esta misma conexión.\nTu contraseña va solo a Instagram y no se guarda. Shutter no es una app oficial de Instagram: úsala bajo tu responsabilidad.
+Instagram sent an "is this you trying to sign in?" alert to your other devices or instagram.com. Approve it there first, then tap "I've confirmed". If you got a code instead (WhatsApp or SMS), tap "I have a code".	Instagram envió un aviso «¿eres tú?» a tus otros dispositivos. Acéptalo allí y luego toca «Ya confirmé». Si te llegó un código, toca «Tengo un código».
+Instagram asked for a confirmation that must be done on its page. Finish there, come back and tap "I've confirmed".	Instagram pide una confirmación en su página. Termina allí, vuelve y toca «Ya confirmé».
+If you've finished verification, tap "I've confirmed" to continue.	Si ya terminaste la verificación, toca «Ya confirmé» para seguir.
+This step must be completed on the Instagram page. Finish there, come back and tap "I've confirmed".	Este paso se hace en la página de Instagram. Termina allí, vuelve y toca «Ya confirmé».
+"Messages" tile created on Start.	Icono «Mensajes» creado en Inicio.
+Google News	Google News
+at 8 ... at night	a las 8 ... de la noche
+Friday at 9	viernes a las 9
+o'clock	en punto
+at	a las
+half an hour	media hora
+thirty	treinta
+a quarter	un cuarto
+3 messages from Ana	3 mensajes de Ana
+the phone's	el del teléfono
+remove reaction	quitar reacción
+· memory	· memoria
+notify again	volver a avisar
+This story can't be answered or shared.	Esta historia no se puede responder ni compartir.
+like the story	me gusta la historia
+unlike the story	ya no me gusta la historia
+voice note	nota de voz
+playing	reproduciendo
+picture	imagen
+recording	grabando
+record a voice note	grabar una nota de voz
+Write a message first to open the chat.	Escribe primero un mensaje para abrir el chat.
+The microphone did not start:	El micrófono no arrancó:
+Recording interrupted.	Grabación interrumpida.
+Voice note too short.	Nota de voz demasiado corta.
+sending the voice note...	enviando la nota de voz...
+Voice note not sent.	Nota de voz no enviada.
+Voice note not sent:	Nota de voz no enviada:
+I couldn't play the voice note.	No pude reproducir la nota de voz.
+The photo is too large for the phone's memory. Make it smaller in Photos and try again.	La foto es demasiado grande para la memoria del teléfono. Redúcela en Fotos e inténtalo de nuevo.
+Voice message	Mensaje de voz
+Shared a post	Compartió una publicación
+Shared a reel	Compartió un reel
+Shared a video	Compartió un vídeo
+Shared a story	Compartió una historia
+Replied to your story	Respondió a tu historia
+Sent a disappearing photo	Envió una foto que desaparece
+Sent a GIF	Envió un GIF
+Sent a link	Envió un enlace
+Video call	Videollamada
+Message unavailable	Mensaje no disponible
+Instagram took too long to answer.	Instagram tardó demasiado en responder.
+Instagram took too long to answer. It may have been sent: check before trying again.	Instagram tardó demasiado. Puede que se enviara: compruébalo antes de intentarlo otra vez.
+Instagram said there were too many requests. Wait a while.	Instagram dice que hubo demasiadas peticiones. Espera un rato.
+Instagram has limited what this account can do for now.	Instagram limitó por ahora lo que esta cuenta puede hacer.
+The video was not sent.	El vídeo no se envió.
+The voice note was not sent.	La nota de voz no se envió.
+The picture was not sent.	La imagen no se envió.
+The picture was not uploaded.	La imagen no se subió.
+The video was not uploaded.	El vídeo no se subió.
+A group needs at least two people.	Un grupo necesita al menos dos personas.
+Enter the verification code.	Escribe el código de verificación.
+Enter the code you received.	Escribe el código que recibiste.
+Enter the user name.	Escribe el usuario.
+Enter the password.	Escribe la contraseña.
+The code was not accepted. Check it and try again.	El código no se aceptó. Compruébalo e inténtalo de nuevo.
+The code was not accepted. Get a new one from the authenticator and try again.	El código no se aceptó. Pide uno nuevo al autenticador e inténtalo de nuevo.
+Wrong code. Check it in the authenticator app and try again.	Código incorrecto. Compruébalo en el autenticador e inténtalo de nuevo.
+Instagram asked to wait before trying again.	Instagram pide esperar antes de volver a intentarlo.
+Instagram wants a confirmation that only its own page can take. Open the official page, finish there and come back.	Instagram quiere una confirmación que solo admite su página. Abre la página oficial, termina allí y vuelve.
+Instagram asked for a security check. Enter the code, or open the official page.	Instagram pide una comprobación de seguridad. Escribe el código o abre la página oficial.
+Instagram did not finish the check here. Open the official page and finish there.	Instagram no terminó la comprobación aquí. Abre la página oficial y termina allí.
+This reel did not open. Swipe to the next one.	Este reel no se abrió. Desliza al siguiente.
+Reels did not open:	Los reels no se abrieron:
+"Direct" tile added to Start.	Icono «Direct» añadido a Inicio.
+The tile was not created.	El icono no se creó.
+the app's picture (none here)	la imagen de la app (aquí no hay)
+the app's picture	la imagen de la app
+Pick the photo below.	Elige la foto abajo.
+Theme	Tema
+look: theme and background picture	aspecto: tema e imagen de fondo
+delete	borrar
+now	ahora
+sound	sonido
+look	aspecto
+on	activado
+off	desactivado
+alerts	alertas
+account	cuenta
+about	acerca de
+yes	sí
+no	no
+Not sure the reply went: check before sending it again.	No es seguro que la respuesta saliera: compruébalo antes de enviarla otra vez.
+The reply wasn't sent.	La respuesta no se envió.
+mute (no notifications)	silenciar (sin avisos)
+Chat muted: messages still arrive, without a notification.	Chat silenciado: los mensajes siguen llegando, sin aviso.
+Notifications for this chat are back on.	Los avisos de este chat vuelven a estar activos.
+more	más
+something failed on the phone	algo falló en el teléfono
+That did not work. Try again.	No ha funcionado. Inténtalo otra vez.
+It took too long. Try again.	Tardó demasiado. Inténtalo de nuevo.
+No connection. Check the internet and try again.	Sin conexión. Comprueba internet e inténtalo de nuevo.
+The phone is out of space.	El teléfono no tiene espacio.
+The phone is out of memory. Close other apps.	El teléfono no tiene memoria. Cierra otras apps.
+The server refused the request.	El servidor rechazó la petición.
+This is no longer available.	Esto ya no está disponible.
+Too many requests. Wait a little.	Demasiadas peticiones. Espera un poco.
+The server has a problem. Try later.	El servidor tiene un problema. Inténtalo más tarde.
+The file is no longer there.	El archivo ya no está ahí.
+The phone said no. Check this app's permissions.	El teléfono dijo que no. Revisa los permisos de esta app.
+What failed	Qué falló
+The app did not open properly.	La app no se abrió bien.
+try again	intentar de nuevo
+This could not be read now. It was left as it was; try again.	No se pudo leer ahora. Quedó como estaba; inténtalo de nuevo.
+The backup file is damaged or incomplete. Nothing was changed.	El archivo de copia está dañado o incompleto. No se cambió nada.
+One of the parts changed during the backup. Try again.	Una de las partes cambió durante la copia. Inténtalo de nuevo.
+This file is not a backup of these apps.	Este archivo no es una copia de estas apps.
+This backup was made by a newer version. Update this app first.	Esta copia la hizo una versión más nueva. Actualiza primero esta app.
+The password does not open this backup.	La contraseña no abre esta copia.
+This was kept by a newer version of this app. Update it first.	Esto lo guardó una versión más nueva de esta app. Actualízala primero.
+The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	El registro de la restauración anterior está dañado y ya no se puede deshacer. Elige «está bien así» para seguir.
+One part was put back by another version of this app. Update it and try again.	Una parte la restauró otra versión de esta app. Actualízala e inténtalo de nuevo.
+FIRST STEPS	PRIMEROS PASOS
+{0} of {1} done · each one brings more into your phone	{0} de {1} hechos · cada uno añade algo más a tu teléfono
+the session ended: sign in again	la sesión terminó: entra otra vez
+sign in	iniciar sesión
+dark	oscuro
+light	luz
+Background	Fondo
+no picture	sin imagen
+a photo of mine	una foto mía
+Photo set.	Foto puesta.
+Veil over the picture	Velo sobre la imagen
+medium	mediano
+strong	fuerte
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Vale para todas las apps. Algunas partes cambian al volver a abrirlas. El idioma sigue al del teléfono.
+No photo chosen.	Ninguna foto elegida.
+Could not use the photo:	No se pudo usar la foto:
+screen	pantalla
+scale	escala
+text	texto
+system:	sistema:
+your chats on this phone	tus chats en este teléfono
+bring them	traerlos
+messages arrive at once, even with the screen locked	los mensajes llegan al momento, aun con la pantalla bloqueada
+turn on	activar
+the feed in Gram, messages in Direct, photos in social	el inicio en Gram, los mensajes en Direct, las fotos en Social
+Google account in YouTube	cuenta de Google en YouTube
+thanks	agradecimientos
+The newspapers	Los periódicos
+The Windows 10 Mobile community	La comunidad de Windows 10 Mobile
+Made by Rocka, not for profit.	Hecho por Rocka, sin ánimo de lucro.
+close	cerrar

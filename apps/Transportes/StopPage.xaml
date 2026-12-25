@@ -1,0 +1,34 @@
+<Page
+    x:Class="Transportes.StopPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="using:Rocka.Ui"
+    Background="{ThemeResource W11Base}">
+    <Page.BottomAppBar>
+        <CommandBar>
+            <AppBarToggleButton x:Name="StarButton" Icon="Favorite" Click="Star_Click" />
+            <AppBarButton x:Name="AgainButton" Icon="Refresh" Click="Again_Click" />
+        </CommandBar>
+    </Page.BottomAppBar>
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+        <ui:AppHeader x:Name="Head" />
+        <StackPanel Grid.Row="1" Margin="12,8">
+            <TextBlock x:Name="NameText" Style="{StaticResource RkTitle}" TextWrapping="Wrap" />
+            <TextBlock x:Name="NoteText" Style="{StaticResource RkMeta}" MaxLines="0" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+        </StackPanel>
+        <ListView x:Name="Board" Grid.Row="2" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Trip_Click" ItemContainerStyle="{StaticResource RkRow}">
+            <ListView.ItemTemplate><DataTemplate>
+                <Grid Padding="12,8" MinHeight="56" Opacity="{Binding Forca}">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <Border Background="{Binding Cor}" MinWidth="52" Height="30" Padding="8,0" VerticalAlignment="Center"><TextBlock Text="{Binding Linha}" Foreground="{Binding Letra}" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="100" TextTrimming="CharacterEllipsis" /></Border>
+                    <StackPanel Grid.Column="1" Margin="12,0" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Destino}" Style="{StaticResource RkName}" />
+                        <TextBlock Text="{Binding Nota}" Style="{StaticResource RkMeta}" />
+                    </StackPanel>
+                    <TextBlock Grid.Column="2" Text="{Binding Quando}" FontFamily="Segoe UI" FontSize="22" FontWeight="Light" VerticalAlignment="Center" />
+                </Grid>
+            </DataTemplate></ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>

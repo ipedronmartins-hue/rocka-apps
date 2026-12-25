@@ -26,7 +26,16 @@ namespace Tempo
 
         protected override void OnLaunched(LaunchActivatedEventArgs e) { Show(e.Arguments); }
 
-        protected override void OnActivated(IActivatedEventArgs args) { Show(string.Empty); }   // rocka-tempo:, from the Cortana
+        // rocka-tempo: opens the app; rocka-tempo:?lugar=<words> shows that place (and keeps it)
+        protected override void OnActivated(IActivatedEventArgs args)
+        {
+            Show(string.Empty);
+            ProtocolActivatedEventArgs p = args as ProtocolActivatedEventArgs;
+            if (p == null || !p.Uri.Query.StartsWith("?lugar=", StringComparison.OrdinalIgnoreCase)) return;
+            Frame root = Window.Current.Content as Frame;
+            while (root.CanGoBack) root.GoBack();
+            (root.Content as MainPage)?.Ask(Uri.UnescapeDataString(p.Uri.Query.Substring(7).Replace('+', ' ')));
+        }
 
         private void Show(string arguments)
         {
@@ -37,12 +46,11 @@ namespace Tempo
                 root.ContentTransitions = new TransitionCollection { new NavigationThemeTransition() };
                 Window.Current.Content = root;
                 Rocka.Ui.Aparencia.Ligar(root);
+                Rocka.Lang.Attach(root);
                 SystemNavigationManager.GetForCurrentView().BackRequested += OnBackRequested;
             }
-            bool demo = Shots.Wrap(root);
             if (root.Content == null) root.Navigate(typeof(MainPage), arguments);
             Window.Current.Activate();
-            if (demo) Tour(root);
         }
 
         // o botao de recuar do telemovel volta uma pagina; so na pagina inicial deixa sair da app
@@ -56,16 +64,5 @@ namespace Tempo
             }
         }
 
-
-        private async void Tour(Frame root)
-        {
-            try
-            {
-                await System.Threading.Tasks.Task.Delay(9000);
-                await Shots.ShotAsync("01-principal");
-            }
-            catch (Exception) { }
-            await Shots.DoneAsync();
-        }
     }
 }

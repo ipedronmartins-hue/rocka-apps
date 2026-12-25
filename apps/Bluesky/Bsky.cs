@@ -190,7 +190,7 @@ namespace Bluesky
                         Uri = Str(o, "uri"),
                         Name = Str(o, "displayName"),
                         Description = Str(o, "description"),
-                        By = creator == null ? string.Empty : "de @" + Str(creator, "handle"),
+                        By = creator == null ? string.Empty : Rocka.Lang.L("de @") + Str(creator, "handle"),
                         AvatarUrl = Jpeg(Str(o, "avatar"))
                     });
                 }
@@ -310,7 +310,9 @@ namespace Bluesky
             p.HandleTime = "  @" + p.Handle + "  ·  " + Ago(when);
 
             int likes = (int)Num(post, "likeCount"), reposts = (int)Num(post, "repostCount"), replies = (int)Num(post, "replyCount");
-            p.Counts = likes + (likes == 1 ? " gosto" : " gostos") + "  ·  " + reposts + (reposts == 1 ? " repostagem" : " repostagens") + "  ·  " + replies + (replies == 1 ? " resposta" : " respostas");
+            p.Counts = string.Format(likes == 1 ? Rocka.Lingua.T("{0} gosto", "{0} like") : Rocka.Lingua.T("{0} gostos", "{0} likes"), likes) + "  ·  "
+                + string.Format(reposts == 1 ? Rocka.Lingua.T("{0} repostagem", "{0} repost") : Rocka.Lingua.T("{0} repostagens", "{0} reposts"), reposts) + "  ·  "
+                + string.Format(replies == 1 ? Rocka.Lingua.T("{0} resposta", "{0} reply") : Rocka.Lingua.T("{0} respostas", "{0} replies"), replies);
 
             ParseEmbed(p, Obj(post, "embed"));
             return p;
@@ -330,8 +332,8 @@ namespace Bluesky
             else if (type.EndsWith("video#view"))
             {
                 p.ImageUrl = Jpeg(Str(embed, "thumbnail"));
-                p.CardTitle = "vídeo";
-                p.CardText = "toca para ver a publicação no site";
+                p.CardTitle = Rocka.Lang.L("vídeo");
+                p.CardText = Rocka.Lang.L("toca para ver a publicação no site");
                 p.CardUri = p.WebUrl;
             }
             else if (type.EndsWith("external#view"))
@@ -381,7 +383,7 @@ namespace Bluesky
             person.Description = Str(o, "description");
             person.AvatarUrl = Jpeg(Str(o, "avatar"));
             if (o.ContainsKey("followersCount"))
-                person.Stats = (int)Num(o, "followersCount") + " seguidores  ·  " + (int)Num(o, "followsCount") + " a seguir  ·  " + (int)Num(o, "postsCount") + " publicações";
+                person.Stats = (int)Num(o, "followersCount") + Rocka.Lang.L(" seguidores  ·  ") + (int)Num(o, "followsCount") + Rocka.Lang.L(" a seguir  ·  ") + (int)Num(o, "postsCount") + Rocka.Lang.L(" publicações");
             return person;
         }
 
@@ -390,11 +392,11 @@ namespace Bluesky
         public static string Ago(DateTimeOffset when)
         {
             TimeSpan d = DateTimeOffset.Now - when;
-            if (d.TotalSeconds < 90) return "agora";
+            if (d.TotalSeconds < 90) return Rocka.Lang.L("agora");
             if (d.TotalMinutes < 60) return (int)d.TotalMinutes + " min";
             if (d.TotalHours < 24) return (int)d.TotalHours + " h";
             if (d.TotalDays < 7) return (int)d.TotalDays + " d";
-            return when.ToLocalTime().ToString("d MMM", new CultureInfo("pt-PT"));
+            return when.ToLocalTime().ToString("d MMM", Rocka.Lingua.Culture);
         }
 
         private static string NullIfEmpty(string s) { return string.IsNullOrEmpty(s) ? null : s; }

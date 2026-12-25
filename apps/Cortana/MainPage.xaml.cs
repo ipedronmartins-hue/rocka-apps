@@ -77,8 +77,22 @@ namespace Cortana
         // "Bom dia" with the name and a line of her own under it
         private static string Hello() { return Persona.Greeting() + "\n" + Persona.Opening(); }
 
-        public void GoToPending()
+        public async void GoToPending()
         {
+            if (App.Listen) { App.Listen = false; App.PendingTab = null; CloseSheet(); await Dispatcher.RunAsync(Windows.UI.Core.CoreDispatcherPriority.Low, () => Mic_Click(this, null)); return; }
+            string asked = App.PendingAsk; App.PendingAsk = null;
+            if (!string.IsNullOrEmpty(asked))
+            {
+                App.PendingTab = null;
+                try
+                {
+                    await Dispatcher.RunAsync(Windows.UI.Core.CoreDispatcherPriority.Low, () => { });   // on a cold start the window is not active yet, and could not open another app
+                    CloseSheet();
+                    if (App.AskNow) await AnswerAsync(asked); else AskBox.Text = asked;
+                }
+                catch (Exception ex) { Rocka.Falhas.Report(ex); }
+                return;
+            }
             string tab = App.PendingTab;
             App.PendingTab = null;
             if (tab == null) return;
@@ -132,7 +146,7 @@ namespace Cortana
             await Task.WhenAll(weatherUi, agendaUi);
             try { await Live.ShareAsync(_weather, _sport, _agenda); } catch (Exception) { }
             await Task.WhenAll(newsUi, games);
-            try { Live.Tile(_weather, _news, _sport, _agenda, Games.Highlights(_games, 2).Select(Games.Line).ToList()); } catch (Exception) { }
+            try { Live.Tile(_weather, _news, _sport, _agenda, Games.Highlights(_games, 2).Select(Games.Line).ToList(), await Live.WaitingAsync()); } catch (Exception) { }
             // a second time only because the sport arrived after the first (the weather went to the lock screen as soon as it came)
             try { await Live.ShareAsync(_weather, _sport, _agenda); } catch (Exception) { }
         }
@@ -603,6 +617,7 @@ namespace Cortana
             AlertSport.Header = L.T("desporto", "sport");
             AlertSport.OnContent = L.T("no máximo um aviso de duas em duas horas", "at most one alert every two hours");
             foreach (ToggleSwitch s in new[] { AlertWeather, AlertNews, AlertSport }) s.OffContent = L.T("desligado", "off");
+            PinLabel.Text = L.T("no ecrã inicial do Windows", "on Windows' start screen"); PinTalk.Content = L.T("fixar: falar com a Aura", "pin: talk to Aura"); PinDay.Content = L.T("fixar: o meu dia", "pin: my day"); PinRead.Content = L.T("fixar: o que tenho por ler", "pin: what is unread");
             UseGps.Header = L.T("o tempo usa", "weather uses");
             UseGps.OnContent = L.T("a minha localização", "my location");
             UseGps.OffContent = L.T("a cidade escolhida", "the chosen city");
@@ -621,6 +636,18 @@ namespace Cortana
                 story.Children.Add(a);
             }
             story.Begin();
+        }
+
+        private async void Pin_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                Button b = (Button)sender; bool done = b == PinTalk ? await Live.PinAsync("ouvir", L.T("falar", "talk"), "ouvir", "Square150x150Logo.png")
+                    : b == PinDay ? await Live.PinAsync("dia", L.T("o meu dia", "my day"), "ask:" + L.T("como é o meu dia", "how is my day"), "Suite/Agenda.png")
+                    : await Live.PinAsync("porler", L.T("por ler", "unread"), "ask:" + L.T("o que tenho por ler", "what is unread"), "Suite/Zap5.png");
+                CityStatus.Text = done ? L.T("Está no ecrã inicial.", "It is on the start screen.") : L.T("Não foi fixado.", "Not pinned.");
+            }
+            catch (Exception ex) { CityStatus.Text = Rocka.Falhas.Say(ex); }
         }
 
         // touching Cortana listens, as the circle always did
@@ -676,6 +703,18 @@ namespace Cortana
                 case Intent.Sport: Sheet.Visibility = Visibility.Collapsed; Select(_games.Count > 0 ? "jogos" : "desporto"); break;
                 case Intent.Agenda: Sheet.Visibility = Visibility.Collapsed; Select("agenda"); break;
                 case Intent.Home: Sheet.Visibility = Visibility.Collapsed; Select("hoje"); break;
+                case Intent.Day:
+                {
+                    // the three things a day starts with, in one answer: the weather, the next appointment, and what waits in the apps
+                    List<string> parts = new List<string>();
+                    if (_weather != null) parts.Add(Persona.WeatherWord(_weather) + " " + Persona.WeatherLine(_weather));
+                    List<Appt> booked = _agenda; bool read = true;
+                    if (booked == null || booked.Count == 0) try { booked = await Data.AgendaAsync(14); read = Data.AgendaRead || booked.Count > 0; } catch (Exception) { read = false; }   // from her tile the first reading may still be on its way
+                    Appt next = read ? Appt.Next(booked) : null; parts.Add(!read ? L.T("Não consegui ler a agenda.", "I could not read the calendar.") : next == null ? L.T("Não tens nada marcado.", "Nothing is booked.") : Persona.Reminder(next)); parts.Add(await Brain.UnreadAsync());
+                    string day = string.Join("\n", parts);
+                    Sheet.Visibility = Visibility.Visible; AnswerText.Text = day; await Voice.SpeakAsync(Player, day);
+                    break;
+                }
                 case Intent.Unread:
                 {
                     // what every app left in the shared folder: how many, where, and the last few by who wrote them

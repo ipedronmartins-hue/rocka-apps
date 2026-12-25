@@ -44,7 +44,7 @@ namespace Rocka
                 foreach (string l in Lines) lines.Add(JsonValue.CreateStringValue(l ?? string.Empty));
                 foreach (string l in Private) priv.Add(JsonValue.CreateStringValue(l ?? string.Empty));
                 o["lines"] = lines; o["private"] = priv;
-                StorageFile tmp = await f.CreateFileAsync(App + ".tmp", CreationCollisionOption.ReplaceExisting);
+                StorageFile tmp = await f.CreateFileAsync(App + "." + Windows.ApplicationModel.Package.Current.Id.Name + ".tmp", CreationCollisionOption.ReplaceExisting);
                 await FileIO.WriteTextAsync(tmp, o.Stringify());
                 await tmp.RenameAsync(App + ".json", NameCollisionOption.ReplaceExisting);
             }

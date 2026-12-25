@@ -13,6 +13,7 @@ namespace Mapas
         public string Type, Modifier, Street;
         public double Distance;   // metres of this step, from its manoeuvre to the next one
         public int Exit;          // roundabouts
+        public int Index;         // of its point in the line
 
         public string Glyph
         {
@@ -37,12 +38,12 @@ namespace Mapas
         {
             get
             {
-                string on = string.IsNullOrEmpty(Street) ? string.Empty : Rocka.Lang.L(" para ") + Street;
+                string on = string.IsNullOrEmpty(Street) ? string.Empty : Geo.Part(" para ") + Street;
                 switch (Type)
                 {
-                    case "depart": return Rocka.Lang.L("Segue") + (string.IsNullOrEmpty(Street) ? string.Empty : Rocka.Lang.L(" por ") + Street);
+                    case "depart": return Rocka.Lang.L("Segue") + (string.IsNullOrEmpty(Street) ? string.Empty : Geo.Part(" por ") + Street);
                     case "arrive": return Rocka.Lang.L("Chegaste ao destino");
-                    case "roundabout": case "rotary": return Rocka.Lang.L("Na rotunda, sai na ") + Ordinal(Exit) + Rocka.Lang.L(" saída") + on;
+                    case "roundabout": case "rotary": return Geo.Part("Na rotunda, sai na ") + (Rocka.Lang.English ? Math.Max(1, Exit).ToString() : Ordinal(Exit) + " saída") + on;   // "take exit 2"
                 }
                 switch (Modifier)
                 {
@@ -70,6 +71,21 @@ namespace Mapas
         public List<BasicGeoposition> Points = new List<BasicGeoposition>();
         public List<Step> Steps = new List<Step>();
         public double Distance, Duration;
+        public bool Kept;   // drawn another day: the phone may be anywhere along it
+
+        /// <summary>The first manoeuvre still ahead of a point.</summary>
+        public int StepFrom(BasicGeoposition here)
+        {
+            int near = 1;
+            double best = double.MaxValue;
+            for (int i = 1; i < Points.Count; i++)
+            {
+                double d = Geo.ToSegment(here, Points[i - 1], Points[i]);
+                if (d < best) { best = d; near = i; }
+            }
+            int step = Steps.FindIndex(s => s.Type != "depart" && s.Index >= near);
+            return step < 0 ? Steps.Count - 1 : step;
+        }
 
         // a BRouter GeoJSON answer: one LineString and its "voicehints" [point index, command, roundabout exit, metres to the next, angle]
         public static Route ParseBRouter(JsonObject root)
@@ -97,7 +113,7 @@ namespace Mapas
                     if (h.Count < 3) continue;
                     int at = (int)h[0].GetNumber(), cmd = (int)h[1].GetNumber(), exit = (int)h[2].GetNumber();
                     if (at < 0 || at >= r.Points.Count) continue;
-                    Step s = new Step { At = r.Points[at], Type = "turn", Exit = exit, Distance = h.Count > 3 ? h[3].GetNumber() : 0 };
+                    Step s = new Step { At = r.Points[at], Index = at, Type = "turn", Exit = exit, Distance = h.Count > 3 ? h[3].GetNumber() : 0 };
                     switch (cmd)
                     {
                         case 2: s.Modifier = "left"; break;
@@ -112,7 +128,7 @@ namespace Mapas
                     }
                     r.Steps.Add(s);
                 }
-            r.Steps.Add(new Step { At = r.Points[r.Points.Count - 1], Type = "arrive" });
+            r.Steps.Add(new Step { At = r.Points[r.Points.Count - 1], Index = r.Points.Count - 1, Type = "arrive" });
             // each step's distance: from its manoeuvre to the next one, along the line
             for (int i = 0; i + 1 < r.Steps.Count; i++)
                 if (r.Steps[i].Distance <= 0) r.Steps[i].Distance = Geo.Metres(r.Steps[i].At, r.Steps[i + 1].At);
@@ -156,6 +172,13 @@ namespace Mapas
 
     internal static class Geo
     {
+        /// <summary>A piece of a sentence, with its spaces at the ends: the lists of words hold it without them.</summary>
+        public static string Part(string text)
+        {
+            string words = text.Trim();
+            return text.Replace(words, Rocka.Lang.L(words));
+        }
+
         public const double Earth = 6371000;
 
         public static double Metres(BasicGeoposition a, BasicGeoposition b)
@@ -200,7 +223,7 @@ namespace Mapas
 
         public static string Distance(double metres)
         {
-            CultureInfo pt = CultureInfo.CurrentCulture;
+            CultureInfo pt = Rocka.Lingua.Culture;
             return metres < 950 ? (Math.Round(metres / 10) * 10) + " m" : (metres / 1000).ToString(metres < 20000 ? "0.0" : "0", pt) + " km";
         }
 

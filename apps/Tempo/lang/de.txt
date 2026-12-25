@@ -1,0 +1,162 @@
+Clear sky	Klar
+Mostly clear	Meist klar
+Partly cloudy	Teils bewölkt
+Overcast	Bedeckt
+Cloudy	Bewölkt
+Fog	Nebel
+Drizzle	Nieselregen
+Freezing rain	Gefrierender Regen
+Light rain	Leichter Regen
+Rain	Regen
+Heavy rain	Starker Regen
+Snow	Schnee
+Heavy snow	Starker Schneefall
+Showers	Schauer
+Heavy showers	Starke Schauer
+Snow showers	Schneeschauer
+Thunderstorm	Gewitter
+Thunderstorm with hail	Gewitter mit Hagel
+No rain in the next two hours.	Kein Regen in den nächsten zwei Stunden.
+Rain from	Regen ab
+Rain for the next two hours.	Regen in den nächsten zwei Stunden.
+Rain until	Regen bis
+the north	Norden
+the northeast	Nordosten
+the east	Osten
+the southeast	Südosten
+the south	Süden
+the southwest	Südwesten
+the west	Westen
+the northwest	Nordwesten
+from	aus
+low	niedrig
+moderate	mäßig
+high	hoch
+very high	sehr hoch
+extreme	extrem
+good	gut
+fair	ordentlich
+medium	mittel
+poor	schlecht
+very poor	sehr schlecht
+today	heute
+tomorrow	morgen
+now	jetzt
+hours	Stunden
+days	Tage
+places	Orte
+Places	Orte
+refresh	aktualisieren
+appearance	Aussehen
+thanks	Danksagung
+use °C and km/h	°C und km/h verwenden
+use °F and mph	°F und mph verwenden
+the next 24 hours	die nächsten 24 Stunden
+Choose a place	Wähle einen Ort
+Touch "places", below: search a town by name or use where you are.	Tippe unten auf "Orte": suche einen Ort oder nutze deinen Standort.
+refreshing...	wird aktualisiert...
+ · warnings by IPMA	 · Warnungen von IPMA
+updated at	aktualisiert um
+No connection. Forecast kept on	Keine Verbindung. Vorhersage vom
+The forecast came empty. Try again in a while.	Die Vorhersage kam leer an. Versuche es später.
+feels like	gefühlt
+wind	Wind
+gusts	Böen
+rain today	Regen heute
+rain	Regen
+humidity	Luftfeuchte
+UV index today	UV-Index heute
+pressure	Luftdruck
+sunrise	Sonnenaufgang
+sunset	Sonnenuntergang
+air quality	Luftqualität
+I couldn't check for IPMA warnings.	IPMA-Warnungen konnten nicht geprüft werden.
+Red warning	Rote Warnung
+Orange warning	Orange Warnung
+Yellow warning	Gelbe Warnung
+Rough sea	Seegang
+Cold	Kälte
+Heat	Hitze
+Rainfall	Niederschlag
+search a town, in any country	Ort suchen, in jedem Land
+use where I am	meinen Standort verwenden
+near me	in meiner Nähe
+You have no places kept yet.	Noch keine gespeicherten Orte.
+Your places. Hold one to remove it.	Deine Orte. Halte einen gedrückt, um ihn zu entfernen.
+searching...	Suche...
+No town with that name.	Kein Ort mit diesem Namen.
+remove	entfernen
+Location is off for this app. Turn it on in the phone's settings, under Privacy, or search the place by name.	Der Standort ist für diese App aus. Schalte ihn in den Einstellungen unter Datenschutz ein oder suche den Ort.
+I couldn't find where you are. Search the place by name.	Standort nicht gefunden. Suche den Ort nach Namen.
+Wind	Wind
+something failed on the phone	etwas ist auf dem Handy fehlgeschlagen
+That did not work. Try again.	Das hat nicht geklappt. Versuch es noch einmal.
+It took too long. Try again.	Es hat zu lange gedauert. Versuch es noch einmal.
+No connection. Check the internet and try again.	Keine Verbindung. Prüfe das Internet und versuch es noch einmal.
+The phone is out of space.	Der Speicher des Handys ist voll.
+The phone is out of memory. Close other apps.	Dem Handy fehlt Arbeitsspeicher. Schließe andere Apps.
+The server refused the request.	Der Server hat die Anfrage abgelehnt.
+This is no longer available.	Das gibt es nicht mehr.
+Too many requests. Wait a little.	Zu viele Anfragen. Warte ein wenig.
+The server has a problem. Try later.	Der Server hat ein Problem. Versuch es später.
+The file is no longer there.	Die Datei ist nicht mehr da.
+The phone said no. Check this app's permissions.	Das Handy hat es verweigert. Prüfe die Berechtigungen dieser App.
+What failed	Was fehlgeschlagen ist
+The app did not open properly.	Die App wurde nicht richtig geöffnet.
+try again	erneut versuchen
+yesterday	gestern
+FIRST STEPS	ERSTE SCHRITTE
+Everything is connected.	Alles ist verbunden.
+{0} of {1} done · each one brings more into your phone	{0} von {1} erledigt · jeder bringt mehr auf dein Handy
+the session ended: sign in again	die Sitzung ist beendet: melde dich wieder an
+sign in	anmelden
+look: theme and background picture	Aussehen: Design und Hintergrundbild
+look	Aussehen
+Theme	Design
+the phone's	die des Handys
+dark	dunkel
+light	Licht
+Background	Hintergrund
+no picture	kein Bild
+the app's picture	Bild der App
+the app's picture (none here)	Bild der App (hier keins)
+a photo of mine	ein Foto von mir
+Pick the photo below.	Wähle das Foto unten.
+choose photo	Foto wählen
+Photo set.	Foto gesetzt.
+Veil over the picture	Schleier über dem Bild
+strong	stark
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Gilt für alle Apps. Manche Teile ändern sich erst beim nächsten Öffnen. Die Sprache richtet sich nach dem Handy.
+No photo chosen.	Kein Foto gewählt.
+Could not use the photo:	Das Foto ließ sich nicht verwenden:
+screen	Bildschirm
+scale	Skalierung
+text	Text
+system:	System:
+your chats on this phone	deine Chats auf diesem Handy
+open	öffnen
+WhatsApp contacts in People	WhatsApp-Kontakte in Leute
+a message button on each contact card	eine Nachrichten-Schaltfläche auf jeder Kontaktkarte
+bring them	holen
+WhatsApp always connected	WhatsApp immer verbunden
+messages arrive at once, even with the screen locked	Nachrichten kommen sofort, auch bei gesperrtem Bildschirm
+turn on	einschalten
+the feed in Gram, messages in Direct, photos in social	der Feed in Gram, Nachrichten in Direct, Fotos in Social
+posts in social and mention alerts	Beiträge in Social und Erwähnungs-Meldungen
+your communities in social	deine Communities in Social
+Google account in YouTube	Google-Konto in YouTube
+your subscriptions and likes	deine Abos und Likes
+save	speichern
+The newspapers	Die Zeitungen
+The Windows 10 Mobile community	Die Windows-10-Mobile-Community
+Made by Rocka, not for profit.	Von Rocka gemacht, ohne Gewinn.
+close	schließen
+This could not be read now. It was left as it was; try again.	Das ließ sich jetzt nicht lesen. Es blieb, wie es war; versuch es noch einmal.
+The backup file is damaged or incomplete. Nothing was changed.	Die Sicherungsdatei ist beschädigt oder unvollständig. Nichts wurde geändert.
+One of the parts changed during the backup. Try again.	Ein Teil hat sich während der Sicherung geändert. Versuch es noch einmal.
+This file is not a backup of these apps.	Diese Datei ist keine Sicherung dieser Apps.
+This backup was made by a newer version. Update this app first.	Diese Sicherung stammt von einer neueren Version. Aktualisiere zuerst diese App.
+The password does not open this backup.	Das Passwort öffnet diese Sicherung nicht.
+This was kept by a newer version of this app. Update it first.	Das stammt von einer neueren Version dieser App. Aktualisiere sie zuerst.
+The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Der Eintrag der vorigen Wiederherstellung ist beschädigt und lässt sich nicht mehr rückgängig machen. Wähle „passt so“.
+One part was put back by another version of this app. Update it and try again.	Ein Teil wurde von einer anderen Version dieser App wiederhergestellt. Aktualisiere sie und versuch es noch einmal.

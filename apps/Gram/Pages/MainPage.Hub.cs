@@ -83,13 +83,15 @@ namespace Gram
         private void DrawStories()
         {
             double cell = Math.Floor((ColumnWidth + 6) / 4), side = cell - 6;
-            StoryTiles.ItemWidth = StoryTiles.ItemHeight = cell;
+            StoryTiles.ItemWidth = cell; StoryTiles.ItemHeight = cell + 20;   // round pictures, with the name under them
             StoryTiles.Children.Clear();
             int shown = _allStories || _stories.Count <= 4 ? _stories.Count : 3;
             for (int i = 0; i < shown; i++)
             {
                 Story s = _stories[i];
-                Button tile = Tile(s.User.Pic, i == 0 ? cell * 2 - 6 : side, s.Name, null, !s.Seen);
+                double size = i == 0 ? cell * 2 - 6 : side;
+                // the ring says it: Instagram's colours while there is something to see, a thin grey one after
+                Button tile = Rocka.Ui.HubTiles.Round(Ui.Image(s.User.Pic, (int)size), size, s.Name, null, s.Seen ? Ui.Faint : Ui.Res("BrandRing"), s.Seen ? 1 : 3, Plum, null);
                 if (s.Seen) tile.Opacity = 0.6;
                 tile.Click += (a, b) => { StoryPage.Queue = new List<Story>(_stories); Frame.Navigate(typeof(StoryPage), s); };
                 if (i == 0) Rocka.Ui.HubTiles.Span(tile, 2, 2);
@@ -99,7 +101,7 @@ namespace Gram
             if (_stories.Count == 0) StoryTiles.Children.Add(SelfStoryTile(side));
             if (shown < _stories.Count)
             {
-                Button more = Rocka.Ui.HubTiles.Sign(side, "+" + (_stories.Count - shown), 24, Plum, Rocka.Lang.L("mais histórias"));
+                Button more = Rocka.Ui.HubTiles.RoundSign(side, "+" + (_stories.Count - shown), 24, Plum, Rocka.Lang.L("mais"), Rocka.Lang.L("mais histórias"));
                 more.Click += (a, b) => { _allStories = true; DrawStories(); };
                 StoryTiles.Children.Add(more);
             }
@@ -107,7 +109,7 @@ namespace Gram
 
         private Button SelfStoryTile(double side)
         {
-            Button tile = Rocka.Ui.HubTiles.Sign(side, "+", 40, Ui.Accent, Rocka.Lang.L("a tua história"));
+            Button tile = Rocka.Ui.HubTiles.RoundSign(side, "+", 36, Ui.Accent, Rocka.Lang.L("tu"), Rocka.Lang.L("a tua história"));
             tile.Click += (a, b) => Frame.Navigate(typeof(ComposePage));
             return tile;
         }
@@ -122,7 +124,7 @@ namespace Gram
             double side = Math.Floor((ColumnWidth - 6) / 2);
             foreach (Thread t in top)
             {
-                Button tile = Tile(t.Pic, side, t.Title, t.Preview ?? string.Empty, t.Unread);
+                Button tile = Rocka.Ui.HubTiles.Round(Ui.Image(t.Pic, (int)side), side, t.Title, t.Preview ?? string.Empty, null, 0, Plum, !t.Unread ? null : t.Muted ? Ui.Faint : Ui.Accent);
                 tile.DataContext = t;   // the menu of a long touch reads it from here, as on a row
                 tile.PointerEntered += (s, e) => _heldTile = false;
                 tile.Holding += (s, e) => { if (e.HoldingState == Windows.UI.Input.HoldingState.Started) _heldTile = true; Thread_Holding(s, e); };
@@ -145,11 +147,11 @@ namespace Gram
         {
             Thread t = _opened;
             _opened = null;
-            if (t == null || !t.Unread) return;
-            t.Unread = false;
+            if (t == null) return;
+            t.Unread = false;   // and it may have been silenced in there: its row is drawn again
             int at = _threads.IndexOf(t);
             if (at >= 0) _threads[at] = t; else ApplyThreads();
-            DirectTileNews();
+            DirectTileNews(); TellOutside();
         }
 
         private void ThreadSearch_Click(object sender, RoutedEventArgs e)
@@ -195,7 +197,7 @@ namespace Gram
                 tile.EnableNotificationQueue(true);
                 tile.Clear();
                 BadgeUpdater badge = BadgeUpdateManager.CreateBadgeUpdaterForSecondaryTile(DirectTile);
-                List<Thread> unread = _threadsAll.Where(t => t.Unread).ToList();
+                List<Thread> unread = _threadsAll.Where(t => t.Unread && !t.Muted).ToList();
                 if (unread.Count == 0) { badge.Clear(); return; }
                 XmlDocument number = new XmlDocument();
                 number.LoadXml("<badge value=\"" + Math.Min(99, unread.Count) + "\"/>");

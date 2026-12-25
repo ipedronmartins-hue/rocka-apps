@@ -25,11 +25,75 @@ namespace Rocka
             {
                 await ContaGoogle.ReadAsync();
                 if (ContaGoogle.SignedIn && (scope == null || ContaGoogle.Can(scope))) return await LeaveAsync();
-                if (!ContaGoogle.HasClient && !await AskClientAsync()) return false;
-                return await SignInAsync(scope);
+                // a client of the TV kind cannot ask for the mail: it takes one of the other kind, that signs in for every app
+                if ((!ContaGoogle.HasClient || (scope == ContaGoogle.Mail && !ContaGoogle.ByPage)) && !await AskClientAsync(scope == ContaGoogle.Mail)) return false;
+                return ContaGoogle.ByPage ? await PageAsync(scope) : await SignInAsync(scope);
             }
             catch (Exception ex) { await SayAsync(Falhas.Say(ex)); return false; }
             finally { _open = false; }
+        }
+
+        // ---- on Google's page, in Metro ----
+
+        private static TaskCompletionSource<bool> _back;
+
+        private static string Me()
+        {
+            // Rocka.Gmail answers to rocka-gmail:, and so do the others
+            string n = Windows.ApplicationModel.Package.Current.Id.Name;
+            return "rocka-" + n.Substring(n.LastIndexOf('.') + 1).ToLowerInvariant();
+        }
+
+        /// <summary>For each app's OnActivated: true when this was Google's answer, coming back from Metro. "done" runs at the end when the app was closed meanwhile and nobody was waiting any more.</summary>
+        public static bool Voltou(Windows.ApplicationModel.Activation.IActivatedEventArgs args, Action done = null)
+        {
+            var p = args as Windows.ApplicationModel.Activation.ProtocolActivatedEventArgs;
+            if (p == null || p.Uri == null || p.Uri.AbsolutePath.Trim('/') != "entrar-google") return false;
+            var go = AnswerAsync(p.Uri, done);
+            return true;
+        }
+
+        private static async Task AnswerAsync(Uri answer, Action done)
+        {
+            bool? ok;
+            try { ok = await ContaGoogle.PageAnswerAsync(answer); }
+            catch (Exception ex) { ok = false; ContaGoogle.LastError = Falhas.Say(ex); }
+            if (ok == null) return;   // nobody asked
+            TaskCompletionSource<bool> to = _back;
+            if (to != null) { to.TrySetResult(ok.Value); return; }
+            if (ok.Value) { try { await Passos.MarkAsync("tubo", "tubo.google", true); } catch (Exception) { } if (done != null) done(); }
+            else await SayAsync(ContaGoogle.LastError);
+        }
+
+        private static async Task<bool> PageAsync(string scope)
+        {
+            TaskCompletionSource<bool> back = _back = new TaskCompletionSource<bool>();
+            ContaGoogle.LastError = null;
+            try
+            {
+                if (!await Links.MetroAsync(ContaGoogle.PageAsk(Me())))
+                {
+                    ContaGoogle.PageForget();
+                    await SayAsync(Lingua.T("Para entrares com o teu email e palavra-passe é preciso o nosso browser, o Metro (5.2.2 ou mais novo). Instala-o e toca outra vez em entrar.", "To sign in with your email and password you need our browser, Metro (5.2.2 or newer). Install it and touch sign in again."));
+                    return false;
+                }
+                bool closed = false;
+                StackPanel p = new StackPanel();
+                p.Children.Add(Line(Lingua.T("Entra na página da Google que abriu no Metro, com o teu email e palavra-passe, e deixa tudo marcado. No fim voltas aqui sozinho.", "Sign in on Google's page, open in Metro, with your email and password, and leave everything ticked. At the end you come back here by yourself.")));
+                p.Children.Add(Line(Lingua.T("Se a Google disser que não verificou a app, é por ser o teu próprio projeto: toca em Avançadas e continua. Se o Metro ficar numa página que não abre, precisas do Metro 5.2.2 ou mais novo.", "If Google says it has not verified the app, that is because it is your own project: touch Advanced and go on. If Metro stops at a page that does not open, you need Metro 5.2.2 or newer."), 13, 0));
+                ContentDialog box = new ContentDialog { Title = Lingua.T("Entrar com a Google", "Sign in with Google"), Content = p, SecondaryButtonText = Lingua.T("cancelar", "cancel") };
+                box.Closed += (s, a) => { closed = true; back.TrySetResult(false); };
+                if (!back.Task.IsCompleted) { var shown = box.ShowAsync(); }   // the answer may be here already
+                bool ok = await back.Task;
+                if (closed) { ContaGoogle.PageForget(); return false; }   // given up
+                try { box.Hide(); } catch (Exception) { }
+                if (!ok) { await SayAsync(ContaGoogle.LastError ?? Lingua.T("A entrada não se completou. Tenta outra vez.", "The sign-in did not finish. Try again.")); return false; }
+                await Passos.MarkAsync("tubo", "tubo.google", true);
+                if (scope == null || ContaGoogle.Can(scope)) return true;
+                await SayAsync(Lingua.T("Entraste, mas sem a permissão que esta app precisa. Entra outra vez e deixa tudo marcado na página da Google.", "You are in, but without the permission this app needs. Sign in again and leave everything ticked on Google's page."));
+                return false;
+            }
+            finally { _back = null; }
         }
 
         private static async Task SayAsync(string text)
@@ -58,10 +122,11 @@ namespace Rocka
         }
 
         // Google gives accounts only to an app it knows: the person's own project, made once on the PC
-        private static async Task<bool> AskClientAsync()
+        private static async Task<bool> AskClientAsync(bool newKind)
         {
             string[] client = null;
             StackPanel p = new StackPanel();
+            if (newKind && ContaGoogle.HasClient) p.Children.Add(Line(Lingua.T("O ficheiro que já deste só serve para o YouTube e o Drive. Para o correio é preciso um do tipo \"Desktop app\", que passa a servir para tudo.", "The file you gave before is only for YouTube and Drive. Mail needs one of the type \"Desktop app\", which then works for everything."), 15, 10));
             p.Children.Add(Line(Lingua.T("Só desta vez, a Google pede o teu próprio cliente. Se já tens o ficheiro .json, abre-o aqui.", "Just this once, Google asks for your own client. If you have the .json file, open it here."), 15, 10));
             Button file = new Button { Content = Lingua.T("abrir o ficheiro da Google (.json)", "open Google's file (.json)"), HorizontalAlignment = HorizontalAlignment.Stretch, MinHeight = 44, Margin = new Thickness(0, 0, 0, 14) };
             ContentDialog ask = new ContentDialog
@@ -81,6 +146,7 @@ namespace Rocka
                     Windows.Storage.StorageFile f = await pick.PickSingleFileAsync();
                     if (f == null) return;
                     client = ContaGoogle.ReadClient(await Windows.Storage.FileIO.ReadTextAsync(f));
+                    if (newKind && client != null && client[2].Length == 0) client = null;
                     file.Content = client == null ? Lingua.T("esse não é o do cliente. Escolher outro", "that is not the client's. Choose another") : Lingua.T("lido: toca em seguinte", "read: touch next");
                     ask.IsPrimaryButtonEnabled = client != null;
                 }
@@ -90,13 +156,13 @@ namespace Rocka
             p.Children.Add(Line(Lingua.T("Para o ter, no PC, em console.cloud.google.com:", "To get it, on a PC, at console.cloud.google.com:"), 13, 6));
             string[] guide =
             {
-                Lingua.T("1. APIs e serviços > Biblioteca: ativa \"YouTube Data API v3\" e \"Google Drive API\".", "1. APIs & services > Library: enable \"YouTube Data API v3\" and \"Google Drive API\"."),
+                Lingua.T("1. APIs e serviços > Biblioteca: ativa \"Gmail API\", \"YouTube Data API v3\" e \"Google Drive API\".", "1. APIs & services > Library: enable \"Gmail API\", \"YouTube Data API v3\" and \"Google Drive API\"."),
                 Lingua.T("2. Google Auth Platform > Audience: \"External\", e junta o teu email em \"Test users\". Ou toca em \"Publish app\": assim a entrada não acaba ao fim de 7 dias.", "2. Google Auth Platform > Audience: \"External\", and add your email to \"Test users\". Or touch \"Publish app\": then the sign-in does not end after 7 days."),
-                Lingua.T("3. Google Auth Platform > Clients > Create client, do tipo \"TVs and Limited Input devices\". No fim, \"Download JSON\".", "3. Google Auth Platform > Clients > Create client, of the type \"TVs and Limited Input devices\". At the end, \"Download JSON\".")
+                Lingua.T("3. Google Auth Platform > Clients > Create client, do tipo \"Desktop app\". No fim, \"Download JSON\".", "3. Google Auth Platform > Clients > Create client, of the type \"Desktop app\". At the end, \"Download JSON\".")
             };
             foreach (string line in guide) p.Children.Add(Line(line, 13, 6));
             if (await ask.ShowAsync() != ContentDialogResult.Primary || client == null) return false;
-            await ContaGoogle.SetClientAsync(client[0], client[1]);
+            await ContaGoogle.SetClientAsync(client[0], client[1], client[2].Length > 0);
             return true;
         }
 

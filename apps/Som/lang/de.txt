@@ -36,10 +36,159 @@ The Google sign-in ended. Sign in again.	Die Google-Anmeldung ist abgelaufen. Me
 Your Google project's daily limit is used up. Come back tomorrow.	Das Tageslimit deines Google-Projekts ist erreicht. Komm morgen wieder.
 The YouTube Data API v3 is not enabled in your Google project.	Die YouTube Data API v3 ist in deinem Google-Projekt nicht aktiviert.
 Google refused the request.	Google hat die Anfrage abgelehnt.
-liked	gefällt mir
+liked	gefällt dir
 my playlists	meine Playlists
 sign in with Google	mit Google anmelden
 account	Konto
 No songs here.	Hier gibt es keine Musik.
 Your account has no playlists.	Dein Konto hat keine Playlists.
 look	Aussehen
+The podcast directory did not answer	Das Podcast-Verzeichnis hat nicht geantwortet
+The podcast did not answer	Der Podcast hat nicht geantwortet
+The podcast took too long to answer.	Der Podcast hat zu lange gebraucht.
+This podcast can't be read.	Dieser Podcast ist nicht lesbar.
+waiting for Wi-Fi	wartet auf WLAN
+A page came instead of the episode. The network may want you to sign in first.	Statt der Folge kam eine Seite. Vielleicht verlangt das Netz erst eine Anmeldung.
+saved on the phone	auf dem Telefon gespeichert
+listen	hören
+continue listening	weiterhören
+new episodes	neue Folgen
+recent	zuletzt gehört
+search a podcast	Podcast suchen
+open the player	Player öffnen
+left:	noch
+What you hear shows up here, so you can go on where you stopped. Start with a station, a podcast or your own songs.	Was du hörst, erscheint hier, damit du dort weitermachst, wo du aufgehört hast. Beginne mit einem Sender, einem Podcast oder deinen Songs.
+Search a podcast by name or subject and follow it. New episodes show up in "listen".	Suche einen Podcast nach Name oder Thema und folge ihm. Neue Folgen erscheinen unter "hören".
+‹ the ones I follow	‹ meine Podcasts
+No open podcast with that name.	Kein offener Podcast mit diesem Namen.
+This podcast has no episodes to hear.	Dieser Podcast hat keine Folgen.
+following ✓	gefolgt ✓
+follow	folgen
+heard	gehört
+halfway	angefangen
+Episode:	Folge:
+delete from the phone	vom Telefon löschen
+It is playing now. Delete it later.	Läuft gerade. Lösche es später.
+download to hear offline (Wi-Fi only)	zum Offline-Hören laden (nur WLAN)
+play next	als Nächstes
+remove from recent	aus zuletzt gehört entfernen
+remove from the queue	aus der Warteschlange entfernen
+up next	als Nächstes
+position	Position
+back 15 seconds	15 Sekunden zurück
+forward 30 seconds	30 Sekunden vor
+shuffle: on	Zufall: an
+shuffle: off	Zufall: aus
+speed	Tempo
+repeat: off	Wdh.: aus
+repeat: all	Wdh.: alle
+repeat: one	Wdh.: eins
+sleep: at end	Schlaf: am Ende
+sleep: off	Schlaf: aus
+sleep:	Schlaf:
+don't stop	nicht stoppen
+when this ends	wenn dies endet
+No connection to the podcast: only the saved episodes.	Keine Verbindung zum Podcast: nur gespeicherte Folgen.
+something failed on the phone	etwas ist auf dem Handy fehlgeschlagen
+That did not work. Try again.	Das hat nicht geklappt. Versuch es noch einmal.
+It took too long. Try again.	Es hat zu lange gedauert. Versuch es noch einmal.
+No connection. Check the internet and try again.	Keine Verbindung. Prüfe das Internet und versuch es noch einmal.
+The phone is out of space.	Der Speicher des Handys ist voll.
+The phone is out of memory. Close other apps.	Dem Handy fehlt Arbeitsspeicher. Schließe andere Apps.
+The server refused the request.	Der Server hat die Anfrage abgelehnt.
+This is no longer available.	Das gibt es nicht mehr.
+Too many requests. Wait a little.	Zu viele Anfragen. Warte ein wenig.
+The server has a problem. Try later.	Der Server hat ein Problem. Versuch es später.
+The file is no longer there.	Die Datei ist nicht mehr da.
+The phone said no. Check this app's permissions.	Das Handy hat es verweigert. Prüfe die Berechtigungen dieser App.
+What failed	Was fehlgeschlagen ist
+The app did not open properly.	Die App wurde nicht richtig geöffnet.
+try again	erneut versuchen
+Google does not know this client. Check that it is the right file and that the client is of the type "Desktop app". Touch sign in again to choose it again.	Google kennt diesen Client nicht. Prüfe, ob es die richtige Datei ist und der Client vom Typ „Desktop app“ ist. Tippe noch einmal auf Anmelden, um sie neu zu wählen.
+Google refused. Most likely your project is in "Testing" and your email is not on its list. In Google Auth Platform > Audience, add it to "Test users" or publish the app. Then try again.	Google hat abgelehnt. Wahrscheinlich steht dein Projekt auf „Testing“ und deine E-Mail nicht auf der Liste. Trage sie in Google Auth Platform > Zielgruppe unter „Test users“ ein oder veröffentliche die App. Versuch es dann noch einmal.
+The code expired or was used already. Touch sign in again for a new one.	Der Code ist abgelaufen oder schon benutzt. Tippe noch einmal auf Anmelden.
+This client only takes the organisation's accounts. In Google Auth Platform > Audience, choose "External".	Dieser Client nimmt nur Konten der Organisation. Wähle in Google Auth Platform > Zielgruppe „Extern“.
+An administrator's rule on this Google account blocks the app.	Eine Regel des Administrators blockiert die App in diesem Google-Konto.
+Google answered:	Google antwortete:
+Google answered something unexpected (	Google antwortete etwas Unerwartetes (
+Google accepted, but did not give a lasting sign-in. Try again.	Google hat zugestimmt, aber keine dauerhafte Anmeldung gegeben. Versuch es noch einmal.
+To sign in with your email and password you need our browser, Metro (5.2.2 or newer). Install it and touch sign in again.	Für die Anmeldung mit E-Mail und Passwort brauchst du unseren Browser Metro (5.2.2 oder neuer). Installiere ihn und tippe noch einmal auf Anmelden.
+Sign in on Google's page, open in Metro, with your email and password, and leave everything ticked. At the end you come back here by yourself.	Melde dich auf der Google-Seite in Metro mit E-Mail und Passwort an und lass alles angehakt. Danach kommst du von selbst hierher zurück.
+If Google says it has not verified the app, that is because it is your own project: touch Advanced and go on. If Metro stops at a page that does not open, you need Metro 5.2.2 or newer.	Sagt Google, dass es die App nicht überprüft hat, liegt das daran, dass es dein eigenes Projekt ist: tippe auf Erweitert und mach weiter. Bleibt Metro auf einer Seite stehen, brauchst du Metro 5.2.2 oder neuer.
+Sign in with Google	Mit Google anmelden
+cancel	abbrechen
+The sign-in did not finish. Try again.	Die Anmeldung wurde nicht beendet. Versuch es noch einmal.
+You are in, but without the permission this app needs. Sign in again and leave everything ticked on Google's page.	Du bist angemeldet, aber ohne die nötige Erlaubnis. Melde dich noch einmal an und lass auf der Google-Seite alles angehakt.
+Google account	Google-Konto
+You are signed in, in all our apps. Signing out here signs out of all of them.	Du bist in allen unseren Apps angemeldet. Hier abmelden heißt überall abmelden.
+sign out	abmelden
+stay	bleiben
+The file you gave before is only for YouTube and Drive. Mail needs one of the type "Desktop app", which then works for everything.	Die frühere Datei gilt nur für YouTube und Drive. Für Mail brauchst du eine vom Typ „Desktop app“, die dann für alles gilt.
+Just this once, Google asks for your own client. If you have the .json file, open it here.	Nur dieses eine Mal verlangt Google einen eigenen Client. Wenn du die .json-Datei hast, öffne sie hier.
+open Google's file (.json)	Google-Datei öffnen (.json)
+Google client	Google-Client
+that is not the client's. Choose another	das ist nicht die des Clients. Wähle eine andere
+read: touch next	gelesen: tippe auf Weiter
+To get it, on a PC, at console.cloud.google.com:	Um sie zu bekommen, am PC, auf console.cloud.google.com:
+1. APIs & services > Library: enable "Gmail API", "YouTube Data API v3" and "Google Drive API".	1. APIs & services > Library: aktiviere „Gmail API“, „YouTube Data API v3“ und „Google Drive API“.
+Scan it with another phone's camera and accept there.	Scanne ihn mit der Kamera eines anderen Handys und bestätige dort.
+waiting for you to accept	warte auf deine Zustimmung
+sign in on this phone	auf diesem Handy anmelden
+The code is copied: paste it on the page, accept and come back.	Der Code ist kopiert: füge ihn auf der Seite ein, bestätige und komm zurück.
+The code expired. Touch sign in again.	Der Code ist abgelaufen. Tippe noch einmal auf Anmelden.
+today	heute
+yesterday	gestern
+FIRST STEPS	ERSTE SCHRITTE
+Everything is connected.	Alles ist verbunden.
+{0} of {1} done · each one brings more into your phone	{0} von {1} erledigt · jeder bringt mehr auf dein Handy
+the session ended: sign in again	die Sitzung ist beendet: melde dich wieder an
+sign in	anmelden
+look: theme and background picture	Aussehen: Design und Hintergrundbild
+Theme	Design
+the phone's	die des Handys
+dark	dunkel
+light	Licht
+Background	Hintergrund
+no picture	kein Bild
+the app's picture	Bild der App
+the app's picture (none here)	Bild der App (hier keins)
+a photo of mine	ein Foto von mir
+Pick the photo below.	Wähle das Foto unten.
+choose photo	Foto wählen
+Photo set.	Foto gesetzt.
+Veil over the picture	Schleier über dem Bild
+medium	mittel
+strong	stark
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Gilt für alle Apps. Manche Teile ändern sich erst beim nächsten Öffnen. Die Sprache richtet sich nach dem Handy.
+No photo chosen.	Kein Foto gewählt.
+Could not use the photo:	Das Foto ließ sich nicht verwenden:
+screen	Bildschirm
+scale	Skalierung
+text	Text
+system:	System:
+your chats on this phone	deine Chats auf diesem Handy
+open	öffnen
+WhatsApp contacts in People	WhatsApp-Kontakte in Leute
+a message button on each contact card	eine Nachrichten-Schaltfläche auf jeder Kontaktkarte
+bring them	holen
+WhatsApp always connected	WhatsApp immer verbunden
+messages arrive at once, even with the screen locked	Nachrichten kommen sofort, auch bei gesperrtem Bildschirm
+turn on	einschalten
+the feed in Gram, messages in Direct, photos in social	der Feed in Gram, Nachrichten in Direct, Fotos in Social
+posts in social and mention alerts	Beiträge in Social und Erwähnungs-Meldungen
+your communities in social	deine Communities in Social
+Google account in YouTube	Google-Konto in YouTube
+your subscriptions and likes	deine Abos und Likes
+The newspapers	Die Zeitungen
+The Windows 10 Mobile community	Die Windows-10-Mobile-Community
+Made by Rocka, not for profit.	Von Rocka gemacht, ohne Gewinn.
+close	schließen
+This could not be read now. It was left as it was; try again.	Das ließ sich jetzt nicht lesen. Es blieb, wie es war; versuch es noch einmal.
+The backup file is damaged or incomplete. Nothing was changed.	Die Sicherungsdatei ist beschädigt oder unvollständig. Nichts wurde geändert.
+One of the parts changed during the backup. Try again.	Ein Teil hat sich während der Sicherung geändert. Versuch es noch einmal.
+This file is not a backup of these apps.	Diese Datei ist keine Sicherung dieser Apps.
+This backup was made by a newer version. Update this app first.	Diese Sicherung stammt von einer neueren Version. Aktualisiere zuerst diese App.
+The password does not open this backup.	Das Passwort öffnet diese Sicherung nicht.
+This was kept by a newer version of this app. Update it first.	Das stammt von einer neueren Version dieser App. Aktualisiere sie zuerst.
+The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Der Eintrag der vorigen Wiederherstellung ist beschädigt und lässt sich nicht mehr rückgängig machen. Wähle „passt so“.
+One part was put back by another version of this app. Update it and try again.	Ein Teil wurde von einer anderen Version dieser App wiederhergestellt. Aktualisiere sie und versuch es noch einmal.

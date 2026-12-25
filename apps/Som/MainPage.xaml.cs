@@ -35,11 +35,12 @@ namespace Som
             Rocka.YouTubePlayer.Attach(Tube);
             EventHandler changed = async (s, e) => { try { await Dispatcher.RunAsync(CoreDispatcherPriority.Normal, ShowNow); } catch (Exception) { } };
             Player.Changed += changed;
-            Unloaded += (s, e) => Player.Changed -= changed;   // let go when the app goes to the background (App drops the page)
-            Loaded += (s, e) => { Player.Changed -= changed; Player.Changed += changed; ShowNow(); };
+            Unloaded += (s, e) => { Player.Changed -= changed; Podcasts.Told -= Pod_Told; };   // let go when the app goes to the background (App drops the page)
+            Loaded += (s, e) => { Player.Changed -= changed; Player.Changed += changed; Podcasts.Told -= Pod_Told; Podcasts.Told += Pod_Told; if (!Podcasts.AnySaving) PodSaving.Visibility = Visibility.Collapsed; ShowNow(); };
             EventHandler<BackRequestedEventArgs> back = (s, a) =>
             {
-                if (Tabs.SelectedItem == ArchiveTab && _albums != null) { ArchiveBack_Click(null, null); a.Handled = true; }
+                if (Tabs.SelectedItem == PodTab && (_show != null || _found)) { PodBack_Click(null, null); a.Handled = true; }
+                else if (Tabs.SelectedItem == ArchiveTab && _albums != null) { ArchiveBack_Click(null, null); a.Handled = true; }
             };
             // the app leaves the screen: YouTube's player cannot go on (it is a page), so it pauses and says so on return
             WindowVisibilityChangedEventHandler seen = (s, a) => { if (!a.Visible && _youPlaying) TubeCommand(false); };
@@ -60,7 +61,8 @@ namespace Som
 
         protected override void OnNavigatedTo(NavigationEventArgs e)
         {
-            if (!_radioLoaded) LoadRadios(string.Empty);
+            if (Tabs.SelectedItem == null || Tabs.SelectedItem == HomeTab) LoadHome();
+            Task resume = Podcasts.ResumeAsync();
         }
 
         private readonly HashSet<TextBlock> _running = new HashSet<TextBlock>();
@@ -97,6 +99,9 @@ namespace Som
         private void Tabs_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (Tabs.SelectedItem == MineTab && !_mineLoaded) LoadMine();
+            else if (Tabs.SelectedItem == HomeTab) LoadHome();
+            else if (Tabs.SelectedItem == RadioTab && !_radioLoaded) LoadRadios(string.Empty);
+            else if (Tabs.SelectedItem == PodTab && _show == null && !_found) LoadShows();
             else if (Tabs.SelectedItem == FavTab) LoadFav();
             else if (Tabs.SelectedItem == YouTab) { Task show = ShowAccountAsync(); }
             else if (Tabs.SelectedItem == ArchiveTab && ArchiveList.ItemsSource == null) LoadArchive(string.Empty);
@@ -178,9 +183,9 @@ namespace Som
             words = (words ?? string.Empty).Trim();
             if (radio)
             {
+                _radioLoaded = true;
                 Tabs.SelectedItem = RadioTab;
                 RadioBox.Text = words;
-                _radioLoaded = true;
                 LoadRadios(words);
             }
             else
@@ -199,12 +204,12 @@ namespace Som
             List<Track> list = YouList.ItemsSource as List<Track>;
             if (list != null && list.Count > 0) PlayTube(list, list[0]);
         }
-        public void TestCommand(string c) { if (c.StartsWith("id")) { Track t = new Track { Kind = Kind.YouTube, Id = c.Substring(2), Title = c }; PlayTube(new List<Track> { t }, t); } else if (c == "next") Next_Click(null, null); else Play_Click(null, null); }
+        public void TestCommand(string c) { if (c == "guarda") { Task save = Podcasts.SaveAsync(((List<Track>)PodList.ItemsSource)[0]); return; } if (c.StartsWith("id")) { Track t = new Track { Kind = Kind.YouTube, Id = c.Substring(2), Title = c }; PlayTube(new List<Track> { t }, t); } else if (c == "next") Next_Click(null, null); else Play_Click(null, null); }
 #endif
 
         // ---- the person's own YouTube, with the Google account every app of ours shares ----
 
-        private async Task ShowAccountAsync()
+        internal async Task ShowAccountAsync()
         {
             try { await Rocka.ContaGoogle.ReadAsync(); } catch (Exception) { }
             bool there = Rocka.ContaGoogle.Can(Rocka.ContaGoogle.YouTube);
@@ -288,6 +293,8 @@ namespace Som
             Track t = e.ClickedItem as Track;
             if (t == null) return;
             List<Track> list = ((ListView)sender).ItemsSource as List<Track> ?? new List<Track> { t };
+            if (t.Kind == Kind.Show) { Tabs.SelectedItem = PodTab; OpenShow(t); return; }
+            if (sender == GoList || sender == NewList || sender == OldList || sender == KeptList) list = new List<Track> { t };
             // an archive album opens into its songs
             if (t.Kind == Kind.Archive && string.IsNullOrEmpty(t.Url))
             {
@@ -308,12 +315,20 @@ namespace Som
             StopTube();
             // a station plays alone; songs play on through the list (only the ones that are not YouTube)
             if (t.Kind == Kind.Radio) await Player.PlayAsync(new List<Track> { t }, 0);
+            // a podcast goes on to the episode that came out after: its list has the newest first
+            else if (t.Kind == Kind.Episode)
+            {
+                List<Track> q = list.Where(x => x.Kind == Kind.Episode).Reverse().ToList();
+                await Player.PlayAsync(q, Math.Max(0, q.IndexOf(t)));
+            }
             else
             {
-                List<Track> q = list.Where(x => x.Kind != Kind.YouTube && x.Kind != Kind.Radio && (x.Kind != Kind.Archive || !string.IsNullOrEmpty(x.Url))).ToList();
+                List<Track> q = list.Where(x => x.Kind != Kind.YouTube && x.Kind != Kind.Radio && x.Kind != Kind.Show && x.Kind != Kind.Episode && (x.Kind != Kind.Archive || !string.IsNullOrEmpty(x.Url))).ToList();
                 await Player.PlayAsync(q, Math.Max(0, q.IndexOf(t)));
             }
         }
+
+        internal void LeaveTube() { StopTube(); ShowNow(); }
 
         private void ShowNow()
         {
@@ -425,6 +440,7 @@ namespace Som
                 if (st == "ended") { NextTube(); return; }
                 if (st == "playing" || st == "paused")
                 {
+                    if (!started) { Task heard = Escuta.NoteAsync(t, 0, 0, false, true); }
                     if (!started) NowSub.Text = (t.Artist ?? string.Empty) + " · " + Rocka.Lang.L("YouTube, só com o ecrã ligado");
                     started = true;
                     _misses = still = 0;
@@ -542,6 +558,11 @@ namespace Som
                     }
                     catch (Exception ex) { ArchiveStatus.Text = Rocka.Lang.L("Não descarreguei: ") + Rocka.Falhas.Say(ex); }
                 });
+            if (t.Kind == Kind.Episode) EpisodeMenu(m, t);
+            if (t.Kind == Kind.Episode || t.Kind == Kind.Local || t.Kind == Kind.Archive && !string.IsNullOrEmpty(t.Url))
+                Add(m, Rocka.Lang.L("tocar a seguir"), async () => { StopTube(); await Player.PlayNextAsync(t); });
+            if (Tabs.SelectedItem == HomeTab)
+                Add(m, Rocka.Lang.L("tirar dos recentes"), async () => { await Escuta.RemoveAsync(t); LoadHome(); });
             if (t.Kind == Kind.YouTube)
                 Add(m, Rocka.Lang.L("tocar a mistura desta música"), () => { PlayTube(new List<Track> { t }, t); return Task.FromResult(0); });
             m.ShowAt(row);

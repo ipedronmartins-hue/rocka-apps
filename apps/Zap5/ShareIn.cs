@@ -107,6 +107,12 @@ namespace Zap
                     await client.FlushAsync();
                     op.ReportCompleted();
                 }
+                catch (Zap.Host.ZapClient.SendLaterException)
+                {
+                    // kept: it goes by itself with the app open. Not to be sent twice from here.
+                    status.Text = Rocka.Lang.L("Sem ligação: ficou guardada e sai sozinha.");
+                    try { await System.Threading.Tasks.Task.Delay(1800); op.ReportCompleted(); } catch (Exception) { }
+                }
                 catch (Exception ex)
                 {
                     AppCore.Log.Warn("partilha: envio falhou", ex);

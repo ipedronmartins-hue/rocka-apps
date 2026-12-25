@@ -1,0 +1,25 @@
+<Page
+    x:Class="Transportes.PathPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="using:Rocka.Ui"
+    Background="{ThemeResource W11Base}">
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+        <ui:AppHeader x:Name="Head" />
+        <StackPanel Grid.Row="1" Margin="12,8">
+            <TextBlock x:Name="NameText" Style="{StaticResource RkTitle}" TextWrapping="Wrap" />
+            <TextBlock x:Name="NoteText" Style="{StaticResource RkMeta}" MaxLines="0" TextWrapping="Wrap" />
+            <ComboBox x:Name="Ways" Visibility="Collapsed" HorizontalAlignment="Stretch" Margin="0,8,0,0" SelectionChanged="Ways_Changed" />
+        </StackPanel>
+        <ListView x:Name="Stops" Grid.Row="2" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Stop_Click" ItemContainerStyle="{StaticResource RkRow}">
+            <ListView.ItemTemplate><DataTemplate>
+                <Grid Padding="12,0" MinHeight="48">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="64" /><ColumnDefinition /></Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding Hora}" Style="{StaticResource RkMeta}" FontSize="15" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1" Text="{Binding Nome}" FontWeight="{Binding Peso}" Style="{ThemeResource RkBody}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                </Grid>
+            </DataTemplate></ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>

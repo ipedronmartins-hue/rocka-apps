@@ -24,6 +24,8 @@ namespace Cortana
 
         public string What { get { return L.T(Pt, En); } }
         public Uri Picture { get { return new Uri("ms-appx:///Assets/Suite/" + Package + ".png"); } }
+        /// <summary>The dark plate every icon of the set stands on, the same as on its tile.</summary>
+        public static Brush Plate { get { return new SolidColorBrush(Windows.UI.Color.FromArgb(255, 27, 34, 48)); } }
         public Brush Back
         {
             get { return new SolidColorBrush(Windows.UI.ColorHelper.FromArgb(0xFF, Convert.ToByte(Color.Substring(1, 2), 16), Convert.ToByte(Color.Substring(3, 2), 16), Convert.ToByte(Color.Substring(5, 2), 16))); }

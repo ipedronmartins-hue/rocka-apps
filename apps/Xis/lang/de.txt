@@ -98,3 +98,170 @@ X didn't send this post's replies.	X hat die Antworten auf diesen Post nicht ges
 more replies	weitere Antworten
 see the replies in the browser	Antworten im Browser ansehen
 try again	erneut versuchen
+The app uses the X session from a browser where you're already signed in. It stores only that session, in the phone's vault; never your password.	Die App nutzt die X-Sitzung eines Browsers, in dem du schon angemeldet bist. Sie speichert nur diese Sitzung, im Tresor des Handys; nie dein Passwort.
+1. On a PC	1. Am PC
+Open x.com in Chrome or Edge, signed in. Press F12 and open Application › Cookies › https://x.com. Copy the auth_token and ct0 values into a text file (for example x_sessao.txt), like this:	Öffne x.com in Chrome oder Edge, angemeldet. Drücke F12 und öffne Application › Cookies › https://x.com. Kopiere die Werte auth_token und ct0 in eine Textdatei (z. B. x_sessao.txt), so:
+Put the file in the phone's Documents (via cable). If X ever asks you to sign in again, repeat these steps: the browser session changed.	Leg die Datei in die Dokumente des Handys (per Kabel). Will X wieder eine Anmeldung, wiederhole diese Schritte: die Sitzung im Browser hat sich geändert.
+2. Here	2. Hier
+Once read, the file is deleted from the phone.	Nach dem Lesen wird die Datei vom Handy gelöscht.
+Or type both values	Oder gib beide Werte ein
+Couldn't find auth_token and ct0 in that file. One per line: auth_token=... and ct0=...	In dieser Datei sind kein auth_token und ct0. Je eine Zeile: auth_token=... und ct0=...
+Couldn't read the file:	Datei nicht lesbar:
+Both values are long (dozens of letters and numbers). Check you copied the right ones.	Beide Werte sind lang (Dutzende Buchstaben und Zahlen). Prüfe, ob du die richtigen kopiert hast.
+On: X is checked every 15 minutes.	An: X wird alle 15 Minuten geprüft.
+With the app closed, X is checked every 15 minutes; a reply or mention arrives as an alert, and you can reply or like from there.	Bei geschlossener App wird X alle 15 Minuten geprüft; Antworten und Erwähnungen kommen als Meldung, und du kannst von dort antworten.
+The session is yours, stored only on this phone.	Die Sitzung gehört dir und liegt nur auf diesem Handy.
+· unofficial client, not affiliated with X.	· inoffizieller Client, nicht mit X verbunden.
+on X	auf X
+. Send me the log.	. Schick mir das Protokoll.
+X sent an unexpected response (	X gab eine unerwartete Antwort (
+X refused (	X hat abgelehnt (
+X didn't return notifications (	X gab keine Benachrichtigungen (
+min	Min.
+no session	keine Sitzung
+1 new notification	1 neue Benachrichtigung
+new notifications	neue Benachrichtigungen
+1 unread message	1 ungelesene Nachricht
+unread messages	ungelesene Nachrichten
+1 notification	1 Benachrichtigung
+notifications	Benachrichtigungen
+1 message	1 Nachricht
+messages	Nachrichten
+notifications,	Benachrichtigungen,
+only Rocka apps can request this	nur Rocka-Apps dürfen das anfordern
+X has no session	X hat keine Sitzung
+incomplete request	unvollständige Anfrage
+Google News	Google News
+Continue reading	Weiterlesen
+Read more	Mehr lesen
+Learn more	Mehr erfahren
+WhatsApp contacts in People	WhatsApp-Kontakte in Leute
+a message button on each contact card	eine Nachrichten-Schaltfläche auf jeder Kontaktkarte
+bring them now	jetzt importieren
+WhatsApp always connected	WhatsApp immer verbunden
+messages arrive instantly, even with the screen locked	Nachrichten kommen sofort an, auch bei gesperrtem Bildschirm
+the feed in Shutter, messages in Ping and photos in social	der Feed in Shutter, Nachrichten in Ping und Fotos in Social
+posts in social and mention alerts	Beiträge in Social und Erwähnungs-Meldungen
+your communities in social	deine Communities in Social
+Google account for YouTube	Google-Konto für YouTube
+your subscriptions and likes	deine Abos und Likes
+at 8 ... at night	um 8 ... nachts
+Friday at 9	Freitag um 9
+tomorrow	morgen
+o'clock	Uhr
+at	um
+half an hour	eine halbe Stunde
+thirty	dreißig
+a quarter	ein Viertel
+3 messages from Ana	3 Nachrichten von Ana
+To come back, you'll have to sign in again.	Um zurückzukehren, musst du dich erneut anmelden.
+It doesn't contain message text.	Sie enthält keinen Nachrichtentext.
+this app	diese App
+changing...	ändere...
+Not changed:	Nicht geändert:
+Test alert sent. If it didn't show up, this app's alerts are off in Windows settings.	Testmeldung gesendet. Falls sie nicht erschienen ist, sind die Meldungen dieser App in den Windows-Einstellungen ausgeschaltet.
+requesting...	frage an...
+alerts in Windows settings	Meldungen in den Windows-Einstellungen
+the phone's	die des Handys
+The theme changes the next time you open the app.	Das Design ändert sich beim nächsten Öffnen der App.
+The language follows the phone's.	Die Sprache folgt der des Handys.
+checking...	prüfe...
+what's left to connect in the ecosystem	was im Ökosystem noch zu verbinden ist
+working...	arbeite...
+gathering log...	sammle Protokoll...
+No account connected.	Kein Konto verbunden.
+Couldn't check the account:	Konto konnte nicht geprüft werden:
+Everything is connected.	Alles ist verbunden.
+of	von
+done · each one brings more into your phone	erledigt · jedes bringt mehr auf dein Handy
+You need: a PC and about 3 minutes	Du brauchst: einen PC und etwa 3 Minuten
+X does not let you sign in from this phone, so the session comes from a PC where you are already signed in. Your password never goes through the app.	X lässt keine Anmeldung von diesem Handy zu, darum kommt die Sitzung von einem PC, an dem du schon angemeldet bist. Dein Passwort geht nie durch die App.
+send these steps to the PC	Schritte an den PC senden
+f) Move the file to the Documents folder on the phone (USB cable, OneDrive or email). If X ever asks you to sign in again, repeat everything: the session changed.	f) Leg die Datei in den Ordner Dokumente des Handys (USB-Kabel, OneDrive oder E-Mail). Will X wieder eine Anmeldung, wiederhole alles: die Sitzung hat sich geändert.
+a) Open x.com in Chrome or Edge and sign in to your account.	a) Öffne x.com in Chrome oder Edge und melde dich an.
+b) Press F12 and open the Application tab.	b) Drücke F12 und öffne den Reiter Application.
+c) On the left: Cookies › https://x.com.	c) Links: Cookies › https://x.com.
+d) Copy the value of auth_token and of ct0 (double-click the value, Ctrl+C).	d) Kopiere den Wert von auth_token und von ct0 (Doppelklick auf den Wert, Strg+C).
+e) In Notepad write two lines and save as x_sessao.txt:	e) Schreib im Editor zwei Zeilen und speichere als x_sessao.txt:
+What do you say about this?	Was sagst du dazu?
+add a photo	Foto hinzufügen
+remove the photo	Foto entfernen
+sending...	wird gesendet...
+repost	reposten
+quote...	zitieren...
+X did not accept the photo.	X hat das Foto nicht angenommen.
+X did not accept the photo. Try another one.	X hat das Foto nicht angenommen. Versuch ein anderes.
+the app's picture (none here)	Bild der App (hier keins)
+the app's picture	Bild der App
+Pick the photo below.	Wähle das Foto unten.
+choose photo	Foto wählen
+Theme	Design
+look: theme and background picture	Aussehen: Design und Hintergrundbild
+delete	löschen
+now	jetzt
+look	Aussehen
+on	an
+off	aus
+account	Konto
+diagnostics	Diagnose
+about	über
+general	Weitere
+the reply is over 280 characters	die Antwort hat über 280 Zeichen
+send	senden
+like	gefällt mir
+Not sure the reply went: check before sending it again.	Nicht sicher, ob die Antwort ankam: sieh nach, bevor du sie noch einmal sendest.
+Not sure it went: the connection dropped halfway. Look on X before sending it again.	Nicht sicher, ob es durchging: die Verbindung brach ab. Sieh auf X nach, bevor du es noch einmal sendest.
+something failed on the phone	etwas ist auf dem Handy fehlgeschlagen
+That did not work. Try again.	Das hat nicht geklappt. Versuch es noch einmal.
+It took too long. Try again.	Es hat zu lange gedauert. Versuch es noch einmal.
+No connection. Check the internet and try again.	Keine Verbindung. Prüfe das Internet und versuch es noch einmal.
+The phone is out of space.	Der Speicher des Handys ist voll.
+The phone is out of memory. Close other apps.	Dem Handy fehlt Arbeitsspeicher. Schließe andere Apps.
+The server refused the request.	Der Server hat die Anfrage abgelehnt.
+This is no longer available.	Das gibt es nicht mehr.
+Too many requests. Wait a little.	Zu viele Anfragen. Warte ein wenig.
+The server has a problem. Try later.	Der Server hat ein Problem. Versuch es später.
+The file is no longer there.	Die Datei ist nicht mehr da.
+The phone said no. Check this app's permissions.	Das Handy hat es verweigert. Prüfe die Berechtigungen dieser App.
+What failed	Was fehlgeschlagen ist
+The app did not open properly.	Die App wurde nicht richtig geöffnet.
+This could not be read now. It was left as it was; try again.	Das ließ sich jetzt nicht lesen. Es blieb, wie es war; versuch es noch einmal.
+The backup file is damaged or incomplete. Nothing was changed.	Die Sicherungsdatei ist beschädigt oder unvollständig. Nichts wurde geändert.
+One of the parts changed during the backup. Try again.	Ein Teil hat sich während der Sicherung geändert. Versuch es noch einmal.
+This file is not a backup of these apps.	Diese Datei ist keine Sicherung dieser Apps.
+This backup was made by a newer version. Update this app first.	Diese Sicherung stammt von einer neueren Version. Aktualisiere zuerst diese App.
+The password does not open this backup.	Das Passwort öffnet diese Sicherung nicht.
+This was kept by a newer version of this app. Update it first.	Das stammt von einer neueren Version dieser App. Aktualisiere sie zuerst.
+The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Der Eintrag der vorigen Wiederherstellung ist beschädigt und lässt sich nicht mehr rückgängig machen. Wähle „passt so“.
+One part was put back by another version of this app. Update it and try again.	Ein Teil wurde von einer anderen Version dieser App wiederhergestellt. Aktualisiere sie und versuch es noch einmal.
+FIRST STEPS	ERSTE SCHRITTE
+{0} of {1} done · each one brings more into your phone	{0} von {1} erledigt · jeder bringt mehr auf dein Handy
+the session ended: sign in again	die Sitzung ist beendet: melde dich wieder an
+dark	dunkel
+light	Licht
+Background	Hintergrund
+no picture	kein Bild
+a photo of mine	ein Foto von mir
+Photo set.	Foto gesetzt.
+Veil over the picture	Schleier über dem Bild
+medium	mittel
+strong	stark
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Gilt für alle Apps. Manche Teile ändern sich erst beim nächsten Öffnen. Die Sprache richtet sich nach dem Handy.
+No photo chosen.	Kein Foto gewählt.
+Could not use the photo:	Das Foto ließ sich nicht verwenden:
+screen	Bildschirm
+scale	Skalierung
+text	Text
+system:	System:
+your chats on this phone	deine Chats auf diesem Handy
+open	öffnen
+bring them	holen
+messages arrive at once, even with the screen locked	Nachrichten kommen sofort, auch bei gesperrtem Bildschirm
+turn on	einschalten
+the feed in Gram, messages in Direct, photos in social	der Feed in Gram, Nachrichten in Direct, Fotos in Social
+Google account in YouTube	Google-Konto in YouTube
+thanks	danke
+The newspapers	Die Zeitungen
+The Windows 10 Mobile community	Die Windows-10-Mobile-Community
+Made by Rocka, not for profit.	Von Rocka gemacht, ohne Gewinn.
+close	schließen

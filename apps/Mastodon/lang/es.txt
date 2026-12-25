@@ -1,0 +1,123 @@
+refresh	actualizar
+alerts	alertas
+alerts: on	avisos: activados
+alerts: off	avisos: desactivados
+sign out	cerrar sesión
+look	aspecto
+look and thanks	aspecto y agradecimientos
+home	inicio
+notifications	notificaciones
+local	local
+federated	federado
+post	publicar
+new post	publicación nueva
+content warning (optional)	aviso de contenido (opcional)
+what's happening?	¿qué pasa?
+who sees it	quién lo ve
+public	pública
+unlisted	no listada
+followers only	solo seguidores
+mentioned only	solo mencionados
+reply	responder
+open on the site	abrir en el sitio
+conversation	conversación
+Loading the conversation...	Cargando la conversación...
+Write something.	Escribe algo.
+The text is over the limit of characters:	El texto pasa del límite de caracteres:
+posting...	publicando...
+I could not post:	No pude publicar:
+The post was not sent and is kept in "write".	La publicación no salió y está en «escribir».
+Choose the server where you have your account. You sign in on its page, and the app never sees your password.	Elige el servidor donde tienes la cuenta. Entras en su página y la app nunca ve tu contraseña.
+server, for example mastodon.social	servidor, por ejemplo mastodon.social
+Sign in	Iniciar sesión
+some common servers	algunos servidores comunes
+The server showed you a code. Paste it here.	El servidor te mostró un código. Pégalo aquí.
+code	código
+Confirm	Confirmar
+Write the server, for example mastodon.social.	Escribe el servidor, por ejemplo mastodon.social.
+I could not open the browser. Install Metro and try again.	No pude abrir el navegador. Instala Metro e inténtalo de nuevo.
+Sign in on the server, allow it, copy the code and come back here.	Entra en el servidor, autoriza, copia el código y vuelve aquí.
+It was not possible:	No fue posible:
+The code was not accepted:	El código no se aceptó:
+No posts here yet.	Aún no hay publicaciones aquí.
+Could not load:	No se pudo cargar:
+No notifications.	Sin notificaciones.
+sensitive content:	contenido sensible:
+picture(s)	imagen(es)
+pictures	imágenes
+has a video (opens in the browser)	tiene vídeo (se abre en el navegador)
+liked your post	le gustó tu publicación
+boosted your post	impulsó tu publicación
+followed you	empezó a seguirte
+wants to follow you	quiere seguirte
+mentioned you	te mencionó
+A poll has ended	Una encuesta terminó
+posted	publicó
+now	ahora
+it took too long. Touch sign in again.	tardó demasiado. Toca entrar otra vez.
+the server did not allow it.	el servidor no lo autorizó.
+Sign in on the server's page, in Metro, and allow it. You come back here by yourself.	Entra en la página del servidor, en Metro, y autoriza. Vuelves aquí solo.
+something failed on the phone	algo falló en el teléfono
+That did not work. Try again.	No ha funcionado. Inténtalo otra vez.
+It took too long. Try again.	Tardó demasiado. Inténtalo de nuevo.
+No connection. Check the internet and try again.	Sin conexión. Comprueba internet e inténtalo de nuevo.
+The phone is out of space.	El teléfono no tiene espacio.
+The phone is out of memory. Close other apps.	El teléfono no tiene memoria. Cierra otras apps.
+The server refused the request.	El servidor rechazó la petición.
+This is no longer available.	Esto ya no está disponible.
+Too many requests. Wait a little.	Demasiadas peticiones. Espera un poco.
+The server has a problem. Try later.	El servidor tiene un problema. Inténtalo más tarde.
+The file is no longer there.	El archivo ya no está ahí.
+The phone said no. Check this app's permissions.	El teléfono dijo que no. Revisa los permisos de esta app.
+What failed	Qué falló
+The app did not open properly.	La app no se abrió bien.
+try again	intentar de nuevo
+today	hoy
+yesterday	ayer
+FIRST STEPS	PRIMEROS PASOS
+Everything is connected.	Todo está conectado.
+{0} of {1} done · each one brings more into your phone	{0} de {1} hechos · cada uno añade algo más a tu teléfono
+the session ended: sign in again	la sesión terminó: entra otra vez
+sign in	iniciar sesión
+look: theme and background picture	aspecto: tema e imagen de fondo
+Theme	Tema
+the phone's	el del teléfono
+dark	oscuro
+light	luz
+Background	Fondo
+no picture	sin imagen
+the app's picture	la imagen de la app
+the app's picture (none here)	la imagen de la app (aquí no hay)
+a photo of mine	una foto mía
+Pick the photo below.	Elige la foto abajo.
+choose photo	elegir foto
+Photo set.	Foto puesta.
+Veil over the picture	Velo sobre la imagen
+medium	mediano
+strong	fuerte
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Vale para todas las apps. Algunas partes cambian al volver a abrirlas. El idioma sigue al del teléfono.
+No photo chosen.	Ninguna foto elegida.
+Could not use the photo:	No se pudo usar la foto:
+screen	pantalla
+scale	escala
+text	texto
+system:	sistema:
+your chats on this phone	tus chats en este teléfono
+open	abrir
+WhatsApp contacts in People	Contactos de WhatsApp en Personas
+a message button on each contact card	un botón de mensaje en cada ficha de contacto
+bring them	traerlos
+WhatsApp always connected	WhatsApp siempre conectado
+messages arrive at once, even with the screen locked	los mensajes llegan al momento, aun con la pantalla bloqueada
+turn on	activar
+the feed in Gram, messages in Direct, photos in social	el inicio en Gram, los mensajes en Direct, las fotos en Social
+posts in social and mention alerts	publicaciones en social y avisos de menciones
+your communities in social	tus comunidades en social
+Google account in YouTube	cuenta de Google en YouTube
+your subscriptions and likes	tus suscripciones y me gusta
+save	guardar
+thanks	agradecimientos
+The newspapers	Los periódicos
+The Windows 10 Mobile community	La comunidad de Windows 10 Mobile
+Made by Rocka, not for profit.	Hecho por Rocka, sin ánimo de lucro.
+close	cerrar

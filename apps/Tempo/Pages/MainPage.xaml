@@ -10,81 +10,126 @@
             <Setter Property="Padding" Value="0" />
             <Setter Property="MinHeight" Value="0" />
         </Style>
+        <Style x:Key="Panel" TargetType="Border">
+            <Setter Property="Background" Value="#33000000" />
+            <Setter Property="Padding" Value="12,10" />
+            <Setter Property="Margin" Value="0,10,0,0" />
+        </Style>
+        <Style x:Key="Label" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Foreground" Value="#D9FFFFFF" />
+        </Style>
+        <Style x:Key="Fact" TargetType="TextBlock" BasedOn="{StaticResource Label}">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Margin" Value="0,0,0,10" />
+        </Style>
     </Page.Resources>
 
     <Page.BottomAppBar>
         <CommandBar ClosedDisplayMode="Minimal">
-            <AppBarButton Icon="Map" Label="cidade" Click="City_Click" />
+            <AppBarButton Icon="Map" Label="lugares" Click="City_Click" />
             <AppBarButton Icon="Refresh" Label="atualizar" Click="Refresh_Click" />
             <CommandBar.SecondaryCommands>
+                <AppBarButton x:Name="UnitsButton" Click="Units_Click" />
                 <AppBarButton Label="aspeto" Click="Aspeto_Click" />
                 <AppBarButton Label="agradecimentos" Click="Thanks_Click" />
             </CommandBar.SecondaryCommands>
         </CommandBar>
     </Page.BottomAppBar>
 
-    <!-- o fundo muda com o tempo: azul de dia limpo, cinzento de chuva... -->
+    <!-- the sky of the place, now: blue on a clear day, grey with rain, dark at night -->
     <Grid x:Name="Root" Background="#FF1565C0">
-        <Grid.ChildrenTransitions>
-            <TransitionCollection>
-                <EntranceThemeTransition FromHorizontalOffset="60" />
-            </TransitionCollection>
-        </Grid.ChildrenTransitions>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-
-        <!-- white: the page's blue changes with the sky, and the app's own colour could not be read on it -->
         <Grid Height="48">
             <TextBlock Text="TEMPO" Style="{StaticResource RkAppName}" Foreground="White" Margin="16,0" />
+            <Button x:Name="PlaceButton" HorizontalAlignment="Right" Background="Transparent" BorderThickness="0" MinHeight="44" MaxWidth="250" Padding="16,0" Foreground="White" FontFamily="Segoe UI" FontSize="15" Click="City_Click" />
         </Grid>
 
         <Pivot x:Name="Tabs" Grid.Row="1">
-
             <PivotItem Header="hoje" Margin="16,0">
                 <ScrollViewer>
-                    <StackPanel Margin="0,0,0,20">
-                        <TextBlock x:Name="CityText" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="20" Foreground="#FFFFFFFF" />
-                        <TextBlock x:Name="DateText" FontFamily="Segoe UI" FontSize="14" Foreground="#CCFFFFFF" Margin="0,0,0,4" />
-
-                        <Grid Margin="0,4,0,0">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <TextBlock x:Name="TempText" FontFamily="Segoe UI Light" FontSize="76" LineHeight="80" Foreground="#FFE0F9FC" />
-                            <ContentControl x:Name="IconHost" Grid.Column="1" VerticalAlignment="Center" Margin="0,0,4,0" />
-                        </Grid>
-
-                        <TextBlock x:Name="DescText" FontFamily="Segoe UI Light" FontSize="24" Foreground="White" TextWrapping="Wrap" Margin="0,0,0,0" />
-                        <TextBlock x:Name="RangeText" FontFamily="Segoe UI" FontSize="16" Foreground="#E6FFFFFF" Margin="0,6,0,0" />
-
-                        <Border Background="#22FFFFFF" BorderBrush="#22FFFFFF" BorderThickness="1" CornerRadius="0" Padding="12,10" Margin="0,16,0,0">
-                            <StackPanel>
-                                <TextBlock x:Name="RainLabel" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="14" Foreground="White" Margin="0,0,0,6" />
-                                <ContentControl x:Name="RainHost" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" />
-                            </StackPanel>
-                        </Border>
-
-                        <Border Background="#22FFFFFF" BorderBrush="#22FFFFFF" BorderThickness="1" CornerRadius="0" Padding="12,10" Margin="0,10,0,0">
-                            <TextBlock x:Name="DetailText" FontFamily="Segoe UI" FontSize="15" Foreground="#E6FFFFFF" TextWrapping="Wrap" />
-                        </Border>
-                        <TextBlock IsHitTestVisible="False" x:Name="StatusText" FontFamily="Segoe UI" FontSize="13" Foreground="#B3FFFFFF" TextWrapping="Wrap" Margin="0,16,0,0" />
+                    <StackPanel Margin="0,0,0,24">
+                        <TextBlock x:Name="CityText" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="20" Foreground="White" TextWrapping="Wrap" />
+                        <TextBlock x:Name="DateText" Style="{StaticResource Label}" />
+                        <StackPanel x:Name="NowPanel" Visibility="Collapsed">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock x:Name="TempText" FontFamily="Segoe UI Light" FontSize="76" LineHeight="80" Foreground="White" />
+                                <ContentControl x:Name="IconHost" Grid.Column="1" VerticalAlignment="Center" Margin="0,0,4,0" />
+                            </Grid>
+                            <TextBlock x:Name="DescText" FontFamily="Segoe UI Light" FontSize="24" Foreground="White" TextWrapping="Wrap" />
+                            <TextBlock x:Name="RangeText" FontFamily="Segoe UI" FontSize="15" Foreground="#E6FFFFFF" TextWrapping="Wrap" Margin="0,4,0,0" />
+                            <StackPanel x:Name="WarningsHost" />
+                            <Border x:Name="SoonPanel" Style="{StaticResource Panel}">
+                                <TextBlock x:Name="SoonText" FontFamily="Segoe UI" FontSize="16" Foreground="White" TextWrapping="Wrap" />
+                            </Border>
+                            <Border Style="{StaticResource Panel}">
+                                <StackPanel>
+                                    <TextBlock Text="as próximas 24 horas" Style="{StaticResource Label}" Margin="0,0,0,4" />
+                                    <Canvas x:Name="Chart" Height="132" SizeChanged="Chart_SizeChanged" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Panel}">
+                                <Grid x:Name="Facts">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="12" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel x:Name="FactsLeft" />
+                                    <StackPanel x:Name="FactsRight" Grid.Column="2" />
+                                </Grid>
+                            </Border>
+                        </StackPanel>
+                        <TextBlock x:Name="StatusText" Style="{StaticResource Label}" TextWrapping="Wrap" Margin="0,14,0,0" />
                     </StackPanel>
                 </ScrollViewer>
             </PivotItem>
 
-            <PivotItem Header="dias" Margin="8,0">
-                <ListView x:Name="DaysList" SelectionMode="None" IsItemClickEnabled="False" ItemContainerStyle="{StaticResource RowContainer}">
-                    <ListView.ItemContainerTransitions>
-                        <TransitionCollection>
-                            <EntranceThemeTransition FromHorizontalOffset="120" IsStaggeringEnabled="True" />
-                        </TransitionCollection>
-                    </ListView.ItemContainerTransitions>
+            <PivotItem x:Name="HoursTab" Header="horas" Margin="16,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <TextBlock x:Name="HoursTitle" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="16" Foreground="White" Margin="0,0,0,8" />
+                    <ListView x:Name="HoursList" Grid.Row="1" SelectionMode="None" ItemContainerStyle="{StaticResource RowContainer}">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Height="44" Padding="4,0" BorderBrush="#33FFFFFF" BorderThickness="0,0,0,1">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="52" />
+                                        <ColumnDefinition Width="40" />
+                                        <ColumnDefinition Width="44" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Weekday}" FontFamily="Segoe UI" FontSize="15" Foreground="White" VerticalAlignment="Center" />
+                                    <ContentControl Grid.Column="1" Content="{Binding Icon}" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Max}" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="16" Foreground="White" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="3" Text="{Binding Description}" Style="{StaticResource Label}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Grid.Column="4" Text="{Binding Min}" Style="{StaticResource Label}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </Grid>
+            </PivotItem>
+
+            <PivotItem Header="dias" Margin="16,0">
+                <ListView x:Name="DaysList" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Day_ItemClick" ItemContainerStyle="{StaticResource RowContainer}">
                     <ListView.ItemTemplate>
                         <DataTemplate>
-                            <Grid Margin="0,0,0,8" Padding="12,8" Background="#22FFFFFF" BorderBrush="#22FFFFFF" BorderThickness="1" CornerRadius="0">
+                            <Grid Margin="0,0,0,6" Padding="12,8" Background="#33000000">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="*" />
@@ -93,12 +138,11 @@
                                 <ContentControl Content="{Binding Icon}" VerticalAlignment="Center" Margin="0,0,12,0" />
                                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                     <TextBlock Text="{Binding Weekday}" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="16" Foreground="White" />
-                                    <TextBlock Text="{Binding Description}" FontFamily="Segoe UI" FontSize="13" Foreground="#E6FFFFFF" TextWrapping="Wrap" />
-                                    <ContentControl Content="{Binding Meter}" Margin="0,6,0,0" HorizontalAlignment="Left" />
+                                    <TextBlock Text="{Binding Description}" Style="{StaticResource Label}" TextWrapping="Wrap" />
                                 </StackPanel>
-                                <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right">
-                                    <TextBlock Text="{Binding Max}" FontFamily="Segoe UI Light" FontSize="28" Foreground="#FFE0F9FC" HorizontalAlignment="Right" />
-                                    <TextBlock Text="{Binding Min}" FontFamily="Segoe UI" FontSize="16" Foreground="#CCFFFFFF" HorizontalAlignment="Right" />
+                                <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="8,0,0,0">
+                                    <TextBlock Text="{Binding Max}" FontFamily="Segoe UI Light" FontSize="26" Foreground="White" HorizontalAlignment="Right" />
+                                    <TextBlock Text="{Binding Min}" FontFamily="Segoe UI" FontSize="15" Foreground="#D9FFFFFF" HorizontalAlignment="Right" />
                                 </StackPanel>
                             </Grid>
                         </DataTemplate>

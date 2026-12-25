@@ -79,7 +79,7 @@ namespace Nuvem
             Empty.Visibility = Visibility.Visible;
         }
 
-        private async Task RefreshAsync()
+        internal async Task RefreshAsync()
         {
             if (_loading) { _again = true; return; }
             _loading = true;

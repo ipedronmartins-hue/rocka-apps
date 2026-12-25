@@ -96,7 +96,7 @@ namespace Xis
             if (!string.IsNullOrEmpty(user) && frame != null && XApi.SignedIn) frame.Navigate(typeof(SearchPage), "from:" + user);
         }
 
-        // a package built for the owner may carry the session (session.txt, never in git): taken into the vault once, then unused
+        // an optional session.txt, for private test packages only and never published: taken into the vault once, then unused
         private static string Fingerprint(string text)
         {
             var hash = Windows.Security.Cryptography.Core.HashAlgorithmProvider.OpenAlgorithm("SHA256")
@@ -132,7 +132,7 @@ namespace Xis
             try
             {
                 Windows.Foundation.Rect b = Window.Current.Bounds;
-                Grid g = new Grid { Width = b.Width, Height = b.Height, Background = new Windows.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 0x1B, 0xA1, 0xE2)) };
+                Grid g = new Grid { Width = b.Width, Height = b.Height, Background = new Windows.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 27, 34, 48)) };
                 g.Children.Add(new Image { Source = new Windows.UI.Xaml.Media.Imaging.BitmapImage(new Uri("ms-appx:///Assets/SplashExtended.png")), Width = b.Width, Stretch = Windows.UI.Xaml.Media.Stretch.Uniform, VerticalAlignment = VerticalAlignment.Center });
                 Windows.UI.Xaml.Controls.Primitives.Popup p = new Windows.UI.Xaml.Controls.Primitives.Popup { Child = g, IsOpen = true };
                 bool done = false;

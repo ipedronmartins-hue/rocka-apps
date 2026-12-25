@@ -87,3 +87,91 @@ The place you received opens when you stop navigating.	Отримане місц
 Your destination is in	Пункт призначення за
 thanks	подяки
 look	вигляд
+OpenStreetMap: with no internet it only shows the areas you have already seen.	OpenStreetMap: без інтернету видно лише ті місця, які ти вже переглядав.
+saved routes	збережені маршрути
+delete the map already seen	стерти переглянуту карту
+Delete the map already seen?	Стерти переглянуту карту?
+The areas you have seen stay on the phone, to open quickly and when the network fails. They now take	Переглянуті місця лишаються на телефоні, щоб відкриватися швидко й без мережі. Зараз займають
+saved and recent	збережені та недавні
+No answer from the internet: only your saved and recent places.	Інтернет не відповідає: лише твої збережені та недавні місця.
+No internet: a route kept from before.	Без інтернету: збережений раніше маршрут.
+You are off the route and there is no internet to draw another: follow the blue line.	Ти зійшов з маршруту, а інтернету для нового немає: тримайся синьої лінії.
+routes	маршрути
+Every route you draw stays here, to follow with no internet.	Кожен прокладений маршрут лишається тут, щоб іти без інтернету.
+The last routes you drew: they guide you with no internet. Hold to delete.	Останні маршрути: ведуть тебе без інтернету. Утримуй, щоб видалити.
+This route cannot be read: draw it again.	Цей маршрут не читається: проклади його знову.
+kept on	збережено
+see the route in Metro	переглянути маршрут у Metro
+Too far for this app's route service. Metro shows the way on the OpenStreetMap site, without voice directions.	Задалеко для служби маршрутів цієї програми. Metro покаже шлях на сайті OpenStreetMap, без голосових підказок.
+The route service is busy. Try again in a minute.	Служба маршрутів зайнята. Спробуйте за хвилину.
+something failed on the phone	щось не вийшло на телефоні
+That did not work. Try again.	Не вийшло. Спробуйте ще раз.
+It took too long. Try again.	Це тривало надто довго. Спробуй ще раз.
+No connection. Check the internet and try again.	Немає з'єднання. Перевір інтернет і спробуй ще раз.
+The phone is out of space.	На телефоні немає місця.
+The phone is out of memory. Close other apps.	Телефону бракує пам'яті. Закрий інші застосунки.
+The server refused the request.	Сервер відхилив запит.
+This is no longer available.	Це більше недоступно.
+Too many requests. Wait a little.	Забагато запитів. Зачекай трохи.
+The server has a problem. Try later.	На сервері проблема. Спробуй пізніше.
+The file is no longer there.	Файлу там більше немає.
+The phone said no. Check this app's permissions.	Телефон відмовив. Перевір дозволи застосунку.
+What failed	Що не вдалося
+The app did not open properly.	Програма відкрилася неправильно.
+try again	спробувати ще раз
+today	сьогодні
+yesterday	вчора
+FIRST STEPS	ПЕРШІ КРОКИ
+Everything is connected.	Усе підключено.
+{0} of {1} done · each one brings more into your phone	{0} з {1} готово · кожен додає щось до телефона
+the session ended: sign in again	сесія завершилась: увійди знову
+sign in	увійти
+look: theme and background picture	вигляд: тема і тло
+Theme	Тема
+the phone's	телефону
+dark	темна
+light	світло
+Background	Тло
+no picture	без зображення
+the app's picture	зображення застосунку
+the app's picture (none here)	зображення застосунку (тут немає)
+a photo of mine	моє фото
+Pick the photo below.	Вибери фото нижче.
+choose photo	вибрати фото
+Photo set.	Фото встановлено.
+Veil over the picture	Затемнення зображення
+medium	середній
+strong	сильне
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Діє для всіх застосунків. Дещо зміниться після повторного відкриття. Мова така, як у телефоні.
+No photo chosen.	Фото не вибрано.
+Could not use the photo:	Не вдалося використати фото:
+screen	екран
+scale	масштаб
+text	текст
+system:	система:
+your chats on this phone	твої чати на цьому телефоні
+open	відкрити
+WhatsApp contacts in People	контакти WhatsApp у Людях
+a message button on each contact card	кнопка повідомлення на кожній картці контакту
+bring them	перенести
+WhatsApp always connected	WhatsApp завжди на зв'язку
+messages arrive at once, even with the screen locked	повідомлення приходять одразу, навіть із заблокованим екраном
+turn on	увімкнути
+the feed in Gram, messages in Direct, photos in social	стрічка в Gram, повідомлення в Direct, фото в Social
+posts in social and mention alerts	дописи в соцмережах і сповіщення про згадки
+your communities in social	твої спільноти в соцмережах
+Google account in YouTube	обліковий запис Google у YouTube
+your subscriptions and likes	твої підписки та вподобання
+The newspapers	Газети
+The Windows 10 Mobile community	Спільнота Windows 10 Mobile
+Made by Rocka, not for profit.	Зробив Rocka, без прибутку.
+close	закрити
+This could not be read now. It was left as it was; try again.	Зараз це не вдалося прочитати. Усе лишилося як було; спробуй ще раз.
+The backup file is damaged or incomplete. Nothing was changed.	Файл копії пошкоджений або неповний. Нічого не змінено.
+One of the parts changed during the backup. Try again.	Одна з частин змінилася під час копіювання. Спробуй ще раз.
+This file is not a backup of these apps.	Цей файл не є копією цих застосунків.
+This backup was made by a newer version. Update this app first.	Цю копію зробила новіша версія. Спершу онови застосунок.
+The password does not open this backup.	Пароль не відкриває цю копію.
+This was kept by a newer version of this app. Update it first.	Це зберегла новіша версія застосунку. Спершу онови його.
+The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Запис попереднього відновлення пошкоджений, скасувати його вже не можна. Вибери «усе гаразд», щоб продовжити.
+One part was put back by another version of this app. Update it and try again.	Одну частину відновила інша версія застосунку. Онови його і спробуй ще раз.

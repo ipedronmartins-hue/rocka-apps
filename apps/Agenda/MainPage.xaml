@@ -130,6 +130,18 @@
             </ScrollViewer>
         </Grid>
 
+        <!-- what an .ics file brings, before anything is saved -->
+        <Grid x:Name="Import" Visibility="Collapsed" Background="{ThemeResource W11Base}">
+            <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+            <TextBlock x:Name="ImHead" FontFamily="Segoe UI" FontWeight="SemiLight" FontSize="24" TextWrapping="Wrap" Margin="16,24,16,12" />
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Hidden"><StackPanel x:Name="ImRows" Padding="16,0,16,16" /></ScrollViewer>
+            <StackPanel Grid.Row="2" Padding="16,8,16,16">
+                <TextBlock x:Name="ImStatus" Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,0,0,8" />
+                <Button x:Name="ImSave" Style="{StaticResource BrandButton}" HorizontalAlignment="Stretch" MinHeight="44" Margin="0,0,0,8" Click="ImSave_Click" />
+                <Button x:Name="ImClose" Style="{StaticResource W11Button}" HorizontalAlignment="Stretch" MinHeight="44" Click="ImClose_Click" />
+            </StackPanel>
+        </Grid>
+
         <ProgressBar x:Name="Busy" IsIndeterminate="True" Visibility="Collapsed" VerticalAlignment="Top" Foreground="{StaticResource Brand}" />
     </Grid>
 </Page>

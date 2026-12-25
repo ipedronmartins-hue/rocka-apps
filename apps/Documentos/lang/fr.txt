@@ -1,0 +1,136 @@
+sheet	feuille
+scan	scanner
+photograph	photographier
+from pictures	depuis des images
+save PDF	enregistrer le PDF
+throw the sheets away	jeter les feuilles
+clean, in colour	nette, en couleur
+as in the photograph	comme sur la photo
+greys	gris
+black and white	noir et blanc
+top left corner	coin en haut à gauche
+top right corner	coin en haut à droite
+bottom right corner	coin en bas à droite
+bottom left corner	coin en bas à gauche
+Put the sheet on something darker than it is, in good light, and photograph it from above. The app finds the corners, straightens it and cleans the shadows.\n\nYou can put several sheets in the same PDF.	Pose la feuille sur quelque chose de plus sombre, avec une bonne lumière, et photographie-la d'en haut. L'app trouve les coins, la redresse et enlève les ombres.\n\nTu peux mettre plusieurs feuilles dans le même PDF.
+Touch a sheet to change it. To change the order, hold it and drag.	Touche une feuille pour la modifier. Pour changer l'ordre, maintiens et fais glisser.
+Drag the circles to the corners of the sheet.	Fais glisser les cercles vers les coins de la feuille.
+cancel	annuler
+whole	entière
+next	suivant
+Check that it reads well. You can change the look and turn it.	Vérifie que ça se lit bien. Tu peux changer l'aspect et la tourner.
+corners	coins
+turn	tourner
+use	utiliser
+Like this the corners cross. Put each circle on its own corner.	Comme ça, les coins se croisent. Mets chaque cercle sur son coin.
+Throw this photograph away?	Jeter cette photo ?
+throw away	abandonner
+stay	rester
+Leave the sheet as it was, or take it out?	Laisser la feuille comme avant, ou la retirer ?
+leave	laisser
+take out	retirer
+Scan	Scanner
+I am not sure the PDF was saved. The sheets are still here: check that it is there, or save it somewhere else.	Je ne suis pas sûr que le PDF soit enregistré. Les feuilles sont encore ici : vérifie, ou enregistre-le ailleurs.
+PDF saved. The sheets are still here, in case you want to change one.	PDF enregistré. Les feuilles sont encore ici, si tu veux en modifier une.
+clear and open	vider et ouvrir
+Throw away the sheets that are here? The PDFs you already saved stay.	Jeter les feuilles d'ici ? Les PDF déjà enregistrés restent.
+open	ouvrir
+look and thanks	aspect et remerciements
+Documents	Documents
+recent	récents
+Open a PDF, Word, Excel, PowerPoint or text file: touch open. You can also touch an attachment in the mail and choose Documents.\n\nTo make a PDF out of a sheet of paper, touch scan.	Ouvre un fichier PDF, Word, Excel, PowerPoint ou texte : touche ouvrir. Tu peux aussi toucher une pièce jointe dans le courrier et choisir Documentos.\n\nPour faire un PDF d'une feuille de papier, touche scanner.
+This document is no longer where it was: it was deleted or moved, or the app that lent it cleaned it.	Ce document n'est plus à sa place : supprimé, déplacé, ou effacé par l'app qui l'avait prêté.
+This is an old Office file, which the app cannot read. Ask for it as a PDF or in the new format (.docx, .xlsx, .pptx).	C'est un ancien fichier Office, que l'app ne peut pas lire. Demande-le en PDF ou au nouveau format (.docx, .xlsx, .pptx).
+more	plus
+share	partager
+take off the list	retirer de la liste
+page	page
+go to	aller à
+copy this page's text	copier le texte de cette page
+save a copy	enregistrer une copie
+I could not open this PDF. It may be broken or incomplete.	Impossible d'ouvrir ce PDF. Il est peut-être abîmé ou incomplet.
+This PDF has a password.	Ce PDF a un mot de passe.
+That is not it. Try again.	Ce n'est pas ça. Réessaie.
+(of	(sur
+go to page	aller à la page
+go	y aller
+I am not sure the copy was saved. Check that it is there.	Je ne suis pas sûr que la copie soit enregistrée. Vérifie.
+today	aujourd'hui
+yesterday	hier
+of	sur
+The phone has no language installed that can read text.	Le téléphone n'a aucune langue installée capable de lire du texte.
+I found no letters here.	Je n'ai trouvé aucune lettre ici.
+Text copied. Check it, because the reading can have mistakes.	Texte copié. Vérifie-le, la lecture peut contenir des erreurs.
+letters	lettres
+copy the text	copier le texte
+The file is very big: only its beginning is here.	Le fichier est très gros : voici seulement le début.
+There is no text in this file.	Il n'y a pas de texte dans ce fichier.
+This file has a password. Only Office opens it.	Ce fichier a un mot de passe. Seul Office l'ouvre.
+This file is too big for the phone.	Ce fichier est trop gros pour le téléphone.
+I could not read this file. It may be broken or incomplete.	Impossible de lire ce fichier. Il est peut-être abîmé ou incomplet.
+slide	diapositive
+[picture the phone cannot show]	[image que le téléphone ne peut pas montrer]
+This sheet is empty.	Cette feuille est vide.
+Text copied.	Texte copié.
+something failed on the phone	quelque chose a échoué sur le téléphone
+That did not work. Try again.	Cela n'a pas marché. Réessayez.
+It took too long. Try again.	C'était trop long. Réessaie.
+No connection. Check the internet and try again.	Pas de connexion. Vérifie internet et réessaie.
+The phone is out of space.	Le téléphone n'a plus d'espace.
+The phone is out of memory. Close other apps.	Le téléphone manque de mémoire. Ferme d'autres apps.
+The server refused the request.	Le serveur a refusé la demande.
+This is no longer available.	Ce n'est plus disponible.
+Too many requests. Wait a little.	Trop de demandes. Attends un peu.
+The server has a problem. Try later.	Le serveur a un problème. Réessaie plus tard.
+The file is no longer there.	Le fichier n'est plus là.
+The phone said no. Check this app's permissions.	Le téléphone a refusé. Vérifie les autorisations de cette app.
+What failed	Ce qui a échoué
+The app did not open properly.	L'app ne s'est pas bien ouverte.
+try again	réessayer
+FIRST STEPS	PREMIERS PAS
+Everything is connected.	Tout est connecté.
+{0} of {1} done · each one brings more into your phone	{0} sur {1} faits · chacun ajoute à ton téléphone
+the session ended: sign in again	la session est finie : reconnecte-toi
+sign in	se connecter
+look: theme and background picture	aspect : thème et image de fond
+look	apparence
+Theme	Thème
+the phone's	du téléphone
+dark	sombre
+light	lumière
+Background	Fond
+no picture	sans image
+the app's picture	l'image de l'app
+the app's picture (none here)	l'image de l'app (aucune ici)
+a photo of mine	une photo à moi
+Pick the photo below.	Choisis la photo en dessous.
+choose photo	choisir une photo
+Photo set.	Photo mise.
+Veil over the picture	Voile sur l'image
+medium	moyen
+strong	fort
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Vaut pour toutes les apps. Certaines parties changent à la prochaine ouverture. La langue suit celle du téléphone.
+No photo chosen.	Aucune photo choisie.
+Could not use the photo:	Impossible d'utiliser la photo :
+screen	écran
+scale	échelle
+text	texte
+system:	système :
+your chats on this phone	tes discussions sur ce téléphone
+WhatsApp contacts in People	contacts WhatsApp dans Contacts
+a message button on each contact card	un bouton message sur chaque fiche contact
+bring them	les amener
+WhatsApp always connected	WhatsApp toujours connecté
+messages arrive at once, even with the screen locked	les messages arrivent aussitôt, même écran verrouillé
+turn on	activer
+the feed in Gram, messages in Direct, photos in social	le fil dans Gram, les messages dans Direct, les photos dans Social
+posts in social and mention alerts	posts dans social et alertes de mentions
+your communities in social	tes communautés dans social
+Google account in YouTube	compte Google dans YouTube
+your subscriptions and likes	tes abonnements et tes mentions J'aime
+save	enregistrer
+thanks	remerciements
+The newspapers	Les journaux
+The Windows 10 Mobile community	La communauté Windows 10 Mobile
+Made by Rocka, not for profit.	Fait par Rocka, sans but lucratif.
+close	fermer

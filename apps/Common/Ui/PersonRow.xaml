@@ -17,6 +17,7 @@
         </Grid.RowDefinitions>
         <ui:Face x:Name="FaceView" Grid.RowSpan="2" Size="56" VerticalAlignment="Center" />
         <TextBlock x:Name="NameText" Grid.Column="1" Style="{ThemeResource RkName}" Margin="12,0,8,0" />
+        <FontIcon x:Name="QuietIcon" Grid.Row="1" Grid.Column="2" Visibility="Collapsed" FontFamily="Segoe MDL2 Assets" Glyph="&#xE74F;" FontSize="14" Foreground="{ThemeResource RkMuted}" HorizontalAlignment="Right" Margin="0,2,0,0" />
         <TextBlock x:Name="LineText" Grid.Row="1" Grid.Column="1" Style="{ThemeResource RkMeta}" FontSize="15" Margin="12,1,8,0" />
         <TextBlock x:Name="TimeText" Grid.Column="2" Style="{ThemeResource RkTime}" HorizontalAlignment="Right" VerticalAlignment="Center" />
         <Border x:Name="CountBox" Grid.Row="1" Grid.Column="2" Visibility="Collapsed" MinWidth="20" Height="20" Padding="6,0" HorizontalAlignment="Right" Margin="0,2,0,0">

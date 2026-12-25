@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -57,6 +57,7 @@ namespace Mapas
         private int _step;
         private bool _farSaid, _nearSaid;
         private int _off;
+        private bool _join;
         private DateTime _lastReroute = DateTime.MinValue;
         private bool _rerouting;
 
@@ -89,6 +90,9 @@ namespace Mapas
                 FollowButton.IsChecked = false;
                 UpdateAwake();
             };
+            _wasOnline = Tiles.Online;
+            Tiles.Missed += () => { var again = Dispatcher.RunAsync(CoreDispatcherPriority.Low, () => { if (_openTiles) ApplyTiles(); }); };
+            Windows.Networking.Connectivity.NetworkInformation.NetworkStatusChanged += OnNetwork;
             Loaded += async (s, e) =>
             {
                 if (_started) return;
@@ -185,9 +189,7 @@ namespace Mapas
             Map.TileSources.Clear();
             if (_openTiles)
             {
-                HttpMapTileDataSource source = new HttpMapTileDataSource("https://tile.openstreetmap.org/{zoomlevel}/{x}/{y}.png");
-                source.AdditionalRequestHeaders["User-Agent"] = Agent;
-                Map.TileSources.Add(new MapTileSource(source) { Layer = MapTileLayer.BackgroundReplacement, IsFadingEnabled = false });
+                Map.TileSources.Add(new MapTileSource(Tiles.Source(Agent)) { Layer = MapTileLayer.BackgroundReplacement, IsFadingEnabled = false });
                 Map.Style = MapStyle.None;
             }
             else Map.Style = MapStyle.Road;
@@ -195,12 +197,44 @@ namespace Mapas
             TilesButton.Label = _openTiles ? Rocka.Lang.L("usar os mapas do telemóvel") : Rocka.Lang.L("usar o OpenStreetMap");
         }
 
+        private async void Credit_Tapped(object sender, TappedRoutedEventArgs e)
+        {
+            try { await Rocka.Links.OpenAsync(new Uri("https://www.openstreetmap.org/copyright")); } catch (Exception) { }
+        }
+
+        private async void Forget_Click(object sender, RoutedEventArgs e)
+        {
+            long size = await Task.Run(() => Tiles.Size());
+            ContentDialog d = new ContentDialog
+            {
+                Title = Rocka.Lang.L("Apagar o mapa já visto?"),
+                Content = new TextBlock { TextWrapping = TextWrapping.Wrap, Text = Rocka.Lang.L("As zonas que já viste ficam no telemóvel, para abrirem depressa e quando a rede falha. Ocupam agora") + " " + (size / 1048576.0).ToString("0.0") + " MB." },
+                PrimaryButtonText = Rocka.Lang.L("apagar"), SecondaryButtonText = Rocka.Lang.L("cancelar")
+            };
+            try { if (await d.ShowAsync() != ContentDialogResult.Primary) return; } catch (Exception) { return; }
+            await Task.Run(() => Tiles.Clear());
+            ApplyTiles();
+        }
+
+        // the network came back: the pieces that were missing are asked for again
+        private bool _wasOnline = true;
+
+        private void OnNetwork(object sender)
+        {
+            var ignore = Dispatcher.RunAsync(CoreDispatcherPriority.Low, () =>
+            {
+                bool now = Tiles.Online;
+                if (now && !_wasOnline && _openTiles) ApplyTiles();
+                _wasOnline = now;
+            });
+        }
+
         private void Tiles_Click(object sender, RoutedEventArgs e)
         {
             _openTiles = !_openTiles;
             ApplicationData.Current.LocalSettings.Values["tiles"] = _openTiles ? "open" : "phone";
             ApplyTiles();
-            Say(_openTiles ? Rocka.Lang.L("Mapa do OpenStreetMap: precisa de internet.") : Rocka.Lang.L("Mapas do telemóvel: funcionam sem internet nas regiões descarregadas em Definições > Sistema > Mapas offline."));
+            Say(_openTiles ? Rocka.Lang.L("Mapa do OpenStreetMap: sem internet só mostra as zonas que já viste.") : Rocka.Lang.L("Mapas do telemóvel: funcionam sem internet nas regiões descarregadas em Definições > Sistema > Mapas offline."));
         }
 
         private async void Offline_Click(object sender, RoutedEventArgs e)
@@ -294,7 +328,7 @@ namespace Mapas
             }
             catch (Exception ex)
             {
-                if (asked) Say(Rocka.Lang.L("Não consegui saber onde estás: ") + Rocka.Falhas.Say(ex));
+                if (asked) Say(Geo.Part("Não consegui saber onde estás: ") + Rocka.Falhas.Say(ex));
             }
             finally { Busy.Visibility = Visibility.Collapsed; }
         }
@@ -371,8 +405,8 @@ namespace Mapas
             Geocoordinate c = p.Coordinate;
             double speed = c.Speed.HasValue && !double.IsNaN(c.Speed.Value) ? c.Speed.Value : 0;
             SpeedText.Text = Math.Round(speed * 3.6) + " km/h";
-            string alt = c.Point.Position.Altitude != 0 ? Rocka.Lang.L("altitude ") + Math.Round(c.Point.Position.Altitude) + " m · " : string.Empty;
-            InfoText.Text = alt + "± " + Math.Round(c.Accuracy) + " m" + (_track != null ? " · " + Rocka.Lang.L("a gravar ") + Geo.Distance(_track.Metres) : string.Empty);
+            string alt = c.Point.Position.Altitude != 0 ? Geo.Part("altitude ") + Math.Round(c.Point.Position.Altitude) + " m · " : string.Empty;
+            InfoText.Text = alt + "± " + Math.Round(c.Accuracy) + " m" + (_track != null ? " · " + Geo.Part("a gravar ") + Geo.Distance(_track.Metres) : string.Empty);
 
             if (_track != null) Record(p);
             if (_route != null) Guide(c, speed);
@@ -424,7 +458,18 @@ namespace Mapas
         {
             bool show = SearchPanel.Visibility != Visibility.Visible;
             SearchPanel.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
-            if (show) SearchBox.Focus(FocusState.Programmatic);
+            if (!show) return;
+            SearchBox.Focus(FocusState.Programmatic);
+            if (SearchBox.Text.Trim().Length == 0) ShowKnown();
+        }
+
+        // before anything is typed: where the owner has been looking
+        private async void ShowKnown()
+        {
+            List<Place> known = await Store.KnownAsync(null);
+            if (SearchBox.Text.Trim().Length > 0) return;
+            Results.ItemsSource = known;
+            SearchStatus.Text = known.Count == 0 ? string.Empty : Rocka.Lang.L("guardados e recentes");
         }
 
         private async void Search_KeyDown(object sender, KeyRoutedEventArgs e)
@@ -464,7 +509,12 @@ namespace Mapas
                 Results.ItemsSource = places;
                 SearchStatus.Text = places.Count == 0 ? Rocka.Lang.L("Nada encontrado com esse nome.") : string.Empty;
             }
-            catch (Exception ex) { SearchStatus.Text = Rocka.Lang.L("A procura falhou: ") + Rocka.Falhas.Say(ex); }
+            catch (Exception ex)
+            {
+                List<Place> known = await Store.KnownAsync(text);
+                Results.ItemsSource = known;
+                SearchStatus.Text = known.Count > 0 ? Rocka.Lang.L("Sem resposta da internet: só os teus lugares guardados e recentes.") : Geo.Part("A procura falhou: ") + Rocka.Falhas.Say(ex);
+            }
             Busy.Visibility = Visibility.Collapsed;
         }
 
@@ -474,6 +524,7 @@ namespace Mapas
             if (p == null) return;
             SearchPanel.Visibility = Visibility.Collapsed;
             await ChooseAsync(p, true);
+            await Store.AddRecentAsync(p);
         }
 
         // a long touch on the map chooses that point
@@ -498,7 +549,7 @@ namespace Mapas
             RemoveLine();
             PlaceName.Text = p.Name;
             RouteText.Text = p.Where;
-            GoButton.Visibility = Visibility.Collapsed;
+            GoButton.Visibility = FarButton.Visibility = Visibility.Collapsed;
             try { await Store.LoadAsync(); } catch (Exception) { }   // the place still shows; the star says what is wrong when it is touched
             StarButton.Content = Store.IsSaved(p) ? "" : "";
             PlaceBar.Visibility = Visibility.Visible;
@@ -512,7 +563,7 @@ namespace Mapas
             if (_line != null) { Map.MapElements.Remove(_line); _line = null; }
         }
 
-        private async Task<Route> FetchRouteAsync(BasicGeoposition from, Place to, string mode)
+        private async Task<Route> FetchRouteAsync(BasicGeoposition from, Place to, string mode, bool keep)
         {
             // BRouter: free, no key, and still speaks TLS 1.2 (routing.openstreetmap.de became TLS 1.3 only, which the phone cannot open)
             string profile = mode == "foot" ? "hiking-mountain" : mode == "bike" ? "trekking" : "car-fast";
@@ -522,7 +573,22 @@ namespace Mapas
             JsonObject root;
             if (!JsonObject.TryParse(body, out root)) return null;   // BRouter answers errors as plain text
             Route r = Route.ParseBRouter(root);
-            return r == null || r.Points.Count < 2 ? null : r;
+            if (r == null || r.Points.Count < 2) return null;
+            if (keep) try { await Store.SaveWayAsync(to, mode, r, body); } catch (Exception) { }   // full phone: it still guides now
+            return r;
+        }
+
+        // with no answer: a way drawn before to the same place, if the phone is on it or close to it
+        private async Task<Route> KeptRouteAsync(BasicGeoposition from, Place to, string mode)
+        {
+            BasicGeoposition end = new BasicGeoposition { Latitude = to.Lat, Longitude = to.Lon };
+            foreach (Way w in await Store.WaysListAsync())
+            {
+                if (w.Mode != mode || Geo.Metres(end, new BasicGeoposition { Latitude = w.To.Lat, Longitude = w.To.Lon }) > 100) continue;
+                Route r = await Store.OpenWayAsync(w);
+                if (r != null && Geo.ToLine(from, r.Points) < 500) return r;
+            }
+            return null;
         }
 
         private void DrawRoute(Route r)
@@ -532,7 +598,7 @@ namespace Mapas
             Map.MapElements.Add(_line);
         }
 
-        private static string ModeName(string mode) { return mode == "foot" ? Rocka.Lang.L("A pé") : mode == "bike" ? Rocka.Lang.L("De bicicleta") : Rocka.Lang.L("De carro"); }
+        internal static string ModeName(string mode) { return mode == "foot" ? Rocka.Lang.L("A pé") : mode == "bike" ? Rocka.Lang.L("De bicicleta") : Rocka.Lang.L("De carro"); }
 
         private Route _preview;
 
@@ -544,20 +610,51 @@ namespace Mapas
             if (_here == null) { RouteText.Text = Rocka.Lang.L("Preciso de saber onde estás para traçar o percurso."); return; }
             Busy.Visibility = Visibility.Visible;
             RouteText.Text = Rocka.Lang.L("a traçar o percurso...");
+            FarButton.Visibility = Visibility.Collapsed;
+            GoButton.Visibility = Visibility.Collapsed;   // or it would start the one drawn before
+            _preview = null;
+            RemoveLine();
             try
             {
-                Route r = await FetchRouteAsync(_here.Position, _place, mode);
+                Place to = _place;
+                Route r;
+                try { r = await FetchRouteAsync(_here.Position, to, mode, true); }
+                catch (Exception) { r = await KeptRouteAsync(_here.Position, to, mode); if (r == null) throw; }
+                if (_place != to || _route != null) return;   // another place was chosen meanwhile
                 if (r == null) { RouteText.Text = Rocka.Lang.L("Não há percurso até lá assim."); return; }
                 _preview = r;
                 _mode = mode;
                 DrawRoute(r);
-                RouteText.Text = ModeName(mode) + ": " + Geo.Distance(r.Distance) + " · " + Geo.Duration(r.Duration) + (mode == "car" ? Rocka.Lang.L(" (sem contar com o trânsito)") : string.Empty);
+                RouteText.Text = ModeName(mode) + ": " + Geo.Distance(r.Distance) + " · " + Geo.Duration(r.Duration) + (mode == "car" ? Geo.Part(" (sem contar com o trânsito)") : string.Empty) + (r.Kept ? "\n" + Rocka.Lang.L("Sem internet: caminho guardado de outra vez.") : string.Empty);
                 GoButton.Visibility = Visibility.Visible;
                 GeoboundingBox box = GeoboundingBox.TryCompute(r.Points);
                 if (box != null) await Map.TrySetViewBoundsAsync(box, new Thickness(30, 40, 30, 220), MapAnimationKind.Default);
             }
-            catch (Exception ex) { RouteText.Text = Rocka.Lang.L("O percurso falhou: ") + Rocka.Falhas.Say(ex); }
+            catch (Exception ex)
+            {
+                if (_place == null || _route != null) return;
+                bool refused = unchecked((uint)ex.HResult) == 0x80190190;   // BRouter gives up on what takes it long: some 400 km in a straight line, less when it is busy
+                double metres = Geo.Metres(_here.Position, new BasicGeoposition { Latitude = _place.Lat, Longitude = _place.Lon });
+                if (refused && metres > 200000)
+                {
+                    _farMode = mode;
+                    RouteText.Text = Rocka.Lang.L("É longe demais para o serviço de percursos desta app. O Metro mostra o caminho no site do OpenStreetMap, sem indicações por voz.");
+                    FarButton.Visibility = Visibility.Visible;
+                }
+                else RouteText.Text = refused ? Rocka.Lang.L("O serviço de percursos está ocupado. Tenta outra vez daqui a um minuto.") : Geo.Part("O percurso falhou: ") + Rocka.Falhas.Say(ex);
+            }
             finally { Busy.Visibility = Visibility.Collapsed; }
+        }
+
+        private string _farMode;
+
+        private async void Far_Click(object sender, RoutedEventArgs e)
+        {
+            if (_place == null || _here == null) return;
+            BasicGeoposition a = _here.Position;
+            string engine = _farMode == "foot" ? "fossgis_osrm_foot" : _farMode == "bike" ? "fossgis_osrm_bike" : "fossgis_osrm_car";
+            string route = a.Latitude.ToString("0.#####", Inv) + "," + a.Longitude.ToString("0.#####", Inv) + ";" + _place.Lat.ToString("0.#####", Inv) + "," + _place.Lon.ToString("0.#####", Inv);
+            try { await Rocka.Links.OpenAsync(new Uri("https://www.openstreetmap.org/directions?engine=" + engine + "&route=" + Uri.EscapeDataString(route))); } catch (Exception) { }
         }
 
         // ---- guiding, turn by turn ----
@@ -573,7 +670,7 @@ namespace Mapas
             Bar.Visibility = Visibility.Collapsed;
             UpdateAwake();
             if (_here != null) await Map.TrySetViewAsync(_here, 17);
-            if (_route != null && _route.Steps.Count > 0) Speak(_route.Steps[0].Text);
+            if (_route != null && _route.Steps.Count > 0) Speak(_route.Steps[_route.Kept && _here != null ? _step : 0].Text);
         }
 
         private void StartGuide(Route r)
@@ -581,9 +678,10 @@ namespace Mapas
             _route = r;
             _dest = _dest ?? _place;
             _bestTo = double.MaxValue;
-            _step = r.Steps.Count > 1 ? 1 : 0;
+            _step = r.Kept && _here != null ? r.StepFrom(_here.Position) : r.Steps.Count > 1 ? 1 : 0;
             _farSaid = _nearSaid = false;
             _off = 0;
+            _join = true;
             ShowStep(double.NaN);
         }
 
@@ -600,6 +698,14 @@ namespace Mapas
         {
             if (_route == null || _step >= _route.Steps.Count) return;
             BasicGeoposition here = c.Point.Position;
+            // a way kept from another day may be joined anywhere: the manoeuvre is found from where the phone really is
+            bool on = c.Accuracy < 60 && Geo.ToLine(here, _route.Points) < 60;
+            if (_route.Kept && on && _join)
+            {
+                _join = false;
+                int from = _route.StepFrom(here);
+                if (from != _step) { _step = from; _bestTo = double.MaxValue; _farSaid = _nearSaid = false; Speak(_route.Steps[_step].Text); }
+            }
             Step s = _route.Steps[_step];
             double to = Geo.Metres(here, s.At);
             bool car = _mode == "car";
@@ -608,7 +714,7 @@ namespace Mapas
             if (!_farSaid && to < (car ? 400 : 120) && to > (car ? 80 : 35))
             {
                 _farSaid = true;
-                Speak(arrive ? Rocka.Lang.L("O destino fica a ") + Geo.Distance(Math.Round(to / 50) * 50) : Rocka.Lang.L("Daqui a ") + Geo.Distance(Math.Round(to / 50) * 50) + ", " + LowerFirst(s.Text));
+                Speak(arrive ? Geo.Part("O destino fica a ") + Geo.Distance(Math.Round(to / 50) * 50) : Geo.Part("Daqui a ") + Geo.Distance(Math.Round(to / 50) * 50) + ", " + LowerFirst(s.Text));
             }
             if (!_nearSaid && !arrive && to < (car ? 50 : 20))
             {
@@ -635,10 +741,11 @@ namespace Mapas
             for (int k = _step; k < _route.Steps.Count; k++) left += _route.Steps[k].Distance;
             double pace = _route.Duration > 0 ? _route.Distance / _route.Duration : 10;
             NavLeft.Text = Geo.Distance(left) + " · " + Geo.Duration(left / pace);
-            NavEta.Text = Rocka.Lang.L("chegada às ") + DateTime.Now.AddSeconds(left / pace).ToString("HH:mm");
+            NavEta.Text = Geo.Part("chegada às ") + DateTime.Now.AddSeconds(left / pace).ToString("HH:mm");
 
             // away from the line three times in a row: a new way from here (at most every 15 s)
             if (c.Accuracy < 40 && Geo.ToLine(here, _route.Points) > (car ? 60 : 40)) _off++; else _off = 0;
+            if (_off >= 3) _join = true;
             if (_off >= 3 && !_rerouting && (DateTime.UtcNow - _lastReroute).TotalSeconds > 15) Reroute(here);
         }
 
@@ -653,7 +760,7 @@ namespace Mapas
             {
                 Place to = _dest;
                 if (to == null) return;
-                Route r = await FetchRouteAsync(from, to, _mode);
+                Route r = await FetchRouteAsync(from, to, _mode, false);
                 if (r != null && _route != null)
                 {
                     DrawRoute(r);
@@ -661,7 +768,7 @@ namespace Mapas
                     Speak(Rocka.Lang.L("A recalcular o percurso."));
                 }
             }
-            catch (Exception) { }
+            catch (Exception) { if (_route != null) Say(Rocka.Lang.L("Estás fora do caminho e não há internet para traçar outro: segue a linha azul.")); }
             _rerouting = false;
         }
 
@@ -718,7 +825,7 @@ namespace Mapas
             _sheetPlaces = true;
             SheetTitle.Text = Rocka.Lang.L("lugares");
             SheetHint.Text = Store.Places.Count == 0 ? Rocka.Lang.L("Ainda não guardaste lugares. Escolhe um sítio e toca na estrela.") : Rocka.Lang.L("Toca para ver no mapa; mantém premido para apagar.");
-            foreach (Place p in Store.Places) p.Far = _here == null ? string.Empty : Rocka.Lang.L("a ") + Geo.Distance(Geo.Metres(_here.Position, new BasicGeoposition { Latitude = p.Lat, Longitude = p.Lon }));
+            foreach (Place p in Store.Places) p.Far = _here == null ? string.Empty : Geo.Part("a ") + Geo.Distance(Geo.Metres(_here.Position, new BasicGeoposition { Latitude = p.Lat, Longitude = p.Lon }));
             SheetList.ItemsSource = null;
             SheetList.ItemsSource = Store.Places.ToList();
             Sheet.Visibility = Visibility.Visible;
@@ -730,7 +837,9 @@ namespace Mapas
             Place p = e.ClickedItem as Place;
             if (p != null) { await ChooseAsync(p, true); return; }
             Track t = e.ClickedItem as Track;
-            if (t != null) ShowTrack(t);
+            if (t != null) { ShowTrack(t); return; }
+            Way w = e.ClickedItem as Way;
+            if (w != null) try { await OpenWayAsync(w); } catch (Exception ex) { Say(Rocka.Falhas.Say(ex)); }
         }
 
         private void SheetItem_RightTapped(object sender, RightTappedRoutedEventArgs e)
@@ -744,8 +853,8 @@ namespace Mapas
                 MenuFlyoutItem gpx = new MenuFlyoutItem { Text = Rocka.Lang.L("exportar GPX para Transferências") };
                 gpx.Click += async (s, a) =>
                 {
-                    try { Say(Rocka.Lang.L("Guardado em Transferências: ") + await Store.ExportGpxAsync(t)); }
-                    catch (Exception ex) { Say(Rocka.Lang.L("Não exportei: ") + Rocka.Falhas.Say(ex)); }
+                    try { Say(Geo.Part("Guardado em Transferências: ") + await Store.ExportGpxAsync(t)); }
+                    catch (Exception ex) { Say(Geo.Part("Não exportei: ") + Rocka.Falhas.Say(ex)); }
                 };
                 m.Items.Add(gpx);
             }
@@ -755,6 +864,7 @@ namespace Mapas
                 try
                 {
                     if (item is Place) { Store.Places.Remove((Place)item); await Store.SavePlacesAsync(); Places_Click(null, null); }
+                    else if (item is Way) { await Store.DeleteWayAsync((Way)item); Ways_Click(null, null); }
                     else if (item is Track) { await Store.DeleteTrackAsync((Track)item); Tracks_Click(null, null); }
                 }
                 catch (Exception ex) { Say(Rocka.Falhas.Say(ex)); }
@@ -811,8 +921,8 @@ namespace Mapas
             UpdateAwake();
             if (t == null || t.Points.Count < 2) { Say(Rocka.Lang.L("Percurso demasiado curto: não foi guardado.")); return; }
             t.Seconds = (t.Points[t.Points.Count - 1].Ticks - t.Points[0].Ticks) / (double)TimeSpan.TicksPerSecond;
-            try { await Store.SaveTrackAsync(t); Say(Rocka.Lang.L("Percurso guardado: ") + t.Where); }
-            catch (Exception ex) { Say(Rocka.Lang.L("Não guardei o percurso: ") + Rocka.Falhas.Say(ex)); }
+            try { await Store.SaveTrackAsync(t); Say(Geo.Part("Percurso guardado: ") + t.Where); }
+            catch (Exception ex) { Say(Geo.Part("Não guardei o percurso: ") + Rocka.Falhas.Say(ex)); }
         }
 
         private void Record(Geoposition p)
@@ -844,6 +954,35 @@ namespace Mapas
             SheetHint.Text = list.Count == 0 ? Rocka.Lang.L("Ainda não gravaste percursos. Toca em «gravar» na barra.") : Rocka.Lang.L("Toca para ver no mapa; mantém premido para exportar ou apagar.");
             SheetList.ItemsSource = list;
             Sheet.Visibility = Visibility.Visible;
+        }
+
+        private async void Ways_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                _sheetPlaces = false;
+                List<Way> list = await Store.WaysListAsync();
+                SheetTitle.Text = Rocka.Lang.L("caminhos");
+                SheetHint.Text = list.Count == 0 ? Rocka.Lang.L("Cada caminho que traças fica aqui, para seguires sem internet.") : Rocka.Lang.L("Os últimos caminhos que traçaste: guiam-te sem internet. Mantém premido para apagar.");
+                SheetList.ItemsSource = list;
+                Sheet.Visibility = Visibility.Visible;
+            }
+            catch (Exception ex) { Say(Rocka.Falhas.Say(ex)); }
+        }
+
+        private async Task OpenWayAsync(Way w)
+        {
+            if (_route != null) return;
+            Route r = await Store.OpenWayAsync(w);
+            if (r == null) { Say(Rocka.Lang.L("Este caminho não se deixa ler: traça-o outra vez.")); return; }
+            await ChooseAsync(w.To, false);
+            _preview = r;
+            _mode = w.Mode;
+            DrawRoute(r);
+            RouteText.Text = w.Where + "\n" + Rocka.Lang.L("guardado a") + " " + w.Far;
+            GoButton.Visibility = Visibility.Visible;
+            GeoboundingBox box = GeoboundingBox.TryCompute(r.Points);
+            if (box != null) await Map.TrySetViewBoundsAsync(box, new Thickness(30, 40, 30, 220), MapAnimationKind.Default);
         }
 
         private async void ShowTrack(Track t)

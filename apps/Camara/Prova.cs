@@ -42,6 +42,14 @@ namespace Camara
         public async Task CloseAsync(CaptureElement view)
         {
             if (_closed) return;
+            try { await LetGoAsync(view); }
+            finally { if (System.Threading.Interlocked.Exchange(ref _mine, 0) == 1) Maquina.Uma.Release(); }
+        }
+
+        private int _mine;   // the camera is ours (Maquina.Uma)
+
+        private async Task LetGoAsync(CaptureElement view)
+        {
             _closed = true;
             MediaCapture c = _cap;
             await Task.WhenAny(_now, Task.Delay(2000));
@@ -76,6 +84,9 @@ namespace Camara
             DeviceInformationCollection all = await DeviceInformation.FindAllAsync(DeviceClass.VideoCapture);
             DeviceInformation back = all.FirstOrDefault(d => d.EnclosureLocation != null && d.EnclosureLocation.Panel == Windows.Devices.Enumeration.Panel.Back) ?? all.FirstOrDefault();
             if (back == null) throw new Exception("não há nenhuma câmara");
+            if (!await Maquina.Uma.WaitAsync(12000)) throw new TimeoutException("a câmara ainda está ocupada");
+            _mine = 1;
+            Alive();
             MediaCapture c = new MediaCapture();
             c.Failed += (s, e) => { if (!_closed) { _broken = true; Log("A câmara falhou: " + e.Message + " (0x" + e.Code.ToString("X8") + ")"); } };
             _cap = c;
@@ -85,8 +96,8 @@ namespace Camara
             try { c.VideoDeviceController.PrimaryUse = CaptureUse.Photo; } catch (Exception) { }
             foreach (DeviceInformation d in all) Log("Câmara: " + d.Name + ", " + (d.EnclosureLocation == null ? "?" : d.EnclosureLocation.Panel + ", " + d.EnclosureLocation.RotationAngleInDegreesClockwise + " graus") + (d.Id == back.Id ? " (esta)" : string.Empty));
             view.Source = c;
-            try { c.SetPreviewRotation(VideoRotation.Clockwise90Degrees); } catch (Exception) { }
             await c.StartPreviewAsync();
+            try { await Maquina.RodarAsync(c, 90); } catch (Exception) { }
             Alive();
             Log("Pronta. Pousa o telemóvel encostado a alguma coisa, virado para um sítio parado (sem televisão), e toca em \"tirar as fotografias\".");
         }
@@ -121,10 +132,11 @@ namespace Camara
             try { _to = await (await KnownFolders.PicturesLibrary.CreateFolderAsync("Prova da camara", CreationCollisionOption.OpenIfExists)).CreateFolderAsync(_made, CreationCollisionOption.OpenIfExists); }
             catch (Exception ex) { throw new Exception("não consigo gravar na pasta Imagens: " + ex.Message.Trim()); }
             VideoDeviceController v = _cap.VideoDeviceController;
-            Log("Prova da câmara " + _made + ", memória para a app: " + Windows.System.MemoryManager.AppMemoryUsageLimit / 1048576 + " MB");
+            Log("Mi Câmara " + _made + ", memória para a app: " + Windows.System.MemoryManager.AppMemoryUsageLimit / 1048576 + " MB");
             try
             {
                 await Step("o que a câmara deixa fazer", () => { Report(v); return Task.FromResult(0); });
+                await Step("as últimas fotografias da app", () => { Log(Guardar.Diario); return Task.FromResult(0); });
                 await Step("focar", () => FocusAsync(v));
                 await Step("1 automática, JPEG do controlador", JpegAsync);
                 await Step("2 a mesma sem compressão", PlainAsync);
@@ -132,6 +144,7 @@ namespace Camara
                 await Step("5 ISO 800", () => LowIsoAsync(v, 800));
                 await Step("5b ISO 400", () => LowIsoAsync(v, 400));
                 await Step("5c ISO mais baixo", () => LowIsoAsync(v, 0));
+                await Step("5d ISO mais baixo, com a imagem do ecrã parada", () => StillAsync(v));
                 await Step("6 modos do Windows", () => AdvancedAsync(v));
             }
             catch (Exception ex) { if (!_closed) Log("\nINTERROMPIDA em [" + _step + "]: " + ex.Message.Trim()); await SaveLogAsync(true); throw; }
@@ -355,7 +368,7 @@ namespace Camara
         }
 
         // a lower ISO (0: the lowest), with the time made longer to keep the same light: less noise, if the driver obeys
-        private async Task LowIsoAsync(VideoDeviceController v, uint asked)
+        private async Task LowIsoAsync(VideoDeviceController v, uint asked, string more = "")
         {
             if (!v.IsoSpeedControl.Supported || !v.ExposureControl.Supported) { Log("esta câmara não deixa escolher ISO e tempo"); return; }
             if (_iso <= 0 || _exp <= TimeSpan.Zero) { _iso = v.IsoSpeedControl.Value; _exp = v.ExposureControl.Value; Log("o controlador não disse o que usou; conto com ISO " + _iso + " e " + Ms(_exp)); }
@@ -385,12 +398,20 @@ namespace Camara
                         Range(q);
                         Measure(q);
                         if (_one != null) Log("luz média " + F(Mean(q)) + ", na automática " + F(Mean(_one)));
-                        await SaveAsync(q, "5 iso " + iso);
+                        await SaveAsync(q, "5 iso " + iso + more);
                     }
                 }
                 finally { await In(low.FinishAsync().AsTask(), "acabar"); }
             }
             finally { await BackToAutoAsync(v); }
+        }
+
+        // does the picture on the screen, thirty a second, hold the long time back? The same again with it stopped
+        private async Task StillAsync(VideoDeviceController v)
+        {
+            await In(_cap.StopPreviewAsync().AsTask(), "parar a imagem");
+            try { await LowIsoAsync(v, 0, " parada"); }
+            finally { await In(_cap.StartPreviewAsync().AsTask(), "ligar a imagem"); }
         }
 
         private static async Task BackToAutoAsync(VideoDeviceController v)
@@ -444,7 +465,7 @@ namespace Camara
 
         private static double Mean(Quadro q) { long s = 0; int n = 0; for (int i = 0; i < q.Y.Length; i += 17) { s += q.Y[i]; n++; } return (double)s / n; }
 
-        private static async Task<Quadro> QuadroOf(CapturedFrame f)
+        internal static async Task<Quadro> QuadroOf(CapturedFrame f)
         {
             SoftwareBitmap b = f.SoftwareBitmap;
             if (b == null) throw new Exception("o controlador entregou " + f.ContentType + " em vez da imagem sem compressão");
@@ -455,9 +476,10 @@ namespace Camara
             });
         }
 
-        private static unsafe Quadro Copy(SoftwareBitmap b)
+        internal static unsafe Quadro Copy(SoftwareBitmap b, Quadro into = null)
         {
-            Quadro q = new Quadro(b.PixelWidth & ~1, b.PixelHeight & ~1);
+            Quadro q = into ?? new Quadro(b.PixelWidth & ~1, b.PixelHeight & ~1);
+            if (q.W > b.PixelWidth || q.H > b.PixelHeight) throw new Exception("a imagem veio mais pequena do que o pedido");
             using (BitmapBuffer buf = b.LockBuffer(BitmapBufferAccessMode.Read))
             using (Windows.Foundation.IMemoryBufferReference r = buf.CreateReference())
             {

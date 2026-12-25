@@ -11,12 +11,17 @@ TOURS = {
  'Zap5': ['wait=4000', 'shot=1-home', 'panel=1', 'wait=1500', 'shot=2-chats', 'panel=2', 'wait=1500', 'shot=3-groups', 'page=Zap.StatusPage', 'wait=2500', 'shot=5-status', 'page=Zap.SettingsPage', 'wait=2000', 'shot=6-settings'],
  'Xis': ['wait=4000', 'panel=0', 'wait=1500', 'shot=1-home', 'panel=1', 'wait=1800', 'shot=2-timeline', 'panel=2', 'wait=1800', 'shot=3-trends', 'panel=3', 'wait=1800', 'shot=4-more', 'page=Xis.TweetPage,demo', 'wait=2500', 'shot=7-post', 'scroll=900', 'wait=800', 'shot=8-replies', 'back', 'wait=600', 'page=Xis.TweetPage,sozinho', 'wait=2500', 'shot=9-unsent', 'back', 'wait=600', 'page=Xis.ProfilePage,demo', 'wait=2000', 'shot=6-profile', 'page=Xis.SettingsPage', 'wait=2000', 'shot=5-settings'],
  'Gram': ['wait=5000', 'shot=1-home', 'panel=1', 'wait=2000', 'shot=2', 'panel=2', 'wait=2000', 'shot=3', 'panel=3', 'wait=2000', 'shot=4', 'page=Gram.SettingsPage', 'wait=2000', 'shot=5-settings'],
+ 'GramRedondo': ['size=360,640', 'wait=5000', 'shot=1-stories', 'panel=1', 'wait=2000', 'shot=2-chats'],
+ 'GramDirectCalar': ['size=360,640', 'wait=4000', 'item=Threads,0', 'wait=2500', 'shot=1-chat', 'tap=Quiet', 'wait=1500', 'shot=2-quiet', 'back', 'wait=2500', 'shot=3-inbox'],
  'GramDirect': ['wait=4000', 'shot=1-inbox', 'panel=0', 'wait=300', 'page=Gram.NewPage', 'wait=2500', 'shot=2-new'],
  'Reddit': ['wait=4000', 'shot=1-home', 'page=Reddit.PostPage,demo3', 'wait=3000', 'shot=2-post', 'back', 'wait=800', 'page=Reddit.CommunitiesPage', 'wait=2000', 'shot=3-communities', 'page=Reddit.InboxPage', 'wait=2000', 'shot=4-inbox', 'page=Reddit.SettingsPage', 'wait=2000', 'shot=5-settings'],
  'Notas': ['wait=3500', 'shot=1-notes', 'panel=1', 'wait=1500', 'shot=2-reminders', 'tap=aspeto', 'wait=1500', 'shot=3-look', 'scroll=99999', 'wait=800', 'shot=4-thanks'],
  'Noticias': ['wait=2000', 'tap=atualizar', 'tap=refresh', 'wait=8000', 'shot=1-clube', 'panel=1', 'wait=5000', 'shot=1b-jogos', 'panel=2', 'wait=6000', 'shot=2-desporto', 'panel=3', 'wait=5000', 'shot=3-noticias', 'row=NewsList', 'wait=6000', 'shot=4-ler', 'scroll=99999', 'wait=1200', 'shot=5-fim', 'back', 'wait=800', 'tap=definições', 'tap=settings', 'wait=1500', 'shot=6-definicoes', 'tap=aspeto: tema e fundo', 'tap=look: theme and background', 'wait=1500', 'shot=8-aspeto'],
+ 'AgendaConvite': ['wait=4500', 'shot=1-ics'],
  'Agenda': ['wait=3500', 'shot=1-agenda', 'panel=1', 'wait=1500', 'shot=2-month'],
  'Camara': ['wait=3500', 'tap=WayNormal', 'wait=5000', 'shot=1-normal', 'tap=Shutter', 'wait=12000', 'tap=WayHdr', 'wait=500', 'shot=2-hdr', 'tap=WayNight', 'wait=500', 'tap=Shutter', 'wait=1500', 'shot=3-night', 'wait=20000', 'tap=Shutter', 'wait=700', 'tap=LastButton', 'wait=900', 'shot=4-see', 'wait=9000', 'shot=5-see-after', 'back', 'wait=2500', 'shot=6-back', 'page=Camara.ProvaPage', 'wait=1200', 'shot=7-test', 'back', 'wait=2000', 'shot=8-back'],
+ 'CamaraDeitada': ['wait=3000', 'size=640,360', 'wait=2500', 'shot=1-lying', 'tap=MoreButton', 'wait=600', 'shot=2-menu', 'tap=GridItem', 'wait=600', 'shot=3-lines', 'tap=GridItem', 'tap=LastButton', 'wait=2500', 'size=360,640', 'wait=2500', 'shot=4-see', 'back', 'wait=2000', 'size=640,360', 'wait=1000', 'shot=5-lying-again', 'size=360,640', 'wait=1000', 'shot=5-standing', 'tap=ThanksItem', 'wait=1500', 'shot=6-thanks'],
+ 'BlueskyEntrar': ['wait=4000', 'page=Bluesky.LoginPage', 'wait=1200', 'shot=1', 'tap=OtherButton', 'wait=800', 'scroll=600', 'wait=600', 'shot=2'],
  'Bluesky': ['wait=6000', 'shot=1', 'panel=1', 'wait=2500', 'shot=2', 'panel=2', 'wait=2500', 'shot=3', 'panel=3', 'wait=2500', 'shot=4', 'panel=4', 'wait=2500', 'shot=5', 'panel=5', 'wait=2500', 'shot=6'],
  'Mastodon': ['wait=6000', 'shot=1', 'panel=1', 'wait=2500', 'shot=2', 'panel=2', 'wait=2500', 'shot=3', 'panel=3', 'wait=2500', 'shot=4'],
  'Fotos': ['wait=6000', 'shot=1', 'panel=1', 'wait=2500', 'shot=2', 'panel=2', 'wait=2500', 'shot=3', 'panel=3', 'wait=2500', 'shot=4'],
@@ -26,7 +31,18 @@ TOURS = {
  'Mapas': ['wait=8000', 'shot=1'],
  'Loja': ['wait=5000', 'shot=1'],
  'Nuvem': ['wait=3500', 'shot=1-files', 'tap=aspeto', 'wait=1500', 'shot=2-look'],
- 'Gmail': ['wait=6000', 'shot=1'],
+ 'Contactos': ['wait=3000', 'shot=1-start', 'tap=OpenButton', 'wait=5000', 'shot=2-plan', 'tap=CopyButton', 'wait=26000', 'shot=3-done', 'tap=EndButton', 'wait=1500', 'tap=KeepButton', 'wait=5000', 'shot=4-saved', 'tap=MoreButton', 'wait=1200', 'tap=RemoveButton', 'wait=20000', 'shot=5-removed'],
+ 'Documentos': ['wait=4000', 'shot=1-list', 'item=List,0', 'wait=3500', 'shot=2-pdf', 'back=1', 'wait=1200', 'item=List,1', 'wait=3000', 'shot=3-word', 'back=1', 'wait=1200', 'item=List,2', 'wait=2500', 'shot=4-excel', 'back=1', 'wait=1200', 'page=Documentos.DigitalizarPage', 'wait=5000', 'shot=5-corners', 'tap=RightButton', 'wait=2500', 'shot=6-look', 'tap=RightButton', 'wait=2500', 'shot=7-sheets'],
+ # what the scanner had when the app died: tools/shots_docs.py leaves the disk like that
+ 'DocumentosMorte': ['wait=2500', 'page=Documentos.DigitalizarPage', 'wait=5000', 'shot=1-half', 'tap=RightButton', 'wait=2500', 'tap=RightButton', 'wait=2500', 'shot=2-sheets'],
+ 'Transportes': ['wait=6000', 'shot=1-saved', 'item=Kept,0', 'wait=3000', 'shot=2-board', 'item=Board,0', 'wait=2500', 'shot=3-trip', 'back', 'wait=1000', 'back', 'wait=1200', 'panel=0', 'wait=1500', 'shot=4-near', 'panel=2', 'wait=1200', 'shot=5-lines', 'item=Lines,0', 'wait=2500', 'shot=6-line', 'back', 'wait=1000', 'panel=3', 'wait=1200', 'shot=7-timetables'],
+ 'Casa': ['wait=5000', 'shot=1-home', 'panel=0', 'wait=1200', 'shot=2-news', 'panel=2', 'wait=1200', 'shot=3-apps', 'type=Find,comb', 'wait=800', 'shot=4-search', 'type=Find,', 'tap=QuickButton', 'wait=2000', 'shot=5-quick', 'tap=Tema escuro', 'tap=Dark theme', 'wait=900', 'shot=6-other-theme', 'back', 'wait=900', 'panel=1', 'wait=900', 'shot=7-home-other-theme', 'tap=QuickButton', 'wait=900', 'tap=Tema escuro', 'tap=Dark theme', 'wait=500'],
+ 'Fundos': ['wait=6000', 'shot=1-list', 'tap=DrawButton', 'wait=2500', 'shot=2-draw', 'back', 'wait=1000', 'tap=PhotoButton', 'wait=3000', 'shot=3-photo', 'tap=ViewButton', 'wait=800', 'shot=4-tiles', 'slide=BlurBar,25', 'slide=ShadeBar,30', 'tap=ViewButton', 'wait=2000', 'shot=5-soft', 'tap=SetButton', 'wait=5000', 'shot=6-kept'],
+ 'Cofre': ['wait=5000', 'shot=1-open', 'tap=OpenButton', 'wait=3000', 'shot=2-vault', 'item=Rows,2', 'wait=2500', 'shot=3-entry', 'tap=EditButton', 'wait=2000', 'tap=MakeButton', 'wait=800', 'shot=4-edit'],
+ 'Ferramentas': ['wait=3000', 'shot=1-phone', 'panel=1', 'wait=4000', 'shot=2-convert', 'panel=2', 'wait=1200', 'shot=3-measure', 'panel=3', 'wait=1200', 'shot=4-calls'],
+ 'Codigos': ['wait=3000', 'shot=1-codes', 'panel=1', 'wait=900', 'shot=2-cards', 'item=CardList,3', 'wait=900', 'shot=3-card', 'tap=EditButton', 'wait=900', 'shot=4-form', 'tap=CancelButton', 'wait=600', 'panel=2', 'wait=900', 'shot=5-read', 'panel=1', 'wait=600', 'item=CardList,0', 'wait=900', 'shot=6-qr'],
+ 'Passar': ['wait=3000', 'shot=1-near', 'tap=SearchButton', 'wait=900', 'shot=2-ask', 'tap=NoButton', 'wait=600', 'item=StartPanel,0', 'wait=4500', 'shot=3-send', 'wait=5500', 'shot=4-done', 'tap=WorkButton', 'wait=600', 'tap=PickButton', 'wait=800', 'shot=5-chosen', 'tap=WebButton', 'wait=900', 'shot=6-web'],
+ 'Gmail': ['wait=5000', 'shot=1-inbox', 'tap=FolderButton', 'wait=1200', 'shot=2-folders', 'tap=FolderButton', 'wait=600', 'item=List,0', 'wait=3500', 'shot=3-message', 'back', 'wait=1000', 'item=List,1', 'wait=3500', 'shot=4-html', 'tap=ReplyButton', 'wait=2500', 'shot=5-reply'],
  'TuboPlay': ['wait=3000', 'page=Tubo.PlayerPage,aqz-KE-bpKQ', 'wait=22000', 'back', 'wait=1500', 'page=Tubo.PlayerPage,jNQXAC9IVRw', 'wait=14000'],
  'RedditWeb': ['wait=2500', 'page=Reddit.WebLoginPage', 'wait=24000'],
  'Tubo': ['wait=4000', 'shot=1-popular', 'panel=1', 'wait=1500', 'shot=2', 'panel=2', 'wait=1500', 'shot=3', 'panel=3', 'wait=1500', 'shot=4'],
@@ -61,6 +77,22 @@ def notes(state):
     a = [{'id': 'demo%d' % i, 'text': r[0], 'created': now - i * 5000, 'updated': now - i * 5000, 'when': r[1], 'repeat': r[2], 'done': r[3]} for i, r in enumerate(rows)]
     with open(os.path.join(state, 'notas.json'), 'w', encoding='utf-8') as f: json.dump({'v': 1, 'notas': a}, f)
 
+def cards(state):
+    """An invented address book, as Android writes it, with a damaged card at the end."""
+    import base64, io
+    names = ['Ana Moreira', 'Bruno Tavares', 'Carla Pinto', 'Duarte Reis', 'Elisa Nogueira', 'Filipe Santos', 'Graça Lopes', 'Hugo Araújo', 'Inês Faria', 'João Côrte-Real', 'Luísa Prado', 'Marta Sá']
+    im = Image.new('RGB', (200, 200), (3, 131, 135)); ImageDraw.Draw(im).ellipse([60, 30, 140, 110], fill=(255, 255, 255)); b = io.BytesIO(); im.save(b, 'JPEG'); photo = base64.b64encode(b.getvalue()).decode()
+    qp = lambda t: ''.join('=%02X' % x for x in t.encode('utf8'))
+    out = []
+    for i in range(300):
+        first, last = names[i % 12].split(' '); last += '' if i < 12 else ' %d' % i
+        c = ['BEGIN:VCARD', 'VERSION:2.1', 'N;CHARSET=UTF-8;ENCODING=QUOTED-PRINTABLE:%s;%s;;;' % (qp(last), qp(first)), 'TEL;CELL;PREF:910-%03d-%03d' % (i, i), 'TEL;HOME:229%06d' % i, 'EMAIL;HOME:p%d@example.com' % i]
+        if i % 3 == 0: c += ['ORG:Oficina', 'BDAY:1980-05-03', 'ADR;HOME:;;Rua das Flores 3;Porto;;4000-001;Portugal', 'URL:example.com']
+        if i % 10 == 0: c += ['PHOTO;ENCODING=BASE64;JPEG:' + '\r\n '.join(photo[k:k + 72] for k in range(0, len(photo), 72)), '']
+        out.append('\r\n'.join(c + ['END:VCARD', '']))
+    out += [out[1], 'BEGIN:VCARD\r\nVERSION:2.1\r\nFN:Mercearia\r\nEND:VCARD\r\n', 'BEGIN:VCARD\r\nN:Cort']
+    open(os.path.join(state, 'demo.vcf'), 'w', encoding='utf8', newline='').write(''.join(out))
+
 def layout(app):
     """The Debug build's own folder, which Windows can register as it is, with the content files (pictures, texts) the build leaves out."""
     import xml.etree.ElementTree as E
@@ -77,7 +109,8 @@ def main():
     args = sys.argv[1:]; themes = [1, 2]; lang = 'en'
     if '--theme' in args: i = args.index('--theme'); themes = [int(args[i + 1])]; del args[i:i + 2]
     if '--lang' in args: i = args.index('--lang'); lang = args[i + 1]; del args[i:i + 2]
-    for app in args:
+    for tour in args:
+        app = {'CamaraDeitada': 'Camara', 'BlueskyEntrar': 'Bluesky', 'DocumentosMorte': 'Documentos', 'AgendaConvite': 'Agenda', 'GramDirectCalar': 'GramDirect', 'GramRedondo': 'Gram'}.get(tour, tour)   # a second tour of the same app
         fam = 'Rocka.%s_dq4cmwdyh1fdt' % app
         ps("Get-Process '%s' -ErrorAction SilentlyContinue | Where-Object { $_.Path -like '%s*' } | Stop-Process -Force" % (app, os.path.join(ROOT, 'apps', app)))
         home = layout(app)
@@ -91,14 +124,22 @@ def main():
         state = os.path.join(LOCAL, 'Packages', fam, 'LocalState'); os.makedirs(state, exist_ok=True)
         pictures(os.path.join(state, 'demo'))
         if app == 'Notas': notes(state)
+        if app == 'Contactos': cards(state)
+        if app == 'Agenda':   # an invented invitation, only for the tour that shows it
+            ics = os.path.join(state, 'prova.ics')
+            if os.path.exists(ics): os.remove(ics)
+            if tour == 'AgendaConvite': open(ics, 'w', encoding='utf-8').write('BEGIN:VCALENDAR\nMETHOD:REQUEST\nBEGIN:VEVENT\nUID:prova@exemplo\nSUMMARY:Jantar de equipa\nLOCATION:Restaurante da Praia\\, Matosinhos\nDESCRIPTION:Mesa para doze.\\nConfirmar até quarta.\nDTSTART:20270115T200000\nDTEND:20270115T230000\nRRULE:FREQ=MONTHLY;BYDAY=3FR\nEND:VEVENT\nEND:VCALENDAR\n')
+        if app == 'Documentos': import shots_docs; shots_docs.make(os.path.join(state, 'provas')); [os.remove(os.path.join(state, f)) for f in ('recentes.json',) if os.path.exists(os.path.join(state, f))]; shutil.rmtree(os.path.join(state, 'folhas'), ignore_errors=True) if tour == 'Documentos' else shots_docs.died(os.path.join(state, 'folhas'))
         for f in ('feed-cache.json', 'stories-cache.json'):   # invented posts of an earlier run
             if os.path.exists(os.path.join(state, f)): os.remove(os.path.join(state, f))
+        words = os.path.join(state, 'demo-words.txt')
+        if lang != 'en' and os.path.exists(words): os.remove(words)   # left by a tour in English
         shutil.copy(os.path.join(ROOT, 'tools', 'shots_words.txt'), os.path.join(state, 'demo-words.txt')) if lang == 'en' and os.path.exists(os.path.join(ROOT, 'tools', 'shots_words.txt')) else None
         for theme in themes:
             for f in ('shots-done.txt', 'shots-error.txt'):
                 if os.path.exists(os.path.join(state, f)): os.remove(os.path.join(state, f))
             shutil.rmtree(os.path.join(state, 'shots'), ignore_errors=True)
-            with open(os.path.join(state, 'demo.txt'), 'w', encoding='utf-8') as f: f.write('\n'.join(['theme=%d' % theme, 'lang=' + lang] + TOURS[app]))
+            with open(os.path.join(state, 'demo.txt'), 'w', encoding='utf-8') as f: f.write('\n'.join(['theme=%d' % theme, 'lang=' + lang] + TOURS[tour]))
             ps("Start-Process 'shell:AppsFolder\\%s!%s'" % (fam, aid))
             end = time.time() + 75
             while time.time() < end and not os.path.exists(os.path.join(state, 'shots-done.txt')): time.sleep(.5)

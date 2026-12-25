@@ -1,0 +1,134 @@
+You can block in the Phone app: in the calls, hold the number and choose block.	Блокувати можна в «Телефоні»: у викликах утримуй номер і вибери «заблокувати».
+block private numbers	блокувати приховані номери
+block unknown numbers	блокувати невідомі номери
+on	увімкнено
+off	вимкнено
+You may miss calls from people you have not saved: the hospital, the school, a delivery.	Можеш пропустити виклики від незбережених: лікарня, школа, доставка.
+number	номер
+block this number	заблокувати цей номер
+choose from recent calls	вибрати з останніх викликів
+I could not read the saved list, so I leave it alone. Close the app and open it again.	Не вдалося прочитати список, тож я його не чіпаю. Закрий застосунок і відкрий знову.
+Windows itself refuses the call, even with this app closed. The list here replaces the one you may have in the Phone app.	Виклик відхиляє сама Windows, навіть коли застосунок закрито. Цей список замінює список у «Телефоні».
+This phone does not let apps block calls.	Цей телефон не дозволяє застосункам блокувати виклики.
+The phone did not accept the change.	Телефон не прийняв зміни.
+The phone did not accept the list.	Телефон не прийняв списку.
+The phone accepted it, but I could not save the list here. Check the free space and change it again.	Телефон прийняв, але зберегти список тут не вдалося. Перевір вільне місце і зміни ще раз.
+This does not look like a phone number.	Це не схоже на номер телефону.
+unblock	розблокувати
+The phone did not let me see the calls. Type the number.	Телефон не дав переглянути виклики. Введи номер.
+There are no calls with a number.	Немає викликів із номером.
+who stops calling?	хто більше не дзвонитиме?
+block	заблокувати
+cancel	скасувати
+swap the two	поміняти місцями
+how much	скільки
+I could not fetch the rates. Check the internet and touch check again.	Не вдалося отримати курси. Перевір інтернет і торкнись «перевірити» ще раз.
+I could not fetch newer ones.	Новіших отримати не вдалося.
+European Central Bank reference rate of	Довідковий курс Європейського центробанку від
+. A bank or an exchange office always charges more.	. Банк чи обмінник завжди бере більше.
+fetching the rates…	отримую курси…
+This phone does not show its compass to apps.	Цей телефон не показує компас застосункам.
+waiting for the compass…	чекаю на компас…
+This phone does not show its tilt to apps.	Цей телефон не показує нахил застосункам.
+north,north-east,east,south-east,south,south-west,west,north-west	північ,північний схід,схід,південний схід,південь,південний захід,захід,північний захід
+Not very sure: draw an eight in the air with the phone, away from metal.	Не дуже точно: намалюй телефоном вісімку в повітрі, подалі від металу.
+where the top of the phone points	куди вказує верх телефона
+lying: how far from flat	лежачи: відхилення від горизонталі
+standing: how far its side is off	стоячи: наскільки відхилений бік
+charging	заряджається
+plugged in	під'єднано
+in use	використовується
+about	про застосунок
+left	залишилось
+holds	тримає
+% of what it held when new	% від нової
+battery	батарея
+free	вільно
+of	з
+space on the phone	місце на телефоні
+memory card	карта пам'яті
+network	мережа
+no internet	немає інтернету
+mobile data	мобільні дані
+signal	сигнал
+of 5	з 5
+mobile data this month	мобільні дані за місяць
+Wi-Fi this month	Wi-Fi за місяць
+received	отримано
+· sent	· надіслано
+phone	телефон
+· on for	· увімкнено
+Tools	Інструменти
+torch	ліхтарик
+check again	перевірити ще раз
+look and thanks	вигляд і подяки
+convert	конвертувати
+measure	виміряти
+calls	виклики
+This phone's system does not show its light to apps. Windows' own torch is in the action centre.	Система не дає застосункам доступу до ліхтарика. Ліхтарик Windows є в центрі сповіщень.
+something failed on the phone	щось не вийшло на телефоні
+That did not work. Try again.	Не вийшло. Спробуйте ще раз.
+It took too long. Try again.	Це тривало надто довго. Спробуй ще раз.
+No connection. Check the internet and try again.	Немає з'єднання. Перевір інтернет і спробуй ще раз.
+The phone is out of space.	На телефоні немає місця.
+The phone is out of memory. Close other apps.	Телефону бракує пам'яті. Закрий інші застосунки.
+The server refused the request.	Сервер відхилив запит.
+This is no longer available.	Це більше недоступно.
+Too many requests. Wait a little.	Забагато запитів. Зачекай трохи.
+The server has a problem. Try later.	На сервері проблема. Спробуй пізніше.
+The file is no longer there.	Файлу там більше немає.
+The phone said no. Check this app's permissions.	Телефон відмовив. Перевір дозволи застосунку.
+What failed	Що не вдалося
+The app did not open properly.	Програма відкрилася неправильно.
+try again	спробувати ще раз
+around	близько
+today	сьогодні
+yesterday	вчора
+FIRST STEPS	ПЕРШІ КРОКИ
+Everything is connected.	Усе підключено.
+{0} of {1} done · each one brings more into your phone	{0} з {1} готово · кожен додає щось до телефона
+the session ended: sign in again	сесія завершилась: увійди знову
+sign in	увійти
+look: theme and background picture	вигляд: тема і тло
+look	вигляд
+Theme	Тема
+the phone's	телефону
+dark	темна
+light	світло
+Background	Тло
+no picture	без зображення
+the app's picture	зображення застосунку
+the app's picture (none here)	зображення застосунку (тут немає)
+a photo of mine	моє фото
+Pick the photo below.	Вибери фото нижче.
+choose photo	вибрати фото
+Photo set.	Фото встановлено.
+Veil over the picture	Затемнення зображення
+medium	середній
+strong	сильне
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Діє для всіх застосунків. Дещо зміниться після повторного відкриття. Мова така, як у телефоні.
+No photo chosen.	Фото не вибрано.
+Could not use the photo:	Не вдалося використати фото:
+screen	екран
+scale	масштаб
+text	текст
+system:	система:
+your chats on this phone	твої чати на цьому телефоні
+open	відкрити
+WhatsApp contacts in People	контакти WhatsApp у Людях
+a message button on each contact card	кнопка повідомлення на кожній картці контакту
+bring them	перенести
+WhatsApp always connected	WhatsApp завжди на зв'язку
+messages arrive at once, even with the screen locked	повідомлення приходять одразу, навіть із заблокованим екраном
+turn on	увімкнути
+the feed in Gram, messages in Direct, photos in social	стрічка в Gram, повідомлення в Direct, фото в Social
+posts in social and mention alerts	дописи в соцмережах і сповіщення про згадки
+your communities in social	твої спільноти в соцмережах
+Google account in YouTube	обліковий запис Google у YouTube
+your subscriptions and likes	твої підписки та вподобання
+save	зберегти
+thanks	подяки
+The newspapers	Газети
+The Windows 10 Mobile community	Спільнота Windows 10 Mobile
+Made by Rocka, not for profit.	Зробив Rocka, без прибутку.
+close	закрити

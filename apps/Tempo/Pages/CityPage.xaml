@@ -7,26 +7,23 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
         <Grid Height="48">
-            <TextBlock Text="Cidade" Style="{StaticResource BandTitle}" Margin="12,0" />
+            <TextBlock Text="Lugares" Style="{StaticResource BandTitle}" Margin="12,0" />
         </Grid>
-        <TextBox x:Name="SearchBox" Grid.Row="1" PlaceholderText="procurar" TextChanged="SearchBox_TextChanged" Margin="12,8,12,8" />
-        <TextBlock IsHitTestVisible="False" x:Name="StatusText" Grid.Row="2" FontFamily="Segoe UI" FontSize="15" Foreground="{ThemeResource RkMuted}" TextWrapping="Wrap" Margin="16,8" />
-        <ListView x:Name="CityList" Grid.Row="2" Margin="4,0" ItemContainerStyle="{StaticResource W11Row}" IsItemClickEnabled="True" SelectionMode="None" ItemClick="CityList_ItemClick">
-            <ListView.ItemContainerTransitions>
-                <TransitionCollection>
-                    <EntranceThemeTransition FromHorizontalOffset="140" IsStaggeringEnabled="True" />
-                    <AddDeleteThemeTransition />
-                    <ReorderThemeTransition />
-                </TransitionCollection>
-            </ListView.ItemContainerTransitions>
+        <TextBox x:Name="SearchBox" Grid.Row="1" PlaceholderText="procurar uma terra, em qualquer país" InputScope="Search" KeyDown="SearchBox_KeyDown" Margin="12,8" />
+        <Button x:Name="HereButton" Grid.Row="2" Style="{StaticResource W11Button}" Content="usar o sítio onde estou" MinHeight="44" HorizontalAlignment="Stretch" Margin="12,0,12,4" Click="Here_Click" />
+        <TextBlock x:Name="StatusText" Grid.Row="3" FontFamily="Segoe UI" FontSize="14" Foreground="{ThemeResource RkMuted}" TextWrapping="Wrap" Margin="16,8" />
+        <ListView x:Name="CityList" Grid.Row="4" Margin="4,0" ItemContainerStyle="{StaticResource W11Row}" IsItemClickEnabled="True" SelectionMode="None" ItemClick="CityList_ItemClick">
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <Border Background="{ThemeResource W11Card}" BorderBrush="{ThemeResource W11Stroke}" BorderThickness="1" CornerRadius="0" Padding="14,10" Margin="0,0,0,6">
+                    <StackPanel Background="Transparent" Padding="12,8" MinHeight="52" Holding="Row_Holding" RightTapped="Row_RightTapped">
                         <TextBlock Text="{Binding Name}" FontFamily="Segoe UI" FontSize="16" />
-                    </Border>
+                        <TextBlock Text="{Binding Region}" FontFamily="Segoe UI" FontSize="13" Foreground="{ThemeResource RkMuted}" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
                 </DataTemplate>
             </ListView.ItemTemplate>
         </ListView>

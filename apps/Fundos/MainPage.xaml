@@ -1,0 +1,27 @@
+<Page
+    x:Class="Fundos.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="using:Rocka.Ui"
+    Background="{ThemeResource W11Base}">
+    <Page.BottomAppBar>
+        <CommandBar>
+            <AppBarButton x:Name="PhotoButton" Icon="Pictures" Click="Photo_Click" />
+            <AppBarButton x:Name="DrawButton" Icon="Edit" Click="Draw_Click" />
+            <CommandBar.SecondaryCommands><AppBarButton x:Name="LookButton" Click="Look_Click" /></CommandBar.SecondaryCommands>
+        </CommandBar>
+    </Page.BottomAppBar>
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+        <ui:AppHeader x:Name="Head" AppName="Fundos" />
+        <TextBlock x:Name="SayText" Grid.Row="1" Style="{ThemeResource RkBody}" MaxLines="0" TextWrapping="Wrap" Margin="12,12,12,4" AutomationProperties.LiveSetting="Polite" />
+        <GridView x:Name="Rows" Grid.Row="2" Padding="8,4" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Row_Click">
+            <GridView.ItemTemplate><DataTemplate>
+                <Grid Width="108" Height="192" Margin="0">
+                    <Image Source="{Binding Imagem}" Stretch="UniformToFill" />
+                    <Border Background="#B0000000" VerticalAlignment="Bottom" Visibility="{Binding Tem}"><TextBlock Text="{Binding Onde}" Foreground="White" FontSize="13" Margin="6,4" TextWrapping="Wrap" /></Border>
+                </Grid>
+            </DataTemplate></GridView.ItemTemplate>
+        </GridView>
+    </Grid>
+</Page>

@@ -1,0 +1,134 @@
+You can block in the Phone app: in the calls, hold the number and choose block.	Tu peux bloquer dans l'app Téléphone : dans les appels, maintiens le numéro et choisis bloquer.
+block private numbers	bloquer les numéros masqués
+block unknown numbers	bloquer les numéros inconnus
+on	activé
+off	désactivé
+You may miss calls from people you have not saved: the hospital, the school, a delivery.	Tu peux manquer des appels de personnes non enregistrées : l'hôpital, l'école, une livraison.
+number	numéro
+block this number	bloquer ce numéro
+choose from recent calls	choisir dans les appels récents
+I could not read the saved list, so I leave it alone. Close the app and open it again.	Impossible de lire la liste, je n'y touche donc pas. Ferme l'app et rouvre-la.
+Windows itself refuses the call, even with this app closed. The list here replaces the one you may have in the Phone app.	C'est Windows qui refuse l'appel, même app fermée. Cette liste remplace celle de l'app Téléphone.
+This phone does not let apps block calls.	Ce téléphone ne laisse pas les apps bloquer des appels.
+The phone did not accept the change.	Le téléphone n'a pas accepté le changement.
+The phone did not accept the list.	Le téléphone n'a pas accepté la liste.
+The phone accepted it, but I could not save the list here. Check the free space and change it again.	Le téléphone a accepté, mais je n'ai pas pu enregistrer la liste ici. Vérifie l'espace libre et recommence.
+This does not look like a phone number.	Ça ne ressemble pas à un numéro de téléphone.
+unblock	débloquer
+The phone did not let me see the calls. Type the number.	Le téléphone ne m'a pas laissé voir les appels. Tape le numéro.
+There are no calls with a number.	Il n'y a pas d'appels avec numéro.
+who stops calling?	qui n'appelle plus ?
+block	bloquer
+cancel	annuler
+swap the two	inverser les deux
+how much	combien
+I could not fetch the rates. Check the internet and touch check again.	Impossible d'obtenir les taux. Vérifie internet et touche vérifier à nouveau.
+I could not fetch newer ones.	Impossible d'en obtenir de plus récents.
+European Central Bank reference rate of	Taux de référence de la Banque centrale européenne du
+. A bank or an exchange office always charges more.	. Une banque ou un bureau de change prend toujours plus.
+fetching the rates…	récupération des taux…
+This phone does not show its compass to apps.	Ce téléphone ne montre pas sa boussole aux apps.
+waiting for the compass…	en attente de la boussole…
+This phone does not show its tilt to apps.	Ce téléphone ne montre pas son inclinaison aux apps.
+north,north-east,east,south-east,south,south-west,west,north-west	nord,nord-est,est,sud-est,sud,sud-ouest,ouest,nord-ouest
+Not very sure: draw an eight in the air with the phone, away from metal.	Pas très sûr : dessine un huit en l'air avec le téléphone, loin du métal.
+where the top of the phone points	où pointe le haut du téléphone
+lying: how far from flat	à plat : écart avec l'horizontale
+standing: how far its side is off	debout : écart du côté
+charging	en charge
+plugged in	branché
+in use	en usage
+about	à propos
+left	restant
+holds	tient
+% of what it held when new	% de ce qu'elle tenait neuve
+battery	batterie
+free	libre
+of	sur
+space on the phone	espace sur le téléphone
+memory card	carte mémoire
+network	réseau
+no internet	pas d'internet
+mobile data	données mobiles
+signal	signal
+of 5	sur 5
+mobile data this month	données mobiles ce mois-ci
+Wi-Fi this month	Wi-Fi ce mois-ci
+received	reçus
+· sent	· envoyés
+phone	téléphone
+· on for	· allumé depuis
+Tools	Outils
+torch	lampe
+check again	vérifier à nouveau
+look and thanks	aspect et remerciements
+convert	convertir
+measure	mesurer
+calls	appels
+This phone's system does not show its light to apps. Windows' own torch is in the action centre.	Le système de ce téléphone ne montre pas sa lampe aux apps. Celle de Windows est dans le centre de notifications.
+something failed on the phone	quelque chose a échoué sur le téléphone
+That did not work. Try again.	Cela n'a pas marché. Réessayez.
+It took too long. Try again.	C'était trop long. Réessaie.
+No connection. Check the internet and try again.	Pas de connexion. Vérifie internet et réessaie.
+The phone is out of space.	Le téléphone n'a plus d'espace.
+The phone is out of memory. Close other apps.	Le téléphone manque de mémoire. Ferme d'autres apps.
+The server refused the request.	Le serveur a refusé la demande.
+This is no longer available.	Ce n'est plus disponible.
+Too many requests. Wait a little.	Trop de demandes. Attends un peu.
+The server has a problem. Try later.	Le serveur a un problème. Réessaie plus tard.
+The file is no longer there.	Le fichier n'est plus là.
+The phone said no. Check this app's permissions.	Le téléphone a refusé. Vérifie les autorisations de cette app.
+What failed	Ce qui a échoué
+The app did not open properly.	L'app ne s'est pas bien ouverte.
+try again	réessayer
+around	environ
+today	aujourd'hui
+yesterday	hier
+FIRST STEPS	PREMIERS PAS
+Everything is connected.	Tout est connecté.
+{0} of {1} done · each one brings more into your phone	{0} sur {1} faits · chacun ajoute à ton téléphone
+the session ended: sign in again	la session est finie : reconnecte-toi
+sign in	se connecter
+look: theme and background picture	aspect : thème et image de fond
+look	apparence
+Theme	Thème
+the phone's	du téléphone
+dark	sombre
+light	lumière
+Background	Fond
+no picture	sans image
+the app's picture	l'image de l'app
+the app's picture (none here)	l'image de l'app (aucune ici)
+a photo of mine	une photo à moi
+Pick the photo below.	Choisis la photo en dessous.
+choose photo	choisir une photo
+Photo set.	Photo mise.
+Veil over the picture	Voile sur l'image
+medium	moyen
+strong	fort
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Vaut pour toutes les apps. Certaines parties changent à la prochaine ouverture. La langue suit celle du téléphone.
+No photo chosen.	Aucune photo choisie.
+Could not use the photo:	Impossible d'utiliser la photo :
+screen	écran
+scale	échelle
+text	texte
+system:	système :
+your chats on this phone	tes discussions sur ce téléphone
+open	ouvrir
+WhatsApp contacts in People	contacts WhatsApp dans Contacts
+a message button on each contact card	un bouton message sur chaque fiche contact
+bring them	les amener
+WhatsApp always connected	WhatsApp toujours connecté
+messages arrive at once, even with the screen locked	les messages arrivent aussitôt, même écran verrouillé
+turn on	activer
+the feed in Gram, messages in Direct, photos in social	le fil dans Gram, les messages dans Direct, les photos dans Social
+posts in social and mention alerts	posts dans social et alertes de mentions
+your communities in social	tes communautés dans social
+Google account in YouTube	compte Google dans YouTube
+your subscriptions and likes	tes abonnements et tes mentions J'aime
+save	enregistrer
+thanks	remerciements
+The newspapers	Les journaux
+The Windows 10 Mobile community	La communauté Windows 10 Mobile
+Made by Rocka, not for profit.	Fait par Rocka, sans but lucratif.
+close	fermer

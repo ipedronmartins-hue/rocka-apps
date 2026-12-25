@@ -144,15 +144,7 @@ namespace Rocka
 
         // ---------- the words ----------
 
-        internal static string T(string pt, string en)
-        {
-            try
-            {
-                var langs = Windows.System.UserProfile.GlobalizationPreferences.Languages;
-                return langs.Count == 0 || langs[0].StartsWith("pt", StringComparison.OrdinalIgnoreCase) ? pt : en;
-            }
-            catch (Exception) { return pt; }
-        }
+        internal static string T(string pt, string en) { return Lingua.T(pt, en); }
 
         /// <summary>
         /// The same plain words for a page's own status line. An error the apps wrote themselves keeps its words; one that comes from the

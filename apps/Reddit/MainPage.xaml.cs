@@ -26,8 +26,10 @@ namespace Reddit
         private void MakeFeed()
         {
             _feed = new RFeed(after => RApi.HomeAsync(_sort, after), true);
-            _feed.Busy = b => Busy.Visibility = b ? Visibility.Visible : Visibility.Collapsed;
-            _feed.Failed = Failed;
+            RFeed mine = _feed;   // a list left behind by a change of order says nothing any more
+            _feed.Busy = b => { if (mine == _feed) Busy.Visibility = b ? Visibility.Visible : Visibility.Collapsed; };
+            _feed.Failed = ex => { if (mine == _feed) Failed(ex); };
+            _feed.Note = s => { if (mine == _feed) Say(s); };
             List.ItemsSource = _feed.Items;
             SortButton.Content = RApi.SortNames[Array.IndexOf(RApi.Sorts, _sort)] + " ▾";
         }

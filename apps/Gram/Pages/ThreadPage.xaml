@@ -12,10 +12,11 @@
         </Grid.RowDefinitions>
         <!-- the last photo of the conversation, dim, behind everything; nothing when there is none -->
         <Image x:Name="Wall" Grid.RowSpan="3" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.22" IsHitTestVisible="False" />
-        <StackPanel Padding="14,0,14,6" Background="Transparent" Tapped="Who_Tapped">
+        <StackPanel Padding="14,0,14,6" Margin="0,0,52,0" Background="Transparent" Tapped="Who_Tapped">
             <TextBlock x:Name="Who" FontFamily="Segoe UI" FontWeight="SemiLight" FontSize="24" LineHeight="32" MaxLines="1" Foreground="{ThemeResource RkInk}" TextTrimming="CharacterEllipsis" />
             <TextBlock x:Name="Status" Style="{StaticResource Caption}" Foreground="{ThemeResource MutedText}" />
         </StackPanel>
+        <Button x:Name="Quiet" Style="{StaticResource IconButton}" Visibility="Collapsed" HorizontalAlignment="Right" VerticalAlignment="Top" FontSize="20" Click="Quiet_Click" />
         <ListView x:Name="Items" Grid.Row="1" SelectionMode="None" IsItemClickEnabled="False" ItemContainerStyle="{StaticResource RowItem}" Padding="10,6">
             <ListView.ItemsPanel><ItemsPanelTemplate><ItemsStackPanel ItemsUpdatingScrollMode="KeepLastItemInView" VerticalAlignment="Bottom" /></ItemsPanelTemplate></ListView.ItemsPanel>
             <ListView.ItemTemplate>

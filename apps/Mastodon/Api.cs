@@ -54,7 +54,7 @@ namespace Mastodon
         public string Body { get { return string.IsNullOrEmpty(Spoiler) ? Text : Text; } }
         public string ImageUrl { get { return Images.Count > 0 && !Sensitive ? Images[0] : null; } }
         public Visibility ImageVisibility { get { return ImageUrl != null ? Visibility.Visible : Visibility.Collapsed; } }
-        public string MediaNote { get { return Sensitive && Images.Count > 0 ? "conteúdo sensível: " + Images.Count + " imagem(ns)" : (Images.Count > 1 ? "+" + (Images.Count - 1) + " imagens" : (HasVideo ? "tem vídeo (abre no navegador)" : string.Empty)); } }
+        public string MediaNote { get { return Sensitive && Images.Count > 0 ? Rocka.Lang.L("conteúdo sensível: ") + Images.Count + Rocka.Lang.L(" imagem(ns)") : (Images.Count > 1 ? "+" + (Images.Count - 1) + Rocka.Lang.L(" imagens") : (HasVideo ? Rocka.Lang.L("tem vídeo (abre no navegador)") : string.Empty)); } }
         public Visibility NoteVisibility { get { return MediaNote.Length > 0 ? Visibility.Visible : Visibility.Collapsed; } }
         public string ReplyText { get { return Replies > 0 ? Replies.ToString() : string.Empty; } }
         public string BoostText { get { return _boosts > 0 ? _boosts.ToString() : string.Empty; } }
@@ -84,13 +84,13 @@ namespace Mastodon
             {
                 switch (Kind)
                 {
-                    case "favourite": return Name + " gostou da tua publicação";
-                    case "reblog": return Name + " partilhou a tua publicação";
-                    case "follow": return Name + " começou a seguir-te";
-                    case "follow_request": return Name + " quer seguir-te";
-                    case "mention": return Name + " mencionou-te";
-                    case "poll": return "Uma votação terminou";
-                    case "status": return Name + " publicou";
+                    case "favourite": return Name + Rocka.Lang.L(" gostou da tua publicação");
+                    case "reblog": return Name + Rocka.Lang.L(" partilhou a tua publicação");
+                    case "follow": return Name + Rocka.Lang.L(" começou a seguir-te");
+                    case "follow_request": return Name + Rocka.Lang.L(" quer seguir-te");
+                    case "mention": return Name + Rocka.Lang.L(" mencionou-te");
+                    case "poll": return Rocka.Lang.L("Uma votação terminou");
+                    case "status": return Name + Rocka.Lang.L(" publicou");
                     default: return Name + " · " + Kind;
                 }
             }
@@ -157,11 +157,11 @@ namespace Mastodon
         public static string Ago(DateTimeOffset d)
         {
             TimeSpan t = DateTimeOffset.Now - d;
-            if (t.TotalSeconds < 45) return "agora";
+            if (t.TotalSeconds < 45) return Rocka.Lang.L("agora");
             if (t.TotalMinutes < 60) return Math.Max(1, (int)t.TotalMinutes) + " min";
             if (t.TotalHours < 24) return (int)t.TotalHours + " h";
             if (t.TotalDays < 7) return (int)t.TotalDays + " d";
-            return d.LocalDateTime.ToString("d MMM", new CultureInfo("pt-PT"));
+            return d.LocalDateTime.ToString("d MMM", Rocka.Lingua.Culture);
         }
     }
 
@@ -299,10 +299,32 @@ namespace Mastodon
             JsonObject app = JsonObject.Parse(await SendAsync(r));
             _clientId = Str(app, "client_id");
             _clientSecret = Str(app, "client_secret");
-            return new Uri(Base + "/oauth/authorize?response_type=code&scope=read+write+follow&client_id=" + Uri.EscapeDataString(_clientId) + "&redirect_uri=" + Uri.EscapeDataString(redirect));
+            string state = Guid.NewGuid().ToString("N") + Guid.NewGuid().ToString("N");
+            // the phone may close the app while the browser is in front
+            Windows.Storage.ApplicationData.Current.LocalSettings.Values["entrar"] = string.Join("|", state, DateTimeOffset.UtcNow.ToUnixTimeSeconds(), Instance, _clientId, _clientSecret);
+            return new Uri(Base + "/oauth/authorize?state=" + state + "&response_type=code&scope=read+write+follow&client_id=" + Uri.EscapeDataString(_clientId) + "&redirect_uri=" + Uri.EscapeDataString(redirect));
         }
 
         private static string _clientId, _clientSecret;
+
+        /// <summary>Where the server sends Metro back to: this app.</summary>
+        public const string Return = "rocka-mastodon://entrar";
+
+        /// <summary>The answer that came from Metro. False when nobody asked for it.</summary>
+        public static async Task<bool> AnswerAsync(Uri answer)
+        {
+            var kept = Windows.Storage.ApplicationData.Current.LocalSettings.Values; string[] ask = (kept["entrar"] as string ?? string.Empty).Split('|');
+            var q = new Dictionary<string, string>(); long at;
+            foreach (string part in answer.Query.TrimStart('?').Split('&')) { int eq = part.IndexOf('='); if (eq > 0) q[part.Substring(0, eq)] = Uri.UnescapeDataString(part.Substring(eq + 1).Replace('+', ' ')); }
+            string state, code;
+            if (ask.Length != 5 || !q.TryGetValue("state", out state) || state != ask[0]) return false;
+            kept.Remove("entrar");   // good for one answer
+            if (!long.TryParse(ask[1], out at) || DateTimeOffset.UtcNow.ToUnixTimeSeconds() - at > 1800) throw new InvalidOperationException(Rocka.Lingua.T("demorou demais. Toca outra vez em entrar.", "it took too long. Touch sign in again."));
+            if (!q.TryGetValue("code", out code)) throw new InvalidOperationException(Rocka.Lingua.T("o servidor não autorizou.", "the server did not allow it."));
+            Instance = ask[2]; _clientId = ask[3]; _clientSecret = ask[4];
+            await FinishSignInAsync(code, Return);
+            return true;
+        }
 
         public static async Task FinishSignInAsync(string code, string redirect)
         {

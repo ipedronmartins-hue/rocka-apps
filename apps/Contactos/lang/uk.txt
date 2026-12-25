@@ -1,0 +1,132 @@
+open	відкрити
+save	зберегти
+remove what this app brought	прибрати те, що приніс цей застосунок
+look and thanks	вигляд і подяки
+Bring the contacts from Android	Перенести контакти з Android
+1. On the Android phone open Contacts > Fix & manage > Export to file. On a Samsung: Contacts > Manage contacts > Import or export.	1. На Android відкрий Контакти > Виправлення й керування > Експортувати у файл. На Samsung: Контакти > Керування контактами > Імпорт або експорт.
+2. Move the .vcf file to this phone, by cable or by mail.	2. Перенеси файл .vcf на цей телефон кабелем або поштою.
+3. Choose it here. You first see what will change.	3. Вибери його тут. Спершу побачиш, що зміниться.
+choose file	вибрати файл
+If you uninstall this app, Windows takes the contacts it brought out of People. Use "save" to have a copy. Nothing leaves the phone.	Якщо видалити застосунок, Windows прибере з «Людей» контакти, які він приніс. Скористайся «зберегти», щоб мати копію. Нічого не залишає телефон.
+bring the photos	перенести фото
+stop	зупинити
+open People	відкрити «Люди»
+back to the start	на початок
+This app already brought 1 contact.	Застосунок уже приніс 1 контакт.
+cancel	скасувати
+Reading the file	Читаю файл
+There are no contacts in this file. It must be the .vcf the other phone exported.	У файлі немає контактів. Це має бути .vcf з іншого телефона.
+Comparing with those you have	Порівнюю з наявними
+1 contact in the file	1 контакт у файлі
+new	нова
+with changes	зі змінами
+you already have	вже є
+you deleted in People	видалені в «Людях»
+you already have in another account	вже є в іншому обліковому записі
+repeated in the file	повторюються у файлі
+damaged, left out	пошкоджені, пропущено
+photo left out, too big	фото пропущено, завелике
+photos left out, too big	фото пропущено, завеликі
+leave out those with no number or mail	пропустити без номера і пошти
+same name, another number: it is the same person, add the number	те саме ім'я, інший номер: та сама людина, додати номер
+same number, another name: it is the same person, change the name	той самий номер, інше ім'я: та сама людина, змінити ім'я
+also copy those you deleted in People	копіювати й видалені в «Людях»
+also copy those you have in another account	копіювати й ті, що в іншому записі
+nothing to copy	нема чого копіювати
+copy 1 to People	скопіювати 1 до «Людей»
+, you have another by this name:	, є ще один із таким іменем:
+, this number is already of	, цей номер уже належить
+was	було
+adds what is missing	додає те, чого бракує
+you have	є
+deleted in People	видалено в «Людях»
+in another account	в іншому записі
+repeated	повторюється
+no number	без номера
+Copying to People	Копіюю до «Людей»
+Stopped halfway	Зупинено на півдорозі
+Done	Готово
+new contact	новий контакт
+new contacts	нових контактів
+and	і
+updated	оновлено
+Those already copied stay. Open the same file to go on: nobody is doubled.	Скопійовані лишаються. Відкрий той самий файл, щоб продовжити: ніхто не подвоїться.
+stayed with name, numbers and mail only, because the phone refused the rest.	лишилися тільки з іменем, номерами й поштою, бо телефон відхилив решту.
+stayed without the photo, which the phone refused.	лишилися без фото, яке телефон відхилив.
+You have them, but they were not updated:	Вони є, але не оновлені:
+Not copied:	Не скопійовано:
+Not everything was copied	Скопійовано не все
+Open the same file to go on: nobody is doubled.	Відкрий той самий файл, щоб продовжити: ніхто не подвоїться.
+Open the People app from the phone's menu.	Відкрий «Люди» з меню телефона.
+contacts	контакти
+Saving your contacts	Зберігаю контакти
+Saved	Збережено
+remove	прибрати
+Removing from People	Прибираю з «Людей»
+The phone did not let this app reach the contacts. See Settings > Privacy > Contacts.	Телефон не дав доступу до контактів. Дивись Налаштування > Конфіденційність > Контакти.
+something failed on the phone	щось не вийшло на телефоні
+That did not work. Try again.	Не вийшло. Спробуйте ще раз.
+It took too long. Try again.	Це тривало надто довго. Спробуй ще раз.
+No connection. Check the internet and try again.	Немає з'єднання. Перевір інтернет і спробуй ще раз.
+The phone is out of space.	На телефоні немає місця.
+The phone is out of memory. Close other apps.	Телефону бракує пам'яті. Закрий інші застосунки.
+The server refused the request.	Сервер відхилив запит.
+This is no longer available.	Це більше недоступно.
+Too many requests. Wait a little.	Забагато запитів. Зачекай трохи.
+The server has a problem. Try later.	На сервері проблема. Спробуй пізніше.
+The file is no longer there.	Файлу там більше немає.
+The phone said no. Check this app's permissions.	Телефон відмовив. Перевір дозволи застосунку.
+What failed	Що не вдалося
+The app did not open properly.	Програма відкрилася неправильно.
+try again	спробувати ще раз
+This app already brought {0} contacts.	Застосунок уже приніс контактів: {0}.
+copy {0} to People	скопіювати {0} до «Людей»
+Remove from People the {0} contacts this app brought? Those of other accounts stay. It cannot be undone, except by copying again.	Прибрати з «Людей» {0} контактів, які приніс застосунок? Контакти інших записів лишаться. Скасувати не можна, хіба що скопіювати знову.
+today	сьогодні
+yesterday	вчора
+FIRST STEPS	ПЕРШІ КРОКИ
+Everything is connected.	Усе підключено.
+{0} of {1} done · each one brings more into your phone	{0} з {1} готово · кожен додає щось до телефона
+the session ended: sign in again	сесія завершилась: увійди знову
+sign in	увійти
+look: theme and background picture	вигляд: тема і тло
+look	вигляд
+Theme	Тема
+the phone's	телефону
+dark	темна
+light	світло
+Background	Тло
+no picture	без зображення
+the app's picture	зображення застосунку
+the app's picture (none here)	зображення застосунку (тут немає)
+a photo of mine	моє фото
+Pick the photo below.	Вибери фото нижче.
+choose photo	вибрати фото
+Photo set.	Фото встановлено.
+Veil over the picture	Затемнення зображення
+medium	середній
+strong	сильне
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Діє для всіх застосунків. Дещо зміниться після повторного відкриття. Мова така, як у телефоні.
+No photo chosen.	Фото не вибрано.
+Could not use the photo:	Не вдалося використати фото:
+screen	екран
+scale	масштаб
+text	текст
+system:	система:
+your chats on this phone	твої чати на цьому телефоні
+WhatsApp contacts in People	контакти WhatsApp у Людях
+a message button on each contact card	кнопка повідомлення на кожній картці контакту
+bring them	перенести
+WhatsApp always connected	WhatsApp завжди на зв'язку
+messages arrive at once, even with the screen locked	повідомлення приходять одразу, навіть із заблокованим екраном
+turn on	увімкнути
+the feed in Gram, messages in Direct, photos in social	стрічка в Gram, повідомлення в Direct, фото в Social
+posts in social and mention alerts	дописи в соцмережах і сповіщення про згадки
+your communities in social	твої спільноти в соцмережах
+Google account in YouTube	обліковий запис Google у YouTube
+your subscriptions and likes	твої підписки та вподобання
+thanks	подяки
+The newspapers	Газети
+The Windows 10 Mobile community	Спільнота Windows 10 Mobile
+Made by Rocka, not for profit.	Зробив Rocka, без прибутку.
+close	закрити

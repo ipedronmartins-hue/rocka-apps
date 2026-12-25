@@ -52,14 +52,14 @@
     <IlcTargetPlatformSdkLibPath>$(MSBuildThisFileDirectory)..\..\libfix</IlcTargetPlatformSdkLibPath>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="Shots.cs" />
     <Compile Include="..\Common\Links.cs"><Link>Common\Links.cs</Link></Compile>
     <Compile Include="..\Common\Falhas.cs"><Link>Shared\Falhas.cs</Link></Compile>
     <Compile Include="MinhaCopia.cs" />
     <Compile Include="App.xaml.cs"><DependentUpon>App.xaml</DependentUpon></Compile>
     <Compile Include="Pages\MainPage.xaml.cs"><DependentUpon>Pages\MainPage.xaml</DependentUpon></Compile>
     <Compile Include="Pages\CityPage.xaml.cs"><DependentUpon>Pages\CityPage.xaml</DependentUpon></Compile>
-    <Compile Include="Services\Ipma.cs" />
+    <Compile Include="Services\Clima.cs" /><Compile Include="Services\Lugares.cs" /><Compile Include="Services\Avisos.cs" />
+    <Compile Include="..\Common\Lang.cs"><Link>Common\Lang.cs</Link></Compile>
     <Compile Include="Services\TileService.cs" />
     <Compile Include="Services\WeatherIcon.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -78,6 +78,7 @@
   </ItemGroup>
   <ItemGroup>
     <ApplicationDefinition Include="App.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></ApplicationDefinition>
+    <Content Include="en.txt" /><Content Include="lang\es.txt" /><Content Include="lang\fr.txt" /><Content Include="lang\de.txt" /><Content Include="lang\it.txt" /><Content Include="lang\uk.txt" />
     <Page Include="..\Common\Theme.xaml"><Link>Theme.xaml</Link><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
     <Page Include="Pages\MainPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
     <Page Include="Pages\CityPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>

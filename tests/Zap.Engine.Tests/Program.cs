@@ -34,6 +34,7 @@ internal static class Program
         AFailedSaveIsTriedAgain().GetAwaiter().GetResult();
         WhatWaitsToBeSentSurvives().GetAwaiter().GetResult();
         OnlyAlertRepliesAreSentAgainByThemselves().GetAwaiter().GetResult();
+        WhatWasSentInAConversationGoesAgain().GetAwaiter().GetResult();
         StatusUpdatesLastADay().GetAwaiter().GetResult();
         SecretsDoNotReachTheLog();
         ALateTickAsksBeforeGivingUp().GetAwaiter().GetResult();
@@ -264,6 +265,50 @@ internal static class Program
         await after.LoadAsync();
         due = after.Due(1100, 600);
         Check("it still goes after the app was closed, with the same id", due.Count == 1 && due[0].Id == "A1" && due[0].Text == "do aviso");
+    }
+
+    private static async Task WhatWasSentInAConversationGoesAgain()
+    {
+        var disk = new Flaky();
+        var queue = new Zap.Host.Models.SendQueue(disk);
+        await queue.LoadAsync();
+        byte[] photo = new byte[1000000];
+        new Random(7).NextBytes(photo);
+        int pieces = Zap.Host.Models.SendQueue.PiecesOf(photo);
+        await queue.AddAsync(new Zap.Host.Models.OutboxEntry { Id = "3EB0/+x", ChatJid = Person, Text = "[foto]", Created = 1000, Typed = true, MediaType = "image", Mime = "image/jpeg", Pieces = pieces });
+        await queue.KeepBytesAsync("3EB0/+x", photo);
+        await queue.AddAsync(new Zap.Host.Models.OutboxEntry { Id = "T2", ChatJid = Person, Text = "recusada", Created = 1001, Typed = true });
+        await queue.StopAsync("T2");
+
+        var after = new Zap.Host.Models.SendQueue(disk);
+        await after.LoadAsync();
+        var due = after.Due(1000 + 3 * 3600, 7200);
+        Check("a photo sent with no network goes by itself after a restart; a refused text does not", due.Count == 1 && due[0].Id == "3EB0/+x" && due[0].MediaType == "image");
+        byte[] back = await after.BytesAsync(due[0]);
+        Check("its bytes come back whole, from several pieces", pieces == 3 && back != null && back.SequenceEqual(photo));
+        Check("after a day it waits for a touch", after.Due(1000 + 25 * 3600, 7200).Count == 0);
+        await after.AgainAsync("T2", 500000);
+        await after.MarkAsync("T2", true);
+        Check("touched days later, the refused one is tried as a new one", after.Due(500100, 7200).Any(e => e.Id == "T2") && after.WillGo("T2", 500100));
+        for (int i = 0; i < 8; i++) await after.BeginAsync("3EB0/+x");
+        var crashed = new Zap.Host.Models.SendQueue(disk);
+        await crashed.LoadAsync();
+        Check("a photo that took the app down eight times is not tried again by itself", !crashed.Due(1100, 7200).Any(e => e.Id == "3EB0/+x") && !crashed.WillGo("3EB0/+x", 1100));
+        disk.FailWrites = true;
+        await after.MarkAsync("T2", true);
+        bool promised = after.Safe;
+        disk.FailWrites = false;
+        await after.MarkAsync("T2", true);
+        Check("with a full phone nothing is promised for later", !promised && after.Safe);
+        Check("a try of a discarded message does not begin", !await after.BeginAsync("nada"));
+        await disk.WriteTextAsync("fila-b3JwaGFu.0", "AAAA");
+        await new Zap.Host.Models.SendQueue(disk).LoadAsync();
+        Check("pieces of no message are swept, the others stay", disk.Inner.Peek("fila-b3JwaGFu.0") == null && await after.BytesAsync(due[0]) != null);
+        await after.RemoveAsync("3EB0/+x");
+        Check("sent, it leaves no bytes behind", (await disk.ListAsync("fila-")).Count == 0);
+        await after.AddAsync(new Zap.Host.Models.OutboxEntry { Id = "P", ChatJid = Person, Typed = true, MediaType = "image", Pieces = 2 });
+        await disk.WriteTextAsync("fila-UA.0", "AAAA");
+        Check("half-written bytes are not sent", await after.BytesAsync(after.Find("P")) == null);
     }
 
     private static async Task StatusUpdatesLastADay()

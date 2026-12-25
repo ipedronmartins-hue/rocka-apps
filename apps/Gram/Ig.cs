@@ -430,8 +430,9 @@ namespace Gram
         public static async Task<List<Thread>> InboxAsync()
         {
 #if DEBUG
-            if (Fake) { await Task.Delay(200); return new[] { "Marta", "Tiago", "Joana", "Rui", "Pedro" }.Select((n, i) => new Thread { Id = "t" + i, UserId = "9" + i, Title = n, Pic = i == 1 ? null : FakePicture(i + 2), Preview = i == 0 ? "Então, sábado sempre vais?" : "Tu: combinado", When = (i + 2) + " h", Unread = i == 0 || i == 2 }).ToList(); }
+            if (Fake) { await Task.Delay(200); return LastInbox = new[] { "Marta", "Tiago", "Joana", "Rui", "Pedro" }.Select((n, i) => new Thread { Id = "t" + i, UserId = "9" + i, Title = n, Pic = i == 1 ? null : FakePicture(i + 2), Preview = i == 0 ? "Então, sábado sempre vais?" : "Tu: combinado", When = (i + 2) + " h", Unread = i == 0 || i == 2, Muted = i == 2 }).ToList(); }
 #endif
+            DateTime asked = DateTime.UtcNow;
             InstagramDirectInbox inbox = await Off(() => Client.GetDirectInboxAsync());
             Check("mensagens", inbox.StatusCode, inbox.IsSuccess, inbox.Message);
             List<Thread> list = new List<Thread>();
@@ -452,6 +453,8 @@ namespace Gram
                     Group = t.IsGroup
                 });
             }
+            KeepMutes(list, asked);
+            LastInbox = list;
             return list;
         }
 

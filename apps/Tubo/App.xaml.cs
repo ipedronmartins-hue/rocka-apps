@@ -22,6 +22,7 @@ namespace Tubo
             // rocka-tubo:?v=<video id>, from a YouTube link in another app
             ProtocolActivatedEventArgs p = args as ProtocolActivatedEventArgs;
             Frame root = Show();
+            if (Rocka.EntrarGoogle.Voltou(args)) { Window.Current.Activate(); return; }   // from Google's page
             if (p != null)
             {
                 string id = null;

@@ -39,12 +39,13 @@ namespace Rocka.Ui
         }
 
         /// <summary>The words of the day line, as the Zap writes them: "hoje", "ontem", "terça-feira, 9 de dezembro".</summary>
-        public static string DayLine(DateTime day, DateTime today, bool pt)
+        public static string DayLine(DateTime day, DateTime today)
         {
+            bool pt = Lingua.Pt;
             int days = (today.Date - day.Date).Days;
-            if (days == 0) return pt ? "hoje" : "today";
-            if (days == 1) return pt ? "ontem" : "yesterday";
-            CultureInfo c = new CultureInfo(pt ? "pt-PT" : "en-GB");
+            if (days == 0) return Lingua.T("hoje", "today");
+            if (days == 1) return Lingua.T("ontem", "yesterday");
+            CultureInfo c = Lingua.Culture;
             return day.ToString(day.Year == today.Year ? (pt ? "dddd, d 'de' MMMM" : "dddd d MMMM") : (pt ? "d 'de' MMMM 'de' yyyy" : "d MMMM yyyy"), c);
         }
     }

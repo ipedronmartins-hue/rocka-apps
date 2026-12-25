@@ -1,0 +1,168 @@
+delete album	видалити альбом
+1 item is not on the phone now.	1 елемента зараз немає на телефоні.
+items are not on the phone now.	елементів зараз немає на телефоні.
+The album is empty. Open a photo and choose "add to an album".	Альбом порожній. Відкрий фото і вибери «додати до альбому».
+take out of the album	прибрати з альбому
+Delete the album "	Видалити альбом "
+The album goes away. The photos and videos stay on the phone.	Альбом зникне. Фото й відео лишаться на телефоні.
+cancel	скасувати
+album name	назва альбому
+New album	Новий альбом
+create	створити
+name of the first album	назва першого альбому
+or the name of a new album	або назва нового альбому
+Add to an album	Додати до альбому
+add	додати
+empty	порожньо
+items	записів
+Clip	Кліп
+A short video or a photo, up to 10 seconds, with music over it. It is saved on the phone and can be shared with any app.	Коротке відео або фото, до 10 секунд, з музикою. Зберігається на телефоні, можна поділитися з будь-яким застосунком.
+video or photo	відео або фото
+record	записати
+from the gallery	з галереї
+Nothing chosen.	Нічого не вибрано.
+Starts at (seconds)	Початок (секунди)
+Length (seconds)	Тривалість (секунди)
+Sound of the video	Звук відео
+music	музика
+choose music	обрати музику
+no music	без музики
+No music. Choose a music file from the phone.	Без музики. Вибери музичний файл з телефона.
+The music starts at (seconds)	Музика починається (секунди)
+Music volume	Гучність музики
+see and save	переглянути й зберегти
+see	переглянути
+save	зберегти
+share the saved clip	поділитися збереженим кліпом
+I could not open the file:	Не вдалося відкрити файл:
+· choose how many seconds it stays on screen	· вибери, скільки секунд показувати
+The camera did not open:	Камера не відкрилася:
+Record in the Camera app and choose the video from the gallery.	Зніми в «Камері» і вибери відео з галереї.
+This video is too short or cannot be read.	Відео закоротке або не читається.
+· choose where it starts; seconds at most:	· вибери початок; секунд щонайбільше:
+I could not open the music:	Не вдалося відкрити музику:
+I could not show the clip:	Не вдалося показати кліп:
+Saving the clip... Do not leave the app.	Зберігаю кліп... Не виходь із застосунку.
+The phone cannot read this video or this music. Try another file.	Телефон не може прочитати це відео або музику. Спробуй інший файл.
+The clip was not saved (	Кліп не збережено (
+The clip was not saved:	Кліп не збережено:
+Saved in Videos > Clipe:	Збережено у Відео > Clipe:
+Save the clip first.	Спершу збережи кліп.
+This folder has no photos.	У папці немає фото.
+I could not read the folder:	Не вдалося прочитати папку:
+search	пошук
+camera	камера
+clip	кліп
+refresh	оновити
+look and thanks	вигляд і подяки
+Photos	Фото
+recent	нещодавні
+albums	альбоми
+new album	новий альбом
+folders	папки
+favourites	обране
+There are no photos on the phone yet.	На телефоні ще немає фото.
+The app has no access to the photos. In Settings, Privacy, turn on access to the picture library for this app.	Застосунок не має доступу до фото. Увімкни доступ до бібліотеки зображень у Налаштування, Конфіденційність.
+I could not read the photos:	Не вдалося прочитати фото:
+You have no albums yet. Touch "new album", or open a photo and choose "add to an album".	Альбомів ще немає. Торкнись «новий альбом» або відкрий фото і вибери «додати до альбому».
+There are no folders in the picture library.	У бібліотеці зображень немає папок.
+Touch the star of a photo to keep it here.	Торкнись зірки на фото, щоб зберегти його тут.
+Search	Пошук
+name, month and year, or 202610	назва, місяць і рік або 202610
+Searches the file name and the date: "October 2026", "2026-10-13" or "202610".	Шукає в назві та даті: "жовтень 2026", "2026-10-13" або "202610".
+searching...	шукаю...
+Nothing with "	Нічого з "
+or more. Write more to narrow it down.	або більше. Уточни запит.
+1 result.	1 результат.
+results.	результатів.
+I could not search:	Не вдалося знайти:
+open with another app	відкрити в іншому застосунку
+The video is no longer open. Go back and choose it again.	Відео вже закрите. Повернись і вибери його знову.
+The phone cannot play this video. The format may be newer than the phone.	Телефон не може відтворити відео. Можливо, формат новіший за телефон.
+favourite	обране
+share	поділитися
+delete	видалити
+add to an album	додати до альбому
+make a clip with music	зробити кліп з музикою
+details	деталі
+Details	Деталі
+open with...	відкрити за допомогою...
+This video is deleted from the phone:	Відео буде видалено з телефона:
+This photo is deleted from the phone:	Фото буде видалено з телефона:
+Delete?	Видалити?
+I could not delete:	Не вдалося видалити:
+Added to the album "	Додано до альбому "
+I could not open the video:	Не вдалося відкрити відео:
+something failed on the phone	щось не вийшло на телефоні
+That did not work. Try again.	Не вийшло. Спробуйте ще раз.
+It took too long. Try again.	Це тривало надто довго. Спробуй ще раз.
+No connection. Check the internet and try again.	Немає з'єднання. Перевір інтернет і спробуй ще раз.
+The phone is out of space.	На телефоні немає місця.
+The phone is out of memory. Close other apps.	Телефону бракує пам'яті. Закрий інші застосунки.
+The server refused the request.	Сервер відхилив запит.
+This is no longer available.	Це більше недоступно.
+Too many requests. Wait a little.	Забагато запитів. Зачекай трохи.
+The server has a problem. Try later.	На сервері проблема. Спробуй пізніше.
+The file is no longer there.	Файлу там більше немає.
+The phone said no. Check this app's permissions.	Телефон відмовив. Перевір дозволи застосунку.
+What failed	Що не вдалося
+The app did not open properly.	Програма відкрилася неправильно.
+try again	спробувати ще раз
+today	сьогодні
+yesterday	вчора
+FIRST STEPS	ПЕРШІ КРОКИ
+Everything is connected.	Усе підключено.
+{0} of {1} done · each one brings more into your phone	{0} з {1} готово · кожен додає щось до телефона
+the session ended: sign in again	сесія завершилась: увійди знову
+sign in	увійти
+look: theme and background picture	вигляд: тема і тло
+look	вигляд
+Theme	Тема
+the phone's	телефону
+dark	темна
+light	світло
+Background	Тло
+no picture	без зображення
+the app's picture	зображення застосунку
+the app's picture (none here)	зображення застосунку (тут немає)
+a photo of mine	моє фото
+Pick the photo below.	Вибери фото нижче.
+choose photo	вибрати фото
+Photo set.	Фото встановлено.
+Veil over the picture	Затемнення зображення
+medium	середній
+strong	сильне
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Діє для всіх застосунків. Дещо зміниться після повторного відкриття. Мова така, як у телефоні.
+No photo chosen.	Фото не вибрано.
+Could not use the photo:	Не вдалося використати фото:
+screen	екран
+scale	масштаб
+text	текст
+system:	система:
+your chats on this phone	твої чати на цьому телефоні
+open	відкрити
+WhatsApp contacts in People	контакти WhatsApp у Людях
+a message button on each contact card	кнопка повідомлення на кожній картці контакту
+bring them	перенести
+WhatsApp always connected	WhatsApp завжди на зв'язку
+messages arrive at once, even with the screen locked	повідомлення приходять одразу, навіть із заблокованим екраном
+turn on	увімкнути
+the feed in Gram, messages in Direct, photos in social	стрічка в Gram, повідомлення в Direct, фото в Social
+posts in social and mention alerts	дописи в соцмережах і сповіщення про згадки
+your communities in social	твої спільноти в соцмережах
+Google account in YouTube	обліковий запис Google у YouTube
+your subscriptions and likes	твої підписки та вподобання
+thanks	подяки
+The newspapers	Газети
+The Windows 10 Mobile community	Спільнота Windows 10 Mobile
+Made by Rocka, not for profit.	Зробив Rocka, без прибутку.
+close	закрити
+This could not be read now. It was left as it was; try again.	Зараз це не вдалося прочитати. Усе лишилося як було; спробуй ще раз.
+The backup file is damaged or incomplete. Nothing was changed.	Файл копії пошкоджений або неповний. Нічого не змінено.
+One of the parts changed during the backup. Try again.	Одна з частин змінилася під час копіювання. Спробуй ще раз.
+This file is not a backup of these apps.	Цей файл не є копією цих застосунків.
+This backup was made by a newer version. Update this app first.	Цю копію зробила новіша версія. Спершу онови застосунок.
+The password does not open this backup.	Пароль не відкриває цю копію.
+This was kept by a newer version of this app. Update it first.	Це зберегла новіша версія застосунку. Спершу онови його.
+The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Запис попереднього відновлення пошкоджений, скасувати його вже не можна. Вибери «усе гаразд», щоб продовжити.
+One part was put back by another version of this app. Update it and try again.	Одну частину відновила інша версія застосунку. Онови його і спробуй ще раз.

@@ -1,0 +1,38 @@
+<Page
+    x:Class="Camara.VerPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Black">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="64" />
+        </Grid.RowDefinitions>
+        <FlipView x:Name="Flip" Background="Black" SelectionChanged="Flip_Changed" />
+        <Grid x:Name="FilmBox" IsHitTestVisible="False" Visibility="Collapsed" Background="Black">
+            <MediaPlayerElement x:Name="Film" Stretch="Uniform" AreTransportControlsEnabled="False" />
+        </Grid>
+        <TextBlock x:Name="Empty" Foreground="White" FontSize="16" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" Margin="32" Visibility="Collapsed" />
+        <Button x:Name="Again" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="12" MinHeight="44" Padding="14,0" Background="#A6000000" BorderThickness="0" Visibility="Collapsed" Click="Again_Click">
+            <StackPanel Orientation="Horizontal">
+                <FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE768;" Foreground="White" FontSize="16" Margin="0,0,8,0" />
+                <TextBlock x:Name="AgainText" Foreground="White" FontSize="15" />
+            </StackPanel>
+        </Button>
+        <Grid Grid.Row="1" x:Name="Bar">
+            <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
+            <Grid.Resources>
+                <Style TargetType="Button">
+                    <Setter Property="Background" Value="Transparent" />
+                    <Setter Property="BorderThickness" Value="0" />
+                    <Setter Property="HorizontalAlignment" Value="Stretch" />
+                    <Setter Property="VerticalAlignment" Value="Stretch" />
+                    <Setter Property="Foreground" Value="White" />
+                </Style>
+            </Grid.Resources>
+            <Button x:Name="ShareButton" Click="Share_Click"><StackPanel><FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE72D;" FontSize="20" /><TextBlock x:Name="ShareText" FontSize="13" Margin="0,4,0,0" /></StackPanel></Button>
+            <Button x:Name="FilmButton" Grid.Column="1" Click="ShareFilm_Click" Visibility="Collapsed"><StackPanel><FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE714;" FontSize="20" /><TextBlock x:Name="FilmText" FontSize="13" Margin="0,4,0,0" /></StackPanel></Button>
+            <Button x:Name="DeleteButton" Grid.Column="2" Click="Delete_Click"><StackPanel><FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE74D;" FontSize="20" /><TextBlock x:Name="DeleteText" FontSize="13" Margin="0,4,0,0" /></StackPanel></Button>
+        </Grid>
+    </Grid>
+</Page>

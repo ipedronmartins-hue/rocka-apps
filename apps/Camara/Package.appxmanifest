@@ -5,11 +5,11 @@
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   IgnorableNamespaces="uap mp">
 
-  <Identity Name="Rocka.Camara" Publisher="CN=Rocka" Version="1.0.1.0" />
+  <Identity Name="Rocka.Camara" Publisher="CN=Rocka" Version="1.1.6.0" />
   <mp:PhoneIdentity PhoneProductId="6c9f5d96-70b1-4846-9923-d43da1750119" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 
   <Properties>
-    <DisplayName>Prova da câmara</DisplayName>
+    <DisplayName>Mi Câmara</DisplayName>
     <PublisherDisplayName>Rocka</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
@@ -24,14 +24,15 @@
 
   <Applications>
     <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="Camara.App">
-      <uap:VisualElements DisplayName="Prova da câmara" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" Description="Mede o que a câmara deste telemóvel deixa fazer" BackgroundColor="#0063B1">
+      <uap:VisualElements DisplayName="Mi Câmara" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" Description="Fotografias vivas, HDR e noite" BackgroundColor="#1B2230">
         <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square71x71Logo="Assets\Square71x71Logo.png" ShortName="Câmara">
           <uap:ShowNameOnTiles>
             <uap:ShowOn Tile="square150x150Logo" />
             <uap:ShowOn Tile="wide310x150Logo" />
           </uap:ShowNameOnTiles>
         </uap:DefaultTile>
-        <uap:SplashScreen Image="Assets\SplashScreen.png" BackgroundColor="#0063B1" />
+        <uap:SplashScreen Image="Assets\SplashScreen.png" BackgroundColor="#1B2230" />
+        <uap:InitialRotationPreference><uap:Rotation Preference="portrait" /></uap:InitialRotationPreference>
       </uap:VisualElements>
     </Application>
   </Applications>

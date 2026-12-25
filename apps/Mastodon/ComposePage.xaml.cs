@@ -58,7 +58,7 @@ namespace Mastodon
         {
             string text = (TextBox.Text ?? string.Empty).Trim();
             if (text.Length == 0) { StatusText.Text = "Escreve alguma coisa."; return; }
-            if (text.Length > Limit) { StatusText.Text = "O texto tem mais de " + Limit + " caracteres."; return; }
+            if (text.Length > Limit) { StatusText.Text = Rocka.Lang.L("O texto passa do limite de caracteres: ") + Limit; return; }
             PostButton.IsEnabled = false;
             string spoiler = SpoilerBox.Text.Trim();
             StatusText.Text = "a publicar...";
@@ -76,7 +76,7 @@ namespace Mastodon
                     _unsent = text;
                     _unsentSpoiler = spoiler;
                     _unsentTo = _replyTo;
-                    Rocka.Falhas.Tell("A publicação não seguiu e está em \"escrever\". " + Rocka.Falhas.Say(ex), ex);
+                    Rocka.Falhas.Tell(Rocka.Lang.L("A publicação não seguiu e está em \"escrever\". ") + Rocka.Falhas.Say(ex), ex);
                 }
                 PostButton.IsEnabled = true;
             }

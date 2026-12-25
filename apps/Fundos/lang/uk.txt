@@ -1,0 +1,118 @@
+black,night blue,blue,turquoise,teal,green,olive green,yellow,orange,red,burgundy,magenta,purple,grey,light grey,white	чорний,нічна синь,синій,бірюзовий,морська хвиля,зелений,оливковий,жовтий,помаранчевий,червоний,бордовий,пурпуровий,фіолетовий,сірий,світло-сірий,білий
+use	використати
+view with	переглянути з
+another	інше
+on the start screen	на початковому екрані
+on the lock screen	на екрані блокування
+on both	на обох
+just keep it in the app	лише зберегти в застосунку
+blur	розмити
+darken	затемнити
+kind of drawing	тип малюнка
+plain colour	один колір
+gradient	градієнт
+waves	хвилі
+circles	кола
+colour 1	колір 1
+colour 2	колір 2
+Photo	Фото
+Draw	Намалювати
+dddd, d MMMM	dddd, d MMMM
+en-GB	uk-UA
+opening the photo…	відкриваю фото…
+I could not open this photo. The phone may not know its format.	Не вдалося відкрити фото. Можливо, телефон не знає цього формату.
+blur:	розмиття:
+darken:	затемнення:
+making the background…	створюю тло…
+Kept in the app.	Збережено в застосунку.
+The photo is too big for the phone's memory.	Фото завелике для пам'яті телефона.
+This phone does not let apps change the backgrounds. Save the picture and choose it in Settings, Personalization.	Цей телефон не дозволяє застосункам змінювати тло. Збережи зображення і вибери його в Налаштування, Персоналізація.
+On the start screen.	На початковому екрані.
+The phone refused the start screen's picture. Save it and choose it in Settings, Personalization.	Телефон відхилив зображення для початкового екрана. Збережи його і вибери в Налаштування, Персоналізація.
+On the lock screen.	На екрані блокування.
+The phone refused the lock screen's picture.	Телефон відхилив зображення для екрана блокування.
+But the Bloqueio app is on and will put its own cards back there. Turn it off to keep this background.	Але застосунок Bloqueio увімкнений і поверне туди свої картки. Вимкни його, щоб лишити це тло.
+Background	Тло
+Saved in	Збережено в
+background	тло
+Backgrounds	Тла
+photo	фото
+draw	намалювати
+look and thanks	вигляд і подяки
+start and lock	початковий і блокування
+start	почати
+lock	заблокувати
+Touch a background to use it again.	Торкнись тла, щоб використати його знову.
+Make backgrounds for the start and lock screens.\n\nTouch photo to use one of yours, or draw to make one from two colours.	Створюй тло для початкового екрана і блокування.\n\nТоркнись «фото», щоб узяти своє, або «намалювати», щоб зробити з двох кольорів.
+set on the start screen	встановлено на початковому екрані
+set on the lock screen	встановлено на екрані блокування
+set on both	встановлено на обох
+save to a folder	зберегти в папку
+delete	видалити
+This background is in use. If you delete it, the phone may be left without a picture on that screen.	Це тло використовується. Якщо видалити, екран може лишитися без зображення.
+Delete this background?	Видалити це тло?
+cancel	скасувати
+something failed on the phone	щось не вийшло на телефоні
+That did not work. Try again.	Не вийшло. Спробуйте ще раз.
+It took too long. Try again.	Це тривало надто довго. Спробуй ще раз.
+No connection. Check the internet and try again.	Немає з'єднання. Перевір інтернет і спробуй ще раз.
+The phone is out of space.	На телефоні немає місця.
+The phone is out of memory. Close other apps.	Телефону бракує пам'яті. Закрий інші застосунки.
+The server refused the request.	Сервер відхилив запит.
+This is no longer available.	Це більше недоступно.
+Too many requests. Wait a little.	Забагато запитів. Зачекай трохи.
+The server has a problem. Try later.	На сервері проблема. Спробуй пізніше.
+The file is no longer there.	Файлу там більше немає.
+The phone said no. Check this app's permissions.	Телефон відмовив. Перевір дозволи застосунку.
+What failed	Що не вдалося
+The app did not open properly.	Програма відкрилася неправильно.
+try again	спробувати ще раз
+today	сьогодні
+yesterday	вчора
+FIRST STEPS	ПЕРШІ КРОКИ
+Everything is connected.	Усе підключено.
+{0} of {1} done · each one brings more into your phone	{0} з {1} готово · кожен додає щось до телефона
+the session ended: sign in again	сесія завершилась: увійди знову
+sign in	увійти
+look: theme and background picture	вигляд: тема і тло
+look	вигляд
+Theme	Тема
+the phone's	телефону
+dark	темна
+light	світло
+no picture	без зображення
+the app's picture	зображення застосунку
+the app's picture (none here)	зображення застосунку (тут немає)
+a photo of mine	моє фото
+Pick the photo below.	Вибери фото нижче.
+choose photo	вибрати фото
+Photo set.	Фото встановлено.
+Veil over the picture	Затемнення зображення
+medium	середній
+strong	сильне
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Діє для всіх застосунків. Дещо зміниться після повторного відкриття. Мова така, як у телефоні.
+No photo chosen.	Фото не вибрано.
+Could not use the photo:	Не вдалося використати фото:
+screen	екран
+scale	масштаб
+text	текст
+system:	система:
+your chats on this phone	твої чати на цьому телефоні
+open	відкрити
+WhatsApp contacts in People	контакти WhatsApp у Людях
+a message button on each contact card	кнопка повідомлення на кожній картці контакту
+bring them	перенести
+WhatsApp always connected	WhatsApp завжди на зв'язку
+messages arrive at once, even with the screen locked	повідомлення приходять одразу, навіть із заблокованим екраном
+turn on	увімкнути
+the feed in Gram, messages in Direct, photos in social	стрічка в Gram, повідомлення в Direct, фото в Social
+posts in social and mention alerts	дописи в соцмережах і сповіщення про згадки
+your communities in social	твої спільноти в соцмережах
+Google account in YouTube	обліковий запис Google у YouTube
+your subscriptions and likes	твої підписки та вподобання
+save	зберегти
+thanks	подяки
+The newspapers	Газети
+The Windows 10 Mobile community	Спільнота Windows 10 Mobile
+Made by Rocka, not for profit.	Зробив Rocka, без прибутку.
+close	закрити

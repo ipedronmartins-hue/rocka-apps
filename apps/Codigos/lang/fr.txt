@@ -1,0 +1,198 @@
+The number is missing.	Il manque le numéro.
+A UPC-E starts with 0 or 1.	Un UPC-E commence par 0 ou 1.
+The last digit does not match the others: a digit is wrong.	Le dernier chiffre ne correspond pas : un chiffre est faux.
+An ITF has an even number of digits, at least 6.	Un ITF a un nombre pair de chiffres, au moins 6.
+This format only takes capitals, digits and - . $ / + %.	Ce format n'accepte que majuscules, chiffres et - . $ / + %.
+This format takes no accents.	Ce format n'accepte pas les accents.
+This format only takes digits and - $ : / . +.	Ce format n'accepte que chiffres et - $ : / . +.
+It is too long for a barcode.	C'est trop long pour un code-barres.
+It is too long.	C'est trop long.
+I do not know this format.	Je ne connais pas ce format.
+I could not read the file.	Impossible de lire le fichier.
+I changed nothing. Close the app and open it again; if it goes on, you can restore a copy.	Je n'ai rien changé. Ferme l'app et rouvre-la ; si ça continue, tu peux restaurer une copie.
+back	retour
+light	lumière
+The app may not use the camera. Allow it in Settings > Privacy > Camera.	L'app ne peut pas utiliser l'appareil photo. Autorise-la dans Paramètres > Confidentialité > Caméra.
+The camera did not open.	L'appareil photo ne s'est pas ouvert.
+Point at the code. Move closer slowly.	Vise le code. Approche-toi doucement.
+The camera stopped. Go back and open it again.	L'appareil photo s'est arrêté. Reviens en arrière et rouvre-le.
+This phone does not let me see the camera's picture. Photograph the code and use "choose a picture".	Ce téléphone ne me laisse pas voir l'image. Photographie le code et utilise « choisir une image ».
+two-step	deux étapes
+cards	cartes
+read	lire
+add	ajouter
+camera	appareil photo
+bring from another app	amener d'une autre app
+save a copy	enregistrer une copie
+restore a copy	restaurer une copie
+look and thanks	aspect et remerciements
+start again	recommencer
+open	ouvrir
+read with the camera	lire avec l'appareil photo
+choose a picture	choisir une image
+turn	tourner
+change	modifier
+delete	supprimer
+save	enregistrer
+cancel	annuler
+change the colour	changer la couleur
+account (your name or email)	compte (ton nom ou e-mail)
+key the site shows	clé que montre le site
+number of the code	numéro du code
+kind of code	type de code
+note	note
+no code, just the number	sans code, juste le numéro
+The last file did not open: this is what there was before the last change.	Le dernier fichier ne s'est pas ouvert : voici l'état avant le dernier changement.
+stop asking for the PIN	ne plus demander le code PIN
+ask for the PIN to see the codes	demander le PIN pour voir les codes
+The codes are locked.	Les codes sont verrouillés.
+You have no accounts yet.\n\nOn the site, turn on two-step verification with an authenticator app. Then press the camera and point at the code it shows.	Tu n'as pas encore de comptes.\n\nSur le site, active la validation en deux étapes avec une app d'authentification. Puis touche l'appareil photo et vise le code.
+The phone's clock is wrong (	L'horloge du téléphone est fausse (
+s). The codes already use the right time.	s). Les codes utilisent déjà la bonne heure.
+I could not check the time on the internet. If a site refuses a code, look at the phone's clock.	Impossible de vérifier l'heure sur internet. Si un site refuse un code, regarde l'horloge du téléphone.
+Touch a code to copy it.\n\nUninstalling the app deletes these accounts. Save a copy, and keep each site's recovery codes too.	Touche un code pour le copier.\n\nDésinstaller l'app supprime ces comptes. Enregistre une copie, et garde aussi les codes de récupération de chaque site.
+You have no cards yet.\n\nPress the camera and point at the barcode of the shop's card.	Tu n'as pas encore de cartes.\n\nTouche l'appareil photo et vise le code-barres de la carte du magasin.
+Try each card once at the shop before leaving it at home.	Essaie chaque carte une fois au magasin avant de la laisser à la maison.
+Codes	Codes
+The phone has no PIN any more. Set one again in Settings > Accounts > Sign-in options to open the codes.	Le téléphone n'a plus de PIN. Remets-en un dans Paramètres > Comptes > Options de connexion pour ouvrir les codes.
+See the two-step codes	Voir les codes en deux étapes
+Start asking for the PIN	Commencer à demander le PIN
+Code copied:	Code copié :
+I could not copy it.	Impossible de le copier.
+rename	renommer
+show the QR for another phone	montrer le QR pour un autre téléphone
+Delete	Supprimer
+Without this account you may be unable to sign in to the site. Turn off two-step on the site first, or make sure you have the recovery codes.	Sans ce compte, tu ne pourras peut-être plus entrer sur le site. Désactive d'abord les deux étapes ou assure-toi d'avoir les codes de récupération.
+Show the QR?	Montrer le QR ?
+Whoever photographs it has your codes for ever. Show it only to your other phone.	Celui qui le photographie a tes codes pour toujours. Ne le montre qu'à ton autre téléphone.
+show	montrer
+Already here:	Déjà ici :
+Cannot come:	Ne peut pas venir :
+Add this account?	Ajouter ce compte ?
+Add these accounts?	Ajouter ces comptes ?
+New accounts:	Nouveaux comptes :
+This was code	C'était le code
+of	sur
+: read the others too.	: lis aussi les autres.
+and	et
+more	plus
+I found no code in this picture.	Je n'ai trouvé aucun code dans cette image.
+Copied.	Copié.
+Link to	Lien vers
+Careful: what comes before the @ is not the site. The site is	Attention : ce qui est avant le @ n'est pas le site. Le site est
+open in Metro	ouvrir dans Metro
+Wi-Fi network	réseau Wi-Fi
+No password.	Pas de mot de passe.
+Password:	Mot de passe :
+copy the password	copier le mot de passe
+open the Wi-Fi settings	ouvrir les réglages Wi-Fi
+Contact	Contact
+open in Contactos	ouvrir dans Contactos
+Article number	Numéro d'article
+search the web	chercher
+Text	Texte
+copy	copier
+save as a card	enregistrer comme carte
+The card leaves the phone.	La carte quitte le téléphone.
+New account	Nouveau compte
+Rename	Renommer
+site or service	site ou service
+New card	Nouvelle carte
+Change the card	Modifier la carte
+shop	magasin
+Check the number against the one on the card.	Vérifie le numéro avec celui de la carte.
+Bring from another app	Amener d'une autre app
+Google Authenticator: in the Android app, choose "Transfer accounts" and point this camera at the codes.\n\nAegis: export as JSON, without encryption.\n\nCatima (cards): export and choose the file here.\n\nFor Aegis and Catima, choose the file now.	Google Authenticator : dans l'app Android, choisis « Transférer des comptes » et vise les codes avec cet appareil.\n\nAegis : exporte en JSON, sans chiffrement.\n\nCatima (cartes) : exporte et choisis le fichier ici.\n\nPour Aegis et Catima, choisis maintenant le fichier.
+choose file	choisir le fichier
+Add these cards?	Ajouter ces cartes ?
+Without a code that can be drawn:	Sans code qu'on puisse dessiner :
+New cards:	Nouvelles cartes :
+Delete the file you chose now: it has the keys in plain sight.	Supprime maintenant le fichier choisi : il contient les clés en clair.
+password	mot de passe
+again	encore une fois
+It needs at least 8 letters or digits.	Il faut au moins 8 lettres ou chiffres.
+The two are not the same.	Les deux ne sont pas identiques.
+Save a copy	Enregistrer une copie
+The copy is closed with this password. Without it nobody opens it, not even you: keep it safe.	La copie est fermée avec ce mot de passe. Sans lui, personne ne l'ouvre, même pas toi : garde-le bien.
+Closing the copy…	Fermeture de la copie…
+Codes copy	Copie des codes
+Copy saved:	Copie enregistrée :
+accounts and	comptes et
+cards. Move it to the PC too: if you lose the phone, you lose what is on it.	cartes. Mets-la aussi sur le PC : si tu perds le téléphone, tu perds ce qu'il contient.
+Restore a copy	Restaurer une copie
+It only adds what is missing. What is already here stays as it is.	Ajoute seulement ce qui manque. Ce qui est déjà ici ne change pas.
+Start from the copy?	Partir de la copie ?
+The file that does not open is kept aside.	Le fichier qui ne s'ouvre pas est mis de côté.
+start	commencer
+Accounts:	Comptes :
+Cards:	Cartes :
+Start with nothing?	Commencer sans rien ?
+The accounts and cards that were here do not open. If you have a copy, restore it instead. The file is kept aside.	Les comptes et cartes d'ici ne s'ouvrent pas. Si tu as une copie, restaure-la plutôt. Le fichier est mis de côté.
+something failed on the phone	quelque chose a échoué sur le téléphone
+That did not work. Try again.	Cela n'a pas marché. Réessayez.
+It took too long. Try again.	C'était trop long. Réessaie.
+No connection. Check the internet and try again.	Pas de connexion. Vérifie internet et réessaie.
+The phone is out of space.	Le téléphone n'a plus d'espace.
+The phone is out of memory. Close other apps.	Le téléphone manque de mémoire. Ferme d'autres apps.
+The server refused the request.	Le serveur a refusé la demande.
+This is no longer available.	Ce n'est plus disponible.
+Too many requests. Wait a little.	Trop de demandes. Attends un peu.
+The server has a problem. Try later.	Le serveur a un problème. Réessaie plus tard.
+The file is no longer there.	Le fichier n'est plus là.
+The phone said no. Check this app's permissions.	Le téléphone a refusé. Vérifie les autorisations de cette app.
+What failed	Ce qui a échoué
+The app did not open properly.	L'app ne s'est pas bien ouverte.
+try again	réessayer
+The backup file is damaged or incomplete. Nothing was changed.	Le fichier de sauvegarde est abîmé ou incomplet. Rien n'a changé.
+One of the parts changed during the backup. Try again.	Une partie a changé pendant la sauvegarde. Réessaie.
+This file is not a backup of these apps.	Ce fichier n'est pas une sauvegarde de ces apps.
+This backup was made by a newer version. Update this app first.	Cette sauvegarde vient d'une version plus récente. Mets d'abord cette app à jour.
+The password does not open this backup.	Le mot de passe n'ouvre pas cette sauvegarde.
+A {0} has {1} digits.	Un {0} a {1} chiffres.
+today	aujourd'hui
+yesterday	hier
+FIRST STEPS	PREMIERS PAS
+Everything is connected.	Tout est connecté.
+{0} of {1} done · each one brings more into your phone	{0} sur {1} faits · chacun ajoute à ton téléphone
+the session ended: sign in again	la session est finie : reconnecte-toi
+sign in	se connecter
+look: theme and background picture	aspect : thème et image de fond
+look	apparence
+Theme	Thème
+the phone's	du téléphone
+dark	sombre
+Background	Fond
+no picture	sans image
+the app's picture	l'image de l'app
+the app's picture (none here)	l'image de l'app (aucune ici)
+a photo of mine	une photo à moi
+Pick the photo below.	Choisis la photo en dessous.
+choose photo	choisir une photo
+Photo set.	Photo mise.
+Veil over the picture	Voile sur l'image
+medium	moyen
+strong	fort
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Vaut pour toutes les apps. Certaines parties changent à la prochaine ouverture. La langue suit celle du téléphone.
+No photo chosen.	Aucune photo choisie.
+Could not use the photo:	Impossible d'utiliser la photo :
+screen	écran
+scale	échelle
+text	texte
+system:	système :
+your chats on this phone	tes discussions sur ce téléphone
+WhatsApp contacts in People	contacts WhatsApp dans Contacts
+a message button on each contact card	un bouton message sur chaque fiche contact
+bring them	les amener
+WhatsApp always connected	WhatsApp toujours connecté
+messages arrive at once, even with the screen locked	les messages arrivent aussitôt, même écran verrouillé
+turn on	activer
+the feed in Gram, messages in Direct, photos in social	le fil dans Gram, les messages dans Direct, les photos dans Social
+posts in social and mention alerts	posts dans social et alertes de mentions
+your communities in social	tes communautés dans social
+Google account in YouTube	compte Google dans YouTube
+your subscriptions and likes	tes abonnements et tes mentions J'aime
+thanks	remerciements
+The newspapers	Les journaux
+The Windows 10 Mobile community	La communauté Windows 10 Mobile
+Made by Rocka, not for profit.	Fait par Rocka, sans but lucratif.
+close	fermer

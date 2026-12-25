@@ -1,0 +1,182 @@
+new	nuevo
+lock	bloquear
+new group	grupo nuevo
+rename the group	cambiar el nombre del grupo
+delete the group	eliminar el grupo
+save a copy of the vault	guardar una copia de la caja
+look in the whole vault	buscar en toda la caja
+entry	entrada
+entries	entradas
+Nothing with those words.	Nada con esas palabras.
+Nothing here yet. Touch new.	Aquí aún no hay nada. Toca nuevo.
+(no name)	(sin nombre)
+save	guardar
+cancel	cancelar
+New group	Grupo nuevo
+Name of the group	Nombre del grupo
+Delete the group	Eliminar el grupo
+and what is in it (	y lo que hay dentro (
+Recycle Bin	Papelera
+Name	Nombre
+User or email	Usuario o correo
+Password	Contraseña
+make a password	crear una contraseña
+Size:	Tamaño:
+with signs	con signos
+Site	Sitio
+Notes	Notas
+New entry	Entrada nueva
+Edit	Editar
+Give it a name.	Ponle un nombre.
+There are unsaved changes.	Hay cambios sin guardar.
+throw away	descartar
+show or hide	mostrar u ocultar
+edit	editar
+open the site	abrir el sitio
+move to a group	mover a un grupo
+delete	borrar
+user	usuario
+password	contraseña
+code	código
+site	sitio
+notes	notas
+attachment, touch to save	adjunto, toca para guardar
+earlier versions	versiones anteriores
+· touch to see them	· toca para verlas
+Touch a field to copy it.	Toca un campo para copiarlo.
+I could not copy it.	No pude copiarlo.
+Copied. It is cleared after 30 seconds, or when you come back to this app.	Copiado. Se borra a los 30 segundos, o cuando vuelvas a esta app.
+Copied:	Copiado:
+Saved in	Guardado en
+. There it is no longer protected.	. Allí ya no está protegido.
+copy the password	copiar la contraseña
+copied	copiado
+Earlier versions	Versiones anteriores
+close	cerrar
+I could not open the site. Is Metro missing?	No pude abrir el sitio. ¿Falta Metro?
+Move to a group	Mover a un grupo
+move	mover
+Delete	Eliminar
+It goes to the vault's bin.	Va a la papelera de la caja.
+This time it is for good.	Esta vez es para siempre.
+Vault	Caja fuerte
+create	crear
+another vault	otra caja
+key file	archivo de clave
+restore a copy	restaurar una copia
+take off the list	quitar de la lista
+look and thanks	aspecto y agradecimientos
+Name of the vault	Nombre de la caja
+Password of the vault	Contraseña de la caja
+Again, to be sure	Otra vez, para confirmar
+stop	parar
+opening…	abriendo…
+If you forget it nobody can open the vault: not you, not this app. Write it on paper and keep it safe.	Si la olvidas, nadie puede abrir la caja: ni tú ni esta app. Escríbela en papel y guárdala bien.
+This file is empty now. Use "restore a copy" in the menu.	Este archivo está vacío ahora. Usa «restaurar una copia» en el menú.
+This file is no longer where it was. Choose it again in "another vault". If it is lost, use "restore a copy" in the menu.	Este archivo ya no está donde estaba. Elígelo otra vez en «otra caja». Si se perdió, usa «restaurar una copia» en el menú.
+The last save did not finish. If it does not open, use "restore a copy" in the menu.	El último guardado no terminó. Si no se abre, usa «restaurar una copia» en el menú.
+Keep your passwords here, in a file that is yours. It is KeePass' own format: it also opens in KeePassXC on a PC and KeePassDX on Android.\n\nTouch create, or another vault to open one you already have.	Guarda aquí tus contraseñas, en un archivo que es tuyo. Es el formato de KeePass: también se abre en KeePassXC en un PC y KeePassDX en Android.\n\nToca crear, u otra caja para abrir una que ya tengas.
+This file is empty: choose the password of the new vault.	Este archivo está vacío: elige la contraseña de la caja nueva.
+create the vault	crear la caja
+open	abrir
+With a key file.	Con archivo de clave.
+That file already has a vault. Choose another name.	Ese archivo ya tiene una caja. Elige otro nombre.
+This vault now opens without a key file.	Esta caja ahora se abre sin archivo de clave.
+This vault's file is no longer there. The app's copies are all that is left of it, and they are deleted for good. To get it back, use "restore a copy" instead.	El archivo de esta caja ya no está. Las copias de la app son lo único que queda y se borran para siempre. Para recuperarla, usa «restaurar una copia».
+The file stays where it is, but the copies the app kept of this vault are deleted for good.	El archivo queda donde está, pero las copias que la app guardó de esta caja se borran para siempre.
+take off	quitar
+Off the list.	Fuera de la lista.
+There are no copies of this vault yet.	Aún no hay copias de esta caja.
+The file goes back to how it was at this time. The present one is kept as a copy too.	El archivo vuelve a como estaba a esa hora. El actual también se guarda como copia.
+Restore a copy	Restaurar una copia
+restore	restaurar
+Restored.	Restaurado.
+I could not restore the copy.	No pude restaurar la copia.
+Use at least 8 letters or signs. A sentence is best.	Usa al menos 8 letras o signos. Una frase es lo mejor.
+The two are not the same.	Las dos no son iguales.
+The key file is no longer where it was.	El archivo de clave ya no está donde estaba.
+This vault is in a form this app only reads. To change it here, save it as KDBX 4 in KeePass or KeePassXC.	Esta caja está en un formato que la app solo lee. Para cambiarla aquí, guárdala como KDBX 4 en KeePass o KeePassXC.
+The vault opened, but I could not keep a safety copy of it. The phone may be out of room.	La caja se abrió, pero no pude guardar una copia de seguridad. Quizá el teléfono no tenga espacio.
+An entry was left unsaved:	Quedó una entrada sin guardar:
+go on	seguir
+It did not open. The password is wrong, or the key file is missing.	No se abrió. La contraseña está mal o falta el archivo de clave.
+This file is not a KeePass vault.	Este archivo no es una caja de KeePass.
+This vault is from a version of KeePass this app does not know.	Esta caja es de una versión de KeePass que la app no conoce.
+This vault uses a cipher this app does not have. In KeePassXC, change it to AES-256 or ChaCha20.	Esta caja usa un cifrado que la app no tiene. En KeePassXC, cámbialo a AES-256 o ChaCha20.
+This vault asks for more memory than the phone gives. In KeePassXC, lower the memory to 32 MB in the vault's security settings.	Esta caja pide más memoria de la que da el teléfono. En KeePassXC, baja la memoria a 32 MB en los ajustes de seguridad.
+The file is damaged or incomplete. In the menu, "restore a copy" brings the last one the app saw whole.	El archivo está dañado o incompleto. En el menú, «restaurar una copia» trae el último que la app vio entero.
+Lock this vault and open	Bloquear esta caja y abrir
+stay here	quedarse aquí
+The file changed since you opened it, perhaps in another program. I did not write over it. To go on, lock the vault and open it again.	El archivo cambió desde que lo abriste, quizá en otro programa. No escribí encima. Para seguir, bloquea la caja y ábrela otra vez.
+I could not make sure the change is in the file.	No pude asegurarme de que el cambio esté en el archivo.
+save a copy	guardar una copia
+try again	intentar de nuevo
+undo	deshacer
+I could not make that change. All is as it was.	No pude hacer ese cambio. Todo está como estaba.
+The copy is in	La copia está en
+I could not save the copy.	No pude guardar la copia.
+I already know a vault named	Ya conozco una caja llamada
+, which I cannot find. Is it this one, moved?	, que no encuentro. ¿Es esta, movida?
+the same	la misma
+another	otra
+something failed on the phone	algo falló en el teléfono
+That did not work. Try again.	No ha funcionado. Inténtalo otra vez.
+It took too long. Try again.	Tardó demasiado. Inténtalo de nuevo.
+No connection. Check the internet and try again.	Sin conexión. Comprueba internet e inténtalo de nuevo.
+The phone is out of space.	El teléfono no tiene espacio.
+The phone is out of memory. Close other apps.	El teléfono no tiene memoria. Cierra otras apps.
+The server refused the request.	El servidor rechazó la petición.
+This is no longer available.	Esto ya no está disponible.
+Too many requests. Wait a little.	Demasiadas peticiones. Espera un poco.
+The server has a problem. Try later.	El servidor tiene un problema. Inténtalo más tarde.
+The file is no longer there.	El archivo ya no está ahí.
+The phone said no. Check this app's permissions.	El teléfono dijo que no. Revisa los permisos de esta app.
+What failed	Qué falló
+The app did not open properly.	La app no se abrió bien.
+today	hoy
+yesterday	ayer
+FIRST STEPS	PRIMEROS PASOS
+Everything is connected.	Todo está conectado.
+{0} of {1} done · each one brings more into your phone	{0} de {1} hechos · cada uno añade algo más a tu teléfono
+the session ended: sign in again	la sesión terminó: entra otra vez
+sign in	iniciar sesión
+look: theme and background picture	aspecto: tema e imagen de fondo
+look	aspecto
+Theme	Tema
+the phone's	el del teléfono
+dark	oscuro
+light	luz
+Background	Fondo
+no picture	sin imagen
+the app's picture	la imagen de la app
+the app's picture (none here)	la imagen de la app (aquí no hay)
+a photo of mine	una foto mía
+Pick the photo below.	Elige la foto abajo.
+choose photo	elegir foto
+Photo set.	Foto puesta.
+Veil over the picture	Velo sobre la imagen
+medium	mediano
+strong	fuerte
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Vale para todas las apps. Algunas partes cambian al volver a abrirlas. El idioma sigue al del teléfono.
+No photo chosen.	Ninguna foto elegida.
+Could not use the photo:	No se pudo usar la foto:
+screen	pantalla
+scale	escala
+text	texto
+system:	sistema:
+your chats on this phone	tus chats en este teléfono
+WhatsApp contacts in People	Contactos de WhatsApp en Personas
+a message button on each contact card	un botón de mensaje en cada ficha de contacto
+bring them	traerlos
+WhatsApp always connected	WhatsApp siempre conectado
+messages arrive at once, even with the screen locked	los mensajes llegan al momento, aun con la pantalla bloqueada
+turn on	activar
+the feed in Gram, messages in Direct, photos in social	el inicio en Gram, los mensajes en Direct, las fotos en Social
+posts in social and mention alerts	publicaciones en social y avisos de menciones
+your communities in social	tus comunidades en social
+Google account in YouTube	cuenta de Google en YouTube
+your subscriptions and likes	tus suscripciones y me gusta
+thanks	agradecimientos
+The newspapers	Los periódicos
+The Windows 10 Mobile community	La comunidad de Windows 10 Mobile
+Made by Rocka, not for profit.	Hecho por Rocka, sin ánimo de lucro.

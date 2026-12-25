@@ -1,0 +1,258 @@
+views	переглядів
+The Google key is missing. Tap "..." then "Google key".	Бракує ключа Google. Торкнись «...», потім «ключ Google».
+Google took too long to respond. Try again.	Google надто довго не відповідав. Спробуй ще раз.
+Google sent an unexpected response (	Google дав несподівану відповідь (
+Your key's daily quota is used up. Come back tomorrow (it resets at 8am Lisbon time).	Денний ліміт ключа вичерпано. Повертайся завтра.
+The key isn't valid. Check it in "Google key".	Ключ недійсний. Перевір його в «ключ Google».
+"YouTube Data API v3" isn't enabled in that key's project. Enable it in the Google Cloud console.	«YouTube Data API v3» не ввімкнено в проєкті цього ключа. Увімкни її в консолі Google Cloud.
+Google refused the request (	Google відхилив запит (
+To like, sign in with your Google account ("..." > sign in with QR).	Щоб вподобати, увійди через Google («...» > увійти з QR).
+min	хв
+day	день
+days	днів
+month	місяць
+months	місяців
+year	рік
+years	років
+Something went wrong	Щось пішло не так
+The code expired or was already used. Tap "sign in with QR" again to get a new code.	Код застарів або вже використаний. Торкнись «увійти з QR» ще раз.
+This client only accepts organisation accounts. In Google Auth Platform > Audience, choose "External".	Цей клієнт приймає лише записи організації. У Google Auth Platform > Audience вибери «External».
+The Google account has an admin rule that blocks this app.	Правило адміністратора запису Google блокує цей застосунок.
+Google didn't accept the YouTube permission. Check that "YouTube Data API v3" is enabled in the project.	Google не прийняв дозвіл YouTube. Перевір, чи ввімкнено «YouTube Data API v3» у проєкті.
+Google replied:	Google відповів:
+refresh	оновити
+Google key	ключ Google
+sign in with Google	увійти через Google
+clear watched	очистити переглянуті
+trending	у тренді
+search	пошук
+search videos	шукати відео
+channels	канали
+watched	переглянуті
+Couldn't reach YouTube:	Не вдалося зв'язатися з YouTube:
+YouTube returned no videos.	YouTube не повернув відео.
+Videos you open appear here, only on this phone.	Відкриті відео з'являються тут, лише на цьому телефоні.
+You don't follow any channels yet. Press and hold a video and choose "follow channel". Channels are saved only on this phone.	Ти ще не стежиш за каналами. Утримуй відео і вибери «стежити за каналом». Зберігається лише на цьому телефоні.
+The channels you follow have no recent videos.	У твоїх каналів немає нових відео.
+Nothing found.	Нічого не знайдено.
+unfollow	не стежити
+follow channel	стежити за каналом
+copy link	копіювати посилання
+open the Google console	відкрити консоль Google
+(already saved: type another to replace it)	(вже збережено: введи інший, щоб замінити)
+not now	не зараз
+Google account	обліковий запис Google
+You're signed in. Sign out?	Ти ввійшов. Вийти?
+client secret	секрет клієнта
+Google client	клієнт Google
+and enter the code:	і введи код:
+sign in on this phone	увійти на цьому телефоні
+The code is copied: on the page, sign in with your Google email and password, paste the code and accept. Then come back here.	Код скопійовано: на сторінці ввійди з поштою і паролем Google, встав код і підтверди. Потім повернись сюди.
+waiting for you to accept...	очікую на підтвердження...
+The code expired. Tap "sign in with QR" again.	Код застарів. Торкнись «увійти з QR» ще раз.
+Signed in.	Вхід виконано.
+subscriptions moved to "channels"; likes now go to your account.	підписки тепер у «каналах»; вподобання йдуть у твій запис.
+Signed in, but subscriptions didn't come through:	Вхід виконано, але підписки не надійшли:
+open in Metro	відкрити в Metro
+share	поділитися
+like	вподобати
+Description	Опис
+more	більше
+This link isn't a video.	Це посилання не на відео.
+Without the Google key there's no title or description; the video still plays.	Без ключа Google немає назви та опису; відео все одно грає.
+The player didn't open (	Програвач не відкрився (
+). Tap "open in Metro" to watch in the browser.	). Торкнись «відкрити в Metro», щоб дивитися в браузері.
+Google News	Google News
+Continue reading	Читати далі
+Read more	Докладніше
+Learn more	Дізнатися більше
+WhatsApp contacts in People	контакти WhatsApp у Людях
+a message button on each contact card	кнопка повідомлення на кожній картці контакту
+bring them now	додати зараз
+WhatsApp always connected	WhatsApp завжди на зв'язку
+messages arrive instantly, even with the screen locked	повідомлення приходять миттєво, навіть із заблокованим екраном
+the feed in Shutter, messages in Ping and photos in social	стрічка в Shutter, повідомлення в Ping і фото в соцмережах
+posts in social and mention alerts	дописи в соцмережах і сповіщення про згадки
+your communities in social	твої спільноти в соцмережах
+Google account for YouTube	обліковий запис Google для YouTube
+your subscriptions and likes	твої підписки та вподобання
+at 8 ... at night	о 8 ... ввечері
+Friday at 9	У п'ятницю о 9
+today	сьогодні
+tomorrow	завтра
+yesterday	учора
+o'clock	години
+at	о
+half an hour	пів години
+thirty	тридцять
+a quarter	чверть
+3 messages from Ana	3 повідомлення від Ани
+Link copied.	Посилання скопійовано.
+sign out	вийти
+Sign out?	Вийти?
+To come back, you'll have to sign in again.	Щоб повернутися, потрібно буде увійти знову.
+It doesn't contain message text.	Тут немає тексту повідомлень.
+Didn't work:	Не спрацювало:
+this app	цей застосунок
+Alerts with the app closed	Сповіщення при закритому застосунку
+changing...	змінюю...
+Not changed:	Не змінено:
+send a test alert	надіслати тестове сповіщення
+Test alert sent. If it didn't show up, this app's alerts are off in Windows settings.	Тестове сповіщення надіслано. Якщо воно не з'явилося, сповіщення цього застосунку вимкнено в налаштуваннях Windows.
+check now	перевірити зараз
+requesting...	запитую...
+alerts in Windows settings	сповіщення в налаштуваннях Windows
+the phone's	телефону
+The theme changes the next time you open the app.	Тема зміниться, коли ти наступного разу відкриєш застосунок.
+The language follows the phone's.	Мова відповідає мові телефону.
+checking...	перевіряю...
+signing out...	виходжу...
+getting started	початок роботи
+what's left to connect in the ecosystem	що ще залишилося підключити в екосистемі
+working...	працюю...
+view log	переглянути журнал
+copy log	скопіювати журнал
+gathering log...	збираю журнал...
+Log copied.	Журнал скопійовано.
+No account connected.	Жодного облікового запису не підключено.
+Couldn't check the account:	Не вдалося перевірити обліковий запис:
+Everything is connected.	Усе підключено.
+of	з
+done · each one brings more into your phone	готово · кожен приносить у твій телефон більше
+Hold a video and choose "watch later". It stays on this phone only.	Утримуй відео і вибери «переглянути пізніше». Лишається тільки на телефоні.
+New channels followed:	Нові канали:
+No new channels in that file. Is it the subscriptions.csv from Google Takeout?	У файлі немає нових каналів. Це subscriptions.csv з Google Takeout?
+Not imported	Не імпортовано
+remove from watch later	прибрати з «пізніше»
+watch later	переглянути пізніше
+import subscriptions (Google Takeout)	імпорт підписок (Google Takeout)
+Google key (optional)	ключ Google (необов'язково)
+sign in with QR (Google account)	увійти з QR (запис Google)
+won't start? watch in the browser	не запускається? дивись у браузері
+YouTube did not answer as expected (	YouTube відповів не так, як очікувалось (
+YouTube did not answer:	YouTube не відповів:
+Sign in with Google	Увійти через Google
+won't start? watch in Metro	не запускається? дивись у Metro
+Videos need the Metro browser app. Install it and open the video again; the phone's own browser hardly ever plays them.	Для відео потрібен браузер Metro. Встанови його і відкрий відео знову; браузер телефона майже ніколи їх не грає.
+The YouTube player does not start on this phone, so I opened the video in Metro.	Програвач YouTube не запускається на цьому телефоні, тож відео відкрито в Metro.
+the app's picture (none here)	зображення застосунку (тут немає)
+the app's picture	зображення застосунку
+Pick the photo below.	Вибери фото нижче.
+choose photo	вибрати фото
+Theme	Тема
+look: theme and background picture	вигляд: тема і тло
+cancel	скасувати
+delete	видалити
+save	зберегти
+look	вигляд
+on	увімкнено
+off	вимкнено
+alerts	сповіщення
+account	обліковий запис
+diagnostics	діагностика
+about	про застосунок
+general	загальні
+YouTube's player didn't start; the video was opened in Metro.	Програвач YouTube не запустився; відео відкрито в Metro.
+YouTube's player didn't start on this phone.	Програвач YouTube не запустився на цьому телефоні.
+The player didn't open. Check the internet and try again.	Програвач не відкрився. Перевір інтернет і спробуй ще раз.
+open the Google file (.json)	відкрити файл Google (.json)
+that file is not the client one. Choose another	це не файл клієнта. Вибери інший
+read: tap next	прочитано: торкнись «далі»
+Scan this QR with another phone and accept there.	Скануй цей QR іншим телефоном і підтверди там.
+If the page asks for the code, or without a camera, open:	Якщо сторінка просить код або немає камери, відкрий:
+Sign in with Google first and leave the YouTube permission ticked.	Спершу ввійди через Google і залиш дозвіл YouTube позначеним.
+"YouTube Data API v3" is not enabled in your Google project yet. Until then, tap refresh: you get what YouTube gives without an account.	«YouTube Data API v3» ще не ввімкнено у твоєму проєкті Google. Поки що торкнись «оновити»: буде те, що YouTube дає без запису.
+The followed channels could not be read.	Не вдалося прочитати канали.
+something failed on the phone	щось не вийшло на телефоні
+That did not work. Try again.	Не вийшло. Спробуйте ще раз.
+It took too long. Try again.	Це тривало надто довго. Спробуй ще раз.
+No connection. Check the internet and try again.	Немає з'єднання. Перевір інтернет і спробуй ще раз.
+The phone is out of space.	На телефоні немає місця.
+The phone is out of memory. Close other apps.	Телефону бракує пам'яті. Закрий інші застосунки.
+The server refused the request.	Сервер відхилив запит.
+This is no longer available.	Це більше недоступно.
+Too many requests. Wait a little.	Забагато запитів. Зачекай трохи.
+The server has a problem. Try later.	На сервері проблема. Спробуй пізніше.
+The file is no longer there.	Файлу там більше немає.
+The phone said no. Check this app's permissions.	Телефон відмовив. Перевір дозволи застосунку.
+What failed	Що не вдалося
+The app did not open properly.	Програма відкрилася неправильно.
+try again	спробувати ще раз
+This could not be read now. It was left as it was; try again.	Зараз це не вдалося прочитати. Усе лишилося як було; спробуй ще раз.
+The backup file is damaged or incomplete. Nothing was changed.	Файл копії пошкоджений або неповний. Нічого не змінено.
+One of the parts changed during the backup. Try again.	Одна з частин змінилася під час копіювання. Спробуй ще раз.
+This file is not a backup of these apps.	Цей файл не є копією цих застосунків.
+This backup was made by a newer version. Update this app first.	Цю копію зробила новіша версія. Спершу онови застосунок.
+The password does not open this backup.	Пароль не відкриває цю копію.
+This was kept by a newer version of this app. Update it first.	Це зберегла новіша версія застосунку. Спершу онови його.
+The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Запис попереднього відновлення пошкоджений, скасувати його вже не можна. Вибери «усе гаразд», щоб продовжити.
+One part was put back by another version of this app. Update it and try again.	Одну частину відновила інша версія застосунку. Онови його і спробуй ще раз.
+Google does not know this client. Check that it is the right file and that the client is of the type "Desktop app". Touch sign in again to choose it again.	Google не знає цього клієнта. Перевір, чи це правильний файл і чи клієнт типу «Desktop app». Торкнись входу ще раз, щоб вибрати його знову.
+Google refused. Most likely your project is in "Testing" and your email is not on its list. In Google Auth Platform > Audience, add it to "Test users" or publish the app. Then try again.	Google відмовив. Мабуть, твій проєкт у стані «Testing», а твоєї пошти немає в списку. У Google Auth Platform > Audience додай її до «Test users» або опублікуй застосунок. Потім спробуй ще раз.
+The code expired or was used already. Touch sign in again for a new one.	Код застарів або вже використаний. Торкнись входу ще раз, щоб отримати новий.
+This client only takes the organisation's accounts. In Google Auth Platform > Audience, choose "External".	Цей клієнт приймає лише облікові записи організації. У Google Auth Platform > Audience вибери «External».
+An administrator's rule on this Google account blocks the app.	Правило адміністратора цього облікового запису Google блокує застосунок.
+Google answered:	Google відповів:
+Google answered something unexpected (	Google дав несподівану відповідь (
+Google accepted, but did not give a lasting sign-in. Try again.	Google погодився, але не дав тривалого входу. Спробуй ще раз.
+To sign in with your email and password you need our browser, Metro (5.2.2 or newer). Install it and touch sign in again.	Щоб увійти з поштою і паролем, потрібен наш браузер Metro (5.2.2 або новіший). Встанови його і торкнись входу ще раз.
+Sign in on Google's page, open in Metro, with your email and password, and leave everything ticked. At the end you come back here by yourself.	Увійди на сторінці Google, відкритій у Metro, з поштою і паролем, і залиш усе позначеним. Наприкінці ти сам повернешся сюди.
+If Google says it has not verified the app, that is because it is your own project: touch Advanced and go on. If Metro stops at a page that does not open, you need Metro 5.2.2 or newer.	Якщо Google каже, що не перевірив застосунок, це тому, що проєкт твій власний: торкнись «Додатково» і продовжуй. Якщо Metro зупиняється на сторінці, що не відкривається, потрібен Metro 5.2.2 або новіший.
+The sign-in did not finish. Try again.	Вхід не завершено. Спробуй ще раз.
+You are in, but without the permission this app needs. Sign in again and leave everything ticked on Google's page.	Ти ввійшов, але без потрібного дозволу. Увійди знову і залиш усе позначеним на сторінці Google.
+You are signed in, in all our apps. Signing out here signs out of all of them.	Ти ввійшов у всіх наших застосунках. Вихід тут — вихід з усіх.
+stay	залишитися
+The file you gave before is only for YouTube and Drive. Mail needs one of the type "Desktop app", which then works for everything.	Попередній файл підходить лише для YouTube і Drive. Для пошти потрібен типу «Desktop app», він підійде для всього.
+Just this once, Google asks for your own client. If you have the .json file, open it here.	Лише цього разу Google просить твій власний клієнт. Якщо маєш файл .json, відкрий його тут.
+open Google's file (.json)	відкрити файл Google (.json)
+next	далі
+that is not the client's. Choose another	це не файл клієнта. Вибери інший
+read: touch next	прочитано: торкнись «далі»
+To get it, on a PC, at console.cloud.google.com:	Щоб отримати його, на ПК, на console.cloud.google.com:
+1. APIs & services > Library: enable "Gmail API", "YouTube Data API v3" and "Google Drive API".	1. APIs & services > Library: увімкни «Gmail API», «YouTube Data API v3» і «Google Drive API».
+Scan it with another phone's camera and accept there.	Скануй камерою іншого телефона і підтверди там.
+waiting for you to accept	очікую на підтвердження
+The code is copied: paste it on the page, accept and come back.	Код скопійовано: встав його на сторінці, підтверди і повернись.
+The code expired. Touch sign in again.	Код застарів. Торкнись входу ще раз.
+FIRST STEPS	ПЕРШІ КРОКИ
+{0} of {1} done · each one brings more into your phone	{0} з {1} готово · кожен додає щось до телефона
+the session ended: sign in again	сесія завершилась: увійди знову
+sign in	увійти
+dark	темна
+light	світло
+Background	Тло
+no picture	без зображення
+a photo of mine	моє фото
+Photo set.	Фото встановлено.
+Veil over the picture	Затемнення зображення
+medium	середній
+strong	сильне
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Діє для всіх застосунків. Дещо зміниться після повторного відкриття. Мова така, як у телефоні.
+No photo chosen.	Фото не вибрано.
+Could not use the photo:	Не вдалося використати фото:
+screen	екран
+scale	масштаб
+text	текст
+system:	система:
+your chats on this phone	твої чати на цьому телефоні
+open	відкрити
+bring them	перенести
+messages arrive at once, even with the screen locked	повідомлення приходять одразу, навіть із заблокованим екраном
+turn on	увімкнути
+the feed in Gram, messages in Direct, photos in social	стрічка в Gram, повідомлення в Direct, фото в Social
+Google account in YouTube	обліковий запис Google у YouTube
+thanks	подяки
+The newspapers	Газети
+The Windows 10 Mobile community	Спільнота Windows 10 Mobile
+Made by Rocka, not for profit.	Зробив Rocka, без прибутку.
+close	закрити
+{0} minute ago	{0} хв тому
+{0} minutes ago	{0} хв тому
+{0} hour ago	{0} год тому
+{0} hours ago	{0} год тому
+{0} day ago	{0} дн. тому
+{0} days ago	{0} дн. тому
+{0} month ago	{0} міс. тому
+{0} months ago	{0} міс. тому
+{0} year ago	{0} р. тому
+{0} years ago	{0} р. тому

@@ -97,6 +97,13 @@
     <Page Include="MainPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="lang\de.txt" />
+    <Content Include="lang\es.txt" />
+    <Content Include="lang\fr.txt" />
+    <Content Include="lang\it.txt" />
+    <Content Include="lang\uk.txt" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="Microsoft.NETCore.UniversalWindowsPlatform"><Version>6.2.14</Version></PackageReference>
 
   </ItemGroup>

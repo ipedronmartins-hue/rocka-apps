@@ -24,6 +24,14 @@ namespace Gram
             this.InitializeComponent();
             NavigationCacheMode = NavigationCacheMode.Required;
             Threads.ItemsSource = _threads;
+            // silenced here or inside the conversation: its row, the tile and the number follow at once
+            Ig.MuteChanged = (id, mute) =>
+            {
+                if (_all.Count == 0) return;   // not read here yet: nothing of ours to correct
+                foreach (Thread t in _all.Where(t => t.Id == id)) t.Muted = mute;
+                Apply();
+                Task tile = TileAsync(_all);
+            };
             // back after a minute or more: the conversations are read again without a touch (an open conversation renews itself)
             Window.Current.VisibilityChanged += (s, a) =>
             {
@@ -55,8 +63,7 @@ namespace Gram
                 catch (Exception ex) { Ui.Trace("pedidos: " + ex.Message); }
                 Say(null);
                 Apply();
-                Rocka.Resumo r = new Rocka.Resumo { App = "gram", Title = "Instagram", Count = threads.Count(t => t.Unread) };
-                Task share = r.WriteAsync();
+                Ig.Tell(threads);
                 Task tile = TileAsync(threads);
                 // the Instagram people for the Cortana (pessoas-gram.json, written only by Direct): one per one-to-one conversation
                 Task people = Rocka.PessoaRede.WriteAsync("gram", threads.Where(t => !t.Group && !string.IsNullOrEmpty(t.UserId)).Select(t => new Rocka.PessoaRede
@@ -205,7 +212,6 @@ namespace Gram
             try
             {
                 await Ig.MuteThreadAsync(t.Id, mute);
-                t.Muted = mute;
                 Say(Rocka.Lang.L(mute ? "Conversa silenciada: chega na mesma, sem aviso." : "Os avisos desta conversa voltaram."));
             }
             catch (IgException ex) { if (ex.NeedsLogin) App.ToLogin(); else Say(Rocka.Falhas.Say(ex)); }

@@ -1,0 +1,198 @@
+The number is missing.	Немає номера.
+A UPC-E starts with 0 or 1.	UPC-E починається з 0 або 1.
+The last digit does not match the others: a digit is wrong.	Остання цифра не збігається: є помилка в номері.
+An ITF has an even number of digits, at least 6.	ITF має парну кількість цифр, щонайменше 6.
+This format only takes capitals, digits and - . $ / + %.	Цей формат приймає лише великі літери, цифри та - . $ / + %.
+This format takes no accents.	Цей формат не приймає літер з наголосами.
+This format only takes digits and - $ : / . +.	Цей формат приймає лише цифри та - $ : / . +.
+It is too long for a barcode.	Задовго для штрих-коду.
+It is too long.	Задовго.
+I do not know this format.	Не знаю цього формату.
+I could not read the file.	Не вдалося прочитати файл.
+I changed nothing. Close the app and open it again; if it goes on, you can restore a copy.	Я нічого не змінив. Закрий застосунок і відкрий знову; якщо не допоможе, віднови копію.
+back	назад
+light	світло
+The app may not use the camera. Allow it in Settings > Privacy > Camera.	Застосунок не має доступу до камери. Дозволь у Налаштування > Конфіденційність > Камера.
+The camera did not open.	Камера не відкрилася.
+Point at the code. Move closer slowly.	Наведи на код. Повільно наближайся.
+The camera stopped. Go back and open it again.	Камера зупинилася. Повернись і відкрий її знову.
+This phone does not let me see the camera's picture. Photograph the code and use "choose a picture".	Телефон не дає мені бачити зображення камери. Сфотографуй код і скористайся «вибрати зображення».
+two-step	два кроки
+cards	картки
+read	читати
+add	додати
+camera	камера
+bring from another app	перенести з іншого застосунку
+save a copy	зберегти копію
+restore a copy	відновити копію
+look and thanks	вигляд і подяки
+start again	почати знову
+open	відкрити
+read with the camera	зчитати камерою
+choose a picture	вибрати зображення
+turn	повернути
+change	змінити
+delete	видалити
+save	зберегти
+cancel	скасувати
+change the colour	змінити колір
+account (your name or email)	обліковий запис (ім'я або пошта)
+key the site shows	ключ, який показує сайт
+number of the code	номер коду
+kind of code	тип коду
+note	нотатка
+no code, just the number	без коду, лише номер
+The last file did not open: this is what there was before the last change.	Останній файл не відкрився: це стан до останньої зміни.
+stop asking for the PIN	більше не питати PIN
+ask for the PIN to see the codes	питати PIN, щоб побачити коди
+The codes are locked.	Коди заблоковано.
+You have no accounts yet.\n\nOn the site, turn on two-step verification with an authenticator app. Then press the camera and point at the code it shows.	Поки що немає облікових записів.\n\nНа сайті увімкни двоетапну перевірку із застосунком-автентифікатором. Потім натисни камеру і наведи на код.
+The phone's clock is wrong (	Годинник телефона неточний (
+s). The codes already use the right time.	с). Коди вже використовують правильний час.
+I could not check the time on the internet. If a site refuses a code, look at the phone's clock.	Не вдалося перевірити час в інтернеті. Якщо сайт відхиляє код, глянь на годинник телефона.
+Touch a code to copy it.\n\nUninstalling the app deletes these accounts. Save a copy, and keep each site's recovery codes too.	Торкнись коду, щоб скопіювати.\n\nВидалення застосунку стирає ці записи. Збережи копію, а також коди відновлення кожного сайту.
+You have no cards yet.\n\nPress the camera and point at the barcode of the shop's card.	Карток поки немає.\n\nНатисни камеру і наведи на штрих-код картки магазину.
+Try each card once at the shop before leaving it at home.	Перевір кожну картку раз у магазині, перш ніж лишати її вдома.
+Codes	Коди
+The phone has no PIN any more. Set one again in Settings > Accounts > Sign-in options to open the codes.	На телефоні більше немає PIN. Встанови його в Налаштування > Облікові записи > Параметри входу, щоб відкрити коди.
+See the two-step codes	Переглянути двоетапні коди
+Start asking for the PIN	Почати питати PIN
+Code copied:	Код скопійовано:
+I could not copy it.	Не вдалося скопіювати.
+rename	перейменувати
+show the QR for another phone	показати QR для іншого телефона
+Delete	Видалити
+Without this account you may be unable to sign in to the site. Turn off two-step on the site first, or make sure you have the recovery codes.	Без цього запису ти можеш не ввійти на сайт. Спершу вимкни там двоетапну перевірку або переконайся, що маєш коди відновлення.
+Show the QR?	Показати QR?
+Whoever photographs it has your codes for ever. Show it only to your other phone.	Хто його сфотографує, матиме твої коди назавжди. Показуй лише своєму іншому телефону.
+show	показати
+Already here:	Вже тут:
+Cannot come:	Не можна перенести:
+Add this account?	Додати цей обліковий запис?
+Add these accounts?	Додати ці облікові записи?
+New accounts:	Нові облікові записи:
+This was code	Це був код
+of	з
+: read the others too.	: зчитай і решту.
+and	і
+more	більше
+I found no code in this picture.	У цьому зображенні коду не знайдено.
+Copied.	Скопійовано.
+Link to	Посилання на
+Careful: what comes before the @ is not the site. The site is	Обережно: те, що перед @, не є сайтом. Сайт —
+open in Metro	відкрити в Metro
+Wi-Fi network	мережа Wi-Fi
+No password.	Без пароля.
+Password:	Пароль:
+copy the password	скопіювати пароль
+open the Wi-Fi settings	відкрити налаштування Wi-Fi
+Contact	Контакт
+open in Contactos	відкрити в Contactos
+Article number	Номер товару
+search the web	шукати
+Text	Текст
+copy	копіювати
+save as a card	зберегти як картку
+The card leaves the phone.	Картку буде видалено з телефона.
+New account	Новий обліковий запис
+Rename	Перейменувати
+site or service	сайт або служба
+New card	Нова картка
+Change the card	Змінити картку
+shop	магазин
+Check the number against the one on the card.	Звір номер із тим, що на картці.
+Bring from another app	Перенести з іншого застосунку
+Google Authenticator: in the Android app, choose "Transfer accounts" and point this camera at the codes.\n\nAegis: export as JSON, without encryption.\n\nCatima (cards): export and choose the file here.\n\nFor Aegis and Catima, choose the file now.	Google Authenticator: в застосунку Android вибери «Перенести облікові записи» і наведи цю камеру на коди.\n\nAegis: експортуй як JSON, без шифрування.\n\nCatima (картки): експортуй і вибери файл тут.\n\nДля Aegis і Catima вибери файл зараз.
+choose file	вибрати файл
+Add these cards?	Додати ці картки?
+Without a code that can be drawn:	Без коду, який можна намалювати:
+New cards:	Нові картки:
+Delete the file you chose now: it has the keys in plain sight.	Видали тепер вибраний файл: у ньому ключі відкритим текстом.
+password	пароль
+again	ще раз
+It needs at least 8 letters or digits.	Потрібно щонайменше 8 літер або цифр.
+The two are not the same.	Вони не збігаються.
+Save a copy	Зберегти копію
+The copy is closed with this password. Without it nobody opens it, not even you: keep it safe.	Копію закрито цим паролем. Без нього її ніхто не відкриє, навіть ти: бережи його.
+Closing the copy…	Закриваю копію…
+Codes copy	Копія кодів
+Copy saved:	Копію збережено:
+accounts and	облікових записів і
+cards. Move it to the PC too: if you lose the phone, you lose what is on it.	карток. Перенеси її й на ПК: якщо загубиш телефон, втратиш і те, що на ньому.
+Restore a copy	Відновити копію
+It only adds what is missing. What is already here stays as it is.	Додає лише те, чого бракує. Що вже є, лишається як було.
+Start from the copy?	Почати з копії?
+The file that does not open is kept aside.	Файл, що не відкривається, збережено окремо.
+start	почати
+Accounts:	Облікові записи:
+Cards:	Картки:
+Start with nothing?	Почати з порожнього?
+The accounts and cards that were here do not open. If you have a copy, restore it instead. The file is kept aside.	Записи й картки, що були тут, не відкриваються. Якщо є копія, краще віднови її. Файл збережено окремо.
+something failed on the phone	щось не вийшло на телефоні
+That did not work. Try again.	Не вийшло. Спробуйте ще раз.
+It took too long. Try again.	Це тривало надто довго. Спробуй ще раз.
+No connection. Check the internet and try again.	Немає з'єднання. Перевір інтернет і спробуй ще раз.
+The phone is out of space.	На телефоні немає місця.
+The phone is out of memory. Close other apps.	Телефону бракує пам'яті. Закрий інші застосунки.
+The server refused the request.	Сервер відхилив запит.
+This is no longer available.	Це більше недоступно.
+Too many requests. Wait a little.	Забагато запитів. Зачекай трохи.
+The server has a problem. Try later.	На сервері проблема. Спробуй пізніше.
+The file is no longer there.	Файлу там більше немає.
+The phone said no. Check this app's permissions.	Телефон відмовив. Перевір дозволи застосунку.
+What failed	Що не вдалося
+The app did not open properly.	Програма відкрилася неправильно.
+try again	спробувати ще раз
+The backup file is damaged or incomplete. Nothing was changed.	Файл копії пошкоджений або неповний. Нічого не змінено.
+One of the parts changed during the backup. Try again.	Одна з частин змінилася під час копіювання. Спробуй ще раз.
+This file is not a backup of these apps.	Цей файл не є копією цих застосунків.
+This backup was made by a newer version. Update this app first.	Цю копію зробила новіша версія. Спершу онови застосунок.
+The password does not open this backup.	Пароль не відкриває цю копію.
+A {0} has {1} digits.	У {0} має бути {1} цифр.
+today	сьогодні
+yesterday	вчора
+FIRST STEPS	ПЕРШІ КРОКИ
+Everything is connected.	Усе підключено.
+{0} of {1} done · each one brings more into your phone	{0} з {1} готово · кожен додає щось до телефона
+the session ended: sign in again	сесія завершилась: увійди знову
+sign in	увійти
+look: theme and background picture	вигляд: тема і тло
+look	вигляд
+Theme	Тема
+the phone's	телефону
+dark	темна
+Background	Тло
+no picture	без зображення
+the app's picture	зображення застосунку
+the app's picture (none here)	зображення застосунку (тут немає)
+a photo of mine	моє фото
+Pick the photo below.	Вибери фото нижче.
+choose photo	вибрати фото
+Photo set.	Фото встановлено.
+Veil over the picture	Затемнення зображення
+medium	середній
+strong	сильне
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Діє для всіх застосунків. Дещо зміниться після повторного відкриття. Мова така, як у телефоні.
+No photo chosen.	Фото не вибрано.
+Could not use the photo:	Не вдалося використати фото:
+screen	екран
+scale	масштаб
+text	текст
+system:	система:
+your chats on this phone	твої чати на цьому телефоні
+WhatsApp contacts in People	контакти WhatsApp у Людях
+a message button on each contact card	кнопка повідомлення на кожній картці контакту
+bring them	перенести
+WhatsApp always connected	WhatsApp завжди на зв'язку
+messages arrive at once, even with the screen locked	повідомлення приходять одразу, навіть із заблокованим екраном
+turn on	увімкнути
+the feed in Gram, messages in Direct, photos in social	стрічка в Gram, повідомлення в Direct, фото в Social
+posts in social and mention alerts	дописи в соцмережах і сповіщення про згадки
+your communities in social	твої спільноти в соцмережах
+Google account in YouTube	обліковий запис Google у YouTube
+your subscriptions and likes	твої підписки та вподобання
+thanks	подяки
+The newspapers	Газети
+The Windows 10 Mobile community	Спільнота Windows 10 Mobile
+Made by Rocka, not for profit.	Зробив Rocka, без прибутку.
+close	закрити

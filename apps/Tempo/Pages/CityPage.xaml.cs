@@ -1,57 +1,88 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
+using System.Threading.Tasks;
+using Windows.System;
+using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Input;
 using Windows.UI.Xaml.Navigation;
 
 namespace Tempo
 {
     public sealed partial class CityPage : Page
     {
-        private List<City> _all = new List<City>();
+        private bool _busy, _found;   // _found: the list is a search's, not the kept ones
 
-        public CityPage()
+        public CityPage() { this.InitializeComponent(); }
+
+        protected override void OnNavigatedTo(NavigationEventArgs e) { ShowKept(); }
+
+        private void ShowKept()
         {
-            this.InitializeComponent();
+            _found = false;
+            List<Place> all = Lugares.All();
+            CityList.ItemsSource = all;
+            StatusText.Text = Rocka.Lang.L(all.Count == 0 ? "Ainda não tens lugares guardados." : "Os teus lugares. Mantém o dedo num para o tirar.");
         }
 
-        protected override async void OnNavigatedTo(NavigationEventArgs e)
+        private async Task TryAsync(Func<Task> work)
         {
-            StatusText.Text = "a carregar cidades...";
-            try
+            if (_busy) return;
+            _busy = true;
+            HereButton.IsEnabled = false;
+            StatusText.Text = Rocka.Lang.L("a procurar...");
+            try { await work(); }
+            catch (TempoException ex) { StatusText.Text = Rocka.Lang.L(ex.Message); }
+            catch (Exception ex) { StatusText.Text = Rocka.Falhas.Say(ex); }
+            _busy = false;
+            HereButton.IsEnabled = true;
+        }
+
+        private async void SearchBox_KeyDown(object sender, KeyRoutedEventArgs e)
+        {
+            if (e.Key != VirtualKey.Enter) return;
+            string words = (SearchBox.Text ?? string.Empty).Trim();
+            if (words.Length < 2) { ShowKept(); return; }
+            CityList.Focus(FocusState.Programmatic);   // puts the keyboard away
+            await TryAsync(async () =>
             {
-                _all = await Ipma.CitiesAsync();
-                StatusText.Text = string.Empty;
-                Show();
-            }
-            catch (TempoException ex)
+                List<Place> list = await Lugares.SearchAsync(words);
+                _found = true;
+                CityList.ItemsSource = list;
+                StatusText.Text = list.Count == 0 ? Rocka.Lang.L("Nenhuma terra com esse nome.") : string.Empty;
+            });
+        }
+
+        private async void Here_Click(object sender, RoutedEventArgs e)
+        {
+            await TryAsync(async () =>
             {
-                StatusText.Text = Rocka.Falhas.Say(ex);
-            }
-            catch (Exception ex)
-            {
-                StatusText.Text = "Falhou: " + Rocka.Falhas.Say(ex);
-            }
+                Place here = await Lugares.HereAsync();
+                foreach (Place p in Lugares.All()) if (p.Here) Lugares.Remove(p);   // one "near me", the last
+                Go(here);
+            });
         }
 
-        private void Show()
+        private void CityList_ItemClick(object sender, ItemClickEventArgs e) { Place p = e.ClickedItem as Place; if (p != null) Go(p); }
+
+        private void Go(Place p)
         {
-            string q = (SearchBox.Text ?? string.Empty).Trim().ToLowerInvariant();
-            CityList.ItemsSource = _all.Where(c => q.Length == 0 || c.Name.ToLowerInvariant().Contains(q)).ToList();
+            Lugares.Choose(p);
+            Rocka.Falhas.Leave(this);   // the main page loads again when it comes back
         }
 
-        private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
-        {
-            Show();
-        }
+        private void Row_Holding(object sender, HoldingRoutedEventArgs e) { if (e.HoldingState == Windows.UI.Input.HoldingState.Started) Menu(sender as FrameworkElement); e.Handled = true; }
+        private void Row_RightTapped(object sender, RightTappedRoutedEventArgs e) { Menu(sender as FrameworkElement); e.Handled = true; }
 
-        private void CityList_ItemClick(object sender, ItemClickEventArgs e)
+        private void Menu(FrameworkElement row)
         {
-            City city = e.ClickedItem as City;
-            if (city == null) return;
-            Ipma.SelectedCity = city.Id;
-            Ipma.SelectedCityName = city.Name;
-            Rocka.Falhas.Leave(this);   // a pagina principal recarrega ao voltar
+            Place p = row?.DataContext as Place;
+            if (p == null || _found) return;
+            MenuFlyout m = new MenuFlyout();
+            MenuFlyoutItem gone = new MenuFlyoutItem { Text = Rocka.Lang.L("tirar") };
+            gone.Click += (s, e) => { Lugares.Remove(p); ShowKept(); };
+            m.Items.Add(gone);
+            m.ShowAt(row);
         }
     }
 }

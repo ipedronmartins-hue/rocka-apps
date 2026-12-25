@@ -70,3 +70,422 @@ message from	повідомлення від
 Can't reach Instagram. Check your internet and try again.	Немає зв'язку з Instagram. Перевір інтернет і спробуй ще раз.
 Instagram asked to wait a few minutes due to too many requests.	Instagram просить зачекати кілька хвилин через забагато запитів.
 Session ended. Sign in again.	Сесія завершилась. Увійди знову.
+and the text	і текст
+send	надіслати
+to:	кому:
+The conversation leaves your inbox on all your devices and won't come back. The other person still has it.	Розмова зникне з усіх твоїх пристроїв назавжди. В іншої людини вона залишиться.
+Only photos can be posted.	Можна публікувати лише фото.
+Open Instagram once with your account.	Відкрий Instagram один раз зі своїм обліковим записом.
+Instagram didn't accept the old session for this version. You need to sign in once.	Instagram не прийняв стару сесію для цієї версії. Потрібно увійти один раз.
+Couldn't confirm the saved session (	Не вдалося підтвердити збережену сесію (
+). Open the app again with a connection.	). Відкрий застосунок знову з інтернетом.
+Instagram didn't accept your previous session for this version, which talks like the phone app. You need to sign in once. (	Instagram не прийняв попередню сесію для цієї версії, яка працює як мобільний застосунок. Потрібно увійти один раз. (
+unread,	непрочитаних,
+notifications	сповіщень
+stories by	історії від
+in total	загалом
+unlike	прибрати вподобання
+remove from saved	прибрати зі збережених
+Couldn't find that profile.	Профіль не знайдено.
+profile posts	дописи профілю
+unfollow	не стежити
+open	відкрити
+of	з
+tap	торкнись
+Sign in	Увійти
+other devices	інші пристрої
+Instagram wants to confirm it's you. Do that on your main phone and come back.	Instagram хоче підтвердити, що це ти. Зроби це на основному телефоні й повернись.
+Instagram blocked this action for now. Wait a few hours and try again.	Instagram поки заблокував цю дію. Зачекай кілька годин і спробуй знову.
+Instagram found the request suspicious and refused it. Wait a bit before trying.	Instagram вважав запит підозрілим і відхилив його. Зачекай трохи.
+This no longer exists on Instagram.	Цього більше немає в Instagram.
+Instagram denied access.	Instagram відмовив у доступі.
+Instagram is having problems right now. Try again shortly.	В Instagram зараз проблеми. Спробуй трохи згодом.
+Instagram didn't accept the request. It's usually our fault: the log has the details.	Instagram не прийняв запит. Зазвичай це наша помилка: подробиці в журналі.
+Instagram refused the request.	Instagram відхилив запит.
+Couldn't sign in.	Не вдалося увійти.
+started following you.	підписався(лась) на тебе.
+liked your post.	вподобав(ла) твій допис.
+liked your photo.	вподобав(ла) твоє фото.
+liked your video.	вподобав(ла) твоє відео.
+liked your reel.	вподобав(ла) твій рілс.
+liked your story.	вподобав(ла) твою історію.
+liked your comment:	вподобав(ла) твій коментар:
+commented:	прокоментував(ла):
+mentioned you in a comment:	згадав(ла) тебе в коментарі:
+mentioned you in their story.	згадав(ла) тебе в історії.
+tagged you in a post.	позначив(ла) тебе в дописі.
+requested to follow you.	хоче підписатися на тебе.
+and others	та інші
+Suggested on Threads by	Запропоновано в Threads від
+following	стежу
+profile reels	рілси профілю
+highlight	актуальне
+accept message request	прийняти запит на повідомлення
+decline message request	відхилити запит на повідомлення
+accept follower	прийняти підписника
+decline follower	відхилити підписника
+send link	надіслати посилання
+Video stories aren't possible in this app yet.	Відеоісторії в цьому застосунку поки неможливі.
+Uploading video...	Завантаження відео...
+Instagram only accepts profile photos between 4:5 (portrait) and 1.91:1 (landscape). Crop the photo in the Photos app and pick it again.	Instagram приймає лише фото від 4:5 (вертикальні) до 1.91:1 (горизонтальні). Обріж фото в застосунку «Фотографії» і вибери знову.
+Uploading photo...	Завантаження фото...
+post story	опублікувати історію
+Couldn't load conversations (	Не вдалося завантажити розмови (
+): you can only copy or share the link.	): можна лише скопіювати або поширити посилання.
+(the link, which Instagram shows as a preview).	(посилання, яке Instagram показує як попередній перегляд).
+No log yet.	Журналу ще немає.
+Saved to Pictures > Navegador logs > Gram.log. Delete it there when no longer needed.	Збережено в Зображення > Navegador logs > Gram.log. Видали, коли більше не потрібно.
+Couldn't save:	Не вдалося зберегти:
+min	хв
+like	вподобати
+likes	вподобань
+view 1 comment	переглянути 1 коментар
+view all	переглянути всі
+comments	коментарі
+post	опублікувати
+Where	Де
+profile post	допис у профілі
+story (24 hours)	історія (24 години)
+from gallery	з галереї
+take photo	зробити фото
+Caption	Підпис
+write a caption	напиши підпис
+Close friends only	Лише близькі друзі
+choose photo	вибрати фото
+other folders	інші папки
+Video stories aren't possible in this app yet: the engine can only post video to the profile. Choose a photo, or switch to post.	Відеоісторії поки неможливі: відео можна публікувати лише в профіль. Вибери фото або перейди до допису.
+No photos found in the pictures library	У бібліотеці зображень немає фото
+. Use "other folders".	. Скористайся «інші папки».
+Couldn't open the file:	Не вдалося відкрити файл:
+The camera didn't open:	Камера не відкрилась:
+Take the photo in the Camera app and pick it from the gallery.	Зроби фото в застосунку «Камера» і вибери його з галереї.
+· video of 3 to 60 seconds; on a low-memory phone preparing can take minutes	· відео від 3 до 60 секунд; на телефоні з малою пам'яттю підготовка може тривати хвилини
+Preparing video...	Підготовка відео...
+Preparing photo...	Підготовка фото...
+Story posted.	Історію опубліковано.
+Before trying again, check your profile in case it was posted.	Перш ніж пробувати знову, перевір профіль: можливо, вже опубліковано.
+Not posted:	Не опубліковано:
+Nothing to show.	Нічого показати.
+The list didn't load:	Список не завантажився:
+Sign in with your Instagram account	Увійди зі своїм обліковим записом Instagram
+1. Enter your Instagram username (or email, or phone) and password.\n2. If you have two-step verification, Instagram asks for a code: from an authenticator, by SMS, by WhatsApp or a backup code. You can choose how to receive it.\n3. If Instagram asks you to confirm it's you, approve on your other phone or in the Instagram app and tap "I've confirmed".\n\nYou only sign in once: Ping (messages) uses this same connection.\nYour password goes only to Instagram and is not stored. Shutter is not an official Instagram app: use it at your own risk.	1. Введи ім'я користувача Instagram (або пошту чи телефон) і пароль.\n2. Якщо є двоетапна перевірка, Instagram попросить код. Можна вибрати, як його отримати.\n3. Якщо Instagram просить підтвердити, що це ти, погодься на іншому телефоні або в застосунку Instagram і торкнись «Я підтвердив».\n\nВхід потрібен один раз: Ping використовує це ж з'єднання.\nПароль іде лише до Instagram і не зберігається. Shutter — неофіційний застосунок: використовуй на власний ризик.
+username, email or phone	ім'я користувача, ел. пошта або телефон
+password	пароль
+code	код
+Confirm	Підтвердити
+request new code	запитати новий код
+receive the code by	отримати код через
+authenticator	автентифікатор
+backup	резервна копія
+send code by email	надіслати код ел. поштою
+send code by SMS	надіслати код SMS
+I have a code (WhatsApp or SMS)	У мене є код (WhatsApp або SMS)
+open the Instagram page	відкрити сторінку Instagram
+I've confirmed	Я підтвердив
+try again with the accepted session (no new code)	спробувати знову з прийнятою сесією (без нового коду)
+start over	почати знову
+version	версія
+Sign-in ERROR:	ПОМИЛКА входу:
+Couldn't complete:	Не вдалося завершити:
+Enter your username and password.	Введи ім'я користувача й пароль.
+Instagram requested two-step verification in a format this app couldn't read.	Instagram запросив двоетапну перевірку у форматі, який цей застосунок не прочитав.
+If your account has SMS or WhatsApp enabled besides the authenticator app, keep only the authenticator app.	Якщо крім застосунку-автентифікатора увімкнено SMS або WhatsApp, залиш лише автентифікатор.
+Don't try again: send me the log. [unreadable 2FA:	Не пробуй знову: надішли мені журнал. [2FA не прочитано:
+Incorrect password.	Неправильний пароль.
+Instagram didn't accept sign-in for this account from here. It doesn't mean the password is wrong; don't retry repeatedly.	Instagram не прийняв вхід у цей обліковий запис звідси. Це не означає, що пароль неправильний; не пробуй багато разів.
+Account not found. Check the username or use the account email.	Обліковий запис не знайдено. Перевір ім'я або використай ел. пошту.
+Temporary limit. Wait a bit before trying again.	Тимчасове обмеження. Зачекай трохи.
+The account is suspended by Instagram.	Instagram призупинив обліковий запис.
+Enter the 6-digit code from Microsoft Authenticator. It changes every 30 seconds: use the one on screen now.	Введи 6-значний код із Microsoft Authenticator. Він змінюється кожні 30 секунд: використай поточний.
+Enter the code sent by SMS	Введи код, надісланий SMS
+to	на
+Enter the code sent by WhatsApp	Введи код, надісланий у WhatsApp
+If several messages arrived, use the latest.	Якщо прийшло кілька повідомлень, використай останнє.
+Enter one of the account's backup codes.	Введи один із резервних кодів облікового запису.
+Enter the current code from the authenticator app.	Введи поточний код із застосунку-автентифікатора.
+New code requested. Use the latest message.	Новий код запитано. Використай останнє повідомлення.
+Instagram didn't send a new code (	Instagram не надіслав новий код (
+). Path:	). Шлях:
+Instagram sent an "is this you trying to sign in?" alert to your other devices or instagram.com. Approve it there first, then tap "I've confirmed". If you got a code instead (WhatsApp or SMS), tap "I have a code".	Instagram надіслав запит «це ти?» на твої інші пристрої. Підтверди там і торкнись «Я підтвердив». Якщо прийшов код, торкнись «Маю код».
+Instagram sent a code to your email. Enter it here.	Instagram надіслав код на твою ел. пошту. Введи його тут.
+Instagram asked for a confirmation that must be done on its page. Finish there, come back and tap "I've confirmed".	Instagram просить підтвердження на своїй сторінці. Заверши там, повернись і торкнись «Я підтвердив».
+Instagram wants to confirm it's you. Choose how to receive the code	Instagram хоче підтвердити, що це ти. Вибери, як отримати код
+· email	· ел. пошта
+Incorrect code. Check it and try again.	Неправильний код. Перевір і спробуй знову.
+Enter the code Instagram sent.	Введи код, який надіслав Instagram.
+If you've finished verification, tap "I've confirmed" to continue.	Якщо перевірку завершено, торкнись «Я підтвердив».
+This step must be completed on the Instagram page. Finish there, come back and tap "I've confirmed".	Цей крок виконується на сторінці Instagram. Заверши там, повернись і торкнись «Я підтвердив».
+Requesting code...	Запит коду...
+Enter the full code.	Введи повний код.
+The code wasn't accepted.	Код не прийнято.
+Use the code currently shown in Microsoft Authenticator (it changes every 30 seconds). (path:	Використай код, який зараз показує Microsoft Authenticator (змінюється кожні 30 секунд). (шлях:
+Sign in again with your username and password.	Увійди знову з іменем користувача й паролем.
+Instagram didn't accept this path.	Instagram не прийняв цей шлях.
+Couldn't build the link to the Instagram page.	Не вдалося створити посилання на сторінку Instagram.
+no result	немає результату
+The original attempt is no longer available. Sign in again with your username and password.	Початкова спроба більше недоступна. Увійди знову з іменем і паролем.
+messages	повідомлення
+activity	активність
+reels	рілси
+saved	збережено
+archive	архів
+suggestions	пропозиції
+settings	налаштування
+message notifications	сповіщення про повідомлення
+lock screen photos: on	фото на екрані блокування: увімк.
+diagnostics	діагностика
+sign out	вийти
+add	додати
+home	головна
+your story	твоя історія
+more options	більше параметрів
+share	поділитися
+search people by name	шукати людей за іменем
+profile	профіль
+lock screen photos: off	фото на екрані блокування: вимк.
+message notifications: on	сповіщення про повідомлення: увімк.
+message notifications: off	сповіщення про повідомлення: вимк.
+refreshing...	оновлення...
+Last time the app closed at:	Минулого разу застосунок закрився на:
+. Send me a photo of this.	. Надішли мені фото цього.
+Instagram returned no posts. Tap refresh in a moment.	Instagram не повернув дописів. Натисни «оновити» трохи згодом.
+"Messages" tile created on Start.	Плитку «Повідомлення» створено на початковому екрані.
+The tile wasn't created.	Плитку не створено.
+Couldn't create the tile:	Не вдалося створити плитку:
+I don't know your username. Sign out and sign in again.	Я не знаю твого імені користувача. Вийди й увійди знову.
+view profile	переглянути профіль
+open in browser	відкрити в браузері
+On the next feed refresh, one of its photos goes to the lock screen.	Під час наступного оновлення стрічки одне з фото стане на екран блокування.
+Shutter stops changing the lock screen.	Shutter більше не змінює екран блокування.
+Every 15 minutes, a new message arrives as a notification, and you can reply from there.	Кожні 15 хвилин нове повідомлення приходить сповіщенням, і можна відповісти звідти.
+No message notifications.	Без сповіщень про повідомлення.
+comment	коментувати
+loading comments...	завантаження коментарів...
+no comments	немає коментарів
+Comments didn't load:	Коментарі не завантажились:
+The phone couldn't play this video.	Телефон не зміг відтворити це відео.
+posts	дописи
+followers	підписники
+message	повідомлення
+tagged	позначки
+block	заблокувати
+Private account. Follow it to see posts.	Приватний обліковий запис. Підпишись, щоб бачити дописи.
+No posts.	Немає дописів.
+The profile didn't load:	Профіль не завантажився:
+tagged ·	позначки ·
+reels ·	рілси ·
+They'll no longer see your profile or be able to message you. To unblock, you'll need to use Instagram on another device.	Людина більше не бачитиме твій профіль і не зможе писати. Щоб розблокувати, скористайся Instagram на іншому пристрої.
+Block	Заблокувати
+Not blocked:	Не заблоковано:
+requested	запит надіслано
+follow back	підписатися у відповідь
+A feed photo on the lock screen	Фото зі стрічки на екрані блокування
+With the Bloqueio app installed, the photo goes behind its cards; without it, it becomes the lock screen image.	Якщо встановлено Bloqueio, фото буде під його картками; без нього стане зображенням екрана блокування.
+lock screen	екран блокування
+On: the first check is within 15 minutes.	Увімкнено: перша перевірка протягом 15 хвилин.
+Off: Instagram won't notify you of anything.	Вимкнено: Instagram ні про що не сповіщатиме.
+Off by default. When on, every 15 minutes with the app closed, a new Direct message arrives as a notification.	За замовчуванням вимкнено. Якщо ввімкнути, кожні 15 хвилин при закритому застосунку нове повідомлення Direct приходить сповіщенням.
+Signed in as @	Увійшли як @
+To come back, you'll need to sign in again, and Instagram may ask for verification.	Щоб повернутися, потрібно буде увійти знову, і Instagram може попросити перевірку.
+· unofficial client, not affiliated with Instagram or Meta.	· неофіційний клієнт, не пов'язаний з Instagram чи Meta.
+save the log to Pictures (for the computer)	зберегти журнал у Зображення (для комп'ютера)
+create the messages tile	створити плитку повідомлень
+loading...	завантаження...
+No stories to show.	Немає історій.
+Stories didn't load:	Історії не завантажились:
+This story didn't open. Tap for the next one.	Ця історія не відкрилась. Торкнись для наступної.
+camera	камера
+Write the first message.	Напиши перше повідомлення.
+Didn't load:	Не завантажено:
+Send a text message first; then you can send photos.	Спершу надішли текстове повідомлення; потім можна надсилати фото.
+Photo not sent.	Фото не надіслано.
+The camera didn't open or the photo wasn't sent:	Камера не відкрилась або фото не надіслано:
+Photo not sent:	Фото не надіслано:
+opening...	відкриття...
+Couldn't open the link.	Не вдалося відкрити посилання.
+Google News	Google News
+Continue reading	Читати далі
+Read more	Докладніше
+Learn more	Дізнатися більше
+WhatsApp contacts in People	контакти WhatsApp у Людях
+a message button on each contact card	кнопка повідомлення на кожній картці контакту
+bring them now	додати зараз
+WhatsApp always connected	WhatsApp завжди на зв'язку
+messages arrive instantly, even with the screen locked	повідомлення приходять миттєво, навіть із заблокованим екраном
+the feed in Shutter, messages in Ping and photos in social	стрічка в Shutter, повідомлення в Ping і фото в соцмережах
+posts in social and mention alerts	дописи в соцмережах і сповіщення про згадки
+your communities in social	твої спільноти в соцмережах
+Google account for YouTube	обліковий запис Google для YouTube
+your subscriptions and likes	твої підписки та вподобання
+at 8 ... at night	о 8 ... ввечері
+Friday at 9	У п'ятницю о 9
+today	сьогодні
+tomorrow	завтра
+yesterday	учора
+o'clock	години
+at	о
+half an hour	пів години
+thirty	тридцять
+a quarter	чверть
+3 messages from Ana	3 повідомлення від Ани
+Sign out?	Вийти?
+To come back, you'll have to sign in again.	Щоб повернутися, потрібно буде увійти знову.
+It doesn't contain message text.	Тут немає тексту повідомлень.
+Didn't work:	Не спрацювало:
+this app	цей застосунок
+Alerts with the app closed	Сповіщення при закритому застосунку
+changing...	змінюю...
+Not changed:	Не змінено:
+send a test alert	надіслати тестове сповіщення
+Test alert sent. If it didn't show up, this app's alerts are off in Windows settings.	Тестове сповіщення надіслано. Якщо воно не з'явилося, сповіщення цього застосунку вимкнено в налаштуваннях Windows.
+check now	перевірити зараз
+requesting...	запитую...
+alerts in Windows settings	сповіщення в налаштуваннях Windows
+the phone's	телефону
+The theme changes the next time you open the app.	Тема зміниться, коли ти наступного разу відкриєш застосунок.
+The language follows the phone's.	Мова відповідає мові телефону.
+checking...	перевіряю...
+signing out...	виходжу...
+getting started	початок роботи
+what's left to connect in the ecosystem	що ще залишилося підключити в екосистемі
+working...	працюю...
+view log	переглянути журнал
+copy log	скопіювати журнал
+gathering log...	збираю журнал...
+Log copied.	Журнал скопійовано.
+No account connected.	Жодного облікового запису не підключено.
+Couldn't check the account:	Не вдалося перевірити обліковий запис:
+Everything is connected.	Усе підключено.
+done · each one brings more into your phone	готово · кожен приносить у твій телефон більше
+remove reaction	прибрати реакцію
+· memory	· пам'ять
+notify again	знову сповіщати
+This story can't be answered or shared.	На цю історію не можна відповісти чи поділитися нею.
+like the story	вподобати історію
+unlike the story	прибрати вподобання
+voice note	голосове
+playing	відтворюється
+picture	зображення
+recording	запис
+record a voice note	записати голосове
+Write a message first to open the chat.	Спершу напиши повідомлення, щоб відкрити чат.
+The microphone did not start:	Мікрофон не запустився:
+Recording interrupted.	Запис перервано.
+Voice note too short.	Голосове закоротке.
+sending the voice note...	надсилаю голосове...
+Voice note not sent.	Голосове не надіслано.
+Voice note not sent:	Голосове не надіслано:
+I couldn't play the voice note.	Не вдалося відтворити голосове.
+The photo is too large for the phone's memory. Make it smaller in Photos and try again.	Фото завелике для пам'яті телефона. Зменш його у «Фото» і спробуй ще раз.
+reply to	відповісти
+reacting...	реакція...
+The like did not stay:	Вподобання не збереглося:
+Voice message	Голосове повідомлення
+Shared a post	Поділився дописом
+Shared a reel	Поділився рілсом
+Shared a video	Поділився відео
+Shared a story	Поділився історією
+Replied to your story	Відповів на твою історію
+Sent a disappearing photo	Надіслав зникоме фото
+Sent a GIF	Надіслав GIF
+Sent a link	Надіслав посилання
+Video call	Відеовиклик
+Message unavailable	Повідомлення недоступне
+Instagram took too long to answer.	Instagram надто довго не відповідав.
+Instagram took too long to answer. It may have been sent: check before trying again.	Instagram надто довго не відповідав. Можливо, надіслано: перевір, перш ніж повторити.
+Instagram said there were too many requests. Wait a while.	Instagram каже, що забагато запитів. Зачекай.
+Instagram has limited what this account can do for now.	Instagram поки що обмежив цей обліковий запис.
+The video was not sent.	Відео не надіслано.
+The voice note was not sent.	Голосове не надіслано.
+The picture was not sent.	Зображення не надіслано.
+The picture was not uploaded.	Зображення не завантажено.
+The video was not uploaded.	Відео не завантажено.
+A group needs at least two people.	У групі має бути щонайменше двоє.
+Enter the verification code.	Введи код підтвердження.
+Enter the code you received.	Введи отриманий код.
+Enter the user name.	Введи ім'я користувача.
+Enter the password.	Введи пароль.
+The code was not accepted. Check it and try again.	Код не прийнято. Перевір і спробуй ще раз.
+The code was not accepted. Get a new one from the authenticator and try again.	Код не прийнято. Візьми новий з автентифікатора і спробуй ще раз.
+Wrong code. Check it in the authenticator app and try again.	Неправильний код. Перевір у автентифікаторі і спробуй ще раз.
+Instagram asked to wait before trying again.	Instagram просить зачекати перед новою спробою.
+Instagram wants a confirmation that only its own page can take. Open the official page, finish there and come back.	Instagram потребує підтвердження лише на своїй сторінці. Відкрий її, заверши там і повернись.
+Instagram asked for a security check. Enter the code, or open the official page.	Instagram просить перевірку безпеки. Введи код або відкрий офіційну сторінку.
+Instagram did not finish the check here. Open the official page and finish there.	Instagram не завершив перевірку тут. Відкрий офіційну сторінку і заверши там.
+Ping shows your Instagram messages, but has no sign-in of its own.\n\n1. Open Shutter and sign in to Instagram.\n2. Come back to Ping: it uses that same connection and asks for nothing else.	Ping показує повідомлення Instagram, але не має власного входу.\n\n1. Відкрий Shutter і ввійди в Instagram.\n2. Повернись до Ping: він використовує те саме з'єднання.
+new	нова
+new message	нове повідомлення
+mute (no notifications)	вимкнути звук (без сповіщень)
+Chat muted: messages still arrive, without a notification.	Чат без звуку: повідомлення приходять без сповіщення.
+Notifications for this chat are back on.	Сповіщення для цього чату знову ввімкнено.
+group name (optional)	назва групи (необов'язково)
+Nobody by that name.	Нікого з таким іменем.
+An Instagram group takes 32 people at most.	У групі Instagram може бути до 32 людей.
+create the group	створити групу
+open the chat	відкрити чат
+Add someone else to make a group.	Додай ще когось, щоб створити групу.
+the app's picture (none here)	зображення застосунку (тут немає)
+the app's picture	зображення застосунку
+Pick the photo below.	Вибери фото нижче.
+Theme	Тема
+look: theme and background picture	вигляд: тема і тло
+delete	видалити
+save	зберегти
+now	зараз
+name or username	ім'я або користувач
+reply...	відповісти...
+sound	звук
+look	вигляд
+on	увімкнено
+off	вимкнено
+alerts	сповіщення
+account	обліковий запис
+about	про застосунок
+yes	так
+no	ні
+something failed on the phone	щось не вийшло на телефоні
+That did not work. Try again.	Не вийшло. Спробуйте ще раз.
+It took too long. Try again.	Це тривало надто довго. Спробуй ще раз.
+No connection. Check the internet and try again.	Немає з'єднання. Перевір інтернет і спробуй ще раз.
+The phone is out of space.	На телефоні немає місця.
+The phone is out of memory. Close other apps.	Телефону бракує пам'яті. Закрий інші застосунки.
+The server refused the request.	Сервер відхилив запит.
+This is no longer available.	Це більше недоступно.
+Too many requests. Wait a little.	Забагато запитів. Зачекай трохи.
+The server has a problem. Try later.	На сервері проблема. Спробуй пізніше.
+The file is no longer there.	Файлу там більше немає.
+The phone said no. Check this app's permissions.	Телефон відмовив. Перевір дозволи застосунку.
+What failed	Що не вдалося
+The app did not open properly.	Програма відкрилася неправильно.
+try again	спробувати ще раз
+FIRST STEPS	ПЕРШІ КРОКИ
+{0} of {1} done · each one brings more into your phone	{0} з {1} готово · кожен додає щось до телефона
+the session ended: sign in again	сесія завершилась: увійди знову
+sign in	увійти
+dark	темна
+light	світло
+Background	Тло
+no picture	без зображення
+a photo of mine	моє фото
+Photo set.	Фото встановлено.
+Veil over the picture	Затемнення зображення
+medium	середній
+strong	сильне
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Діє для всіх застосунків. Дещо зміниться після повторного відкриття. Мова така, як у телефоні.
+No photo chosen.	Фото не вибрано.
+Could not use the photo:	Не вдалося використати фото:
+screen	екран
+scale	масштаб
+text	текст
+system:	система:
+your chats on this phone	твої чати на цьому телефоні
+bring them	перенести
+messages arrive at once, even with the screen locked	повідомлення приходять одразу, навіть із заблокованим екраном
+turn on	увімкнути
+the feed in Gram, messages in Direct, photos in social	стрічка в Gram, повідомлення в Direct, фото в Social
+Google account in YouTube	обліковий запис Google у YouTube
+thanks	подяки
+The newspapers	Газети
+The Windows 10 Mobile community	Спільнота Windows 10 Mobile
+Made by Rocka, not for profit.	Зробив Rocka, без прибутку.
+close	закрити

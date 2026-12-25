@@ -129,12 +129,19 @@ namespace Zap
             _bigKey = key;
             BigTiles.Children.Clear();
             double cell = Math.Floor((Rocka.Ui.Panorama.ColumnWidth + 6) / 2), side = cell - 6;
-            BigTiles.ItemWidth = BigTiles.ItemHeight = cell;
+            BigTiles.ItemWidth = cell; BigTiles.ItemHeight = side + 60;
             foreach (ChatRow r in two)
             {
                 ChatRow row = r;
-                Button tile = Rocka.Ui.HubTiles.Picture(Picture(row.LargeUrl, side), side, side, row.Name, row.Preview, false, TileBack, Deep);
-                Count(tile, row.Unread);
+                // a large round picture with the words under it, not over it
+                StackPanel box = new StackPanel { Width = side };
+                Grid face = Round(row.LargeUrl, row.Name, side - 8, TileBack);
+                face.HorizontalAlignment = HorizontalAlignment.Center;
+                if (row.Unread > 0) face.Children.Add(Count(row.Unread, side * 0.06));
+                box.Children.Add(face);
+                box.Children.Add(Line(row.Name, 16, Windows.UI.Text.FontWeights.SemiBold, 1, true));
+                box.Children.Add(Line(row.Preview, 14, Windows.UI.Text.FontWeights.Normal, 1, true));
+                Button tile = Rocka.Ui.HubTiles.Touchable(new Grid { Width = side, Children = { box } }, row.Name + ", " + row.Preview);
                 Touch(tile, row);
                 BigTiles.Children.Add(tile);
             }
@@ -149,9 +156,29 @@ namespace Zap
             return new BitmapImage(u) { DecodePixelWidth = (int)Math.Min(640, Math.Ceiling(width * scale)), DecodePixelType = DecodePixelType.Physical };
         }
 
-        private static void Count(Button tile, int unread)
+        /// <summary>A round picture; without one, the letters of the name on a colour.</summary>
+        private static Grid Round(string url, string name, double size, Brush back)
         {
-            if (unread > 0) Rocka.Ui.HubTiles.Mark((Grid)tile.Content, unread > 99 ? "99+" : unread.ToString(), Deep);
+            Grid g = new Grid { Width = size, Height = size };
+            ImageSource photo = Picture(url, size);
+            g.Children.Add(new Windows.UI.Xaml.Shapes.Ellipse { Fill = back });   // also what shows until the picture is read
+            if (photo != null) g.Children.Add(new Windows.UI.Xaml.Shapes.Ellipse { Fill = new ImageBrush { ImageSource = photo, Stretch = Stretch.UniformToFill } });
+            else g.Children.Add(new TextBlock
+            {
+                Text = Zap.Ui.Initials(name), FontFamily = new FontFamily("Segoe UI"), FontWeight = Windows.UI.Text.FontWeights.Light, FontSize = Math.Round(size * 0.38), Foreground = Zap.Ui.White,
+                HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center
+            });
+            return g;
+        }
+
+        private static Border Count(int unread, double inset)
+        {
+            return new Border
+            {
+                Background = Deep, MinWidth = 28, Height = 28, CornerRadius = new CornerRadius(14), Padding = new Thickness(7, 0, 7, 0), Margin = new Thickness(0, inset, inset, 0),
+                HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top,
+                Child = new TextBlock { Text = unread > 99 ? "99+" : unread.ToString(), FontFamily = new FontFamily("Segoe UI"), FontSize = 14, FontWeight = Windows.UI.Text.FontWeights.SemiBold, Foreground = Zap.Ui.White, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center }
+            };
         }
 
         // a touch opens the conversation, a long one its menu (letting go of it is not a touch)
@@ -165,7 +192,7 @@ namespace Zap
             tile.Click += (s, e) => { if (held) { held = false; return; } Open(row.Jid); };
         }
 
-        // ---- grupos: wide tiles with the faces of who wrote last ----
+        // ---- grupos: the round faces of who wrote last, and the words beside them ----
 
         private const int FirstGroups = 12;
         private List<ChatRow> _groups = new List<ChatRow>();
@@ -186,7 +213,7 @@ namespace Zap
                 KeyValuePair<string, Button> have;
                 if (!_groupTiles.TryGetValue(g.Jid, out have) || have.Key != key)
                 {
-                    Button tile = GroupTile(g, width, 124);
+                    Button tile = GroupTile(g, width);
                     Touch(tile, g);
                     _groupTiles[g.Jid] = have = new KeyValuePair<string, Button>(key, tile);
                 }
@@ -229,42 +256,53 @@ namespace Zap
             return AvatarCache.LargePathFor(jid);
         }
 
-        private Button GroupTile(ChatRow g, double width, double height)
+        // where the round faces stand in the 92 px of a group, and how large they are: one, two across, three in a triangle
+        private static readonly double[][] Places = { new double[] { 84, 4, 4 }, new double[] { 56, 0, 4, 36, 32 }, new double[] { 48, 22, 0, 0, 42, 44, 42 } };
+
+        private Button GroupTile(ChatRow g, double width)
         {
-            Grid box = new Grid { Width = width, Height = height, Background = TileBack };
-            string[] faces = ShownIn(g);
-            StackPanel strip = new StackPanel { Orientation = Orientation.Horizontal };
-            double side = width / faces.Length;
+            Grid box = new Grid { Width = width, Height = 104, Background = new SolidColorBrush(Windows.UI.Colors.Transparent) };
+            box.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(104) });
+            box.ColumnDefinitions.Add(new ColumnDefinition());
+            box.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            string[] faces = ShownIn(g).Take(3).ToArray();
+            double[] at = Places[faces.Length - 1];
+            Canvas cluster = new Canvas { Width = 92, Height = 92, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center };
             ZapClient client = AppCore.Client;
             for (int i = 0; i < faces.Length; i++)
             {
                 string jid = faces[i], photo = jid == g.Jid ? g.LargeUrl : PhotoOf(jid);
                 string name = jid == g.Jid ? g.Name : client != null ? client.Chats.DisplayName(jid) : jid.Replace("fake", string.Empty);
-                Grid face = new Grid { Width = side, Height = height, Background = faces.Length == 1 ? TileBack : Zap.Ui.Slot(client != null ? client.Chats.ColorSlot(jid) : i * 3 + g.Name.Length), Opacity = photo == null ? 0.75 : 1 };
-                if (photo != null) face.Children.Add(new Image { Source = Picture(photo, Math.Max(side, height)), Stretch = Stretch.UniformToFill, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center });
-                else face.Children.Add(new TextBlock
-                {
-                    Text = Zap.Ui.Initials(name), FontFamily = new FontFamily("Segoe UI"), FontWeight = Windows.UI.Text.FontWeights.Light, FontSize = 38, Foreground = Zap.Ui.White,
-                    HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 4, 0, 0)
-                });
-                strip.Children.Add(face);
+                Grid face = Round(photo, name, at[0], faces.Length == 1 ? TileBack : Zap.Ui.Slot(client != null ? client.Chats.ColorSlot(jid) : i * 3 + g.Name.Length));
+                Canvas.SetLeft(face, at[1 + i * 2]);
+                Canvas.SetTop(face, at[2 + i * 2]);
+                cluster.Children.Add(face);
             }
-            box.Children.Add(strip);
-            StackPanel words = new StackPanel();
-            words.Children.Add(Line(g.Name, 25, true));
-            words.Children.Add(Line(g.Preview, 14, false));
-            box.Children.Add(new Border { Background = (Brush)Application.Current.Resources["HubShade"], VerticalAlignment = VerticalAlignment.Bottom, Padding = new Thickness(12, 40, 12, 8), Child = words });
-            Button tile = Rocka.Ui.HubTiles.Touchable(box, g.Name + ", " + g.Preview);
-            Count(tile, g.Unread);
-            return tile;
+            box.Children.Add(cluster);
+            StackPanel words = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
+            words.Children.Add(Line(g.Name, 20, Windows.UI.Text.FontWeights.SemiLight, 1, false));
+            words.Children.Add(Line(g.Preview, 14, Windows.UI.Text.FontWeights.Normal, 2, false));
+            Grid.SetColumn(words, 1);
+            box.Children.Add(words);
+            if (g.Unread > 0)
+            {
+                Border count = Count(g.Unread, 0);
+                count.VerticalAlignment = VerticalAlignment.Center;
+                count.Margin = new Thickness(8, 0, 0, 0);
+                Grid.SetColumn(count, 2);
+                box.Children.Add(count);
+            }
+            return Rocka.Ui.HubTiles.Touchable(box, g.Name + ", " + g.Preview);
         }
 
-        private static TextBlock Line(string text, double size, bool thin)
+        // no colour of its own: it takes the one of the theme the page is in
+        private static TextBlock Line(string text, double size, Windows.UI.Text.FontWeight weight, int lines, bool middle)
         {
             return new TextBlock
             {
-                Text = text ?? string.Empty, FontFamily = new FontFamily("Segoe UI"), FontSize = size, FontWeight = thin ? Windows.UI.Text.FontWeights.Light : Windows.UI.Text.FontWeights.Normal,
-                Foreground = Zap.Ui.White, MaxLines = 1, TextTrimming = TextTrimming.CharacterEllipsis
+                Text = text ?? string.Empty, FontFamily = new FontFamily("Segoe UI"), FontSize = size, FontWeight = weight, Opacity = size < 16 ? 0.7 : 1,
+                MaxLines = lines, TextWrapping = lines > 1 ? TextWrapping.Wrap : TextWrapping.NoWrap, TextTrimming = TextTrimming.CharacterEllipsis,
+                TextAlignment = middle ? TextAlignment.Center : TextAlignment.Left, Margin = new Thickness(0, middle && size >= 16 ? 6 : 0, 0, 0)
             };
         }
 

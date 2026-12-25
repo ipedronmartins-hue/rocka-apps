@@ -1,0 +1,25 @@
+<Application
+    x:Class="Codigos.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ms-appx:///Theme.xaml" />
+                <ResourceDictionary Source="ms-appx:///Rocka.Ui/Tema.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <SolidColorBrush x:Key="Brand" Color="#FF744DA9" />
+            <SolidColorBrush x:Key="BrandSoft" Color="#33744DA9" />
+            <SolidColorBrush x:Key="Accent" Color="#FF744DA9" />
+            <Style x:Key="BrandButton" TargetType="Button" BasedOn="{StaticResource W11Button}">
+                <Setter Property="Background" Value="{StaticResource Brand}" />
+                <Setter Property="BorderBrush" Value="{StaticResource Brand}" />
+                <Setter Property="Foreground" Value="White" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+            </Style>
+            <Style x:Key="Caption" TargetType="TextBlock" BasedOn="{StaticResource W11Caption}">
+                <Setter Property="FontSize" Value="13" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

@@ -1,0 +1,35 @@
+<Page
+    x:Class="Cofre.EntradaPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="using:Rocka.Ui"
+    IsTabStop="True" Background="{ThemeResource W11Base}">
+    <Page.BottomAppBar>
+        <CommandBar>
+            <AppBarButton x:Name="EditButton" Icon="Edit" Click="Edit_Click" />
+            <AppBarButton x:Name="SiteButton" Icon="Globe" Click="Site_Click" />
+            <CommandBar.SecondaryCommands>
+                <AppBarButton x:Name="MoveButton" Click="Move_Click" />
+                <AppBarButton x:Name="DeleteButton" Click="Delete_Click" />
+            </CommandBar.SecondaryCommands>
+        </CommandBar>
+    </Page.BottomAppBar>
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+        <ui:AppHeader x:Name="Head" />
+        <TextBlock x:Name="NameText" Grid.Row="1" Style="{StaticResource RkTitle}" TextWrapping="Wrap" Margin="12,8" />
+        <ListView x:Name="Rows" Grid.Row="2" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Row_Click" ItemContainerStyle="{StaticResource RkRow}">
+            <ListView.ItemTemplate><DataTemplate>
+                <Grid Padding="12,8,0,8" MinHeight="56">
+                    <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Nome}" Style="{StaticResource RkMeta}" />
+                        <TextBlock Text="{Binding Mostra}" Style="{ThemeResource RkBody}" MaxLines="0" TextWrapping="Wrap" FontSize="17" />
+                    </StackPanel>
+                    <Button Grid.Column="1" Visibility="{Binding Olho}" Click="Eye_Click" Background="Transparent" MinWidth="48" MinHeight="48" AutomationProperties.Name="{Binding Ver}"><FontIcon Glyph="&#xE7B3;" FontSize="18" /></Button>
+                </Grid>
+            </DataTemplate></ListView.ItemTemplate>
+        </ListView>
+        <TextBlock x:Name="SayText" Grid.Row="3" Style="{ThemeResource RkBody}" MaxLines="0" TextWrapping="Wrap" Margin="12,8" AutomationProperties.LiveSetting="Polite" />
+    </Grid>
+</Page>

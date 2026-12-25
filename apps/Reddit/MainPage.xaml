@@ -34,7 +34,7 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
-            <Button Style="{StaticResource NavButton}" Click="Home_Click">
+            <Button x:Name="HomeButton" Style="{StaticResource NavButton}" Click="Home_Click">
                 <StackPanel>
                     <TextBlock Text="&#xE80F;" FontFamily="Segoe MDL2 Assets" FontSize="20" HorizontalAlignment="Center" />
                     <TextBlock Text="início" FontFamily="Segoe UI" FontSize="13" HorizontalAlignment="Center" Margin="0,2,0,0" />

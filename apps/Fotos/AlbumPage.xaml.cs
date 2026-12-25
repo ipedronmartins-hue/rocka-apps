@@ -25,6 +25,7 @@ namespace Fotos
         protected override async void OnNavigatedTo(NavigationEventArgs e)
         {
             if (Current == null) return;
+            Rocka.Lang.SetSkip(TitleText, true);   // the name a person gave
             TitleText.Text = Current;
             _photos.Clear();
             try { await Albums.LoadAsync(); }
@@ -35,7 +36,7 @@ namespace Fotos
                 try { _photos.Add(new PhotoItem(await StorageFile.GetFileFromPathAsync(path))); }
                 catch (Exception) { missing++; }   // it may only be out of reach (a card taken out): it stays in the album
             }
-            StatusText.Text = missing > 0 ? (missing == 1 ? "1 item não está agora no telemóvel." : missing + " itens não estão agora no telemóvel.") : _photos.Count == 0 ? "O álbum está vazio. Abre uma fotografia e escolhe \"adicionar a um álbum\"." : string.Empty;
+            StatusText.Text = missing > 0 ? (missing == 1 ? "1 item não está agora no telemóvel." : missing + Rocka.Lang.L(" itens não estão agora no telemóvel.")) : _photos.Count == 0 ? "O álbum está vazio. Abre uma fotografia e escolhe \"adicionar a um álbum\"." : string.Empty;
         }
 
         private void Grid_Changing(ListViewBase sender, ContainerContentChangingEventArgs args)
@@ -82,7 +83,7 @@ namespace Fotos
         {
             ContentDialog ask = new ContentDialog
             {
-                Title = "Apagar o álbum \"" + Current + "\"?",
+                Title = Rocka.Lang.L("Apagar o álbum \"") + Current + "\"?",
                 Content = "O álbum desaparece. As fotografias e os vídeos continuam no telemóvel.",
                 PrimaryButtonText = "apagar álbum",
                 SecondaryButtonText = "cancelar"

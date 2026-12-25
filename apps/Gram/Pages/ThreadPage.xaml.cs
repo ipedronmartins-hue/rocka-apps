@@ -32,6 +32,7 @@ namespace Gram
             if (_args == null) return;
             _active = true;
             Who.Text = _args.Title ?? string.Empty;
+            PaintQuiet();
             if (_args.ThreadId != null) { Load(true); _timer.Start(); }
             else Status.Text = "Escreve a primeira mensagem.";
         }
@@ -91,6 +92,7 @@ namespace Gram
             try
             {
                 List<DirectItem> raw = await Ig.ThreadAsync(_args.ThreadId);
+                PaintQuiet();   // opened from a link, the inbox may only be here now
                 string last = raw.Count > 0 ? raw[raw.Count - 1].Id : null;
                 List<DirectItem> list = Shape(raw);   // with the day lines between days
                 if (first || last != _lastId || list.Count != _items.Count)
@@ -153,6 +155,7 @@ namespace Gram
                 if (newest != null && !newest.Mine && newest.Id != _seenId && !_args.Pending)
                 {
                     _seenId = newest.Id;
+                    Ig.Read(_args.ThreadId);
                     Task mark = Ig.MarkReadAsync(_args.ThreadId, newest.Id);
                 }
                 if (_timer.Interval.TotalSeconds > 10) _timer.Interval = TimeSpan.FromSeconds(10);
@@ -444,6 +447,33 @@ namespace Gram
                 menu.Items.Add(unsend);
             }
             try { menu.ShowAt(at); } catch (Exception) { }
+        }
+
+        // the speaker at the top: silences this conversation, on the account; crossed while it is silent. Not shown for one the inbox does not have.
+        private void PaintQuiet()
+        {
+            Thread t = _args == null || _args.Pending ? null : Ig.LastInbox.Find(x => x.Id == _args.ThreadId);
+            Quiet.Visibility = t != null ? Windows.UI.Xaml.Visibility.Visible : Windows.UI.Xaml.Visibility.Collapsed;
+            if (t == null) return;
+            Quiet.Content = t.Muted ? "\uE74F" : "\uE767";
+            Windows.UI.Xaml.Automation.AutomationProperties.SetName(Quiet, Rocka.Lang.L(t.Muted ? "voltar a avisar" : "silenciar (sem avisos)"));
+        }
+
+        private async void Quiet_Click(object sender, Windows.UI.Xaml.RoutedEventArgs e)
+        {
+            Thread t = Ig.LastInbox.Find(x => x.Id == _args.ThreadId);
+            if (t == null) return;
+            bool mute = !t.Muted;
+            Quiet.IsEnabled = false;
+            try
+            {
+                await Ig.MuteThreadAsync(t.Id, mute);
+                t.Muted = mute;
+                PaintQuiet();
+                Status.Text = Rocka.Lang.L(mute ? "Conversa silenciada: chega na mesma, sem aviso." : "Os avisos desta conversa voltaram.");
+            }
+            catch (Exception ex) { Status.Text = Friendly.Pt(Rocka.Falhas.Say(ex)); }
+            finally { Quiet.IsEnabled = true; }
         }
 
         private void Who_Tapped(object sender, Windows.UI.Xaml.Input.TappedRoutedEventArgs e)

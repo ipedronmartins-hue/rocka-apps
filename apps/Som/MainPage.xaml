@@ -45,6 +45,43 @@
                 </ui:AppHeader.Actions>
             </ui:AppHeader>
             <Pivot x:Name="Tabs" Grid.Row="1" Margin="0,-4,0,0" SelectionChanged="Tabs_SelectionChanged">
+            <PivotItem x:Name="HomeTab" Header="ouvir" Margin="0">
+                <ScrollViewer>
+                    <StackPanel>
+                        <TextBlock x:Name="HomeStatus" Style="{StaticResource Caption}" FontSize="15" Margin="16,16" TextWrapping="Wrap" />
+                        <TextBlock x:Name="GoTitle" Text="continuar a ouvir" Style="{StaticResource W11Section}" Margin="12,12,12,4" Visibility="Collapsed" />
+                        <ListView x:Name="GoList" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Track_Click" ItemTemplate="{StaticResource TrackTemplate}" ItemContainerStyle="{StaticResource Row}" Visibility="Collapsed" ScrollViewer.VerticalScrollMode="Disabled" />
+                        <TextBlock x:Name="NewTitle" Text="novos episódios" Style="{StaticResource W11Section}" Margin="12,12,12,4" Visibility="Collapsed" />
+                        <ListView x:Name="NewList" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Track_Click" ItemTemplate="{StaticResource TrackTemplate}" ItemContainerStyle="{StaticResource Row}" Visibility="Collapsed" ScrollViewer.VerticalScrollMode="Disabled" />
+                        <TextBlock x:Name="KeptTitle" Text="guardados no telemóvel" Style="{StaticResource W11Section}" Margin="12,12,12,4" Visibility="Collapsed" />
+                        <ListView x:Name="KeptList" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Track_Click" ItemTemplate="{StaticResource TrackTemplate}" ItemContainerStyle="{StaticResource Row}" Visibility="Collapsed" ScrollViewer.VerticalScrollMode="Disabled" />
+                        <TextBlock x:Name="OldTitle" Text="recentes" Style="{StaticResource W11Section}" Margin="12,12,12,4" Visibility="Collapsed" />
+                        <ListView x:Name="OldList" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Track_Click" ItemTemplate="{StaticResource TrackTemplate}" ItemContainerStyle="{StaticResource Row}" Visibility="Collapsed" ScrollViewer.VerticalScrollMode="Disabled" />
+                    </StackPanel>
+                </ScrollViewer>
+            </PivotItem>
+            <PivotItem x:Name="PodTab" Header="podcasts" Margin="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBox x:Name="PodBox" PlaceholderText="procurar um podcast" InputScope="Search" Margin="12,4" KeyDown="PodBox_KeyDown" />
+                    <Grid Grid.Row="1" Margin="12,0,12,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="PodBack" Style="{StaticResource W11Button}" MinHeight="44" Visibility="Collapsed" Click="PodBack_Click" />
+                        <Button x:Name="FollowButton" Grid.Column="1" Style="{StaticResource BrandButton}" MinHeight="44" Margin="8,0,0,0" Visibility="Collapsed" Click="Follow_Click" />
+                    </Grid>
+                    <ListView x:Name="PodList" Grid.Row="2" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Track_Click" ItemTemplate="{StaticResource TrackTemplate}" ItemContainerStyle="{StaticResource Row}" />
+                    <TextBlock x:Name="PodStatus" Grid.Row="2" Style="{StaticResource Caption}" FontSize="15" Margin="16,16" TextWrapping="Wrap" IsHitTestVisible="False" />
+                    <TextBlock x:Name="PodSaving" Grid.Row="3" Style="{StaticResource Caption}" Margin="16,6" TextWrapping="Wrap" Visibility="Collapsed" />
+                </Grid>
+            </PivotItem>
             <PivotItem x:Name="RadioTab" Header="rádio" Margin="0">
                 <Grid>
                     <Grid.RowDefinitions>
@@ -117,7 +154,7 @@
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <StackPanel VerticalAlignment="Center" Margin="4,0">
+                <StackPanel VerticalAlignment="Center" Margin="4,0" Background="Transparent" Tapped="Now_Tapped" AutomationProperties.Name="abrir o leitor">
                     <TextBlock x:Name="NowTitle" FontFamily="Segoe UI" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" MaxLines="1" />
                     <TextBlock x:Name="NowSub" Style="{StaticResource Caption}" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" MaxLines="3" />
                 </StackPanel>

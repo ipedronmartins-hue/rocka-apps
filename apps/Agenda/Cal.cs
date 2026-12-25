@@ -57,7 +57,15 @@ namespace Agenda
         private static AppointmentCalendar _mine;
         private static Dictionary<string, AppointmentCalendar> _calendars = new Dictionary<string, AppointmentCalendar>();
 
-        public static async Task<bool> OpenAsync()
+        // asked twice at once (the page and a file that opens it): the same answer for both, only when both calendars are there
+        private static Task<bool> _opening;
+        public static Task<bool> OpenAsync()
+        {
+            if (_opening == null || _opening.IsFaulted || (_opening.IsCompleted && (_all == null || _own == null))) _opening = OpenCoreAsync();
+            return _opening;
+        }
+
+        private static async Task<bool> OpenCoreAsync()
         {
 #if DEBUG
             await System.Threading.Tasks.Task.CompletedTask;
@@ -226,6 +234,53 @@ namespace Agenda
                 Unpack(o, a);
                 await mine.SaveAppointmentAsync(a);
             }
+        }
+
+        /// <summary>
+        /// What an .ics file brings goes to the app's own calendar. The id comes from the file's: the same invitation opened again changes the event instead of
+        /// repeating it, and a cancelled one takes it out. One the phone refuses does not stop the others. Returns how many were saved or taken out.
+        /// </summary>
+        public static async Task<int> ImportAsync(List<Convite> all, Action<int> progress, List<string> refused)
+        {
+            AppointmentCalendar mine = await MineAsync(); int done = 0, seen = 0;
+            Dictionary<string, Appointment> have = new Dictionary<string, Appointment>(StringComparer.Ordinal);
+            foreach (Appointment a in await OwnAsync()) if (!string.IsNullOrEmpty(a.RoamingId)) have[a.RoamingId] = a;
+            foreach (Convite c in all)
+            {
+                if (seen++ % 20 == 0 && all.Count > 20) progress(seen);
+                string id = IdOf(c); Appointment a; bool old = have.TryGetValue(id, out a);
+                try {
+                if (c.Cancelado) { if (old) { await mine.DeleteAppointmentAsync(a.LocalId); have.Remove(id); done++; } continue; }
+                if (!old) a = new Appointment { RoamingId = id };
+                a.Subject = Cut(c.Titulo.Length > 0 ? c.Titulo : Rocka.Lang.L("(sem título)"), 255); a.Location = Cut(c.Local, 32768); a.Details = Cut(c.Notas, 100000);
+                a.StartTime = c.Inicio; a.Duration = c.Duracao; a.AllDay = c.TodoDia; a.Recurrence = Rule(c.Regra);
+                if (!old) a.Reminder = c.Aviso;   // a reminder the owner chose since then stays
+                await mine.SaveAppointmentAsync(a); have[id] = a; done++;
+                }
+                catch (Exception ex) { refused.Add((c.Titulo.Length > 0 ? c.Titulo : Rocka.Lang.L("(sem título)")) + " (" + Rocka.Falhas.Say(ex) + ")"); }
+            }
+            return done;
+        }
+
+        private static string Cut(string s, int max) { return s.Length <= max ? s : s.Substring(0, max); }
+
+        private static string IdOf(Convite c)
+        {
+            string from = c.Uid.Length > 0 ? c.Uid : c.Inicio.UtcDateTime.ToString("s", System.Globalization.CultureInfo.InvariantCulture) + "|" + c.Titulo;
+            using (var sha = System.Security.Cryptography.SHA256.Create()) return "agenda-ics-" + BitConverter.ToString(sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(from)), 0, 16).Replace("-", string.Empty);
+        }
+
+        private static AppointmentRecurrence Rule(Repete p)
+        {
+            if (p == null) return null;
+            AppointmentRecurrence r = new AppointmentRecurrence { Unit = (AppointmentRecurrenceUnit)p.Unidade, Interval = (uint)p.Cada };
+            // each kind takes only its own fields, as in the backup below
+            if (p.Unidade == Repete.Semana || p.Unidade == Repete.MesNoDia || p.Unidade == Repete.AnoNoDia) r.DaysOfWeek = (AppointmentDaysOfWeek)(uint)p.Dias;
+            if (p.Unidade == Repete.MesNoDia || p.Unidade == Repete.AnoNoDia) r.WeekOfMonth = (AppointmentWeekOfMonth)p.Ordem;
+            if (p.Unidade == Repete.Ano || p.Unidade == Repete.AnoNoDia) r.Month = (uint)p.MesDoAno;
+            if (p.Unidade == Repete.Mes || p.Unidade == Repete.Ano) r.Day = (uint)p.DiaDoMes;
+            if (p.Vezes > 0) r.Occurrences = (uint)p.Vezes; else if (p.Ate.HasValue) r.Until = p.Ate.Value;
+            return r;
         }
 
         private static async Task<List<Appointment>> OwnAsync()

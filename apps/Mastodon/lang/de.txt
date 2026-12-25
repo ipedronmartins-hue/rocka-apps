@@ -1,0 +1,123 @@
+refresh	aktualisieren
+alerts	Meldungen
+alerts: on	Meldungen: an
+alerts: off	Meldungen: aus
+sign out	abmelden
+look	Aussehen
+look and thanks	Aussehen und Dank
+home	Start
+notifications	Benachrichtigungen
+local	lokal
+federated	föderiert
+post	posten
+new post	neuer Beitrag
+content warning (optional)	Inhaltswarnung (optional)
+what's happening?	was ist los?
+who sees it	wer es sieht
+public	öffentlich
+unlisted	nicht gelistet
+followers only	nur Follower
+mentioned only	nur Erwähnte
+reply	antworten
+open on the site	auf der Seite öffnen
+conversation	Unterhaltung
+Loading the conversation...	Unterhaltung wird geladen...
+Write something.	Schreib etwas.
+The text is over the limit of characters:	Der Text überschreitet die Zeichengrenze:
+posting...	wird veröffentlicht...
+I could not post:	Nicht veröffentlicht:
+The post was not sent and is kept in "write".	Der Beitrag wurde nicht gesendet und liegt unter „schreiben“.
+Choose the server where you have your account. You sign in on its page, and the app never sees your password.	Wähle den Server, auf dem du dein Konto hast. Du meldest dich auf seiner Seite an, und die App sieht dein Passwort nie.
+server, for example mastodon.social	Server, z. B. mastodon.social
+Sign in	Anmelden
+some common servers	einige bekannte Server
+The server showed you a code. Paste it here.	Der Server hat dir einen Code gezeigt. Füge ihn hier ein.
+code	Code
+Confirm	Bestätigen
+Write the server, for example mastodon.social.	Gib den Server ein, z. B. mastodon.social.
+I could not open the browser. Install Metro and try again.	Ich konnte den Browser nicht öffnen. Installiere Metro und versuch es noch einmal.
+Sign in on the server, allow it, copy the code and come back here.	Melde dich beim Server an, erlaube es, kopiere den Code und komm zurück.
+It was not possible:	Nicht möglich:
+The code was not accepted:	Der Code wurde nicht angenommen:
+No posts here yet.	Hier sind noch keine Beiträge.
+Could not load:	Nicht geladen:
+No notifications.	Keine Mitteilungen.
+sensitive content:	sensibler Inhalt:
+picture(s)	Bild(er)
+pictures	Bilder
+has a video (opens in the browser)	enthält ein Video (öffnet im Browser)
+liked your post	gefällt dein Beitrag
+boosted your post	hat deinen Beitrag geteilt
+followed you	folgt dir jetzt
+wants to follow you	möchte dir folgen
+mentioned you	hat dich erwähnt
+A poll has ended	Eine Umfrage ist beendet
+posted	hat etwas veröffentlicht
+now	jetzt
+it took too long. Touch sign in again.	es hat zu lange gedauert. Tippe noch einmal auf Anmelden.
+the server did not allow it.	der Server hat es nicht erlaubt.
+Sign in on the server's page, in Metro, and allow it. You come back here by yourself.	Melde dich auf der Seite des Servers in Metro an und erlaube es. Du kommst von selbst zurück.
+something failed on the phone	etwas ist auf dem Handy fehlgeschlagen
+That did not work. Try again.	Das hat nicht geklappt. Versuch es noch einmal.
+It took too long. Try again.	Es hat zu lange gedauert. Versuch es noch einmal.
+No connection. Check the internet and try again.	Keine Verbindung. Prüfe das Internet und versuch es noch einmal.
+The phone is out of space.	Der Speicher des Handys ist voll.
+The phone is out of memory. Close other apps.	Dem Handy fehlt Arbeitsspeicher. Schließe andere Apps.
+The server refused the request.	Der Server hat die Anfrage abgelehnt.
+This is no longer available.	Das gibt es nicht mehr.
+Too many requests. Wait a little.	Zu viele Anfragen. Warte ein wenig.
+The server has a problem. Try later.	Der Server hat ein Problem. Versuch es später.
+The file is no longer there.	Die Datei ist nicht mehr da.
+The phone said no. Check this app's permissions.	Das Handy hat es verweigert. Prüfe die Berechtigungen dieser App.
+What failed	Was fehlgeschlagen ist
+The app did not open properly.	Die App wurde nicht richtig geöffnet.
+try again	erneut versuchen
+today	heute
+yesterday	gestern
+FIRST STEPS	ERSTE SCHRITTE
+Everything is connected.	Alles ist verbunden.
+{0} of {1} done · each one brings more into your phone	{0} von {1} erledigt · jeder bringt mehr auf dein Handy
+the session ended: sign in again	die Sitzung ist beendet: melde dich wieder an
+sign in	anmelden
+look: theme and background picture	Aussehen: Design und Hintergrundbild
+Theme	Design
+the phone's	die des Handys
+dark	dunkel
+light	Licht
+Background	Hintergrund
+no picture	kein Bild
+the app's picture	Bild der App
+the app's picture (none here)	Bild der App (hier keins)
+a photo of mine	ein Foto von mir
+Pick the photo below.	Wähle das Foto unten.
+choose photo	Foto wählen
+Photo set.	Foto gesetzt.
+Veil over the picture	Schleier über dem Bild
+medium	mittel
+strong	stark
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Gilt für alle Apps. Manche Teile ändern sich erst beim nächsten Öffnen. Die Sprache richtet sich nach dem Handy.
+No photo chosen.	Kein Foto gewählt.
+Could not use the photo:	Das Foto ließ sich nicht verwenden:
+screen	Bildschirm
+scale	Skalierung
+text	Text
+system:	System:
+your chats on this phone	deine Chats auf diesem Handy
+open	öffnen
+WhatsApp contacts in People	WhatsApp-Kontakte in Leute
+a message button on each contact card	eine Nachrichten-Schaltfläche auf jeder Kontaktkarte
+bring them	holen
+WhatsApp always connected	WhatsApp immer verbunden
+messages arrive at once, even with the screen locked	Nachrichten kommen sofort, auch bei gesperrtem Bildschirm
+turn on	einschalten
+the feed in Gram, messages in Direct, photos in social	der Feed in Gram, Nachrichten in Direct, Fotos in Social
+posts in social and mention alerts	Beiträge in Social und Erwähnungs-Meldungen
+your communities in social	deine Communities in Social
+Google account in YouTube	Google-Konto in YouTube
+your subscriptions and likes	deine Abos und Likes
+save	speichern
+thanks	danke
+The newspapers	Die Zeitungen
+The Windows 10 Mobile community	Die Windows-10-Mobile-Community
+Made by Rocka, not for profit.	Von Rocka gemacht, ohne Gewinn.
+close	schließen

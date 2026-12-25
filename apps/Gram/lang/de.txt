@@ -349,3 +349,154 @@ pin the Direct tile	Direct-Kachel anheften
 more stories	mehr Storys
 Instagram sent no reels. Try again in a while.	Instagram hat keine Reels geschickt. Versuch es später noch einmal.
 save	speichern
+min	Min.
+. Use "other folders".	. Nimm „andere Ordner“.
+1. Enter your Instagram username (or email, or phone) and password.\n2. If you have two-step verification, Instagram asks for a code: from an authenticator, by SMS, by WhatsApp or a backup code. You can choose how to receive it.\n3. If Instagram asks you to confirm it's you, approve on your other phone or in the Instagram app and tap "I've confirmed".\n\nYou only sign in once: Ping (messages) uses this same connection.\nYour password goes only to Instagram and is not stored. Shutter is not an official Instagram app: use it at your own risk.	1. Gib deinen Instagram-Benutzernamen (oder E-Mail oder Telefon) und dein Passwort ein.\n2. Bei Bestätigung in zwei Schritten fragt Instagram nach einem Code. Du kannst wählen, wie du ihn bekommst.\n3. Will Instagram eine Bestätigung, stimm auf dem anderen Handy oder in der Instagram-App zu und tippe auf „Ich habe bestätigt“.\n\nDu meldest dich nur einmal an: Ping nutzt dieselbe Verbindung.\nDein Passwort geht nur an Instagram und wird nicht gespeichert. Shutter ist keine offizielle Instagram-App: Nutzung auf eigene Gefahr.
+Instagram sent an "is this you trying to sign in?" alert to your other devices or instagram.com. Approve it there first, then tap "I've confirmed". If you got a code instead (WhatsApp or SMS), tap "I have a code".	Instagram hat eine Meldung „Bist du das?“ an deine anderen Geräte geschickt. Stimm dort zu und tippe dann auf „Ich habe bestätigt“. Kam stattdessen ein Code, tippe auf „Ich habe einen Code“.
+Instagram asked for a confirmation that must be done on its page. Finish there, come back and tap "I've confirmed".	Instagram will eine Bestätigung auf seiner Seite. Schließe sie dort ab, komm zurück und tippe auf „Ich habe bestätigt“.
+If you've finished verification, tap "I've confirmed" to continue.	Fertig mit der Bestätigung? Tippe auf „Ich habe bestätigt“.
+This step must be completed on the Instagram page. Finish there, come back and tap "I've confirmed".	Dieser Schritt geht nur auf der Instagram-Seite. Schließe ihn dort ab, komm zurück und tippe auf „Ich habe bestätigt“.
+"Messages" tile created on Start.	Kachel „Nachrichten“ auf Start erstellt.
+Google News	Google News
+at 8 ... at night	um 8 ... nachts
+Friday at 9	Freitag um 9
+o'clock	Uhr
+at	um
+half an hour	eine halbe Stunde
+thirty	dreißig
+a quarter	ein Viertel
+3 messages from Ana	3 Nachrichten von Ana
+the phone's	die des Handys
+remove reaction	Reaktion entfernen
+· memory	· Speicher
+notify again	wieder melden
+This story can't be answered or shared.	Diese Story kann man nicht beantworten oder teilen.
+like the story	Story gefällt mir
+unlike the story	gefällt mir nicht mehr
+voice note	Sprachnachricht
+playing	läuft
+picture	Bild
+recording	Aufzeichnung
+record a voice note	Sprachnachricht aufnehmen
+Write a message first to open the chat.	Schreib zuerst eine Nachricht, um den Chat zu öffnen.
+The microphone did not start:	Das Mikrofon ging nicht an:
+Recording interrupted.	Aufnahme unterbrochen.
+Voice note too short.	Sprachnachricht zu kurz.
+sending the voice note...	Sprachnachricht wird gesendet...
+Voice note not sent.	Sprachnachricht nicht gesendet.
+Voice note not sent:	Sprachnachricht nicht gesendet:
+I couldn't play the voice note.	Ich konnte die Sprachnachricht nicht abspielen.
+The photo is too large for the phone's memory. Make it smaller in Photos and try again.	Das Foto ist zu groß für den Speicher des Handys. Verkleinere es in Fotos und versuch es noch einmal.
+Voice message	Sprachnachricht
+Shared a post	Hat einen Beitrag geteilt
+Shared a reel	Hat ein Reel geteilt
+Shared a video	Hat ein Video geteilt
+Shared a story	Hat eine Story geteilt
+Replied to your story	Hat auf deine Story geantwortet
+Sent a disappearing photo	Hat ein Selbstlöschfoto gesendet
+Sent a GIF	Hat ein GIF gesendet
+Sent a link	Hat einen Link gesendet
+Video call	Videoanruf
+Message unavailable	Nachricht nicht verfügbar
+Instagram took too long to answer.	Instagram hat zu lange gebraucht.
+Instagram took too long to answer. It may have been sent: check before trying again.	Instagram hat zu lange gebraucht. Vielleicht ging es durch: sieh nach, bevor du es noch einmal versuchst.
+Instagram said there were too many requests. Wait a while.	Instagram meldet zu viele Anfragen. Warte eine Weile.
+Instagram has limited what this account can do for now.	Instagram hat dieses Konto vorerst eingeschränkt.
+The video was not sent.	Das Video wurde nicht gesendet.
+The voice note was not sent.	Die Sprachnachricht wurde nicht gesendet.
+The picture was not sent.	Das Bild wurde nicht gesendet.
+The picture was not uploaded.	Das Bild wurde nicht hochgeladen.
+The video was not uploaded.	Das Video wurde nicht hochgeladen.
+A group needs at least two people.	Eine Gruppe braucht mindestens zwei Leute.
+Enter the verification code.	Gib den Bestätigungscode ein.
+Enter the code you received.	Gib den erhaltenen Code ein.
+Enter the user name.	Gib den Benutzernamen ein.
+Enter the password.	Gib das Passwort ein.
+The code was not accepted. Check it and try again.	Der Code wurde nicht angenommen. Prüfe ihn und versuch es noch einmal.
+The code was not accepted. Get a new one from the authenticator and try again.	Der Code wurde nicht angenommen. Hol einen neuen aus dem Authenticator.
+Wrong code. Check it in the authenticator app and try again.	Falscher Code. Prüfe ihn in der Authenticator-App.
+Instagram asked to wait before trying again.	Instagram bittet zu warten, bevor du es noch einmal versuchst.
+Instagram wants a confirmation that only its own page can take. Open the official page, finish there and come back.	Instagram will eine Bestätigung, die nur seine Seite annimmt. Öffne sie, schließe dort ab und komm zurück.
+Instagram asked for a security check. Enter the code, or open the official page.	Instagram will eine Sicherheitsprüfung. Gib den Code ein oder öffne die offizielle Seite.
+Instagram did not finish the check here. Open the official page and finish there.	Instagram hat die Prüfung hier nicht beendet. Öffne die offizielle Seite und schließe dort ab.
+This reel did not open. Swipe to the next one.	Dieses Reel ging nicht auf. Wische zum nächsten.
+Reels did not open:	Reels gingen nicht auf:
+"Direct" tile added to Start.	Kachel „Direct“ zu Start hinzugefügt.
+The tile was not created.	Die Kachel wurde nicht erstellt.
+the app's picture (none here)	Bild der App (hier keins)
+the app's picture	Bild der App
+Pick the photo below.	Wähle das Foto unten.
+Theme	Design
+look: theme and background picture	Aussehen: Design und Hintergrundbild
+delete	löschen
+now	jetzt
+sound	Ton
+look	Aussehen
+on	an
+off	aus
+alerts	Meldungen
+account	Konto
+about	über
+yes	ja
+no	nein
+Not sure the reply went: check before sending it again.	Nicht sicher, ob die Antwort ankam: sieh nach, bevor du sie noch einmal sendest.
+The reply wasn't sent.	Die Antwort wurde nicht gesendet.
+mute (no notifications)	stumm schalten (keine Meldungen)
+Chat muted: messages still arrive, without a notification.	Chat stumm: Nachrichten kommen weiter, ohne Meldung.
+Notifications for this chat are back on.	Meldungen für diesen Chat sind wieder an.
+more	mehr
+something failed on the phone	etwas ist auf dem Handy fehlgeschlagen
+That did not work. Try again.	Das hat nicht geklappt. Versuch es noch einmal.
+It took too long. Try again.	Es hat zu lange gedauert. Versuch es noch einmal.
+No connection. Check the internet and try again.	Keine Verbindung. Prüfe das Internet und versuch es noch einmal.
+The phone is out of space.	Der Speicher des Handys ist voll.
+The phone is out of memory. Close other apps.	Dem Handy fehlt Arbeitsspeicher. Schließe andere Apps.
+The server refused the request.	Der Server hat die Anfrage abgelehnt.
+This is no longer available.	Das gibt es nicht mehr.
+Too many requests. Wait a little.	Zu viele Anfragen. Warte ein wenig.
+The server has a problem. Try later.	Der Server hat ein Problem. Versuch es später.
+The file is no longer there.	Die Datei ist nicht mehr da.
+The phone said no. Check this app's permissions.	Das Handy hat es verweigert. Prüfe die Berechtigungen dieser App.
+What failed	Was fehlgeschlagen ist
+The app did not open properly.	Die App wurde nicht richtig geöffnet.
+try again	erneut versuchen
+This could not be read now. It was left as it was; try again.	Das ließ sich jetzt nicht lesen. Es blieb, wie es war; versuch es noch einmal.
+The backup file is damaged or incomplete. Nothing was changed.	Die Sicherungsdatei ist beschädigt oder unvollständig. Nichts wurde geändert.
+One of the parts changed during the backup. Try again.	Ein Teil hat sich während der Sicherung geändert. Versuch es noch einmal.
+This file is not a backup of these apps.	Diese Datei ist keine Sicherung dieser Apps.
+This backup was made by a newer version. Update this app first.	Diese Sicherung stammt von einer neueren Version. Aktualisiere zuerst diese App.
+The password does not open this backup.	Das Passwort öffnet diese Sicherung nicht.
+This was kept by a newer version of this app. Update it first.	Das stammt von einer neueren Version dieser App. Aktualisiere sie zuerst.
+The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Der Eintrag der vorigen Wiederherstellung ist beschädigt und lässt sich nicht mehr rückgängig machen. Wähle „passt so“.
+One part was put back by another version of this app. Update it and try again.	Ein Teil wurde von einer anderen Version dieser App wiederhergestellt. Aktualisiere sie und versuch es noch einmal.
+FIRST STEPS	ERSTE SCHRITTE
+{0} of {1} done · each one brings more into your phone	{0} von {1} erledigt · jeder bringt mehr auf dein Handy
+the session ended: sign in again	die Sitzung ist beendet: melde dich wieder an
+sign in	anmelden
+dark	dunkel
+light	Licht
+Background	Hintergrund
+no picture	kein Bild
+a photo of mine	ein Foto von mir
+Photo set.	Foto gesetzt.
+Veil over the picture	Schleier über dem Bild
+medium	mittel
+strong	stark
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Gilt für alle Apps. Manche Teile ändern sich erst beim nächsten Öffnen. Die Sprache richtet sich nach dem Handy.
+No photo chosen.	Kein Foto gewählt.
+Could not use the photo:	Das Foto ließ sich nicht verwenden:
+screen	Bildschirm
+scale	Skalierung
+text	Text
+system:	System:
+your chats on this phone	deine Chats auf diesem Handy
+bring them	holen
+messages arrive at once, even with the screen locked	Nachrichten kommen sofort, auch bei gesperrtem Bildschirm
+turn on	einschalten
+the feed in Gram, messages in Direct, photos in social	der Feed in Gram, Nachrichten in Direct, Fotos in Social
+Google account in YouTube	Google-Konto in YouTube
+thanks	danke
+The newspapers	Die Zeitungen
+The Windows 10 Mobile community	Die Windows-10-Mobile-Community
+Made by Rocka, not for profit.	Von Rocka gemacht, ohne Gewinn.
+close	schließen

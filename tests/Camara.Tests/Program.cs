@@ -92,6 +92,46 @@ static class Program
         m = Juntar.Merge(f, out how); b = int.Parse(how.Substring(5, how.IndexOf(';') - 5)) - 1;
         six = Err(m, Shot(W, H, 0, 0, 0, 0, 0, b * 2)); Check("luz que muda", six < 5, six.ToString("0.00"));
 
+        // moved by parts of a point, as a real hand does: averaging softens the cloth; what comes back must help it and leave the wall alone
+        for (int i = 0; i < 6; i++) f[i] = Shot(W, H, hand[i, 0] + i * .37, hand[i, 1] - i * .29, hand[i, 2], 1, i + 1);   // noise of 1: the Mi 4's own pictures measure 0.5 to 0.75
+        int bs; m = Juntar.Merge(f, out how, out bs);
+        own = Shot(W, H, hand[bs, 0] + bs * .37, hand[bs, 1] - bs * .29, hand[bs, 2], 0, 0);
+        t = Stopwatch.StartNew(); Quadro tx = Juntar.Texture(m, f[bs]); ms = t.ElapsedMilliseconds;
+        double c0 = Err(m, own, .06, .33), c1 = Err(tx, own, .06, .33);
+        // how much of the true texture's contrast is still there (1: all of it)
+        Func<Quadro, double> kept = q => { double a = 0, d = 0; for (int y = H / 10; y < H * 9 / 10; y++) for (int x = W * 6 / 100; x < W * 33 / 100; x++) { int i = y * W + x; double u = 4 * own.Y[i] - own.Y[i - 1] - own.Y[i + 1] - own.Y[i - W] - own.Y[i + W], z = 4 * q.Y[i] - q.Y[i - 1] - q.Y[i + 1] - q.Y[i - W] - q.Y[i + W]; a += u * z; d += u * u; } return a / d; };
+        Console.WriteLine("     contraste da textura: juntas " + kept(m).ToString("0.000") + ", de volta " + kept(tx).ToString("0.000") + ", uma so " + kept(f[bs]).ToString("0.000"));
+        Check("textura de volta", c1 < c0 * 0.75, c0.ToString("0.00") + " -> " + c1.ToString("0.00") + "  " + ms + " ms");
+        for (int i = 0; i < 6; i++) f[i] = Shot(W, H, hand[i, 0] + i * .37, hand[i, 1] - i * .29, hand[i, 2], 4, i + 1);
+        m = Juntar.Merge(f, out how, out bs); tx = Juntar.Texture(m, f[bs]); own = Shot(W, H, hand[bs, 0] + bs * .37, hand[bs, 1] - bs * .29, hand[bs, 2], 0, 0);
+        double p0 = Err(m, own, .72, .94), p1 = Err(tx, own, .72, .94), pn = Err(f[bs], own, .72, .94);
+        Check("parede continua limpa", p1 < p0 * 1.1 && p1 < pn * 0.6, p0.ToString("0.00") + " -> " + p1.ToString("0.00") + " (uma so " + pn.ToString("0.00") + ")");
+        tx = Juntar.Texture(Shot(60, 44, 0, 0, 0, 1, 1), Shot(60, 44, 0, 0, 0, 4, 2)); Check("textura em minusculas", tx.W == 60, "");
+
+        // small copies and turns: a mark in the top left corner goes where it should, in light and in colour
+        Quadro mk = new Quadro(64, 48); for (int y = 0; y < 16; y++) for (int x = 0; x < 16; x++) mk.Y[y * 64 + x] = 200; for (int i = 0; i < mk.UV.Length; i++) mk.UV[i] = (byte)((i & 1) == 0 ? 90 : 170);
+        mk.UV[0] = 10; mk.UV[1] = 20;
+        Quadro a9 = Viva.Turn(mk, 90), a18 = Viva.Turn(mk, 180), a27 = Viva.Turn(mk, 270);
+        Check("virar 90", a9.W == 48 && a9.H == 64 && a9.Y[47] == 200 && a9.Y[0] == 0 && a9.UV[46] == 10 && a9.UV[47] == 20, "");
+        Check("virar 180", a18.Y[a18.Y.Length - 1] == 200 && a18.Y[0] == 0 && a18.UV[a18.UV.Length - 2] == 10 && a18.UV[a18.UV.Length - 1] == 20, "");
+        Check("virar 270", a27.W == 48 && a27.Y[63 * 48] == 200 && a27.Y[0] == 0 && a27.UV[31 * 48] == 10 && a27.UV[31 * 48 + 1] == 20, "");
+        Check("quatro quartos de volta", System.Linq.Enumerable.SequenceEqual(Viva.Turn(Viva.Turn(a18, 90), 90).Y, mk.Y), "");
+        Quadro sm = Viva.Shrink(Shot(4208 / 4, 3156 / 4, 0, 0, 0, 0, 0), 320, 240); Check("encolher", sm.W == 320 && Math.Abs(sm.UV[100] - 108) < 3 && Math.Abs(sm.UV[101] - 153) < 3, sm.UV[100] + " " + sm.UV[101]);
+
+        Quadro vd = new Quadro(16, 2); for (int i = 0; i < 16; i++) vd.Y[i] = (byte)(i * 17); vd.UV[0] = 0; vd.UV[1] = 128; vd.UV[2] = 255; Quadro vo = Viva.ToVideo(vd);
+        Check("luz de video", vo.Y[0] == 16 && vo.Y[15] == 235 && vo.UV[0] == 16 && vo.UV[1] == 128 && vo.UV[2] == 239, vo.UV[2] + "");
+        // the living picture: the parts come back out byte for byte, and the note is where a reader looks for it
+        Func<byte, string, byte[]> seg = (k, txt) => { byte[] d = System.Text.Encoding.ASCII.GetBytes(txt), r = new byte[d.Length + 4]; r[0] = 0xFF; r[1] = k; r[2] = (byte)((d.Length + 2) >> 8); r[3] = (byte)(d.Length + 2); d.CopyTo(r, 4); return r; };
+        System.Collections.Generic.List<byte> jp = new System.Collections.Generic.List<byte> { 0xFF, 0xD8 };
+        jp.AddRange(seg(0xE0, "JFIF")); jp.AddRange(seg(0xE1, "Exif\0\0 MicroVideo")); jp.AddRange(seg(0xE1, "http://ns.adobe.com/xap/1.0/\0 old MicroVideoOffset=\"7\"")); jp.AddRange(seg(0xDB, "table")); jp.AddRange(new byte[] { 0xFF, 0xDA, 0, 3, 9, 8, 7, 0xFF, 0xD9 });
+        byte[] mp = System.Text.Encoding.ASCII.GetBytes("\0\0\0\u0018ftypmp42 and the rest of the video");
+        byte[] li = Viva.Join(jp.ToArray(), mp, TimeSpan.FromMilliseconds(1450)); string ls = System.Text.Encoding.Latin1.GetString(li);
+        Check("viva: tamanho do video", Viva.VideoLength(li, li.Length) == mp.Length, Viva.VideoLength(li, li.Length) + "");
+        Check("viva: video no fim", Viva.IsMp4(li[(li.Length - mp.Length)..]) && System.Linq.Enumerable.SequenceEqual(li[(li.Length - mp.Length)..], mp), "");
+        Check("viva: nota depois do Exif, a velha fora", ls.IndexOf("Exif") < ls.IndexOf("adobe") && ls.IndexOf("adobe") < ls.IndexOf("table") && !ls.Contains("old Micro") && ls.Contains("TimestampUs=\"1450000\""), "");
+        Check("fotografia normal: sem video", Viva.VideoLength(jp.ToArray()[..14], 14) == 0, "");
+        bool said = false; try { Viva.Join(new byte[] { 1, 2, 3, 4 }, mp, TimeSpan.Zero); } catch (System.IO.InvalidDataException) { said = true; } Check("viva: recusa o que nao e JPEG", said, "");
+
         // odd sizes, few pictures, tiny ones: no crash
         m = Juntar.Merge(new[] { Shot(1000, 750, 0, 0, 0, 5, 1), Shot(1000, 750, 5, -3, 0, 5, 2) }, out how); Check("duas pequenas", m.W == 1000, how);
         m = Juntar.Merge(new[] { Shot(64, 48, 0, 0, 0, 5, 1), Shot(64, 48, 1, 0, 0, 5, 2) }, out how); Check("minusculas", m.H == 48, how);

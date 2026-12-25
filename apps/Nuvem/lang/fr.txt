@@ -1,0 +1,128 @@
+The Google sign-in ended. Sign in again.	La connexion Google a expiré. Reconnecte-toi.
+The "Google Drive API" is not enabled in your project, at console.cloud.google.com > APIs & services > Library.	La « Google Drive API » n'est pas activée dans ton projet : console.cloud.google.com > APIs & services > Library.
+Your Drive is full.	Ton Drive est plein.
+The Drive permission is missing. Sign in with Google again and leave it ticked.	Il manque l'autorisation Drive. Reconnecte-toi avec Google et laisse-la cochée.
+This file is no longer in the Drive.	Ce fichier n'est plus dans Drive.
+Google refused the request (	Google a refusé la demande (
+Google did not say where to send it.	Google n'a pas dit où l'envoyer.
+The file changed while it was being sent.	Le fichier a changé pendant l'envoi.
+Google is not taking the file. Try later.	Google n'accepte pas le fichier. Réessaie plus tard.
+The file did not come whole. Try again.	Le fichier n'est pas arrivé entier. Réessaie.
+photo	photo
+file	fichier
+refresh	actualiser
+look and thanks	aspect et remerciements
+Google account	compte Google
+The photos and files you send from the phone stay in your Google Drive. This app only sees what our apps put there.	Les photos et fichiers envoyés restent dans ton Google Drive. Cette app ne voit que ce que nos apps y mettent.
+sign in with Google	se connecter avec Google
+Nothing yet. Send a photo or a file, or share to Nuvem from another app.	Rien pour l'instant. Envoie une photo ou un fichier, ou partage vers Nuvem depuis une autre app.
+try again	réessayer
+Sent before it:	Envoyés avant :
+A file is still on its way. Wait for it.	Un fichier est encore en route. Attends-le.
+No file came.	Aucun fichier n'est arrivé.
+Open Nuvem first and sign in with Google. Then share again.	Ouvre d'abord Nuvem et connecte-toi avec Google. Puis partage à nouveau.
+Sending to your Drive.	Envoi vers ton Drive.
+Sent.	Envoyé.
+Not everything was sent.	Tout n'a pas été envoyé.
+open	ouvrir
+save on the phone	enregistrer sur le téléphone
+move to the Drive's bin	mettre à la corbeille de Drive
+No app on the phone opens this kind of file.	Aucune app du téléphone n'ouvre ce type de fichier.
+Saved:	Enregistré :
+It goes to your Google Drive's bin, where it stays for 30 days.	Va dans la corbeille de ton Google Drive, où il reste 30 jours.
+move to the bin	mettre à la corbeille
+cancel	annuler
+something failed on the phone	quelque chose a échoué sur le téléphone
+That did not work. Try again.	Cela n'a pas marché. Réessayez.
+It took too long. Try again.	C'était trop long. Réessaie.
+No connection. Check the internet and try again.	Pas de connexion. Vérifie internet et réessaie.
+The phone is out of space.	Le téléphone n'a plus d'espace.
+The phone is out of memory. Close other apps.	Le téléphone manque de mémoire. Ferme d'autres apps.
+The server refused the request.	Le serveur a refusé la demande.
+This is no longer available.	Ce n'est plus disponible.
+Too many requests. Wait a little.	Trop de demandes. Attends un peu.
+The server has a problem. Try later.	Le serveur a un problème. Réessaie plus tard.
+The file is no longer there.	Le fichier n'est plus là.
+The phone said no. Check this app's permissions.	Le téléphone a refusé. Vérifie les autorisations de cette app.
+What failed	Ce qui a échoué
+The app did not open properly.	L'app ne s'est pas bien ouverte.
+Google does not know this client. Check that it is the right file and that the client is of the type "Desktop app". Touch sign in again to choose it again.	Google ne connaît pas ce client. Vérifie que c'est le bon fichier et que le client est de type « Desktop app ». Touche à nouveau la connexion pour le choisir.
+Google refused. Most likely your project is in "Testing" and your email is not on its list. In Google Auth Platform > Audience, add it to "Test users" or publish the app. Then try again.	Google a refusé. Ton projet est sans doute en « Testing » et ton e-mail n'est pas sur la liste. Dans Google Auth Platform > Audience, ajoute-le à « Test users » ou publie l'app. Puis réessaie.
+The code expired or was used already. Touch sign in again for a new one.	Le code a expiré ou a déjà servi. Touche à nouveau la connexion pour en avoir un autre.
+This client only takes the organisation's accounts. In Google Auth Platform > Audience, choose "External".	Ce client n'accepte que les comptes de l'organisation. Dans Google Auth Platform > Audience, choisis « Externe ».
+An administrator's rule on this Google account blocks the app.	Une règle de l'administrateur de ce compte Google bloque l'app.
+Google answered:	Google a répondu :
+Google answered something unexpected (	Google a donné une réponse inattendue (
+Google accepted, but did not give a lasting sign-in. Try again.	Google a accepté, mais sans donner de connexion durable. Réessaie.
+To sign in with your email and password you need our browser, Metro (5.2.2 or newer). Install it and touch sign in again.	Pour te connecter avec ton e-mail et ton mot de passe, il te faut notre navigateur Metro (5.2.2 ou plus récent). Installe-le et touche à nouveau la connexion.
+Sign in on Google's page, open in Metro, with your email and password, and leave everything ticked. At the end you come back here by yourself.	Connecte-toi sur la page de Google, ouverte dans Metro, avec ton e-mail et ton mot de passe, et laisse tout coché. À la fin, tu reviens ici tout seul.
+If Google says it has not verified the app, that is because it is your own project: touch Advanced and go on. If Metro stops at a page that does not open, you need Metro 5.2.2 or newer.	Si Google dit ne pas avoir validé l'app, c'est parce que c'est ton propre projet : touche Paramètres avancés et continue. Si Metro s'arrête sur une page qui ne s'ouvre pas, il te faut Metro 5.2.2 ou plus récent.
+Sign in with Google	Se connecter avec Google
+The sign-in did not finish. Try again.	La connexion n'a pas abouti. Réessaie.
+You are in, but without the permission this app needs. Sign in again and leave everything ticked on Google's page.	Tu es connecté, mais sans l'autorisation dont l'app a besoin. Reconnecte-toi et laisse tout coché sur la page de Google.
+You are signed in, in all our apps. Signing out here signs out of all of them.	Tu es connecté dans toutes nos apps. Te déconnecter ici te déconnecte partout.
+sign out	se déconnecter
+stay	rester
+The file you gave before is only for YouTube and Drive. Mail needs one of the type "Desktop app", which then works for everything.	Le fichier donné avant ne sert que pour YouTube et Drive. Le courrier en demande un de type « Desktop app », qui sert ensuite pour tout.
+Just this once, Google asks for your own client. If you have the .json file, open it here.	Juste cette fois, Google demande ton propre client. Si tu as le fichier .json, ouvre-le ici.
+open Google's file (.json)	ouvrir le fichier de Google (.json)
+Google client	client Google
+next	suivant
+that is not the client's. Choose another	ce n'est pas celui du client. Choisis-en un autre
+read: touch next	lu : touche suivant
+To get it, on a PC, at console.cloud.google.com:	Pour l'obtenir, sur un PC, sur console.cloud.google.com :
+1. APIs & services > Library: enable "Gmail API", "YouTube Data API v3" and "Google Drive API".	1. APIs & services > Library : active « Gmail API », « YouTube Data API v3 » et « Google Drive API ».
+Scan it with another phone's camera and accept there.	Scanne-le avec l'appareil photo d'un autre téléphone et accepte là-bas.
+waiting for you to accept	en attente de ton accord
+sign in on this phone	se connecter sur ce téléphone
+The code is copied: paste it on the page, accept and come back.	Le code est copié : colle-le sur la page, accepte et reviens.
+The code expired. Touch sign in again.	Le code a expiré. Touche à nouveau la connexion.
+today	aujourd'hui
+yesterday	hier
+FIRST STEPS	PREMIERS PAS
+Everything is connected.	Tout est connecté.
+{0} of {1} done · each one brings more into your phone	{0} sur {1} faits · chacun ajoute à ton téléphone
+the session ended: sign in again	la session est finie : reconnecte-toi
+sign in	se connecter
+look: theme and background picture	aspect : thème et image de fond
+look	apparence
+Theme	Thème
+the phone's	du téléphone
+dark	sombre
+light	lumière
+Background	Fond
+no picture	sans image
+the app's picture	l'image de l'app
+the app's picture (none here)	l'image de l'app (aucune ici)
+a photo of mine	une photo à moi
+Pick the photo below.	Choisis la photo en dessous.
+choose photo	choisir une photo
+Photo set.	Photo mise.
+Veil over the picture	Voile sur l'image
+medium	moyen
+strong	fort
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Vaut pour toutes les apps. Certaines parties changent à la prochaine ouverture. La langue suit celle du téléphone.
+No photo chosen.	Aucune photo choisie.
+Could not use the photo:	Impossible d'utiliser la photo :
+screen	écran
+scale	échelle
+text	texte
+system:	système :
+your chats on this phone	tes discussions sur ce téléphone
+WhatsApp contacts in People	contacts WhatsApp dans Contacts
+a message button on each contact card	un bouton message sur chaque fiche contact
+bring them	les amener
+WhatsApp always connected	WhatsApp toujours connecté
+messages arrive at once, even with the screen locked	les messages arrivent aussitôt, même écran verrouillé
+turn on	activer
+the feed in Gram, messages in Direct, photos in social	le fil dans Gram, les messages dans Direct, les photos dans Social
+posts in social and mention alerts	posts dans social et alertes de mentions
+your communities in social	tes communautés dans social
+Google account in YouTube	compte Google dans YouTube
+your subscriptions and likes	tes abonnements et tes mentions J'aime
+save	enregistrer
+thanks	remerciements
+The newspapers	Les journaux
+The Windows 10 Mobile community	La communauté Windows 10 Mobile
+Made by Rocka, not for profit.	Fait par Rocka, sans but lucratif.
+close	fermer

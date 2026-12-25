@@ -36,10 +36,159 @@ The Google sign-in ended. Sign in again.	La connexion Google a expiré. Reconnec
 Your Google project's daily limit is used up. Come back tomorrow.	La limite du jour de ton projet Google est atteinte. Reviens demain.
 The YouTube Data API v3 is not enabled in your Google project.	La YouTube Data API v3 n’est pas activée dans ton projet Google.
 Google refused the request.	Google a refusé la demande.
-liked	j’aime
+liked	aimé
 my playlists	mes playlists
 sign in with Google	se connecter avec Google
 account	compte
 No songs here.	Pas de musique ici.
 Your account has no playlists.	Ton compte n’a pas de playlists.
 look	apparence
+The podcast directory did not answer	L'annuaire des podcasts n'a pas répondu
+The podcast did not answer	Le podcast n'a pas répondu
+The podcast took too long to answer.	Le podcast a mis trop de temps à répondre.
+This podcast can't be read.	Ce podcast est illisible.
+waiting for Wi-Fi	en attente du Wi-Fi
+A page came instead of the episode. The network may want you to sign in first.	Une page est arrivée au lieu de l'épisode. Le réseau demande peut-être de se connecter d'abord.
+saved on the phone	enregistré sur le téléphone
+listen	écouter
+continue listening	reprendre l'écoute
+new episodes	nouveaux épisodes
+recent	récents
+search a podcast	chercher un podcast
+open the player	ouvrir le lecteur
+left:	reste
+What you hear shows up here, so you can go on where you stopped. Start with a station, a podcast or your own songs.	Ce que tu écoutes apparaît ici, pour reprendre où tu t'es arrêté. Commence par une radio, un podcast ou ta musique.
+Search a podcast by name or subject and follow it. New episodes show up in "listen".	Cherche un podcast par nom ou par thème et suis-le. Les nouveaux épisodes apparaissent dans "écouter".
+‹ the ones I follow	‹ ceux que je suis
+No open podcast with that name.	Aucun podcast ouvert à ce nom.
+This podcast has no episodes to hear.	Ce podcast n'a pas d'épisodes.
+following ✓	suivi ✓
+follow	suivre
+heard	écouté
+halfway	commencé
+saved	enregistré
+Episode:	Épisode :
+delete from the phone	supprimer du téléphone
+It is playing now. Delete it later.	En cours de lecture. Supprime-le plus tard.
+download to hear offline (Wi-Fi only)	télécharger pour écouter hors ligne (Wi-Fi seulement)
+play next	lire ensuite
+remove from recent	retirer des récents
+remove from the queue	retirer de la file
+up next	à suivre
+back 15 seconds	reculer de 15 secondes
+forward 30 seconds	avancer de 30 secondes
+shuffle: on	aléatoire : oui
+shuffle: off	aléatoire : non
+speed	vitesse
+repeat: off	répéter : non
+repeat: all	répéter : tout
+repeat: one	répéter : ce titre
+sleep: at end	veille : à la fin
+sleep: off	veille : non
+sleep:	veille :
+don't stop	ne pas arrêter
+when this ends	à la fin de celle-ci
+No connection to the podcast: only the saved episodes.	Pas de connexion au podcast : seulement les épisodes enregistrés.
+something failed on the phone	quelque chose a échoué sur le téléphone
+That did not work. Try again.	Cela n'a pas marché. Réessayez.
+It took too long. Try again.	C'était trop long. Réessaie.
+No connection. Check the internet and try again.	Pas de connexion. Vérifie internet et réessaie.
+The phone is out of space.	Le téléphone n'a plus d'espace.
+The phone is out of memory. Close other apps.	Le téléphone manque de mémoire. Ferme d'autres apps.
+The server refused the request.	Le serveur a refusé la demande.
+This is no longer available.	Ce n'est plus disponible.
+Too many requests. Wait a little.	Trop de demandes. Attends un peu.
+The server has a problem. Try later.	Le serveur a un problème. Réessaie plus tard.
+The file is no longer there.	Le fichier n'est plus là.
+The phone said no. Check this app's permissions.	Le téléphone a refusé. Vérifie les autorisations de cette app.
+What failed	Ce qui a échoué
+The app did not open properly.	L'app ne s'est pas bien ouverte.
+try again	réessayer
+Google does not know this client. Check that it is the right file and that the client is of the type "Desktop app". Touch sign in again to choose it again.	Google ne connaît pas ce client. Vérifie que c'est le bon fichier et que le client est de type « Desktop app ». Touche à nouveau la connexion pour le choisir.
+Google refused. Most likely your project is in "Testing" and your email is not on its list. In Google Auth Platform > Audience, add it to "Test users" or publish the app. Then try again.	Google a refusé. Ton projet est sans doute en « Testing » et ton e-mail n'est pas sur la liste. Dans Google Auth Platform > Audience, ajoute-le à « Test users » ou publie l'app. Puis réessaie.
+The code expired or was used already. Touch sign in again for a new one.	Le code a expiré ou a déjà servi. Touche à nouveau la connexion pour en avoir un autre.
+This client only takes the organisation's accounts. In Google Auth Platform > Audience, choose "External".	Ce client n'accepte que les comptes de l'organisation. Dans Google Auth Platform > Audience, choisis « Externe ».
+An administrator's rule on this Google account blocks the app.	Une règle de l'administrateur de ce compte Google bloque l'app.
+Google answered:	Google a répondu :
+Google answered something unexpected (	Google a donné une réponse inattendue (
+Google accepted, but did not give a lasting sign-in. Try again.	Google a accepté, mais sans donner de connexion durable. Réessaie.
+To sign in with your email and password you need our browser, Metro (5.2.2 or newer). Install it and touch sign in again.	Pour te connecter avec ton e-mail et ton mot de passe, il te faut notre navigateur Metro (5.2.2 ou plus récent). Installe-le et touche à nouveau la connexion.
+Sign in on Google's page, open in Metro, with your email and password, and leave everything ticked. At the end you come back here by yourself.	Connecte-toi sur la page de Google, ouverte dans Metro, avec ton e-mail et ton mot de passe, et laisse tout coché. À la fin, tu reviens ici tout seul.
+If Google says it has not verified the app, that is because it is your own project: touch Advanced and go on. If Metro stops at a page that does not open, you need Metro 5.2.2 or newer.	Si Google dit ne pas avoir validé l'app, c'est parce que c'est ton propre projet : touche Paramètres avancés et continue. Si Metro s'arrête sur une page qui ne s'ouvre pas, il te faut Metro 5.2.2 ou plus récent.
+Sign in with Google	Se connecter avec Google
+cancel	annuler
+The sign-in did not finish. Try again.	La connexion n'a pas abouti. Réessaie.
+You are in, but without the permission this app needs. Sign in again and leave everything ticked on Google's page.	Tu es connecté, mais sans l'autorisation dont l'app a besoin. Reconnecte-toi et laisse tout coché sur la page de Google.
+Google account	compte Google
+You are signed in, in all our apps. Signing out here signs out of all of them.	Tu es connecté dans toutes nos apps. Te déconnecter ici te déconnecte partout.
+sign out	se déconnecter
+stay	rester
+The file you gave before is only for YouTube and Drive. Mail needs one of the type "Desktop app", which then works for everything.	Le fichier donné avant ne sert que pour YouTube et Drive. Le courrier en demande un de type « Desktop app », qui sert ensuite pour tout.
+Just this once, Google asks for your own client. If you have the .json file, open it here.	Juste cette fois, Google demande ton propre client. Si tu as le fichier .json, ouvre-le ici.
+open Google's file (.json)	ouvrir le fichier de Google (.json)
+Google client	client Google
+that is not the client's. Choose another	ce n'est pas celui du client. Choisis-en un autre
+read: touch next	lu : touche suivant
+To get it, on a PC, at console.cloud.google.com:	Pour l'obtenir, sur un PC, sur console.cloud.google.com :
+1. APIs & services > Library: enable "Gmail API", "YouTube Data API v3" and "Google Drive API".	1. APIs & services > Library : active « Gmail API », « YouTube Data API v3 » et « Google Drive API ».
+Scan it with another phone's camera and accept there.	Scanne-le avec l'appareil photo d'un autre téléphone et accepte là-bas.
+waiting for you to accept	en attente de ton accord
+sign in on this phone	se connecter sur ce téléphone
+The code is copied: paste it on the page, accept and come back.	Le code est copié : colle-le sur la page, accepte et reviens.
+The code expired. Touch sign in again.	Le code a expiré. Touche à nouveau la connexion.
+today	aujourd'hui
+yesterday	hier
+FIRST STEPS	PREMIERS PAS
+Everything is connected.	Tout est connecté.
+{0} of {1} done · each one brings more into your phone	{0} sur {1} faits · chacun ajoute à ton téléphone
+the session ended: sign in again	la session est finie : reconnecte-toi
+sign in	se connecter
+look: theme and background picture	aspect : thème et image de fond
+Theme	Thème
+the phone's	du téléphone
+dark	sombre
+light	lumière
+Background	Fond
+no picture	sans image
+the app's picture	l'image de l'app
+the app's picture (none here)	l'image de l'app (aucune ici)
+a photo of mine	une photo à moi
+Pick the photo below.	Choisis la photo en dessous.
+choose photo	choisir une photo
+Photo set.	Photo mise.
+Veil over the picture	Voile sur l'image
+medium	moyen
+strong	fort
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Vaut pour toutes les apps. Certaines parties changent à la prochaine ouverture. La langue suit celle du téléphone.
+No photo chosen.	Aucune photo choisie.
+Could not use the photo:	Impossible d'utiliser la photo :
+screen	écran
+scale	échelle
+text	texte
+system:	système :
+your chats on this phone	tes discussions sur ce téléphone
+open	ouvrir
+WhatsApp contacts in People	contacts WhatsApp dans Contacts
+a message button on each contact card	un bouton message sur chaque fiche contact
+bring them	les amener
+WhatsApp always connected	WhatsApp toujours connecté
+messages arrive at once, even with the screen locked	les messages arrivent aussitôt, même écran verrouillé
+turn on	activer
+the feed in Gram, messages in Direct, photos in social	le fil dans Gram, les messages dans Direct, les photos dans Social
+posts in social and mention alerts	posts dans social et alertes de mentions
+your communities in social	tes communautés dans social
+Google account in YouTube	compte Google dans YouTube
+your subscriptions and likes	tes abonnements et tes mentions J'aime
+The newspapers	Les journaux
+The Windows 10 Mobile community	La communauté Windows 10 Mobile
+Made by Rocka, not for profit.	Fait par Rocka, sans but lucratif.
+close	fermer
+This could not be read now. It was left as it was; try again.	Impossible de lire ceci maintenant. Rien n'a changé ; réessaie.
+The backup file is damaged or incomplete. Nothing was changed.	Le fichier de sauvegarde est abîmé ou incomplet. Rien n'a changé.
+One of the parts changed during the backup. Try again.	Une partie a changé pendant la sauvegarde. Réessaie.
+This file is not a backup of these apps.	Ce fichier n'est pas une sauvegarde de ces apps.
+This backup was made by a newer version. Update this app first.	Cette sauvegarde vient d'une version plus récente. Mets d'abord cette app à jour.
+The password does not open this backup.	Le mot de passe n'ouvre pas cette sauvegarde.
+This was kept by a newer version of this app. Update it first.	Ceci vient d'une version plus récente de cette app. Mets-la d'abord à jour.
+The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Le relevé de la restauration précédente est abîmé, elle ne peut plus être annulée. Choisis « c'est bon » pour continuer.
+One part was put back by another version of this app. Update it and try again.	Une partie a été restaurée par une autre version de l'app. Mets-la à jour et réessaie.

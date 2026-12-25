@@ -1,0 +1,162 @@
+Clear sky	Ясно
+Mostly clear	Майже ясно
+Partly cloudy	Мінлива хмарність
+Overcast	Хмарно
+Cloudy	Хмарність
+Fog	Туман
+Drizzle	Мряка
+Freezing rain	Крижаний дощ
+Light rain	Слабкий дощ
+Rain	Дощ
+Heavy rain	Сильний дощ
+Snow	Сніг
+Heavy snow	Сильний сніг
+Showers	Зливи
+Heavy showers	Сильні зливи
+Snow showers	Снігові зливи
+Thunderstorm	Гроза
+Thunderstorm with hail	Гроза з градом
+No rain in the next two hours.	Без дощу найближчі дві години.
+Rain from	Дощ з
+Rain for the next two hours.	Дощ найближчі дві години.
+Rain until	Дощ до
+the north	півночі
+the northeast	північного сходу
+the east	сходу
+the southeast	південного сходу
+the south	півдня
+the southwest	південного заходу
+the west	заходу
+the northwest	північного заходу
+from	з
+low	низький
+moderate	помірний
+high	високий
+very high	дуже високий
+extreme	екстремальний
+good	добра
+fair	задовільна
+medium	середня
+poor	погана
+very poor	дуже погана
+today	сьогодні
+tomorrow	завтра
+now	зараз
+hours	години
+days	дні
+places	місця
+Places	Місця
+refresh	оновити
+appearance	вигляд
+thanks	подяки
+use °C and km/h	використовувати °C і км/год
+use °F and mph	використовувати °F і mph
+the next 24 hours	наступні 24 години
+Choose a place	Виберіть місце
+Touch "places", below: search a town by name or use where you are.	Торкніться "місця" внизу: знайдіть місто за назвою або використайте своє місцеперебування.
+refreshing...	оновлення...
+ · warnings by IPMA	 · попередження IPMA
+updated at	оновлено о
+No connection. Forecast kept on	Немає з'єднання. Прогноз збережено
+The forecast came empty. Try again in a while.	Прогноз прийшов порожнім. Спробуйте пізніше.
+feels like	відчувається як
+wind	вітер
+gusts	пориви
+rain today	дощ сьогодні
+rain	дощ
+humidity	вологість
+UV index today	УФ-індекс сьогодні
+pressure	тиск
+sunrise	схід сонця
+sunset	захід сонця
+air quality	якість повітря
+I couldn't check for IPMA warnings.	Не вдалося перевірити попередження IPMA.
+Red warning	Червоне попередження
+Orange warning	Помаранчеве попередження
+Yellow warning	Жовте попередження
+Rough sea	Хвилювання моря
+Cold	Холод
+Heat	Спека
+Rainfall	Опади
+Wind	Вітер
+search a town, in any country	шукати місто в будь-якій країні
+use where I am	використати моє місце
+near me	поруч зі мною
+You have no places kept yet.	У вас ще немає збережених місць.
+Your places. Hold one to remove it.	Ваші місця. Утримуйте, щоб прибрати.
+searching...	пошук...
+No town with that name.	Немає міста з такою назвою.
+remove	прибрати
+Location is off for this app. Turn it on in the phone's settings, under Privacy, or search the place by name.	Місцеперебування вимкнено для цього застосунку. Увімкніть його в налаштуваннях, у Конфіденційності, або знайдіть місце за назвою.
+I couldn't find where you are. Search the place by name.	Не вдалося визначити, де ви. Знайдіть місце за назвою.
+something failed on the phone	щось не вийшло на телефоні
+That did not work. Try again.	Не вийшло. Спробуйте ще раз.
+It took too long. Try again.	Це тривало надто довго. Спробуй ще раз.
+No connection. Check the internet and try again.	Немає з'єднання. Перевір інтернет і спробуй ще раз.
+The phone is out of space.	На телефоні немає місця.
+The phone is out of memory. Close other apps.	Телефону бракує пам'яті. Закрий інші застосунки.
+The server refused the request.	Сервер відхилив запит.
+This is no longer available.	Це більше недоступно.
+Too many requests. Wait a little.	Забагато запитів. Зачекай трохи.
+The server has a problem. Try later.	На сервері проблема. Спробуй пізніше.
+The file is no longer there.	Файлу там більше немає.
+The phone said no. Check this app's permissions.	Телефон відмовив. Перевір дозволи застосунку.
+What failed	Що не вдалося
+The app did not open properly.	Програма відкрилася неправильно.
+try again	спробувати ще раз
+yesterday	вчора
+FIRST STEPS	ПЕРШІ КРОКИ
+Everything is connected.	Усе підключено.
+{0} of {1} done · each one brings more into your phone	{0} з {1} готово · кожен додає щось до телефона
+the session ended: sign in again	сесія завершилась: увійди знову
+sign in	увійти
+look: theme and background picture	вигляд: тема і тло
+look	вигляд
+Theme	Тема
+the phone's	телефону
+dark	темна
+light	світло
+Background	Тло
+no picture	без зображення
+the app's picture	зображення застосунку
+the app's picture (none here)	зображення застосунку (тут немає)
+a photo of mine	моє фото
+Pick the photo below.	Вибери фото нижче.
+choose photo	вибрати фото
+Photo set.	Фото встановлено.
+Veil over the picture	Затемнення зображення
+strong	сильне
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Діє для всіх застосунків. Дещо зміниться після повторного відкриття. Мова така, як у телефоні.
+No photo chosen.	Фото не вибрано.
+Could not use the photo:	Не вдалося використати фото:
+screen	екран
+scale	масштаб
+text	текст
+system:	система:
+your chats on this phone	твої чати на цьому телефоні
+open	відкрити
+WhatsApp contacts in People	контакти WhatsApp у Людях
+a message button on each contact card	кнопка повідомлення на кожній картці контакту
+bring them	перенести
+WhatsApp always connected	WhatsApp завжди на зв'язку
+messages arrive at once, even with the screen locked	повідомлення приходять одразу, навіть із заблокованим екраном
+turn on	увімкнути
+the feed in Gram, messages in Direct, photos in social	стрічка в Gram, повідомлення в Direct, фото в Social
+posts in social and mention alerts	дописи в соцмережах і сповіщення про згадки
+your communities in social	твої спільноти в соцмережах
+Google account in YouTube	обліковий запис Google у YouTube
+your subscriptions and likes	твої підписки та вподобання
+save	зберегти
+The newspapers	Газети
+The Windows 10 Mobile community	Спільнота Windows 10 Mobile
+Made by Rocka, not for profit.	Зробив Rocka, без прибутку.
+close	закрити
+This could not be read now. It was left as it was; try again.	Зараз це не вдалося прочитати. Усе лишилося як було; спробуй ще раз.
+The backup file is damaged or incomplete. Nothing was changed.	Файл копії пошкоджений або неповний. Нічого не змінено.
+One of the parts changed during the backup. Try again.	Одна з частин змінилася під час копіювання. Спробуй ще раз.
+This file is not a backup of these apps.	Цей файл не є копією цих застосунків.
+This backup was made by a newer version. Update this app first.	Цю копію зробила новіша версія. Спершу онови застосунок.
+The password does not open this backup.	Пароль не відкриває цю копію.
+This was kept by a newer version of this app. Update it first.	Це зберегла новіша версія застосунку. Спершу онови його.
+The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Запис попереднього відновлення пошкоджений, скасувати його вже не можна. Вибери «усе гаразд», щоб продовжити.
+One part was put back by another version of this app. Update it and try again.	Одну частину відновила інша версія застосунку. Онови його і спробуй ще раз.

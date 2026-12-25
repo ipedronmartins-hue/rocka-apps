@@ -36,6 +36,7 @@ namespace Mastodon
             string query = link != null ? link.Uri.Query ?? string.Empty : string.Empty;
             string post = query.StartsWith("?post=", StringComparison.Ordinal) ? query.Substring(6) : null;
             Open(toast != null ? toast.Argument : query.StartsWith("?avisos", StringComparison.Ordinal) ? "tab:notifs" : null);
+            if (link != null && link.Uri.Host == "entrar") { LoginPage login = (Window.Current.Content as Frame)?.Content as LoginPage; if (login != null) login.Voltou(link.Uri); return; }   // from the server's page, in Metro
             ulong id;
             if (ulong.TryParse(post, out id) && Api.SignedIn && !((Window.Current.Content as Frame).Content is ComposePage))
             {
@@ -53,6 +54,7 @@ namespace Mastodon
                 root.ContentTransitions = new TransitionCollection { new NavigationThemeTransition() };
                 Window.Current.Content = root;
                 Rocka.Ui.Aparencia.Ligar(root);
+                Rocka.Lang.Attach(root);
                 SystemNavigationManager.GetForCurrentView().BackRequested += OnBackRequested;
             }
             bool demo = Shots.Wrap(root);

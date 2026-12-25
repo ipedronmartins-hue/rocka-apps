@@ -1,0 +1,118 @@
+black,night blue,blue,turquoise,teal,green,olive green,yellow,orange,red,burgundy,magenta,purple,grey,light grey,white	Schwarz,Nachtblau,Blau,Türkis,Petrol,Grün,Olivgrün,Gelb,Orange,Rot,Weinrot,Magenta,Lila,Grau,Hellgrau,Weiß
+use	verwenden
+view with	ansehen mit
+another	ein anderer
+on the start screen	auf dem Startbildschirm
+on the lock screen	auf dem Sperrbildschirm
+on both	auf beiden
+just keep it in the app	nur in der App behalten
+blur	weichzeichnen
+darken	abdunkeln
+kind of drawing	Art der Zeichnung
+plain colour	einfarbig
+gradient	Verlauf
+waves	Wellen
+circles	Kreise
+colour 1	Farbe 1
+colour 2	Farbe 2
+Photo	Foto
+Draw	Zeichnen
+dddd, d MMMM	dddd, d. MMMM
+en-GB	de-DE
+opening the photo…	Foto wird geöffnet…
+I could not open this photo. The phone may not know its format.	Ich konnte dieses Foto nicht öffnen. Vielleicht kennt das Handy das Format nicht.
+blur:	Unschärfe:
+darken:	Abdunkeln:
+making the background…	Hintergrund wird erstellt…
+Kept in the app.	In der App behalten.
+The photo is too big for the phone's memory.	Das Foto ist zu groß für den Speicher des Handys.
+This phone does not let apps change the backgrounds. Save the picture and choose it in Settings, Personalization.	Dieses Handy lässt Apps die Hintergründe nicht ändern. Speichere das Bild und wähle es unter Einstellungen, Personalisierung.
+On the start screen.	Auf dem Startbildschirm.
+The phone refused the start screen's picture. Save it and choose it in Settings, Personalization.	Das Handy hat das Bild für den Startbildschirm abgelehnt. Speichere es und wähle es unter Einstellungen, Personalisierung.
+On the lock screen.	Auf dem Sperrbildschirm.
+The phone refused the lock screen's picture.	Das Handy hat das Bild für den Sperrbildschirm abgelehnt.
+But the Bloqueio app is on and will put its own cards back there. Turn it off to keep this background.	Aber die App Bloqueio ist an und setzt dort wieder ihre Karten hin. Schalte sie aus, um diesen Hintergrund zu behalten.
+Background	Hintergrund
+Saved in	Gespeichert in
+background	Hintergrund
+Backgrounds	Hintergründe
+photo	Foto
+draw	zeichnen
+look and thanks	Aussehen und Dank
+start and lock	Start- und Sperrbildschirm
+start	beginnen
+lock	sperren
+Touch a background to use it again.	Tippe auf einen Hintergrund, um ihn wieder zu verwenden.
+Make backgrounds for the start and lock screens.\n\nTouch photo to use one of yours, or draw to make one from two colours.	Mach Hintergründe für Start- und Sperrbildschirm.\n\nTippe auf Foto für ein eigenes, oder auf Zeichnen für eins aus zwei Farben.
+set on the start screen	auf dem Startbildschirm gesetzt
+set on the lock screen	auf dem Sperrbildschirm gesetzt
+set on both	auf beiden gesetzt
+save to a folder	in einen Ordner speichern
+delete	löschen
+This background is in use. If you delete it, the phone may be left without a picture on that screen.	Dieser Hintergrund wird benutzt. Löschst du ihn, bleibt der Bildschirm vielleicht ohne Bild.
+Delete this background?	Diesen Hintergrund löschen?
+cancel	abbrechen
+something failed on the phone	etwas ist auf dem Handy fehlgeschlagen
+That did not work. Try again.	Das hat nicht geklappt. Versuch es noch einmal.
+It took too long. Try again.	Es hat zu lange gedauert. Versuch es noch einmal.
+No connection. Check the internet and try again.	Keine Verbindung. Prüfe das Internet und versuch es noch einmal.
+The phone is out of space.	Der Speicher des Handys ist voll.
+The phone is out of memory. Close other apps.	Dem Handy fehlt Arbeitsspeicher. Schließe andere Apps.
+The server refused the request.	Der Server hat die Anfrage abgelehnt.
+This is no longer available.	Das gibt es nicht mehr.
+Too many requests. Wait a little.	Zu viele Anfragen. Warte ein wenig.
+The server has a problem. Try later.	Der Server hat ein Problem. Versuch es später.
+The file is no longer there.	Die Datei ist nicht mehr da.
+The phone said no. Check this app's permissions.	Das Handy hat es verweigert. Prüfe die Berechtigungen dieser App.
+What failed	Was fehlgeschlagen ist
+The app did not open properly.	Die App wurde nicht richtig geöffnet.
+try again	erneut versuchen
+today	heute
+yesterday	gestern
+FIRST STEPS	ERSTE SCHRITTE
+Everything is connected.	Alles ist verbunden.
+{0} of {1} done · each one brings more into your phone	{0} von {1} erledigt · jeder bringt mehr auf dein Handy
+the session ended: sign in again	die Sitzung ist beendet: melde dich wieder an
+sign in	anmelden
+look: theme and background picture	Aussehen: Design und Hintergrundbild
+look	Aussehen
+Theme	Design
+the phone's	die des Handys
+dark	dunkel
+light	Licht
+no picture	kein Bild
+the app's picture	Bild der App
+the app's picture (none here)	Bild der App (hier keins)
+a photo of mine	ein Foto von mir
+Pick the photo below.	Wähle das Foto unten.
+choose photo	Foto wählen
+Photo set.	Foto gesetzt.
+Veil over the picture	Schleier über dem Bild
+medium	mittel
+strong	stark
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Gilt für alle Apps. Manche Teile ändern sich erst beim nächsten Öffnen. Die Sprache richtet sich nach dem Handy.
+No photo chosen.	Kein Foto gewählt.
+Could not use the photo:	Das Foto ließ sich nicht verwenden:
+screen	Bildschirm
+scale	Skalierung
+text	Text
+system:	System:
+your chats on this phone	deine Chats auf diesem Handy
+open	öffnen
+WhatsApp contacts in People	WhatsApp-Kontakte in Leute
+a message button on each contact card	eine Nachrichten-Schaltfläche auf jeder Kontaktkarte
+bring them	holen
+WhatsApp always connected	WhatsApp immer verbunden
+messages arrive at once, even with the screen locked	Nachrichten kommen sofort, auch bei gesperrtem Bildschirm
+turn on	einschalten
+the feed in Gram, messages in Direct, photos in social	der Feed in Gram, Nachrichten in Direct, Fotos in Social
+posts in social and mention alerts	Beiträge in Social und Erwähnungs-Meldungen
+your communities in social	deine Communities in Social
+Google account in YouTube	Google-Konto in YouTube
+your subscriptions and likes	deine Abos und Likes
+save	speichern
+thanks	danke
+The newspapers	Die Zeitungen
+The Windows 10 Mobile community	Die Windows-10-Mobile-Community
+Made by Rocka, not for profit.	Von Rocka gemacht, ohne Gewinn.
+close	schließen

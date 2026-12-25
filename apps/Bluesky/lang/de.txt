@@ -1,0 +1,163 @@
+refresh	aktualisieren
+sign in	anmelden
+sign out (@	abmelden (@
+languages: pt and en	Sprachen: pt und en
+languages: all	Sprachen: alle
+look and thanks	Aussehen und Dank
+home	Start
+more posts	mehr Beiträge
+discover	entdecken
+following	folge ich
+feeds	Feeds
+search	suchen
+search accounts (name or @user)	Konten suchen (Name oder @Benutzer)
+see posts with this text	Beiträge mit diesem Text
+see accounts	Konten ansehen
+notifications	Benachrichtigungen
+post	posten
+write	schreiben
+reply	antworten
+replying to	Antwort an
+posting...	wird veröffentlicht...
+I could not post:	Nicht veröffentlicht:
+The post was not sent and is kept in "write".	Der Beitrag wurde nicht gesendet und liegt unter „schreiben“.
+The session expired. Sign in again.	Die Sitzung ist abgelaufen. Melde dich wieder an.
+Not signed in.	Nicht angemeldet.
+Someone	Jemand
+liked your post	gefällt dein Beitrag
+reposted your post	hat deinen Beitrag geteilt
+followed you	folgt dir jetzt
+replied to you	hat dir geantwortet
+mentioned you	hat dich erwähnt
+quoted your post	hat deinen Beitrag zitiert
+by @	von @
+video	Video
+tap to see the post on the site	tippe, um den Beitrag auf der Seite zu sehen
+followers  ·	Follower  ·
+following  ·	folgt  ·
+posts	Beiträge
+accounts	Konten
+now	jetzt
+Sign in with your Bluesky account to see your home and notifications, and to like, repost, reply and post.	Melde dich mit deinem Bluesky-Konto an, um Startseite und Meldungen zu sehen, zu liken, zu teilen, zu antworten und zu schreiben.
+Notifications need an account. Sign in with the button in home or in the "..." menu.	Meldungen brauchen ein Konto. Melde dich auf der Startseite oder im Menü „...“ an.
+I could not read your home:	Startseite nicht lesbar:
+Your home is empty: follow some accounts.	Deine Startseite ist leer: folge ein paar Konten.
+reading notifications...	Meldungen werden gelesen...
+I could not read the notifications:	Meldungen nicht lesbar:
+No notifications for now.	Zurzeit keine Meldungen.
+reading what is popular...	Beliebtes wird gelesen...
+I could not read:	Nicht lesbar:
+Nothing to show now.	Gerade nichts zu zeigen.
+You have no saved accounts yet. Look for accounts in "search" and open a profile to follow it.	Du hast noch keine gespeicherten Konten. Suche unter „suchen“ und öffne ein Profil, um zu folgen.
+reading the accounts...	Konten werden gelesen...
+Nothing to show from the saved accounts.	Nichts von den gespeicherten Konten.
+Accounts that did not answer:	Konten ohne Antwort:
+reading the popular feeds...	beliebte Feeds werden gelesen...
+What is popular all over Bluesky.	Was auf ganz Bluesky beliebt ist.
+you have no saved accounts yet	du hast noch keine gespeicherten Konten
+accounts saved here (	hier gespeicherte Konten (
+no account found	kein Konto gefunden
+searching...	suche...
+I could not search:	Suche nicht möglich:
+I could not search posts:	Beiträge nicht durchsuchbar:
+follow	folgen
+It did not work:	Es ging nicht:
+reading...	wird gelesen...
+Nothing to show.	Nichts anzuzeigen.
+like	gefällt mir
+liked	gefällt dir
+repost	reposten
+reposted	hat repostet
+open on the site	auf der Seite öffnen
+open link	Link öffnen
+conversation	Unterhaltung
+reading the conversation...	Unterhaltung wird gelesen...
+This post is no longer available.	Diesen Beitrag gibt es nicht mehr.
+You sign in on Bluesky's page, in Metro, with your email and password. At the end you come back here by yourself. The app never sees the password.	Du meldest dich auf der Seite von Bluesky in Metro mit E-Mail und Passwort an. Danach kommst du von selbst zurück. Die App sieht das Passwort nie.
+sign in with Bluesky	mit Bluesky anmelden
+use an app password	App-Passwort verwenden
+This is something else, not your account's password: you create it in Bluesky's settings, and deleting it there ends the session here. Use it if the page does not work on your phone.	Das ist etwas anderes als dein Kontopasswort: du erstellst es in den Einstellungen von Bluesky; löschst du es dort, endet die Sitzung hier. Nimm es, wenn die Seite auf deinem Handy nicht geht.
+user name (for example name.bsky.social)	Benutzername (z. B. name.bsky.social)
+app password	App-Passwort
+sign in with the app password	mit dem App-Passwort anmelden
+create one on Bluesky	eins in Bluesky erstellen
+create a Bluesky account	Bluesky-Konto erstellen
+Sign in on Bluesky's page and allow it. You come back here by yourself.	Melde dich auf der Seite von Bluesky an und erlaube es. Du kommst von selbst zurück.
+I could not open the browser. Install Metro and try again.	Ich konnte den Browser nicht öffnen. Installiere Metro und versuch es noch einmal.
+That answer is no longer good. Touch sign in again.	Diese Antwort gilt nicht mehr. Tippe noch einmal auf Anmelden.
+You did not allow the sign-in. Nothing changed.	Du hast die Anmeldung nicht erlaubt. Nichts wurde geändert.
+Bluesky did not accept the sign-in (	Bluesky hat die Anmeldung nicht angenommen (
+). Try again, or use an app password.	). Versuch es noch einmal oder nimm ein App-Passwort.
+I could not sign in:	Anmeldung nicht möglich:
+Write the user name and the app password.	Gib den Benutzernamen und das App-Passwort ein.
+Check that it is an app password (not the usual one).	Prüfe, ob es ein App-Passwort ist (nicht das normale).
+something failed on the phone	etwas ist auf dem Handy fehlgeschlagen
+That did not work. Try again.	Das hat nicht geklappt. Versuch es noch einmal.
+It took too long. Try again.	Es hat zu lange gedauert. Versuch es noch einmal.
+No connection. Check the internet and try again.	Keine Verbindung. Prüfe das Internet und versuch es noch einmal.
+The phone is out of space.	Der Speicher des Handys ist voll.
+The phone is out of memory. Close other apps.	Dem Handy fehlt Arbeitsspeicher. Schließe andere Apps.
+The server refused the request.	Der Server hat die Anfrage abgelehnt.
+This is no longer available.	Das gibt es nicht mehr.
+Too many requests. Wait a little.	Zu viele Anfragen. Warte ein wenig.
+The server has a problem. Try later.	Der Server hat ein Problem. Versuch es später.
+The file is no longer there.	Die Datei ist nicht mehr da.
+The phone said no. Check this app's permissions.	Das Handy hat es verweigert. Prüfe die Berechtigungen dieser App.
+What failed	Was fehlgeschlagen ist
+The app did not open properly.	Die App wurde nicht richtig geöffnet.
+try again	erneut versuchen
+today	heute
+yesterday	gestern
+FIRST STEPS	ERSTE SCHRITTE
+Everything is connected.	Alles ist verbunden.
+{0} of {1} done · each one brings more into your phone	{0} von {1} erledigt · jeder bringt mehr auf dein Handy
+the session ended: sign in again	die Sitzung ist beendet: melde dich wieder an
+look: theme and background picture	Aussehen: Design und Hintergrundbild
+look	Aussehen
+Theme	Design
+the phone's	die des Handys
+dark	dunkel
+light	Licht
+Background	Hintergrund
+no picture	kein Bild
+the app's picture	Bild der App
+the app's picture (none here)	Bild der App (hier keins)
+a photo of mine	ein Foto von mir
+Pick the photo below.	Wähle das Foto unten.
+choose photo	Foto wählen
+Photo set.	Foto gesetzt.
+Veil over the picture	Schleier über dem Bild
+medium	mittel
+strong	stark
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Gilt für alle Apps. Manche Teile ändern sich erst beim nächsten Öffnen. Die Sprache richtet sich nach dem Handy.
+No photo chosen.	Kein Foto gewählt.
+Could not use the photo:	Das Foto ließ sich nicht verwenden:
+screen	Bildschirm
+scale	Skalierung
+text	Text
+system:	System:
+your chats on this phone	deine Chats auf diesem Handy
+open	öffnen
+WhatsApp contacts in People	WhatsApp-Kontakte in Leute
+a message button on each contact card	eine Nachrichten-Schaltfläche auf jeder Kontaktkarte
+bring them	holen
+WhatsApp always connected	WhatsApp immer verbunden
+messages arrive at once, even with the screen locked	Nachrichten kommen sofort, auch bei gesperrtem Bildschirm
+turn on	einschalten
+the feed in Gram, messages in Direct, photos in social	der Feed in Gram, Nachrichten in Direct, Fotos in Social
+posts in social and mention alerts	Beiträge in Social und Erwähnungs-Meldungen
+your communities in social	deine Communities in Social
+Google account in YouTube	Google-Konto in YouTube
+your subscriptions and likes	deine Abos und Likes
+save	speichern
+thanks	danke
+The newspapers	Die Zeitungen
+The Windows 10 Mobile community	Die Windows-10-Mobile-Community
+Made by Rocka, not for profit.	Von Rocka gemacht, ohne Gewinn.
+close	schließen
+{0} like	{0} Like
+{0} likes	{0} Likes
+{0} repost	{0} Repost
+{0} reposts	{0} Reposts
+{0} reply	{0} Antwort
+{0} replies	{0} Antworten

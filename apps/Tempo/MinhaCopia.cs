@@ -18,7 +18,8 @@ namespace Tempo
                 Name = "tempo",
                 Sections = new List<CopiaSeccao>
                 {
-                    Copia.Asked(Copia.Settings("city", "cityName"))
+                    Copia.SettingObjects("lugares", "places", o => o.GetNamedString("k", string.Empty)),
+                    Copia.Asked(Copia.Settings("city", "cityName", "place", "imperial"))
                 }
             };
         }

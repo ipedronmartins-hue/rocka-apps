@@ -1,0 +1,137 @@
+No file came.	Жодного файлу не надійшло.
+search	пошук
+address	адреса
+change this phone's name	змінити назву телефона
+look and thanks	вигляд і подяки
+Near you	Поруч
+choose files	вибрати файли
+use the PC's browser	через браузер ПК
+It only works while the app is open. What you receive goes through your network without encryption: use it at home, not on public Wi-Fi.	Працює лише коли застосунок відкрито. Отримане йде мережею без шифрування: користуйся вдома, не в публічному Wi-Fi.
+accept	прийняти
+decline	відхилити
+With the PC's browser	Через браузер ПК
+On the PC, on the same network, open this address. Nothing to install.	На ПК у тій самій мережі відкрий цю адресу. Встановлювати нічого не треба.
+To send from the PC to here, choose the files on the page and accept on this screen.	Щоб надіслати з ПК, вибери файли на сторінці і прийми на цьому екрані.
+finish	завершити
+clear the chosen files	прибрати вибрані файли
+This phone:	Цей телефон:
+Code to send here:	Код для надсилання сюди:
+stop asking for a code	не питати код
+ask senders for a code	питати код у того, хто надсилає
+files	файли
+Touch the device it goes to.	Торкнись пристрою, куди надіслати.
+Touch one to send it files.	Торкнись, щоб надіслати файли.
+I see none yet. Open LocalSend on the other device, or this app on another phone, on the same network. If you have neither, use the PC's browser.	Поки нікого не бачу. Відкрий LocalSend на іншому пристрої або цей застосунок на іншому телефоні в тій самій мережі. Або скористайся браузером ПК.
+It does not fit: the phone has no room for these files.	Не вміщується: на телефоні немає місця.
+I could not open the door to receive:	Не вдалося відкрити приймання:
+This phone is not on a Wi-Fi network. Connect it to the same network as the other device.	Телефон не в мережі Wi-Fi. Під'єднай його до тієї ж мережі, що й інший пристрій.
+Address of the other device	Адреса іншого пристрою
+That is not an address. It looks like this: 192.168.1.20	Це не адреса. Вона виглядає так: 192.168.1.20
+Nobody answered at that address. Check that the app is open on the other device.	За цією адресою ніхто не відповів. Перевір, чи відкрито застосунок на іншому пристрої.
+Waiting for	Чекаю на
+Accept on the other device.	Прийми на іншому пристрої.
+The other device asks for a code	Інший пристрій просить код
+That code is wrong. Try again	Неправильний код. Спробуй ще раз
+Stopped.	Зупинено.
+declined.	відмовив.
+is busy with another transfer. Try in a moment.	зайнятий іншою передачею. Спробуй за мить.
+Too many tries. Open the app again on the other device.	Забагато спроб. Відкрий застосунок на іншому пристрої знову.
+It does not fit on the other device.	Не вміщується на іншому пристрої.
+The other device answered with an error (	Інший пристрій відповів помилкою (
+I could not reach	Не вдалося зв'язатися:
+. Check that the app is still open there and that both are on the same network.	. Перевір, чи застосунок там ще відкритий і чи обидва в одній мережі.
+wants to send you a file	хоче надіслати файл
+wants to send you	хоче надіслати
+They go to Downloads.	Вони йдуть до «Завантажень».
+Receiving from	Отримую від
+The phone ran out of space.	На телефоні закінчилося місце.
+Arrived:	Надійшло:
+of	з
+. The rest stopped halfway and was deleted.	. Решта зупинилася на півдорозі й видалена.
+stop	зупинити
+Sending to	Надсилаю:
+arrived there	надійшло туди
+touch to open	торкнись, щоб відкрити
+arrived damaged, deleted	надійшло пошкодженим, видалено
+did not go	не надіслано
+Done	Готово
+Only part of it went	Надіслано лише частину
+It did not go	Не надіслано
+arrived.	надійшло.
+The file is on	Файл на
+files are on	файлів на
+It is in Downloads, in the Passar folder.	У «Завантаженнях», у папці Passar.
+close	закрити
+back	назад
+No app on this phone opens this file. It is kept in Downloads.	Жоден застосунок не відкриває цей файл. Він лишається в «Завантаженнях».
+The door to receive is not open yet. Touch "search".	Приймання ще не відкрито. Торкнись «пошук».
+(no Wi-Fi network)	(немає Wi-Fi)
+waiting for whoever types this code on the page:	чекаю, поки хтось введе цей код на сторінці:
+For the PC to fetch files from here, choose them first.	Щоб ПК міг забрати файли, спершу вибери їх.
+choose other files	вибрати інші файли
+Name the others see	Назва, яку бачать інші
+cancel	скасувати
+something failed on the phone	щось не вийшло на телефоні
+That did not work. Try again.	Не вийшло. Спробуйте ще раз.
+It took too long. Try again.	Це тривало надто довго. Спробуй ще раз.
+No connection. Check the internet and try again.	Немає з'єднання. Перевір інтернет і спробуй ще раз.
+The phone is out of space.	На телефоні немає місця.
+The phone is out of memory. Close other apps.	Телефону бракує пам'яті. Закрий інші застосунки.
+The server refused the request.	Сервер відхилив запит.
+This is no longer available.	Це більше недоступно.
+Too many requests. Wait a little.	Забагато запитів. Зачекай трохи.
+The server has a problem. Try later.	На сервері проблема. Спробуй пізніше.
+The file is no longer there.	Файлу там більше немає.
+The phone said no. Check this app's permissions.	Телефон відмовив. Перевір дозволи застосунку.
+What failed	Що не вдалося
+The app did not open properly.	Програма відкрилася неправильно.
+try again	спробувати ще раз
+today	сьогодні
+yesterday	вчора
+FIRST STEPS	ПЕРШІ КРОКИ
+Everything is connected.	Усе підключено.
+{0} of {1} done · each one brings more into your phone	{0} з {1} готово · кожен додає щось до телефона
+the session ended: sign in again	сесія завершилась: увійди знову
+sign in	увійти
+look: theme and background picture	вигляд: тема і тло
+look	вигляд
+Theme	Тема
+the phone's	телефону
+dark	темна
+light	світло
+Background	Тло
+no picture	без зображення
+the app's picture	зображення застосунку
+the app's picture (none here)	зображення застосунку (тут немає)
+a photo of mine	моє фото
+Pick the photo below.	Вибери фото нижче.
+choose photo	вибрати фото
+Photo set.	Фото встановлено.
+Veil over the picture	Затемнення зображення
+medium	середній
+strong	сильне
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Діє для всіх застосунків. Дещо зміниться після повторного відкриття. Мова така, як у телефоні.
+No photo chosen.	Фото не вибрано.
+Could not use the photo:	Не вдалося використати фото:
+screen	екран
+scale	масштаб
+text	текст
+system:	система:
+your chats on this phone	твої чати на цьому телефоні
+open	відкрити
+WhatsApp contacts in People	контакти WhatsApp у Людях
+a message button on each contact card	кнопка повідомлення на кожній картці контакту
+bring them	перенести
+WhatsApp always connected	WhatsApp завжди на зв'язку
+messages arrive at once, even with the screen locked	повідомлення приходять одразу, навіть із заблокованим екраном
+turn on	увімкнути
+the feed in Gram, messages in Direct, photos in social	стрічка в Gram, повідомлення в Direct, фото в Social
+posts in social and mention alerts	дописи в соцмережах і сповіщення про згадки
+your communities in social	твої спільноти в соцмережах
+Google account in YouTube	обліковий запис Google у YouTube
+your subscriptions and likes	твої підписки та вподобання
+save	зберегти
+thanks	подяки
+The newspapers	Газети
+The Windows 10 Mobile community	Спільнота Windows 10 Mobile
+Made by Rocka, not for profit.	Зробив Rocka, без прибутку.

@@ -18,7 +18,7 @@ namespace Zap
             try
             {
                 Windows.Foundation.Rect b = Window.Current.Bounds;
-                Grid g = new Grid { Width = b.Width, Height = b.Height, Background = new Windows.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 0x00, 0xA3, 0x00)) };
+                Grid g = new Grid { Width = b.Width, Height = b.Height, Background = new Windows.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 27, 34, 48)) };
                 g.Children.Add(new Image { Source = new Windows.UI.Xaml.Media.Imaging.BitmapImage(new System.Uri("ms-appx:///Assets/SplashExtended.png")), Width = b.Width, Stretch = Windows.UI.Xaml.Media.Stretch.Uniform, VerticalAlignment = VerticalAlignment.Center });
                 Windows.UI.Xaml.Controls.Primitives.Popup p = new Windows.UI.Xaml.Controls.Primitives.Popup { Child = g, IsOpen = true };
                 bool done = false;
@@ -67,6 +67,7 @@ namespace Zap
             this.Suspending += OnSuspending;
             this.Resuming += OnResuming;
             TileService.Draw = Tile.Update;   // the old tile writer (shared with the old Zap) leaves the Start tile to Tile.cs
+            Zap.Host.ZapClient.InFront = () => Notify.InForeground;   // photos and films that waited go only then
             this.EnteredBackground += (s, e) => { Notify.InForeground = false; _hiddenAt = DateTime.UtcNow; };
             this.LeavingBackground += (s, e) =>
             {
@@ -97,7 +98,11 @@ namespace Zap
                 if ((now - _lastKick).TotalSeconds < 3) return;
                 _lastKick = now;
                 // a connection that still answers is kept; a closed or silent one (after the phone slept) is opened at once
-                Task ignore = Task.Run(() => client.ConnectIfNeededAsync());
+                Task ignore = Task.Run(async () =>
+                {
+                    await client.ConnectIfNeededAsync();
+                    if (client.IsSocketConnected) await client.SendLateRepliesAsync();   // still open from a background run: nothing else would send what waited
+                });
             }
             catch (Exception ex) { AppCore.Log.Warn("ligar ao voltar falhou", ex); }
         }

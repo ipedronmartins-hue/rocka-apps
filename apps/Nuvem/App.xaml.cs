@@ -19,7 +19,7 @@ namespace Nuvem
 
         protected override void OnLaunched(LaunchActivatedEventArgs e) { Show(null); }
 
-        protected override void OnActivated(IActivatedEventArgs args) { Show(null); }   // rocka-nuvem:
+        protected override void OnActivated(IActivatedEventArgs args) { Show(null); Rocka.EntrarGoogle.Voltou(args, () => { MainPage page = (Window.Current.Content as Frame)?.Content as MainPage; if (page != null) { var go = page.RefreshAsync(); } }); }   // rocka-nuvem:, or back from Google's page
 
         // files another app shares: the window the system opens for it, with this app's page in it
         protected override void OnShareTargetActivated(ShareTargetActivatedEventArgs args) { Show(args.ShareOperation); }

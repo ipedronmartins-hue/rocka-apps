@@ -51,6 +51,7 @@ namespace Bluesky
 
         protected override void OnNavigatedTo(NavigationEventArgs e)
         {
+            Bsky.Changed = SessionChanged;
             if (!_sessionTried) { _sessionTried = true; Bsky.RestoreSession(); }
             GoToPending();
             bool was = _homeLoaded || _notifLoaded;
@@ -76,10 +77,26 @@ namespace Bluesky
             return string.Join(",", Follows.Load().ToArray());
         }
 
+        private bool _shown;   // what the account button says
+
+        // the session came or went by itself
+        private async void SessionChanged()
+        {
+            await Dispatcher.RunAsync(Windows.UI.Core.CoreDispatcherPriority.Normal, () =>
+            {
+                _session++;
+                _homeLoaded = false;
+                _notifLoaded = false;
+                _lastLoggedIn = Bsky.LoggedIn;
+                RefreshAccountUi();
+                if (Frame != null && Frame.Content == this) LoadSelected();
+            });
+        }
+
         private void RefreshAccountUi()
         {
-            bool on = Bsky.LoggedIn;
-            AccountButton.Label = on ? "sair (@" + Bsky.MyHandle + ")" : "entrar";
+            bool on = _shown = Bsky.LoggedIn;
+            AccountButton.Label = on ? Rocka.Lang.L("sair (@") + Bsky.MyHandle + ")" : "entrar";
             WriteButton.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
             HomeGate.Visibility = on ? Visibility.Collapsed : Visibility.Visible;
             HomeStatus.Text = on ? string.Empty : "Entra com a tua conta do Bluesky para ver o teu início, os avisos, gostar, repostar, responder e publicar.";
@@ -145,6 +162,7 @@ namespace Bluesky
 
         private void Account_Click(object sender, RoutedEventArgs e)
         {
+            if (_shown != Bsky.LoggedIn) { SessionChanged(); return; }   // it says one thing and is another: shown first
             if (Bsky.LoggedIn)
             {
                 Bsky.Logout();
@@ -282,7 +300,7 @@ namespace Bluesky
             }
 
             Busy(true);
-            FollowStatus.Text = "a ler " + handles.Count + " contas...";
+            FollowStatus.Text = Rocka.Lang.L("a ler as contas...");
             List<Post> all = new List<Post>();
             int failed = 0;
 
@@ -305,7 +323,7 @@ namespace Bluesky
             _followLoaded = true;
             FollowStatus.Text = _follow.Count == 0
                 ? "Nada para mostrar das contas guardadas."
-                : (failed > 0 ? failed + " das " + handles.Count + " contas não responderam." : string.Empty);
+                : (failed > 0 ? Rocka.Lang.L("Contas que não responderam: ") + failed + "/" + handles.Count : string.Empty);
         }
 
         private static async Task<PostPage> SafeAuthor(string handle)
@@ -327,7 +345,7 @@ namespace Bluesky
             Busy(false);
 
             if (error != null) { FeedsStatus.Text = "Não consegui ler: " + error; return; }
-            feeds.Insert(0, new FeedInfo { Uri = Bsky.WhatsHot, Name = "What's Hot", By = "Bluesky", Description = "O que está em alta em todo o Bluesky." });
+            feeds.Insert(0, new FeedInfo { Uri = Bsky.WhatsHot, Name = "What's Hot", By = "Bluesky", Description = Rocka.Lang.L("O que está em alta em todo o Bluesky.") });
             FeedsList.ItemsSource = feeds;
             _feedsLoaded = true;
             FeedsStatus.Text = string.Empty;
@@ -347,7 +365,7 @@ namespace Bluesky
             PeopleList.Visibility = Visibility.Visible;
             List<Person> mine = Follows.Load().Select(h => new Person { Handle = "@" + h, Name = h }).ToList();
             PeopleList.ItemsSource = mine;
-            PeopleHeader.Text = mine.Count == 0 ? "ainda não guardaste nenhuma conta" : "contas guardadas aqui (" + mine.Count + ")";
+            PeopleHeader.Text = mine.Count == 0 ? "ainda não guardaste nenhuma conta" : Rocka.Lang.L("contas guardadas aqui (") + mine.Count + ")";
         }
 
         private async void SearchBox_KeyUp(object sender, Windows.UI.Xaml.Input.KeyRoutedEventArgs e)
@@ -370,7 +388,7 @@ namespace Bluesky
             SearchPostsList.Visibility = Visibility.Collapsed;
             PeopleList.Visibility = Visibility.Visible;
             PeopleList.ItemsSource = found;
-            PeopleHeader.Text = found.Count == 0 ? "nenhuma conta encontrada" : found.Count + " contas";
+            PeopleHeader.Text = found.Count == 0 ? "nenhuma conta encontrada" : found.Count + Rocka.Lang.L(" contas");
             PostsToggle.Content = "ver publicações com este texto";
             PostsToggle.Visibility = Bsky.LoggedIn ? Visibility.Visible : Visibility.Collapsed;
         }
@@ -398,7 +416,7 @@ namespace Bluesky
             SearchPostsList.Visibility = Visibility.Visible;
             PeopleList.Visibility = Visibility.Collapsed;
             PostsToggle.Content = "ver contas";
-            PeopleHeader.Text = posts.Posts.Count + " publicações";
+            PeopleHeader.Text = posts.Posts.Count + Rocka.Lang.L(" publicações");
         }
 
 

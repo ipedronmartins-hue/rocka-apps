@@ -178,7 +178,7 @@ saving…	зберігаю…
 Only web pages (links) can be saved to read later.	Лише веб-сторінки (посилання) можна зберегти для читання пізніше.
 Not saved: 	Не збережено: 
 Nothing unread. You're all caught up.	Нічого непрочитаного. Ти все встигла прочитати.
-on	о
+on	увімкнено
 You have 1 unread message: 	У тебе 1 непрочитане повідомлення: 
 You have 	У тебе 
  unread: 	 непрочитаних: 
@@ -549,3 +549,102 @@ undo the restore	скасувати відновлення
 {0} in the file, {1} to put back	{0} у файлі, відновити: {1}
 {0} pictures put back	відновлено зображень: {0}
 {0} put back	відновлено: {0}
+your apps	твої застосунки
+how each app is doing	стан кожного застосунку
+Reply to	Відповісти
+min read	хв читання
+the app's picture (none here)	зображення застосунку (тут немає)
+the app's picture	зображення застосунку
+Pick the photo below.	Вибери фото нижче.
+choose photo	вибрати фото
+Theme	Тема
+look: theme and background picture	вигляд: тема і тло
+delete	видалити
+account	обліковий запис
+diagnostics	діагностика
+about	про застосунок
+general	загальні
+the session ended	сесія завершилась
+not installed	не встановлено
+over 280 characters: make it shorter	понад 280 знаків: скороти
+not sure it went: look in the chat before sending again	не певен, що надіслано: глянь у чат, перш ніж надсилати знову
+not sure it went: look on X before sending again	не певен, що надіслано: глянь у X, перш ніж надсилати знову
+football today	футбол сьогодні
+on Windows' start screen	на початковому екрані Windows
+pin: talk to Aura	закріпити: поговорити з Aura
+pin: my day	закріпити: мій день
+pin: what is unread	закріпити: непрочитане
+talk	говорити
+my day	мій день
+how is my day	який у мене день
+what is unread	що непрочитано
+It is on the start screen.	Є на початковому екрані.
+Not pinned.	Не закріплено.
+I could not read the calendar.	Не вдалося прочитати календар.
+Nothing is booked.	Нічого не заплановано.
+Not installed: touch to look for it in the MetroStore	Не встановлено: торкнись, щоб знайти в MetroStore
+stopped: open it to connect again	зупинено: відкрий, щоб під'єднатися знову
+something failed on the phone	щось не вийшло на телефоні
+That did not work. Try again.	Не вийшло. Спробуйте ще раз.
+It took too long. Try again.	Це тривало надто довго. Спробуй ще раз.
+No connection. Check the internet and try again.	Немає з'єднання. Перевір інтернет і спробуй ще раз.
+The phone is out of space.	На телефоні немає місця.
+The phone is out of memory. Close other apps.	Телефону бракує пам'яті. Закрий інші застосунки.
+The server refused the request.	Сервер відхилив запит.
+This is no longer available.	Це більше недоступно.
+Too many requests. Wait a little.	Забагато запитів. Зачекай трохи.
+The server has a problem. Try later.	На сервері проблема. Спробуй пізніше.
+The file is no longer there.	Файлу там більше немає.
+The phone said no. Check this app's permissions.	Телефон відмовив. Перевір дозволи застосунку.
+What failed	Що не вдалося
+The app did not open properly.	Програма відкрилася неправильно.
+try again	спробувати ще раз
+in	у
+at {0} o'clock	о {0}
+at {0}	о {0}
+You have {0} unread:	Непрочитаних у тебе {0}:
+I couldn't find “{0}” among your people.	Я не знайшла «{0}» серед твоїх людей.
+You have {0} reminders	Нагадувань у тебе {0}
+. {0} are overdue.	. Прострочено: {0}.
+This could not be read now. It was left as it was; try again.	Зараз це не вдалося прочитати. Усе лишилося як було; спробуй ще раз.
+The backup file is damaged or incomplete. Nothing was changed.	Файл копії пошкоджений або неповний. Нічого не змінено.
+One of the parts changed during the backup. Try again.	Одна з частин змінилася під час копіювання. Спробуй ще раз.
+This file is not a backup of these apps.	Цей файл не є копією цих застосунків.
+This backup was made by a newer version. Update this app first.	Цю копію зробила новіша версія. Спершу онови застосунок.
+The password does not open this backup.	Пароль не відкриває цю копію.
+This was kept by a newer version of this app. Update it first.	Це зберегла новіша версія застосунку. Спершу онови його.
+The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Запис попереднього відновлення пошкоджений, скасувати його вже не можна. Вибери «усе гаразд», щоб продовжити.
+One part was put back by another version of this app. Update it and try again.	Одну частину відновила інша версія застосунку. Онови його і спробуй ще раз.
+FIRST STEPS	ПЕРШІ КРОКИ
+{0} of {1} done · each one brings more into your phone	{0} з {1} готово · кожен додає щось до телефона
+the session ended: sign in again	сесія завершилась: увійди знову
+sign in	увійти
+dark	темна
+light	світло
+Background	Тло
+no picture	без зображення
+a photo of mine	моє фото
+Photo set.	Фото встановлено.
+Veil over the picture	Затемнення зображення
+medium	середній
+strong	сильне
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Діє для всіх застосунків. Дещо зміниться після повторного відкриття. Мова така, як у телефоні.
+No photo chosen.	Фото не вибрано.
+Could not use the photo:	Не вдалося використати фото:
+screen	екран
+scale	масштаб
+text	текст
+system:	система:
+your chats on this phone	твої чати на цьому телефоні
+bring them	перенести
+messages arrive at once, even with the screen locked	повідомлення приходять одразу, навіть із заблокованим екраном
+turn on	увімкнути
+the feed in Gram, messages in Direct, photos in social	стрічка в Gram, повідомлення в Direct, фото в Social
+Google account in YouTube	обліковий запис Google у YouTube
+thanks	подяки
+The newspapers	Газети
+The Windows 10 Mobile community	Спільнота Windows 10 Mobile
+Made by Rocka, not for profit.	Зробив Rocka, без прибутку.
+close	закрити
+{0}: sign in again	{0}: увійди знову
+{0}: {1} unread	{0}: непрочитаних {1}

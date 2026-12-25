@@ -1,0 +1,37 @@
+<Page
+    x:Class="Cofre.CofrePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="using:Rocka.Ui"
+    IsTabStop="True" Background="{ThemeResource W11Base}">
+    <Page.BottomAppBar>
+        <CommandBar>
+            <AppBarButton x:Name="AddButton" Icon="Add" Click="Add_Click" />
+            <AppBarButton x:Name="LockButton" Click="Lock_Click"><AppBarButton.Icon><FontIcon Glyph="&#xE72E;" /></AppBarButton.Icon></AppBarButton>
+            <CommandBar.SecondaryCommands>
+                <AppBarButton x:Name="GroupButton" Click="Group_Click" />
+                <AppBarButton x:Name="RenameButton" Click="Rename_Click" />
+                <AppBarButton x:Name="DeleteButton" Click="Delete_Click" />
+                <AppBarButton x:Name="CopyButton" Click="Copy_Click" />
+            </CommandBar.SecondaryCommands>
+        </CommandBar>
+    </Page.BottomAppBar>
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+        <ui:AppHeader x:Name="Head" />
+        <TextBox x:Name="FindBox" Grid.Row="1" Margin="12,8,12,4" TextChanged="Find_Changed" />
+        <TextBlock x:Name="EmptyText" Grid.Row="2" Style="{ThemeResource RkBody}" Opacity="0.7" MaxLines="0" TextWrapping="Wrap" Margin="12,8" />
+        <ListView x:Name="Rows" Grid.Row="3" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Row_Click" ItemContainerStyle="{StaticResource RkRow}">
+            <ListView.ItemTemplate><DataTemplate>
+                <Grid Padding="12,8" MinHeight="56">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="40" /><ColumnDefinition /></Grid.ColumnDefinitions>
+                    <FontIcon Glyph="{Binding Sinal}" FontSize="20" HorizontalAlignment="Left" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Nome}" Style="{StaticResource RkName}" />
+                        <TextBlock Text="{Binding Resto}" Style="{StaticResource RkMeta}" />
+                    </StackPanel>
+                </Grid>
+            </DataTemplate></ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>

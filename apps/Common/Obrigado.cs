@@ -51,6 +51,25 @@ namespace Rocka
                 case "Insta":
                     all.Add(new Quem("Insta10 Protocol Probe contributors", "o motor que fala com o Instagram. Licença MIT.", "the engine that talks to Instagram. MIT licence.", "Copyright (c) 2026 Insta10 Protocol Probe contributors"));
                     break;
+                case "Cofre":
+                    all.Add(new Quem("KeePass, de Dominik Reichl", "o formato dos cofres, descrito para todos. O código daqui é nosso.", "the form of the vaults, described for everyone. The code here is ours.", "keepass.info"));
+                    all.Add(new Quem("KeePassXC", "a forma de guardar os códigos de 6 dígitos.", "the way of keeping the 6-digit codes.", "keepassxc.org"));
+                    break;
+                case "Transportes":
+                    all.Add(new Quem("STCP e Porto Digital", "os horários abertos da STCP (CC0) e o serviço que diz a que horas o autocarro passa mesmo.", "STCP's open timetables (CC0) and the service that says when the bus really comes.", "opendata.porto.digital"));
+                    all.Add(new Quem("Metro do Porto e CP", "os horários que publicam para todos.", "the timetables they publish for everyone.", "metrodoporto.pt, cp.pt"));
+                    all.Add(new Quem("TMP / TML GO Hub", "os horários da UNIR. Licença CC BY 4.0; aqui só mudam de formato.", "UNIR's timetables. Licence CC BY 4.0; only their format changes here.", "go.tmlmobilidade.pt"));
+                    break;
+                case "Ferramentas":
+                    all.Add(new Quem("Banco Central Europeu", "os câmbios de referência de cada dia.", "each day's reference exchange rates.", "ecb.europa.eu"));
+                    break;
+                case "Codigos":
+                    all.Add(new Quem("ZXing.Net", "o que lê e desenha os códigos. Licença Apache 2.0.", "what reads and draws the codes. Apache 2.0 licence.", "github.com/micjahn/ZXing.Net"));
+                    all.Add(new Quem("Aegis e Catima", "os formatos de ficheiro que esta app sabe trazer. Nenhum código deles está aqui.", "the file formats this app can bring in. None of their code is here."));
+                    break;
+                case "Passar":
+                    all.Add(new Quem("LocalSend", "o protocolo aberto com que esta app fala com os outros aparelhos. Nenhum código dele está aqui.", "the open protocol this app uses to talk to other devices. None of its code is here.", "localsend.org"));
+                    break;
                 case "Som":
                     all.Add(new Quem("Radio Browser", "a lista livre de rádios de todo o mundo.", "the free list of radio stations of the world.", "radio-browser.info"));
                     all.Add(new Quem("Internet Archive", "as músicas e gravações livres.", "the free music and recordings.", "archive.org"));
@@ -106,7 +125,9 @@ namespace Rocka
         }
 
         /// <summary>The same, in a dialog, for the apps that have no settings page. A second dialog over an open one is not shown.</summary>
-        public static async void Mostrar()
+        public static void Mostrar() { var go = MostrarAsync(); }
+
+        public static async System.Threading.Tasks.Task MostrarAsync()
         {
             if (_open) return;
             _open = true;

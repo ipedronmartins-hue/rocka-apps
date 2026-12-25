@@ -1,0 +1,147 @@
+Transport	Transports
+nearby	à proximité
+saved	enregistré
+lines	lignes
+timetables	horaires
+near me	près de moi
+look and thanks	aspect et remerciements
+name of the stop	nom de l'arrêt
+stop	arrêter
+network	réseau
+Touch near me, or look for a stop by its name.	Touche près de moi, ou cherche un arrêt par son nom.
+The stops you mark with the star stay here.	Les arrêts marqués d'une étoile restent ici.
+Without this the app asks over the internet and only knows STCP, Metro and CP. Keep here the timetables of the networks you use: they work offline. UNIR only shows if you keep it.	Sans ça, l'app demande sur internet et ne connaît que STCP, Metro et CP. Garde ici les horaires de tes réseaux : ils marchent hors ligne. UNIR n'apparaît que si tu le gardes.
+See in timetables:	Voir dans les horaires :
+has ended	est terminé
+has a new timetable	a un nouvel horaire
+ends on	se termine le
+finding where you are…	recherche de ta position…
+Location is off for this app. You can turn it on in the phone's settings, under Privacy, or look for the stop by its name.	La localisation est coupée pour cette app. Active-la dans Paramètres, Confidentialité, ou cherche l'arrêt par son nom.
+I could not find where you are. Look for the stop by its name.	Impossible de savoir où tu es. Cherche l'arrêt par son nom.
+There are no stops within 800 metres.	Aucun arrêt à moins de 800 mètres.
+Write at least three letters.	Écris au moins trois lettres.
+looking…	recherche…
+I found no stop with that name.	Aucun arrêt de ce nom.
+asking Porto Digital…	demande à Porto Digital…
+I could not ask over the internet, and the phone has no stops that fit.	Impossible de demander sur internet, et le téléphone n'a pas d'arrêt correspondant.
+No internet: only the networks kept on the phone.	Pas d'internet : seulement les réseaux gardés sur le téléphone.
+Not here:	Pas ici :
+. Keep in timetables what you use.	. Garde dans les horaires ce que tu utilises.
+Keep a network in timetables first. The lines and their stops come from there.	Garde d'abord un réseau dans les horaires. Les lignes et arrêts viennent de là.
+over the internet	par internet
+, live	, en direct
+· touch to keep	· touche pour garder
+not kept · touch to keep	non gardé · touche pour garder
+ended on	terminé le
+· touch to update	· touche pour mettre à jour
+on the phone, good until	sur le téléphone, valable jusqu'au
+The timetable of	L'horaire de
+is good until	est valable jusqu'au
+update	mettre à jour
+remove	retirer
+I could not remove the timetable now. Close the app and try again.	Impossible de retirer l'horaire maintenant. Ferme l'app et réessaie.
+: checking the version…	: vérification de la version…
+The operator has no timetable in force published now.	L'opérateur n'a pas d'horaire en vigueur publié.
+You already have the newest.	Tu as déjà le plus récent.
+You are not on Wi-Fi: this uses your data.	Tu n'es pas en Wi-Fi : ça utilise tes données.
+It takes a little; keep the app open.	Ça prend un peu de temps ; garde l'app ouverte.
+keep	garder
+not now	pas maintenant
+: keeping…	: enregistrement…
+The operator took too long to answer. Try again in a while.	L'opérateur a mis trop de temps. Réessaie dans un moment.
+The timetable the operator publishes already ended, on	L'horaire publié par l'opérateur est déjà terminé, le
+The new timetable only starts on	Le nouvel horaire ne commence que le
+. What you had stayed as it was.	. Ce que tu avais n'a pas changé.
+The operator's file came broken or in a form I do not know. What you had stayed as it was.	Le fichier de l'opérateur est abîmé ou inconnu. Ce que tu avais n'a pas changé.
+I could not keep the timetable. Check the internet and the free space. What you had stayed as it was.	Impossible de garder l'horaire. Vérifie internet et l'espace libre. Ce que tu avais n'a pas changé.
+looking at the way…	recherche du trajet…
+to	à
+stops)	arrêts)
+This line has no trips in the next days.	Cette ligne n'a pas de passages dans les prochains jours.
+The hours are those of one trip, as an example. Touch a stop to see its departures.	Les heures sont celles d'un trajet, en exemple. Touche un arrêt pour voir ses départs.
+There is no way for this trip.	Pas de trajet pour ce passage.
+Hours of the timetable, not live.	Heures de l'horaire, pas en direct.
+I could not see the way.	Impossible de voir le trajet.
+save	enregistrer
+refresh	actualiser
+Kept timetable, good until	Horaire gardé, valable jusqu'au
+. It ends soon: see in timetables if there is another	. Il se termine bientôt : regarde dans les horaires s'il y en a un autre
+Porto Digital, at	Porto Digital, à
+Timetable, from Porto Digital	Horaire, de Porto Digital
+No live times now: kept timetable	Pas de temps réel pour l'instant : horaire gardé
+The kept timetable has ended. Update it in timetables.	L'horaire gardé est terminé. Mets-le à jour dans les horaires.
+I could not get the departures over the internet. If you keep this network in timetables, it works without it.	Impossible d'obtenir les départs par internet. Si tu gardes ce réseau dans les horaires, ça marche sans.
+This stop is not in the kept timetables. See in timetables if the network is there.	Cet arrêt n'est pas dans les horaires gardés. Regarde si le réseau y est.
+No departures in the next hours.	Pas de départs dans les prochaines heures.
+· tomorrow	· demain
+timetable	horaire
+cancelled	annulé
+live	en direct
+min late	min de retard
+min early	min d'avance
+now	maintenant
+I could not save it. Check the free space.	Impossible d'enregistrer. Vérifie l'espace libre.
+something failed on the phone	quelque chose a échoué sur le téléphone
+That did not work. Try again.	Cela n'a pas marché. Réessayez.
+It took too long. Try again.	C'était trop long. Réessaie.
+No connection. Check the internet and try again.	Pas de connexion. Vérifie internet et réessaie.
+The phone is out of space.	Le téléphone n'a plus d'espace.
+The phone is out of memory. Close other apps.	Le téléphone manque de mémoire. Ferme d'autres apps.
+The server refused the request.	Le serveur a refusé la demande.
+This is no longer available.	Ce n'est plus disponible.
+Too many requests. Wait a little.	Trop de demandes. Attends un peu.
+The server has a problem. Try later.	Le serveur a un problème. Réessaie plus tard.
+The file is no longer there.	Le fichier n'est plus là.
+The phone said no. Check this app's permissions.	Le téléphone a refusé. Vérifie les autorisations de cette app.
+What failed	Ce qui a échoué
+The app did not open properly.	L'app ne s'est pas bien ouverte.
+try again	réessayer
+today	aujourd'hui
+yesterday	hier
+FIRST STEPS	PREMIERS PAS
+Everything is connected.	Tout est connecté.
+{0} of {1} done · each one brings more into your phone	{0} sur {1} faits · chacun ajoute à ton téléphone
+the session ended: sign in again	la session est finie : reconnecte-toi
+sign in	se connecter
+look: theme and background picture	aspect : thème et image de fond
+look	apparence
+Theme	Thème
+the phone's	du téléphone
+dark	sombre
+light	lumière
+Background	Fond
+no picture	sans image
+the app's picture	l'image de l'app
+the app's picture (none here)	l'image de l'app (aucune ici)
+a photo of mine	une photo à moi
+Pick the photo below.	Choisis la photo en dessous.
+choose photo	choisir une photo
+Photo set.	Photo mise.
+Veil over the picture	Voile sur l'image
+medium	moyen
+strong	fort
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Vaut pour toutes les apps. Certaines parties changent à la prochaine ouverture. La langue suit celle du téléphone.
+No photo chosen.	Aucune photo choisie.
+Could not use the photo:	Impossible d'utiliser la photo :
+screen	écran
+scale	échelle
+text	texte
+system:	système :
+your chats on this phone	tes discussions sur ce téléphone
+open	ouvrir
+WhatsApp contacts in People	contacts WhatsApp dans Contacts
+a message button on each contact card	un bouton message sur chaque fiche contact
+bring them	les amener
+WhatsApp always connected	WhatsApp toujours connecté
+messages arrive at once, even with the screen locked	les messages arrivent aussitôt, même écran verrouillé
+turn on	activer
+the feed in Gram, messages in Direct, photos in social	le fil dans Gram, les messages dans Direct, les photos dans Social
+posts in social and mention alerts	posts dans social et alertes de mentions
+your communities in social	tes communautés dans social
+Google account in YouTube	compte Google dans YouTube
+your subscriptions and likes	tes abonnements et tes mentions J'aime
+thanks	remerciements
+The newspapers	Les journaux
+The Windows 10 Mobile community	La communauté Windows 10 Mobile
+Made by Rocka, not for profit.	Fait par Rocka, sans but lucratif.
+close	fermer

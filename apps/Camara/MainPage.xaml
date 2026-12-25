@@ -2,22 +2,135 @@
     x:Class="Camara.MainPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    Background="{ThemeResource W11Base}">
-    <Grid>
+    Background="Black">
+    <Page.Resources>
+        <!-- a glyph with a touch place of 48, and nothing around it -->
+        <Style x:Key="Tool" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Width" Value="56" />
+            <Setter Property="Height" Value="48" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+            <Setter Property="FontSize" Value="22" />
+        </Style>
+        <Style x:Key="Way" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="#B3FFFFFF" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="MinHeight" Value="44" />
+            <Setter Property="MinWidth" Value="84" />
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="FontSize" Value="15" />
+        </Style>
+        <Style x:Key="Item" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="MinHeight" Value="48" />
+            <Setter Property="Padding" Value="16,0" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        </Style>
+    </Page.Resources>
+    <!-- The page lies on its side, as the sensor does, so the picture comes in straight and as large as the screen allows. What is touched is
+         one standing piece (Ui) turned as a whole over it: whoever holds the phone upright sees it upright. MainPage.Fit places both. -->
+    <Grid x:Name="Room" Background="Black" SizeChanged="Room_SizeChanged">
+    <Canvas><CaptureElement x:Name="View" Stretch="Uniform" RenderTransformOrigin="0.5,0.5"><CaptureElement.RenderTransform><CompositeTransform x:Name="ViewTurn" /></CaptureElement.RenderTransform></CaptureElement></Canvas>
+    <Canvas>
+    <Grid x:Name="Ui">
+        <Grid.RenderTransform><CompositeTransform x:Name="UiTurn" /></Grid.RenderTransform>
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
+            <RowDefinition Height="48" />
             <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
+            <RowDefinition Height="112" />
         </Grid.RowDefinitions>
-        <TextBlock Text="PROVA DA CÂMARA" Style="{StaticResource MetroAppTitle}" Margin="16,16,16,12" />
-        <CaptureElement x:Name="View" Grid.Row="1" Stretch="Uniform" MaxHeight="360" Visibility="Collapsed" />
-        <ScrollViewer x:Name="Scroll" Grid.Row="2" Padding="16,12">
-            <TextBlock x:Name="Text" Style="{StaticResource W11Body}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
-        </ScrollViewer>
-        <StackPanel Grid.Row="3" Margin="16,8,16,16">
-            <ProgressBar x:Name="Busy" IsIndeterminate="True" Visibility="Collapsed" Margin="0,0,0,8" Foreground="{StaticResource Brand}" />
-            <Button x:Name="Go" Style="{StaticResource BrandButton}" Content="ligar a câmara" HorizontalAlignment="Stretch" MinHeight="48" Click="Go_Click" />
-        </StackPanel>
+
+        <Grid>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                <Button x:Name="FlashButton" Style="{StaticResource Tool}" Content="&#xE945;" Click="Flash_Click" RenderTransformOrigin="0.5,0.5"><Button.RenderTransform><RotateTransform /></Button.RenderTransform></Button>
+                <TextBlock x:Name="FlashText" Foreground="White" FontSize="14" VerticalAlignment="Center" Margin="-8,0,0,0" />
+            </StackPanel>
+            <Button x:Name="LiveButton" HorizontalAlignment="Center" Background="Transparent" BorderThickness="0" MinHeight="48" MinWidth="120" Click="Live_Click">
+                <StackPanel Orientation="Horizontal">
+                    <Grid Width="20" Height="20" Margin="0,0,8,0">
+                        <Ellipse x:Name="LiveRing" Stroke="White" StrokeThickness="1.5" StrokeDashArray="2,1.5" />
+                        <Ellipse x:Name="LiveDot" Fill="White" Width="8" Height="8" />
+                    </Grid>
+                    <TextBlock x:Name="LiveText" Foreground="White" FontSize="14" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+            <Button x:Name="MoreButton" Style="{StaticResource Tool}" Content="&#xE712;" HorizontalAlignment="Right" Click="More_Click" />
+        </Grid>
+
+        <Grid x:Name="Stage" Grid.Row="1" Background="Transparent" Tapped="Stage_Tapped" ManipulationMode="Scale" ManipulationStarted="Stage_Start" ManipulationDelta="Stage_Pinch">
+            <Image x:Name="Demo" Stretch="UniformToFill" Visibility="Collapsed" />
+            <Grid x:Name="Thirds" IsHitTestVisible="False" Visibility="Collapsed" Opacity="0.35">
+                <Grid.RowDefinitions><RowDefinition /><RowDefinition /><RowDefinition /></Grid.RowDefinitions>
+                <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
+                <Border Grid.ColumnSpan="3" Grid.Row="1" BorderBrush="White" BorderThickness="0,1" />
+                <Border Grid.RowSpan="3" Grid.Column="1" BorderBrush="White" BorderThickness="1,0" />
+            </Grid>
+            <Canvas x:Name="Marks">
+                <Rectangle x:Name="Mark" Width="72" Height="72" Stroke="White" StrokeThickness="2" Visibility="Collapsed" IsHitTestVisible="False" />
+            </Canvas>
+            <Border x:Name="Shade" Background="Black" Opacity="0" IsHitTestVisible="False" />
+            <!-- lighter or darker, after a touch to focus -->
+            <StackPanel x:Name="LightBox" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,56" Visibility="Collapsed" Background="#66000000" Padding="12,0">
+                <FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE706;" Foreground="White" FontSize="18" Margin="0,0,12,0" />
+                <Slider x:Name="LightSlider" Width="200" IsThumbToolTipEnabled="False" ValueChanged="Light_Changed" />
+            </StackPanel>
+            <StackPanel x:Name="Ways" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Background="#66000000" Margin="0,0,0,4">
+                <Button x:Name="WayNormal" Style="{StaticResource Way}" Tag="0" Click="Way_Click" />
+                <Button x:Name="WayHdr" Style="{StaticResource Way}" Tag="1" Click="Way_Click" Content="HDR" />
+                <Button x:Name="WayNight" Style="{StaticResource Way}" Tag="2" Click="Way_Click" />
+            </StackPanel>
+            <Border x:Name="Tip" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="16,12" Padding="14,8" Background="#A6000000" IsHitTestVisible="False" Visibility="Collapsed">
+                <TextBlock x:Name="TipText" Foreground="White" FontSize="15" TextWrapping="Wrap" TextAlignment="Center" />
+            </Border>
+            <StackPanel x:Name="Trouble" VerticalAlignment="Center" Margin="24" Visibility="Collapsed">
+                <TextBlock x:Name="TroubleText" Foreground="White" FontSize="16" TextWrapping="Wrap" />
+                <Button x:Name="TroubleButton" Style="{StaticResource BrandButton}" Margin="0,16,0,0" MinHeight="48" HorizontalAlignment="Stretch" Click="Trouble_Click" />
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
+            <Button x:Name="LastButton" HorizontalAlignment="Center" VerticalAlignment="Center" Width="56" Height="56" Padding="0" Background="#33FFFFFF" BorderThickness="0" Click="Last_Click">
+                <Grid Width="56" Height="56">
+                    <FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE91B;" Foreground="White" FontSize="20" />
+                    <Image x:Name="LastImage" Stretch="UniformToFill" />
+                    <ProgressRing x:Name="Saving" Foreground="White" Width="28" Height="28" />
+                </Grid>
+            </Button>
+            <Button x:Name="Shutter" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Width="84" Height="84" Padding="0" Background="Transparent" BorderThickness="0" Click="Shutter_Click">
+                <Button.Template><ControlTemplate TargetType="Button"><Grid Background="Transparent"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" /></Grid></ControlTemplate></Button.Template>
+                <Grid Width="76" Height="76">
+                    <Ellipse Stroke="White" StrokeThickness="4" />
+                    <Ellipse x:Name="ShutterDot" Fill="White" Margin="9" />
+                    <ProgressRing x:Name="Taking" Foreground="Black" Width="32" Height="32" />
+                </Grid>
+            </Button>
+            <Button x:Name="TurnButton" Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center" Style="{StaticResource Tool}" Width="56" Height="56" FontSize="26" Content="&#xE89E;" Click="Turn_Click" RenderTransformOrigin="0.5,0.5"><Button.RenderTransform><RotateTransform /></Button.RenderTransform></Button>
+        </Grid>
+
+        <!-- a menu of our own: the system's would come lying on its side -->
+        <Grid x:Name="Menu" Grid.RowSpan="3" Background="Transparent" Visibility="Collapsed" Tapped="Menu_Tapped">
+            <StackPanel HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,48,0,0" MinWidth="220" Background="#F22B2B2B" Padding="0,8">
+                <Button x:Name="GridItem" Style="{StaticResource Item}" Click="Grid_Click">
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <TextBlock x:Name="GridText" FontSize="15" VerticalAlignment="Center" />
+                        <FontIcon x:Name="GridCheck" Grid.Column="1" FontFamily="Segoe MDL2 Assets" Glyph="&#xE73E;" FontSize="16" Margin="16,0,0,0" />
+                    </Grid>
+                </Button>
+                <Button x:Name="TestItem" Style="{StaticResource Item}" Click="Test_Click" />
+                <Button x:Name="ThanksItem" Style="{StaticResource Item}" Click="Thanks_Click" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+    </Canvas>
     </Grid>
 </Page>

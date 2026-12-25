@@ -1,0 +1,163 @@
+refresh	оновити
+sign in	увійти
+sign out (@	вийти (@
+languages: pt and en	мови: pt і en
+languages: all	мови: усі
+look and thanks	вигляд і подяки
+home	головна
+more posts	більше дописів
+discover	огляд
+following	стежу
+feeds	стрічки
+search	пошук
+search accounts (name or @user)	шукати записи (ім'я або @користувач)
+see posts with this text	дописи з цим текстом
+see accounts	переглянути записи
+notifications	сповіщень
+post	опублікувати
+write	написати
+reply	відповісти
+replying to	відповідь
+posting...	публікую...
+I could not post:	Не вдалося опублікувати:
+The post was not sent and is kept in "write".	Допис не надіслано, він лишився в «написати».
+The session expired. Sign in again.	Сесія закінчилась. Увійди знову.
+Not signed in.	Вхід не виконано.
+Someone	Хтось
+liked your post	вподобав(ла) твій допис
+reposted your post	поширив(ла) твій допис
+followed you	тепер стежить за тобою
+replied to you	відповів(ла) тобі
+mentioned you	згадав(ла) тебе
+quoted your post	процитував(ла) твій допис
+by @	від @
+video	відео
+tap to see the post on the site	торкнись, щоб побачити допис на сайті
+followers  ·	читачів  ·
+following  ·	стежить  ·
+posts	дописи
+accounts	записів
+now	зараз
+Sign in with your Bluesky account to see your home and notifications, and to like, repost, reply and post.	Увійди в Bluesky, щоб бачити стрічку і сповіщення, вподобувати, поширювати, відповідати і писати.
+Notifications need an account. Sign in with the button in home or in the "..." menu.	Для сповіщень потрібен запис. Увійди кнопкою на головній або в меню «...».
+I could not read your home:	Не вдалося прочитати стрічку:
+Your home is empty: follow some accounts.	Стрічка порожня: підпишись на когось.
+reading notifications...	читаю сповіщення...
+I could not read the notifications:	Не вдалося прочитати сповіщення:
+No notifications for now.	Поки немає сповіщень.
+reading what is popular...	читаю популярне...
+I could not read:	Не вдалося прочитати:
+Nothing to show now.	Зараз нічого показати.
+You have no saved accounts yet. Look for accounts in "search" and open a profile to follow it.	Збережених записів ще немає. Знайди їх у «пошуку» і відкрий профіль, щоб стежити.
+reading the accounts...	читаю записи...
+Nothing to show from the saved accounts.	Від збережених записів нічого немає.
+Accounts that did not answer:	Записи без відповіді:
+reading the popular feeds...	читаю популярні стрічки...
+What is popular all over Bluesky.	Популярне в усьому Bluesky.
+you have no saved accounts yet	збережених записів ще немає
+accounts saved here (	збережені записи (
+no account found	записів не знайдено
+searching...	шукаю...
+I could not search:	Не вдалося знайти:
+I could not search posts:	Не вдалося шукати дописи:
+follow	стежити
+It did not work:	Не вийшло:
+reading...	читаю...
+Nothing to show.	Нічого показати.
+like	вподобати
+liked	вподобано
+repost	репостнути
+reposted	поширив(ла)
+open on the site	відкрити на сайті
+open link	відкрити посилання
+conversation	розмова
+reading the conversation...	читаю розмову...
+This post is no longer available.	Цей допис більше недоступний.
+You sign in on Bluesky's page, in Metro, with your email and password. At the end you come back here by yourself. The app never sees the password.	Входиш на сторінці Bluesky у Metro з поштою і паролем. Потім сам повертаєшся сюди. Застосунок ніколи не бачить пароля.
+sign in with Bluesky	увійти через Bluesky
+use an app password	увійти з паролем застосунку
+This is something else, not your account's password: you create it in Bluesky's settings, and deleting it there ends the session here. Use it if the page does not work on your phone.	Це не пароль твого облікового запису: його створюють у налаштуваннях Bluesky, а видалення там завершує сесію тут. Скористайся ним, якщо сторінка не працює на телефоні.
+user name (for example name.bsky.social)	ім'я користувача (наприклад name.bsky.social)
+app password	пароль застосунку
+sign in with the app password	увійти з паролем застосунку
+create one on Bluesky	створити в Bluesky
+create a Bluesky account	створити обліковий запис Bluesky
+Sign in on Bluesky's page and allow it. You come back here by yourself.	Увійди на сторінці Bluesky і дозволь. Ти сам повернешся сюди.
+I could not open the browser. Install Metro and try again.	Не вдалося відкрити браузер. Встанови Metro і спробуй ще раз.
+That answer is no longer good. Touch sign in again.	Ця відповідь уже недійсна. Торкнись входу ще раз.
+You did not allow the sign-in. Nothing changed.	Ти не дозволив вхід. Нічого не змінено.
+Bluesky did not accept the sign-in (	Bluesky не прийняв вхід (
+). Try again, or use an app password.	). Спробуй ще раз або скористайся паролем застосунку.
+I could not sign in:	Не вдалося увійти:
+Write the user name and the app password.	Введи ім'я користувача і пароль застосунку.
+Check that it is an app password (not the usual one).	Перевір, що це пароль застосунку (не звичайний).
+something failed on the phone	щось не вийшло на телефоні
+That did not work. Try again.	Не вийшло. Спробуйте ще раз.
+It took too long. Try again.	Це тривало надто довго. Спробуй ще раз.
+No connection. Check the internet and try again.	Немає з'єднання. Перевір інтернет і спробуй ще раз.
+The phone is out of space.	На телефоні немає місця.
+The phone is out of memory. Close other apps.	Телефону бракує пам'яті. Закрий інші застосунки.
+The server refused the request.	Сервер відхилив запит.
+This is no longer available.	Це більше недоступно.
+Too many requests. Wait a little.	Забагато запитів. Зачекай трохи.
+The server has a problem. Try later.	На сервері проблема. Спробуй пізніше.
+The file is no longer there.	Файлу там більше немає.
+The phone said no. Check this app's permissions.	Телефон відмовив. Перевір дозволи застосунку.
+What failed	Що не вдалося
+The app did not open properly.	Програма відкрилася неправильно.
+try again	спробувати ще раз
+today	сьогодні
+yesterday	вчора
+FIRST STEPS	ПЕРШІ КРОКИ
+Everything is connected.	Усе підключено.
+{0} of {1} done · each one brings more into your phone	{0} з {1} готово · кожен додає щось до телефона
+the session ended: sign in again	сесія завершилась: увійди знову
+look: theme and background picture	вигляд: тема і тло
+look	вигляд
+Theme	Тема
+the phone's	телефону
+dark	темна
+light	світло
+Background	Тло
+no picture	без зображення
+the app's picture	зображення застосунку
+the app's picture (none here)	зображення застосунку (тут немає)
+a photo of mine	моє фото
+Pick the photo below.	Вибери фото нижче.
+choose photo	вибрати фото
+Photo set.	Фото встановлено.
+Veil over the picture	Затемнення зображення
+medium	середній
+strong	сильне
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Діє для всіх застосунків. Дещо зміниться після повторного відкриття. Мова така, як у телефоні.
+No photo chosen.	Фото не вибрано.
+Could not use the photo:	Не вдалося використати фото:
+screen	екран
+scale	масштаб
+text	текст
+system:	система:
+your chats on this phone	твої чати на цьому телефоні
+open	відкрити
+WhatsApp contacts in People	контакти WhatsApp у Людях
+a message button on each contact card	кнопка повідомлення на кожній картці контакту
+bring them	перенести
+WhatsApp always connected	WhatsApp завжди на зв'язку
+messages arrive at once, even with the screen locked	повідомлення приходять одразу, навіть із заблокованим екраном
+turn on	увімкнути
+the feed in Gram, messages in Direct, photos in social	стрічка в Gram, повідомлення в Direct, фото в Social
+posts in social and mention alerts	дописи в соцмережах і сповіщення про згадки
+your communities in social	твої спільноти в соцмережах
+Google account in YouTube	обліковий запис Google у YouTube
+your subscriptions and likes	твої підписки та вподобання
+save	зберегти
+thanks	подяки
+The newspapers	Газети
+The Windows 10 Mobile community	Спільнота Windows 10 Mobile
+Made by Rocka, not for profit.	Зробив Rocka, без прибутку.
+close	закрити
+{0} like	вподобань: {0}
+{0} likes	вподобань: {0}
+{0} repost	репостів: {0}
+{0} reposts	репостів: {0}
+{0} reply	відповідей: {0}
+{0} replies	відповідей: {0}

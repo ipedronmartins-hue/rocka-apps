@@ -1,0 +1,132 @@
+open	öffnen
+save	speichern
+remove what this app brought	entfernen, was diese App gebracht hat
+look and thanks	Aussehen und Dank
+Bring the contacts from Android	Kontakte von Android holen
+1. On the Android phone open Contacts > Fix & manage > Export to file. On a Samsung: Contacts > Manage contacts > Import or export.	1. Öffne auf dem Android-Handy Kontakte > Korrigieren & verwalten > Als Datei exportieren. Bei Samsung: Kontakte > Kontakte verwalten > Importieren oder exportieren.
+2. Move the .vcf file to this phone, by cable or by mail.	2. Bring die .vcf-Datei auf dieses Handy, per Kabel oder E-Mail.
+3. Choose it here. You first see what will change.	3. Wähle sie hier. Du siehst erst, was sich ändert.
+choose file	Datei wählen
+If you uninstall this app, Windows takes the contacts it brought out of People. Use "save" to have a copy. Nothing leaves the phone.	Deinstallierst du diese App, nimmt Windows ihre Kontakte aus „Kontakte“. Mit „Speichern“ hast du eine Kopie. Nichts verlässt das Handy.
+bring the photos	Fotos mitnehmen
+stop	stopp
+open People	Kontakte öffnen
+back to the start	zurück zum Anfang
+This app already brought 1 contact.	Diese App hat schon 1 Kontakt gebracht.
+cancel	abbrechen
+Reading the file	Datei wird gelesen
+There are no contacts in this file. It must be the .vcf the other phone exported.	In dieser Datei sind keine Kontakte. Es muss die .vcf vom anderen Handy sein.
+Comparing with those you have	Vergleich mit deinen Kontakten
+1 contact in the file	1 Kontakt in der Datei
+new	neu
+with changes	mit Änderungen
+you already have	hast du schon
+you deleted in People	in „Kontakte“ gelöscht
+you already have in another account	hast du schon in einem anderen Konto
+repeated in the file	in der Datei doppelt
+damaged, left out	beschädigt, ausgelassen
+photo left out, too big	Foto ausgelassen, zu groß
+photos left out, too big	Fotos ausgelassen, zu groß
+leave out those with no number or mail	die ohne Nummer oder E-Mail auslassen
+same name, another number: it is the same person, add the number	gleicher Name, andere Nummer: dieselbe Person, Nummer hinzufügen
+same number, another name: it is the same person, change the name	gleiche Nummer, anderer Name: dieselbe Person, Namen ändern
+also copy those you deleted in People	auch die in „Kontakte“ gelöschten kopieren
+also copy those you have in another account	auch die aus einem anderen Konto kopieren
+nothing to copy	nichts zu kopieren
+copy 1 to People	1 nach „Kontakte“ kopieren
+, you have another by this name:	, du hast noch jemanden mit diesem Namen:
+, this number is already of	, diese Nummer gehört schon zu
+was	war
+adds what is missing	ergänzt, was fehlt
+you have	hast du
+deleted in People	in „Kontakte“ gelöscht
+in another account	in anderem Konto
+repeated	doppelt
+no number	ohne Nummer
+Copying to People	Kopieren nach „Kontakte“
+Stopped halfway	Auf halbem Weg angehalten
+Done	Fertig
+new contact	neuer Kontakt
+new contacts	neue Kontakte
+and	und
+updated	aktualisiert
+Those already copied stay. Open the same file to go on: nobody is doubled.	Die schon kopierten bleiben. Öffne dieselbe Datei, um weiterzumachen: niemand wird doppelt.
+stayed with name, numbers and mail only, because the phone refused the rest.	blieben nur mit Name, Nummern und E-Mail, weil das Handy den Rest ablehnte.
+stayed without the photo, which the phone refused.	blieben ohne Foto, das das Handy ablehnte.
+You have them, but they were not updated:	Du hast sie, aber sie wurden nicht aktualisiert:
+Not copied:	Nicht kopiert:
+Not everything was copied	Nicht alles wurde kopiert
+Open the same file to go on: nobody is doubled.	Öffne dieselbe Datei, um weiterzumachen: niemand wird doppelt.
+Open the People app from the phone's menu.	Öffne die App „Kontakte“ im Menü des Handys.
+contacts	Kontakte
+Saving your contacts	Deine Kontakte werden gespeichert
+Saved	Gespeichert
+remove	entfernen
+Removing from People	Aus „Kontakte“ entfernen
+The phone did not let this app reach the contacts. See Settings > Privacy > Contacts.	Das Handy ließ diese App nicht an die Kontakte. Sieh unter Einstellungen > Datenschutz > Kontakte nach.
+something failed on the phone	etwas ist auf dem Handy fehlgeschlagen
+That did not work. Try again.	Das hat nicht geklappt. Versuch es noch einmal.
+It took too long. Try again.	Es hat zu lange gedauert. Versuch es noch einmal.
+No connection. Check the internet and try again.	Keine Verbindung. Prüfe das Internet und versuch es noch einmal.
+The phone is out of space.	Der Speicher des Handys ist voll.
+The phone is out of memory. Close other apps.	Dem Handy fehlt Arbeitsspeicher. Schließe andere Apps.
+The server refused the request.	Der Server hat die Anfrage abgelehnt.
+This is no longer available.	Das gibt es nicht mehr.
+Too many requests. Wait a little.	Zu viele Anfragen. Warte ein wenig.
+The server has a problem. Try later.	Der Server hat ein Problem. Versuch es später.
+The file is no longer there.	Die Datei ist nicht mehr da.
+The phone said no. Check this app's permissions.	Das Handy hat es verweigert. Prüfe die Berechtigungen dieser App.
+What failed	Was fehlgeschlagen ist
+The app did not open properly.	Die App wurde nicht richtig geöffnet.
+try again	erneut versuchen
+This app already brought {0} contacts.	Diese App hat schon {0} Kontakte gebracht.
+copy {0} to People	{0} nach „Kontakte“ kopieren
+Remove from People the {0} contacts this app brought? Those of other accounts stay. It cannot be undone, except by copying again.	Die {0} Kontakte dieser App aus „Kontakte“ entfernen? Die anderer Konten bleiben. Rückgängig geht das nur durch erneutes Kopieren.
+today	heute
+yesterday	gestern
+FIRST STEPS	ERSTE SCHRITTE
+Everything is connected.	Alles ist verbunden.
+{0} of {1} done · each one brings more into your phone	{0} von {1} erledigt · jeder bringt mehr auf dein Handy
+the session ended: sign in again	die Sitzung ist beendet: melde dich wieder an
+sign in	anmelden
+look: theme and background picture	Aussehen: Design und Hintergrundbild
+look	Aussehen
+Theme	Design
+the phone's	die des Handys
+dark	dunkel
+light	Licht
+Background	Hintergrund
+no picture	kein Bild
+the app's picture	Bild der App
+the app's picture (none here)	Bild der App (hier keins)
+a photo of mine	ein Foto von mir
+Pick the photo below.	Wähle das Foto unten.
+choose photo	Foto wählen
+Photo set.	Foto gesetzt.
+Veil over the picture	Schleier über dem Bild
+medium	mittel
+strong	stark
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Gilt für alle Apps. Manche Teile ändern sich erst beim nächsten Öffnen. Die Sprache richtet sich nach dem Handy.
+No photo chosen.	Kein Foto gewählt.
+Could not use the photo:	Das Foto ließ sich nicht verwenden:
+screen	Bildschirm
+scale	Skalierung
+text	Text
+system:	System:
+your chats on this phone	deine Chats auf diesem Handy
+WhatsApp contacts in People	WhatsApp-Kontakte in Leute
+a message button on each contact card	eine Nachrichten-Schaltfläche auf jeder Kontaktkarte
+bring them	holen
+WhatsApp always connected	WhatsApp immer verbunden
+messages arrive at once, even with the screen locked	Nachrichten kommen sofort, auch bei gesperrtem Bildschirm
+turn on	einschalten
+the feed in Gram, messages in Direct, photos in social	der Feed in Gram, Nachrichten in Direct, Fotos in Social
+posts in social and mention alerts	Beiträge in Social und Erwähnungs-Meldungen
+your communities in social	deine Communities in Social
+Google account in YouTube	Google-Konto in YouTube
+your subscriptions and likes	deine Abos und Likes
+thanks	danke
+The newspapers	Die Zeitungen
+The Windows 10 Mobile community	Die Windows-10-Mobile-Community
+Made by Rocka, not for profit.	Von Rocka gemacht, ohne Gewinn.
+close	schließen

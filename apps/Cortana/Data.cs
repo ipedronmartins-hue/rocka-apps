@@ -620,6 +620,8 @@ namespace Cortana
 
         // ---- calendar ----
 
+        /// <summary>The last reading of the calendar went well: an empty list is then really nothing booked.</summary>
+        internal static bool AgendaRead = true;
         public static async Task<List<Appt>> AgendaAsync(int days)
         {
 #if DEBUG
@@ -628,7 +630,7 @@ namespace Cortana
             List<Appt> list = new List<Appt>();
             try
             {
-                AppointmentStore store = await AppointmentManager.RequestStoreAsync(AppointmentStoreAccessType.AllCalendarsReadOnly);
+                AppointmentStore store = await AppointmentManager.RequestStoreAsync(AppointmentStoreAccessType.AllCalendarsReadOnly); AgendaRead = true;
                 FindAppointmentsOptions options = new FindAppointmentsOptions { MaxCount = 40 };
                 options.FetchProperties.Add(AppointmentProperties.Subject);
                 options.FetchProperties.Add(AppointmentProperties.StartTime);
@@ -642,7 +644,7 @@ namespace Cortana
                     list.Add(new Appt { Subject = a.Subject, Where = a.Location, Day = day, When = a.AllDay ? L.T("dia todo", "all day") : start.ToString("HH:mm", CultureInfo.InvariantCulture), Start = start, End = a.AllDay ? DateTime.MinValue : start + (a.Duration > TimeSpan.FromMinutes(15) ? a.Duration : TimeSpan.FromMinutes(15)) });
                 }
             }
-            catch (Exception) { }
+            catch (Exception) { AgendaRead = false; }
             // the reminders of the Notas in the same list, in their place by time (the late ones first)
             try { list.AddRange(await Lembrar.AgendaAsync(days)); } catch (Exception) { }
             list.Sort((x, y) => x.Start.CompareTo(y.Start));

@@ -33,22 +33,31 @@ namespace Bluesky
         public Visibility TextVisibility { get { return string.IsNullOrEmpty(Text) ? Visibility.Collapsed : Visibility.Visible; } }
     }
 
-    // Parte com conta: entrar com a palavra-passe de aplicacao (que se cria nas definicoes do Bluesky), ler a linha
+    // Parte com conta: entrar na pagina do Bluesky (Oauth.cs) ou com uma palavra-passe de aplicacao, ler a linha
     // cronologica e avisos, publicar, responder, gostar, repostar e seguir. A palavra-passe nunca e guardada: so a sessao.
     internal static partial class Bsky
     {
         private const string Pds = "https://bsky.social/xrpc/";
         private const string Vault = "Bluesky";
-        private static string _access, _refresh;
+        private static string _access, _refresh;      // signed in with an app password
+        private static Oauth.Sessao _oauth;            // signed in on Bluesky's page
 
         public static string MyHandle { get; private set; }
         public static string MyDid { get; private set; }
-        public static bool LoggedIn { get { return !string.IsNullOrEmpty(_access); } }
+        public static bool LoggedIn { get { return _oauth != null || !string.IsNullOrEmpty(_access); } }
 
         // ---------- sessao ----------
 
-        public static bool RestoreSession()
+        // the background task and the pages share one session: it is read, changed and kept by one at a time
+        private static readonly object Gate = new object();
+        /// <summary>The session came or went without the main page asking.</summary>
+        public static Action Changed;
+
+        public static bool RestoreSession() { lock (Gate) return RestoreCore(); }
+
+        private static bool RestoreCore()
         {
+            if (LoggedIn) return true;   // what is in use is newer than what is kept: a renewal may be on its way
             try
             {
                 PasswordVault vault = new PasswordVault();
@@ -57,9 +66,9 @@ namespace Bluesky
                 PasswordCredential c = all[0];
                 c.RetrievePassword();
                 JsonObject o = JsonObject.Parse(c.Password);
-                _access = Str(o, "a");
-                _refresh = Str(o, "r");
                 MyDid = Str(o, "d");
+                if (Str(o, "k").Length > 0) _oauth = new Oauth.Sessao { Access = Str(o, "a"), Refresh = Str(o, "r"), Did = MyDid, Key = Str(o, "k"), Home = Str(o, "h"), Until = (long)Num(o, "u") };
+                else { _access = Str(o, "a"); _refresh = Str(o, "r"); }
                 MyHandle = c.UserName;
                 return LoggedIn;
             }
@@ -69,18 +78,32 @@ namespace Bluesky
             }
         }
 
-        private static void SaveSession()
+        // a renewed session that is not kept is lost when the app closes: tried twice
+        private static void SaveSession() 
+        {
+            if (SaveCore() == null) return;
+            Exception ex = SaveCore();
+            if (ex != null) Rocka.Falhas.Write("cofre", ex, "a sessão não ficou guardada");   // the vault's own words, never what was to be kept
+        }
+
+        private static Exception SaveCore()
         {
             try
             {
-                ClearVault();
                 JsonObject o = new JsonObject();
-                o["a"] = JsonValue.CreateStringValue(_access ?? string.Empty);
-                o["r"] = JsonValue.CreateStringValue(_refresh ?? string.Empty);
+                Oauth.Sessao s = _oauth;
+                o["a"] = JsonValue.CreateStringValue((s != null ? s.Access : _access) ?? string.Empty);
+                o["r"] = JsonValue.CreateStringValue((s != null ? s.Refresh : _refresh) ?? string.Empty);
+                if (s != null) { o["k"] = JsonValue.CreateStringValue(s.Key); o["h"] = JsonValue.CreateStringValue(s.Home); o["u"] = JsonValue.CreateNumberValue(s.Until); }
                 o["d"] = JsonValue.CreateStringValue(MyDid ?? string.Empty);
-                new PasswordVault().Add(new PasswordCredential(Vault, MyHandle ?? "conta", o.Stringify()));
+                // the new one takes the place of the old before anything is thrown away
+                PasswordVault vault = new PasswordVault();
+                string name = MyHandle ?? "conta";
+                vault.Add(new PasswordCredential(Vault, name, o.Stringify()));
+                foreach (PasswordCredential c in vault.FindAllByResource(Vault)) if (c.UserName != name) vault.Remove(c);
+                return null;
             }
-            catch (Exception) { }
+            catch (Exception ex) { return ex; }
         }
 
         private static void ClearVault()
@@ -95,11 +118,125 @@ namespace Bluesky
 
         public static void Logout()
         {
+            Oauth.Sessao gone;
+            lock (Gate) { gone = _oauth; Clear(); }
+            if (gone != null) { Task end = EndAsync(gone); }
+        }
+
+        private static void Clear()
+        {
+            _oauth = null;
             _access = null;
             _refresh = null;
             MyDid = null;
             MyHandle = null;
             ClearVault();
+        }
+
+        /// <summary>The app is going to sleep: a renewal on its way is waited for a little, because its answer comes only once.</summary>
+        public static async Task SettleAsync() { if (await RefreshGate.WaitAsync(4000)) RefreshGate.Release(); }
+
+        private static async Task EndAsync(Oauth.Sessao s) { try { await Oauth.EndAsync(s); } catch (Exception) { } }
+
+        // ---------- entrar na pagina do Bluesky, no Metro ----------
+
+        private const string Asked = "BlueskyEntrar";   // in the vault: it has the key of the session to be
+
+        /// <summary>The address of Bluesky's page for this sign-in; the answer comes back to AnswerAsync.</summary>
+        public static async Task<Uri> AskAsync()
+        {
+            Tuple<Uri, Oauth.Pedido> r = await Oauth.AskAsync();
+            JsonObject o = new JsonObject();
+            o["s"] = JsonValue.CreateStringValue(r.Item2.State); o["p"] = JsonValue.CreateStringValue(r.Item2.Proof); o["k"] = JsonValue.CreateStringValue(r.Item2.Key); o["t"] = JsonValue.CreateNumberValue(r.Item2.At);
+            new PasswordVault().Add(new PasswordCredential(Asked, "pedido", o.Stringify()));
+            return r.Item1;
+        }
+
+        private static Oauth.Pedido Pending()
+        {
+            try
+            {
+                PasswordCredential c = new PasswordVault().Retrieve(Asked, "pedido");
+                c.RetrievePassword();
+                JsonObject o = JsonObject.Parse(c.Password);
+                return Math.Abs(DateTimeOffset.UtcNow.ToUnixTimeSeconds() - Num(o, "t")) > 1800 ? null : new Oauth.Pedido { State = Str(o, "s"), Proof = Str(o, "p"), Key = Str(o, "k") };
+            }
+            catch (Exception) { return null; }   // nobody asked
+        }
+
+        /// <summary>Bluesky's page answered. False when that is not the answer to what was asked here.</summary>
+        public static async Task<bool> AnswerAsync(Uri answer)
+        {
+            Oauth.Pedido p = Pending();
+            string state;
+            if (LoggedIn || p == null || !Oauth.Query(answer).TryGetValue("state", out state) || state != p.State) return false;
+            PasswordVault vault = new PasswordVault();
+            vault.Remove(vault.Retrieve(Asked, "pedido"));   // it serves once
+            Oauth.Sessao s = await Oauth.AnswerAsync(answer, p);
+            if (s == null) return false;
+            lock (Gate)
+            {
+                Clear();
+                MyDid = s.Did; MyHandle = s.Did;
+                _oauth = s;
+                SaveSession();   // kept before the name is asked for
+            }
+            await NameAsync(s);
+            return true;
+        }
+
+        // the name to show, in place of the number of the account
+        private static async Task NameAsync(Oauth.Sessao s)
+        {
+            string handle;
+            try { handle = (await ProfileAsync(s.Did)).Handle; } catch (Exception) { return; }   // asked again at the next renewal
+            if (!string.IsNullOrEmpty(handle)) lock (Gate) if (_oauth == s) { MyHandle = handle; SaveSession(); }
+        }
+
+        // the renewal token serves once: only one renewal at a time, and the new one is kept before it is used
+        private static async Task RenewAsync(Oauth.Sessao s, string used)
+        {
+            await RefreshGate.WaitAsync();
+            try
+            {
+                if (s.Access != used) return;   // someone else already did it
+                await Oauth.RefreshAsync(s);
+                bool mine;
+                lock (Gate) { mine = _oauth == s; if (mine) SaveSession(); }
+                if (!mine) await EndAsync(s);   // signed out meanwhile
+                else if (MyHandle == s.Did) { Task name = NameAsync(s); }
+            }
+            catch (OauthException ex)
+            {
+                if (ex.Code == "invalid_grant")
+                {
+                    // Bluesky ended it (it lasts a limited time): the app says so instead of trying for ever
+                    bool mine;
+                    lock (Gate) { mine = _oauth == s; if (mine) Clear(); }
+                    if (mine) { Live.Forget(); Action changed = Changed; if (changed != null) changed(); }
+                }
+                if (ex.Code == "invalid_grant") throw new BskyException(401, Rocka.Lang.L("A sessão expirou. Entra outra vez."));
+                throw new BskyException(ex.Status, ex.Message);
+            }
+            finally { RefreshGate.Release(); }
+        }
+
+        private static async Task<string> PageAuthAsync(Oauth.Sessao s, HttpMethod method, string nsid, string query, string json)
+        {
+            Uri to = new Uri(s.Home + "/xrpc/" + nsid + (string.IsNullOrEmpty(query) ? string.Empty : "?" + query));
+            Func<IHttpContent> content = null;
+            if (json != null) content = () => new HttpStringContent(json, Windows.Storage.Streams.UnicodeEncoding.Utf8, "application/json");
+            for (int turn = 0; ; turn++)
+            {
+                string used = s.Access;
+                if (turn == 0 && DateTimeOffset.UtcNow.ToUnixTimeSeconds() > s.Until) { await RenewAsync(s, used); used = s.Access; }
+                try { return await Oauth.SendAsync(s.Key, method, to, content, used); }
+                catch (OauthException ex)
+                {
+                    if (turn > 0 || ex.Status != 401) throw new BskyException(ex.Status, ex.Message);
+                }
+                await RenewAsync(s, used);
+            }
         }
 
         public static async Task LoginAsync(string identifier, string appPassword)
@@ -109,11 +246,15 @@ namespace Bluesky
             body["password"] = JsonValue.CreateStringValue(appPassword.Trim());
             string resp = await SendAsync(HttpMethod.Post, "com.atproto.server.createSession", null, body.Stringify(), null);
             JsonObject o = JsonObject.Parse(resp);
-            _access = Str(o, "accessJwt");
-            _refresh = Str(o, "refreshJwt");
-            MyDid = Str(o, "did");
-            MyHandle = Str(o, "handle");
-            SaveSession();
+            lock (Gate)
+            {
+                Clear();
+                _access = Str(o, "accessJwt");
+                _refresh = Str(o, "refreshJwt");
+                MyDid = Str(o, "did");
+                MyHandle = Str(o, "handle");
+                SaveSession();
+            }
         }
 
         private static readonly System.Threading.SemaphoreSlim RefreshGate = new System.Threading.SemaphoreSlim(1, 1);
@@ -136,16 +277,21 @@ namespace Bluesky
 
         private static async Task<bool> RefreshCoreAsync()
         {
-            if (string.IsNullOrEmpty(_refresh)) return false;
+            string sent = _refresh;
+            if (string.IsNullOrEmpty(sent)) return false;
             try
             {
-                string resp = await SendAsync(HttpMethod.Post, "com.atproto.server.refreshSession", null, null, _refresh);
+                string resp = await SendAsync(HttpMethod.Post, "com.atproto.server.refreshSession", null, null, sent);
                 JsonObject o = JsonObject.Parse(resp);
-                _access = Str(o, "accessJwt");
-                _refresh = Str(o, "refreshJwt");
-                if (!string.IsNullOrEmpty(Str(o, "did"))) MyDid = Str(o, "did");
-                if (!string.IsNullOrEmpty(Str(o, "handle"))) MyHandle = Str(o, "handle");
-                SaveSession();
+                lock (Gate)
+                {
+                    if (_refresh != sent) return false;   // signed out meanwhile
+                    _access = Str(o, "accessJwt");
+                    _refresh = Str(o, "refreshJwt");
+                    if (!string.IsNullOrEmpty(Str(o, "did"))) MyDid = Str(o, "did");
+                    if (!string.IsNullOrEmpty(Str(o, "handle"))) MyHandle = Str(o, "handle");
+                    SaveSession();
+                }
                 return true;
             }
             catch (Exception)
@@ -187,7 +333,9 @@ namespace Bluesky
         // pedido com sessao; se o acesso expirou, renova-o uma vez e repete
         private static async Task<string> AuthAsync(HttpMethod method, string nsid, string query, string json)
         {
-            if (!LoggedIn) throw new BskyException(401, "Sem sessão iniciada.");
+            Oauth.Sessao page = _oauth;
+            if (page != null) return await PageAuthAsync(page, method, nsid, query, json);
+            if (!LoggedIn) throw new BskyException(401, Rocka.Lang.L("Sem sessão iniciada."));
             bool expired = false;
             string usedAccess = _access;
             try
@@ -200,7 +348,7 @@ namespace Bluesky
                 else throw;
             }
             if (expired && await RefreshAsync(usedAccess)) return await SendAsync(method, nsid, query, json, _access);
-            throw new BskyException(401, "A sessão expirou. Entra outra vez.");
+            throw new BskyException(401, Rocka.Lang.L("A sessão expirou. Entra outra vez."));
         }
 
         // ---------- leitura com conta ----------
@@ -236,17 +384,17 @@ namespace Bluesky
                 JsonObject n = v.GetObject();
                 JsonObject author = Obj(n, "author");
                 JsonObject record = Obj(n, "record");
-                string who = author == null ? "Alguém" : (Str(author, "displayName").Length > 0 ? Str(author, "displayName") : "@" + Str(author, "handle"));
+                string who = author == null ? Rocka.Lang.L("Alguém") : (Str(author, "displayName").Length > 0 ? Str(author, "displayName") : "@" + Str(author, "handle"));
                 string reason = Str(n, "reason");
                 string line;
                 switch (reason)
                 {
-                    case "like": line = who + " gostou da tua publicação"; break;
-                    case "repost": line = who + " repostou a tua publicação"; break;
-                    case "follow": line = who + " começou a seguir-te"; break;
-                    case "reply": line = who + " respondeu-te"; break;
-                    case "mention": line = who + " mencionou-te"; break;
-                    case "quote": line = who + " citou a tua publicação"; break;
+                    case "like": line = who + Rocka.Lang.L(" gostou da tua publicação"); break;
+                    case "repost": line = who + Rocka.Lang.L(" repostou a tua publicação"); break;
+                    case "follow": line = who + Rocka.Lang.L(" começou a seguir-te"); break;
+                    case "reply": line = who + Rocka.Lang.L(" respondeu-te"); break;
+                    case "mention": line = who + Rocka.Lang.L(" mencionou-te"); break;
+                    case "quote": line = who + Rocka.Lang.L(" citou a tua publicação"); break;
                     default: line = who + " · " + reason; break;
                 }
                 DateTimeOffset when;

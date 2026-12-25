@@ -51,11 +51,14 @@
     <IlcTargetPlatformSdkLibPath>$(MSBuildThisFileDirectory)..\..\libfix</IlcTargetPlatformSdkLibPath>
   </PropertyGroup>
   <ItemGroup>
+    <Content Include="en.txt" />
+    <Compile Include="..\Common\Lang.cs"><Link>Common\Lang.cs</Link></Compile>
     <Compile Include="..\Common\Links.cs"><Link>Common\Links.cs</Link></Compile>
     <Compile Include="..\Common\Resumo.cs"><Link>Common\Resumo.cs</Link></Compile><Compile Include="..\Common\Partilha.cs"><Link>Common\Partilha.cs</Link></Compile>
     <Compile Include="..\Common\Falhas.cs"><Link>Shared\Falhas.cs</Link></Compile>
     <Compile Include="App.xaml.cs"><DependentUpon>App.xaml</DependentUpon></Compile>
     <Compile Include="Auth.cs" />
+    <Compile Include="Oauth.cs" />
     <Compile Include="Live.cs" />
     <Compile Include="Look.cs" />
     <Compile Include="Bsky.cs" />
@@ -93,6 +96,13 @@
     <Page Include="MainPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
     <Page Include="PostListPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
     <Page Include="ThreadPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="lang\de.txt" />
+    <Content Include="lang\es.txt" />
+    <Content Include="lang\fr.txt" />
+    <Content Include="lang\it.txt" />
+    <Content Include="lang\uk.txt" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NETCore.UniversalWindowsPlatform"><Version>6.2.14</Version></PackageReference>

@@ -161,3 +161,32 @@ The download stopped halfway. Try again.	Il download si è interrotto. Riprova.
 close	chiudi
 previous	precedente
 next	successivo
+file:	file:
+Saved to Downloads:	Salvato in Download:
+This list could not be read now. It was left as it was; try again.	Questa lista ora non si può leggere. È rimasta com'era; riprova.
+I could not go back to the app. Open it yourself and touch sign in again.	Non riesco a tornare all'app. Aprila tu e tocca di nuovo accedi.
+save	salva
+something failed on the phone	qualcosa non ha funzionato sul telefono
+It took too long. Try again.	Ci è voluto troppo. Riprova.
+No connection. Check the internet and try again.	Nessuna connessione. Controlla internet e riprova.
+The phone is out of space.	Il telefono non ha più spazio.
+The phone is out of memory. Close other apps.	Il telefono non ha più memoria. Chiudi altre app.
+The server refused the request.	Il server ha rifiutato la richiesta.
+This is no longer available.	Non è più disponibile.
+Too many requests. Wait a little.	Troppe richieste. Aspetta un po'.
+The server has a problem. Try later.	Il server ha un problema. Riprova più tardi.
+The file is no longer there.	Il file non c'è più.
+The phone said no. Check this app's permissions.	Il telefono ha detto di no. Controlla i permessi dell'app.
+try again	riprova
+The newspapers	I giornali
+The Windows 10 Mobile community	La comunità di Windows 10 Mobile
+Made by Rocka, not for profit.	Fatto da Rocka, senza scopo di lucro.
+This could not be read now. It was left as it was; try again.	Ora non si può leggere. È rimasto com'era; riprova.
+The backup file is damaged or incomplete. Nothing was changed.	Il file di backup è danneggiato o incompleto. Niente è cambiato.
+One of the parts changed during the backup. Try again.	Una parte è cambiata durante il backup. Riprova.
+This file is not a backup of these apps.	Questo file non è un backup di queste app.
+This backup was made by a newer version. Update this app first.	Questo backup viene da una versione più nuova. Prima aggiorna l'app.
+The password does not open this backup.	La password non apre questo backup.
+This was kept by a newer version of this app. Update it first.	Questo è stato salvato da una versione più nuova dell'app. Prima aggiornala.
+The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Il registro del ripristino precedente è danneggiato e non si può più annullare. Scegli "va bene così" per continuare.
+One part was put back by another version of this app. Update it and try again.	Una parte è stata ripristinata da un'altra versione dell'app. Aggiornala e riprova.

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -13,15 +13,18 @@ namespace Rocka
 {
     /// <summary>
     /// The person's Google account, one for all our apps: signed in once in any of them, there in the others (as Gram and Direct share theirs).
-    /// Signed in as a TV signs in (OAuth 2.0 for limited-input devices): a QR code or a short code, accepted on another screen. No password and
+    /// Signed in on Google's own page, in Metro, with the usual email and password (OAuth 2.0 for installed apps, with PKCE): Google sends the browser to an
+    /// address of this phone, and Metro hands it to the app that asked. A client of the TV kind, from before, still works: signed in as a TV signs in (OAuth 2.0 for limited-input devices): a QR code or a short code, accepted on another screen. No password and
     /// no browser cookie ever reach an app. The client is the person's own, made in their Google Cloud project, never another app's. It and the
     /// authorisation are kept in the folder only our apps see, encrypted for this phone's user. Signing out in one signs out of all.
-    /// What this way of signing in allows is Google's list: YouTube, and in Drive only the files our apps put there. Gmail, Photos, Calendar
+    /// What the TV way allows is Google's list: YouTube, and in Drive only the files our apps put there. Gmail, Photos, Calendar
     /// and Contacts are not in it (developers.google.com/identity/protocols/oauth2/limited-input-device, "Allowed scopes").
     /// </summary>
     internal static class ContaGoogle
     {
-        public const string YouTube = "https://www.googleapis.com/auth/youtube", Drive = "https://www.googleapis.com/auth/drive.file";
+        public const string YouTube = "https://www.googleapis.com/auth/youtube", Drive = "https://www.googleapis.com/auth/drive.file", Mail = "https://mail.google.com/";
+        /// <summary>Where Google sends the browser back to; Metro knows it (MainPage.TabState) and opens the app named in it.</summary>
+        public const string Return = "http://127.0.0.1:53682/";
         private const string FileName = "google.partilha.bin", OldVault = "RockaTubo";
         private static readonly HttpClient Http = new HttpClient();
         private static readonly SemaphoreSlim _one = new SemaphoreSlim(1, 1);
@@ -37,6 +40,14 @@ namespace Rocka
 
         // as it was at the last ReadAsync
         public static bool HasClient { get { return Of("id").Length > 0 && Of("secret").Length > 0; } }
+        /// <summary>The client signs in on a page (type "Desktop app"), and not with a code as a TV does.</summary>
+        public static bool ByPage { get { return (HasClient && Of("page").Length > 0) || Waiting; } }
+        // a client chosen while another is in use: it takes its place only once it has signed in
+        private static bool Waiting { get { return Of("id2").Length > 0 && Of("secret2").Length > 0; } }
+        private static string PageId { get { return Of(Waiting ? "id2" : "id"); } }
+        private static string PageSecret { get { return Of(Waiting ? "secret2" : "secret"); } }
+        /// <summary>The address of the account; empty when it came in the TV way.</summary>
+        public static string Email { get { return SignedIn ? Of("email") : string.Empty; } }
         public static bool SignedIn { get { return HasClient && Of("refresh").Length > 0; } }
         public static bool Can(string scope) { return SignedIn && (" " + Of("scope") + " ").Contains(" " + scope + " "); }
 
@@ -130,17 +141,23 @@ namespace Rocka
         public static async Task SignOutAsync()
         {
             _access = null;
-            await ChangeAsync(o => { o.Remove("refresh"); o.Remove("scope"); });
+            await ChangeAsync(o => { o.Remove("refresh"); o.Remove("scope"); o.Remove("email"); });
             await Formatos.ForgetAsync("tubo");   // its channels' videos, on the Cortana's page
         }
 
-        public static Task SetClientAsync(string id, string secret)
+        public static Task SetClientAsync(string id, string secret, bool page)
         {
-            return ChangeAsync(o => { o.Remove("refresh"); o.Remove("scope"); o["id"] = JsonValue.CreateStringValue(id.Trim()); o["secret"] = JsonValue.CreateStringValue(secret.Trim()); });
+            if (page && SignedIn) return ChangeAsync(o => { o["id2"] = JsonValue.CreateStringValue(id.Trim()); o["secret2"] = JsonValue.CreateStringValue(secret.Trim()); });
+            return ChangeAsync(o => { o.Remove("refresh"); o.Remove("scope"); o.Remove("email"); o.Remove("page"); o.Remove("id2"); o.Remove("secret2"); if (page) o["page"] = JsonValue.CreateStringValue("1"); o["id"] = JsonValue.CreateStringValue(id.Trim()); o["secret"] = JsonValue.CreateStringValue(secret.Trim()); });
         }
 
         // what the old client was given is worth nothing to another
-        public static Task ForgetClientAsync() { _access = null; return ChangeAsync(o => { o.Remove("id"); o.Remove("secret"); o.Remove("refresh"); o.Remove("scope"); }); }
+        private static Task ForgetClientAsync(string id)
+        {
+            if (Of("id2") == id) return ChangeAsync(o => { if (o.GetNamedString("id2", string.Empty) != id) return; o.Remove("id2"); o.Remove("secret2"); });
+            if (Of("id") != id) return Task.FromResult(0);   // another has taken its place meanwhile
+            _access = null; return ChangeAsync(o => { if (o.GetNamedString("id", string.Empty) != id) return; o.Remove("id"); o.Remove("secret"); o.Remove("refresh"); o.Remove("scope"); o.Remove("email"); o.Remove("page"); });
+        }
 
         private static bool BadClient(string error) { return error == "invalid_client" || error == "deleted_client"; }
 
@@ -154,7 +171,10 @@ namespace Rocka
                 if (!all.ContainsKey(kind) || all[kind].ValueType != JsonValueType.Object) continue;
                 JsonObject o = all[kind].GetObject();
                 string id = o.GetNamedString("client_id", string.Empty), secret = o.GetNamedString("client_secret", string.Empty);
-                if (id.Length > 0 && secret.Length > 0) return new[] { id, secret };
+                // only the kind that comes back to an address of this device says "http://localhost" in its file
+                bool page = false; IJsonValue to;
+                if (kind == "installed" && o.TryGetValue("redirect_uris", out to) && to.ValueType == JsonValueType.Array) foreach (IJsonValue v in to.GetArray()) page |= v.ValueType == JsonValueType.String && v.GetString().StartsWith("http://localhost", StringComparison.Ordinal);
+                if (id.Length > 0 && secret.Length > 0) return new[] { id, secret, page ? "1" : string.Empty };
             }
             return null;
         }
@@ -166,8 +186,8 @@ namespace Rocka
             {
                 case "invalid_client":
                 case "deleted_client":
-                    return Lingua.T("A Google não reconhece o cliente. Confirma que o ficheiro é o certo e que o cliente é do tipo \"TVs and Limited Input devices\". Toca outra vez em entrar para o voltares a escolher.",
-                        "Google does not know this client. Check that it is the right file and that the client is of the type \"TVs and Limited Input devices\". Touch sign in again to choose it again.");
+                    return Lingua.T("A Google não reconhece o cliente. Confirma que o ficheiro é o certo e que o cliente é do tipo \"Desktop app\". Toca outra vez em entrar para o voltares a escolher.",
+                        "Google does not know this client. Check that it is the right file and that the client is of the type \"Desktop app\". Touch sign in again to choose it again.");
                 case "access_denied":
                     return Lingua.T("A Google recusou a entrada. O mais provável: o teu projeto está em \"Testing\" e o teu email não está na lista. Em Google Auth Platform > Audience, junta-o a \"Test users\" ou publica a app. Depois tenta de novo.",
                         "Google refused. Most likely your project is in \"Testing\" and your email is not on its list. In Google Auth Platform > Audience, add it to \"Test users\" or publish the app. Then try again.");
@@ -194,6 +214,68 @@ namespace Rocka
             }
         }
 
+        // ---- on Google's page, in Metro ----
+
+        private static string Web64(byte[] b) { return Convert.ToBase64String(b).TrimEnd('=').Replace('+', '-').Replace('/', '_'); }
+        private static string Chance() { byte[] b; CryptographicBuffer.CopyToByteArray(CryptographicBuffer.GenerateRandom(32), out b); return Web64(b); }
+
+        /// <summary>The address of Google's page for this app ("rocka-gmail"). What proves that the answer is for this question waits in the app's own settings: the phone may close the app while the browser is in front.</summary>
+        public static string PageAsk(string app)
+        {
+            string state = Chance(), proof = Chance(); byte[] hash;
+            CryptographicBuffer.CopyToByteArray(Windows.Security.Cryptography.Core.HashAlgorithmProvider.OpenAlgorithm("SHA256").HashData(CryptographicBuffer.ConvertStringToBinary(proof, BinaryStringEncoding.Utf8)), out hash);
+            ApplicationData.Current.LocalSettings.Values["google-volta"] = state + "|" + proof + "|" + DateTimeOffset.UtcNow.ToUnixTimeSeconds() + "|" + app;
+            // everything at once, so no other app has to ask again
+            return "https://accounts.google.com/o/oauth2/v2/auth?response_type=code&access_type=offline&prompt=consent&client_id=" + Uri.EscapeDataString(PageId) + "&redirect_uri=" + Uri.EscapeDataString(Return + app)
+                + "&scope=" + Uri.EscapeDataString("openid email " + Mail + " " + YouTube + " " + Drive) + "&state=" + state + "&code_challenge_method=S256&code_challenge=" + Web64(hash);
+        }
+
+        public static void PageForget() { ApplicationData.Current.LocalSettings.Values.Remove("google-volta"); }
+
+        /// <summary>What Google's page answered. True when signed in; false, with LastError, when not. An answer nobody asked for is ignored (null).</summary>
+        public static async Task<bool?> PageAnswerAsync(Uri answer)
+        {
+            Dictionary<string, string> q = new Dictionary<string, string>();
+            foreach (string part in answer.Query.TrimStart('?').Split('&')) { int eq = part.IndexOf('='); if (eq > 0) q[part.Substring(0, eq)] = Uri.UnescapeDataString(part.Substring(eq + 1).Replace('+', ' ')); }
+            object kept; string state, code, error;
+            string[] ask = ApplicationData.Current.LocalSettings.Values.TryGetValue("google-volta", out kept) ? (kept as string ?? string.Empty).Split('|') : new string[0];
+            long at;
+            if (ask.Length != 4 || !q.TryGetValue("state", out state) || state != ask[0] || !long.TryParse(ask[2], out at)) return null;
+            PageForget();   // good for one answer
+            LastError = null;
+            if (DateTimeOffset.UtcNow.ToUnixTimeSeconds() - at > 1800) { LastError = Explain("expired_token", null); return false; }
+            if (q.TryGetValue("error", out error)) { LastError = Explain(error, null); return false; }
+            if (!q.TryGetValue("code", out code)) { LastError = Explain("invalid_grant", null); return false; }
+            await ReadAsync();
+            string id = PageId, secret = PageSecret;
+            JsonObject o = await PostAsync("https://oauth2.googleapis.com/token", new Dictionary<string, string>
+            {
+                { "client_id", id }, { "client_secret", secret }, { "code", code }, { "code_verifier", ask[1] }, { "redirect_uri", Return + ask[3] }, { "grant_type", "authorization_code" }
+            });
+            error = o.GetNamedString("error", string.Empty);
+            if (BadClient(error)) await ForgetClientAsync(id);
+            if (error.Length > 0) { LastError = Explain(error, o.GetNamedString("error_description", string.Empty)); return false; }
+            string refresh = o.GetNamedString("refresh_token", string.Empty), scope = o.GetNamedString("scope", string.Empty), email = Address(o.GetNamedString("id_token", string.Empty));
+            if (refresh.Length == 0 || email.Length == 0) { LastError = Lingua.T("A Google aceitou, mas não deu uma entrada que dure. Tenta outra vez.", "Google accepted, but did not give a lasting sign-in. Try again."); return false; }
+            await ChangeAsync(k => { k["id"] = JsonValue.CreateStringValue(id); k["secret"] = JsonValue.CreateStringValue(secret); k["page"] = JsonValue.CreateStringValue("1"); k.Remove("id2"); k.Remove("secret2"); k["refresh"] = JsonValue.CreateStringValue(refresh); k["scope"] = JsonValue.CreateStringValue(scope); k["email"] = JsonValue.CreateStringValue(email); k["which"] = JsonValue.CreateStringValue(Guid.NewGuid().ToString("N")); });
+            Fresh(o);
+            return true;
+        }
+
+        // the address inside the card Google sends with the token, straight from its server
+        private static string Address(string card)
+        {
+            try
+            {
+                string b = card.Split('.')[1].Replace('-', '+').Replace('_', '/');
+                byte[] raw = Convert.FromBase64String(b.PadRight((b.Length + 3) / 4 * 4, '='));
+                return JsonObject.Parse(System.Text.Encoding.UTF8.GetString(raw, 0, raw.Length)).GetNamedString("email", string.Empty);
+            }
+            catch (Exception) { return string.Empty; }
+        }
+
+        // ---- as a TV ----
+
         /// <summary>The code to show and where to type it; then <see cref="WaitAsync"/> until the person accepts.</summary>
         public static async Task<JsonObject> StartAsync()
         {
@@ -205,7 +287,7 @@ namespace Rocka
                 if (o.GetNamedString("error", string.Empty) != "invalid_scope") break;
             }
             string error = o.GetNamedString("error", string.Empty);
-            if (BadClient(error)) await ForgetClientAsync();   // chosen again next time
+            if (BadClient(error)) await ForgetClientAsync(Of("id"));   // chosen again next time
             if (error.Length > 0) throw new InvalidOperationException(Explain(error, o.GetNamedString("error_description", string.Empty)));
             return o;
         }
@@ -239,7 +321,7 @@ namespace Rocka
                 string error = o.GetNamedString("error", string.Empty);
                 if (error == "authorization_pending") continue;
                 if (error == "slow_down") { every += 5; continue; }
-                if (BadClient(error)) await ForgetClientAsync();   // the secret is only looked at here: chosen again next time
+                if (BadClient(error)) await ForgetClientAsync(Of("id"));   // the secret is only looked at here: chosen again next time
                 if (error.Length > 0) { LastError = Explain(error, o.GetNamedString("error_description", string.Empty)); return false; }
                 string refresh = o.GetNamedString("refresh_token", string.Empty), scope = o.GetNamedString("scope", string.Empty);
                 if (refresh.Length == 0) { LastError = Lingua.T("A Google aceitou, mas não deu uma entrada que dure. Tenta outra vez.", "Google accepted, but did not give a lasting sign-in. Try again."); return false; }
@@ -266,7 +348,7 @@ namespace Rocka
             await ReadAsync();
             if (!SignedIn) return null;
             if (_access != null && DateTimeOffset.UtcNow < _accessUntil) return _access;
-            string refresh = Of("refresh");
+            string refresh = Of("refresh"), client = Of("id");
             JsonObject o = await PostAsync("https://oauth2.googleapis.com/token", new Dictionary<string, string>
             {
                 { "client_id", Of("id") }, { "client_secret", Of("secret") }, { "refresh_token", refresh }, { "grant_type", "refresh_token" }
@@ -279,8 +361,9 @@ namespace Rocka
                 if (Of("refresh") == refresh) { await SignOutAsync(); Passos.Session("tubo", "tubo.google", false); }
                 return null;
             }
-            if (BadClient(error)) await ForgetClientAsync();
+            if (BadClient(error)) await ForgetClientAsync(client);
             if (error.Length > 0) throw new InvalidOperationException(Explain(error, o.GetNamedString("error_description", string.Empty)));
+            if (Of("refresh") != refresh) return await TokenAsync();   // another account came in meanwhile: this token is of the one before
             Fresh(o);
             return _access;
         }

@@ -44,6 +44,12 @@ namespace Gram
             Feed.Loaded += (s, e) => HookPull(Feed, () => { _userRefresh = true; LoadFeed(true); });
             Threads.Loaded += (s, e) => HookPull(Threads, LoadThreads);
             MakeHub();
+            Ig.MuteChanged = (id, mute) =>
+            {
+                if (_threadsAll.Count == 0) return;   // not read here yet: nothing of ours to correct
+                foreach (Thread t in _threadsAll.Where(t => t.Id == id)) t.Muted = mute;
+                ApplyThreads(); DirectTileNews(); TellOutside();
+            };
         }
 
         private double FeedOffset { get { ScrollViewer v = FindChild<ScrollViewer>(Feed); return v != null ? v.VerticalOffset : 0; } }
@@ -324,7 +330,7 @@ namespace Gram
                 else foreach (Post p in page.Items) if (_seenPosts.Add(p.Pk)) _feed.Add(p);
                 _next = page.Next;
                 Ui.Trace("feed: " + _feed.Count + " no ecra, " + clock.ElapsedMilliseconds + " ms");
-                if (fresh && Status.Text == "a atualizar...") Say(null);
+                if (fresh && Status.Text == Rocka.Lang.L("a atualizar...")) Say(null);
                 if (fresh) { Task keep = FeedCache.SaveAsync(_feed, "feed-cache.json", 30, _next); _ahead = 1; Task lockPhoto = LockScreenPhotos.FromFeedAsync(_feed); Task tile = FeedTileAsync(); }
                 if (fresh && _feed.Count == 0) Say("O Instagram não devolveu publicações. Toca em atualizar daqui a pouco.");
             }, quiet);
@@ -518,12 +524,11 @@ namespace Gram
             {
                 List<Thread> threads = await Ig.InboxAsync();
                 _threadsAll.Clear(); _threadsAll.AddRange(threads);
-                LockScreenPhotos.Unread(threads.Count(x => x.Unread));   // the number by the icon on the lock screen
-                LockScreenPhotos.Conversations(threads);                 // and the summary the lock screen app draws
+                TellOutside();
                 GramNotify.Remember(threads);                            // seen here: the 15-minute look does not tell these again
                 ApplyThreads();
                 DirectTileNews();
-                if (Status.Text == "a atualizar...") Say(null);
+                if (Status.Text == Rocka.Lang.L("a atualizar...")) Say(null);
                 if (threads.Count == 0) Say("Sem conversas.");
             });
             _threadsBusy = false;
@@ -552,8 +557,28 @@ namespace Gram
             MenuFlyout menu = new MenuFlyout();
             MenuFlyoutItem delete = new MenuFlyoutItem { Text = "apagar conversa" };
             delete.Click += (s, a) => DeleteThread(t);
+            MenuFlyoutItem mute = new MenuFlyoutItem { Text = Rocka.Lang.L(t.Muted ? "voltar a avisar" : "silenciar (sem avisos)") };
+            mute.Click += (s, a) => MuteThread(t);
+            menu.Items.Add(mute);
             menu.Items.Add(delete);
             menu.ShowAt(element);
+        }
+
+        // what is seen outside the app: the number by the icon, and the summary the lock screen draws; never a silenced conversation
+        private void TellOutside()
+        {
+            LockScreenPhotos.Unread(_threadsAll.Count(x => x.Unread && !x.Muted));
+            Ig.Tell(_threadsAll);
+        }
+
+        private async void MuteThread(Thread t)
+        {
+            bool mute = !t.Muted;
+            await Try(async () =>
+            {
+                await Ig.MuteThreadAsync(t.Id, mute);
+                Say(Rocka.Lang.L(mute ? "Conversa silenciada: chega na mesma, sem aviso." : "Os avisos desta conversa voltaram."));
+            });
         }
 
         private async void DeleteThread(Thread t)
@@ -569,7 +594,7 @@ namespace Gram
             await Try(async () =>
             {
                 await Ig.DeleteThreadAsync(t.Id);
-                _threadsAll.Remove(t); ApplyThreads(); DirectTileNews();
+                _threadsAll.Remove(t); ApplyThreads(); DirectTileNews(); TellOutside();
                 Say("Conversa apagada.");
             });
         }

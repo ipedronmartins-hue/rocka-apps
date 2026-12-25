@@ -16,7 +16,7 @@ namespace Gram
     {
         private const string TaskCheck = "GramCheck", TaskAct = "GramToastAction";
 
-        // Off unless the owner turns them on in the settings (30/11/2026: he does not want Instagram notifications by default).
+        // Off unless the owner turns them on in the settings.
         // A new key, so the old default ("on" when never chosen) does not carry over; when off, RegisterAsync removes the check.
         public static bool On
         {
@@ -98,8 +98,8 @@ namespace Gram
                 Toast(t);
             }
             ApplicationData.Current.LocalSettings.Values["dmSeen"] = string.Join("\n", threads.Take(40).Select(t => t.Id + "\t" + Key(t).Replace("\n", " ")));
-            LockScreenPhotos.Conversations(threads);
-            LockScreenPhotos.Unread(threads.Count(t => t.Unread));
+            Ig.Tell(threads);
+            LockScreenPhotos.Unread(threads.Count(t => t.Unread && !t.Muted));
             Ui.Trace("avisos: " + threads.Count(t => t.Unread) + " por ler, " + Math.Min(told, 3) + " avisos");
         }
 

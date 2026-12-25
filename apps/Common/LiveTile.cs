@@ -22,8 +22,11 @@ namespace Rocka
     /// </summary>
     public static class LiveTile
     {
+        private static int _turn;   // a later Show or Clear ends the one still fetching its pictures: what it had to say is old
+
         public static async Task ShowAsync(IList<TileItem> items)
         {
+            int turn = System.Threading.Interlocked.Increment(ref _turn);
             try
             {
                 TileUpdater updater = TileUpdateManager.CreateTileUpdaterForApplication();
@@ -47,6 +50,7 @@ namespace Rocka
                         }
                         catch (Exception) { image = null; }
                     }
+                    if (turn != _turn) return;
                     XmlDocument x = new XmlDocument();
                     x.LoadXml(Xml(item, image));
                     updater.Update(new TileNotification(x) { Tag = "t" + n });
@@ -71,6 +75,7 @@ namespace Rocka
 
         public static void Clear()
         {
+            System.Threading.Interlocked.Increment(ref _turn);
             try { TileUpdateManager.CreateTileUpdaterForApplication().Clear(); } catch (Exception) { }
         }
 

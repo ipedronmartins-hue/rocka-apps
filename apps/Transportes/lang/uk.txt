@@ -1,0 +1,147 @@
+Transport	Транспорт
+nearby	поруч
+saved	збережено
+lines	лінії
+timetables	розклади
+near me	поруч зі мною
+look and thanks	вигляд і подяки
+name of the stop	назва зупинки
+stop	зупинити
+network	мережа
+Touch near me, or look for a stop by its name.	Торкнись «поруч» або шукай зупинку за назвою.
+The stops you mark with the star stay here.	Зупинки із зірочкою лишаються тут.
+Without this the app asks over the internet and only knows STCP, Metro and CP. Keep here the timetables of the networks you use: they work offline. UNIR only shows if you keep it.	Без цього застосунок питає в інтернеті і знає лише STCP, Metro і CP. Збережи тут розклади своїх мереж: вони працюють офлайн. UNIR з'явиться лише збереженим.
+See in timetables:	Дивись у розкладах:
+has ended	закінчився
+has a new timetable	має новий розклад
+ends on	закінчується
+finding where you are…	шукаю, де ти…
+Location is off for this app. You can turn it on in the phone's settings, under Privacy, or look for the stop by its name.	Місцезнаходження для застосунку вимкнене. Увімкни його в Налаштування, Конфіденційність або шукай зупинку за назвою.
+I could not find where you are. Look for the stop by its name.	Не вдалося визначити, де ти. Шукай зупинку за назвою.
+There are no stops within 800 metres.	У межах 800 метрів зупинок немає.
+Write at least three letters.	Введи щонайменше три літери.
+looking…	шукаю…
+I found no stop with that name.	Зупинки з такою назвою не знайдено.
+asking Porto Digital…	питаю Porto Digital…
+I could not ask over the internet, and the phone has no stops that fit.	Не вдалося спитати в інтернеті, а на телефоні немає відповідних зупинок.
+No internet: only the networks kept on the phone.	Немає інтернету: лише мережі, збережені на телефоні.
+Not here:	Немає тут:
+. Keep in timetables what you use.	. Збережи в розкладах те, чим користуєшся.
+Keep a network in timetables first. The lines and their stops come from there.	Спершу збережи мережу в розкладах. Лінії та зупинки беруться звідти.
+over the internet	через інтернет
+, live	, наживо
+· touch to keep	· торкнись, щоб зберегти
+not kept · touch to keep	не збережено · торкнись, щоб зберегти
+ended on	закінчився
+· touch to update	· торкнись, щоб оновити
+on the phone, good until	на телефоні, дійсний до
+The timetable of	Розклад
+is good until	дійсний до
+update	оновити
+remove	прибрати
+I could not remove the timetable now. Close the app and try again.	Зараз не вдалося прибрати розклад. Закрий застосунок і спробуй ще раз.
+: checking the version…	: перевіряю версію…
+The operator has no timetable in force published now.	Перевізник зараз не опублікував чинного розкладу.
+You already have the newest.	У тебе вже найновіший.
+You are not on Wi-Fi: this uses your data.	Ти не у Wi-Fi: це витратить мобільні дані.
+It takes a little; keep the app open.	Це триватиме трохи; не закривай застосунок.
+keep	зберегти
+not now	не зараз
+: keeping…	: зберігаю…
+The operator took too long to answer. Try again in a while.	Перевізник надто довго не відповідав. Спробуй згодом.
+The timetable the operator publishes already ended, on	Опублікований розклад уже закінчився,
+The new timetable only starts on	Новий розклад починається лише
+. What you had stayed as it was.	. Те, що було, лишилося.
+The operator's file came broken or in a form I do not know. What you had stayed as it was.	Файл перевізника пошкоджений або невідомого вигляду. Те, що було, лишилося.
+I could not keep the timetable. Check the internet and the free space. What you had stayed as it was.	Не вдалося зберегти розклад. Перевір інтернет і вільне місце. Те, що було, лишилося.
+looking at the way…	дивлюся маршрут…
+to	на
+stops)	зупинок)
+This line has no trips in the next days.	Ця лінія не їздить найближчими днями.
+The hours are those of one trip, as an example. Touch a stop to see its departures.	Години одного рейсу, для прикладу. Торкнись зупинки, щоб побачити відправлення.
+There is no way for this trip.	Маршруту цього рейсу немає.
+Hours of the timetable, not live.	Години за розкладом, не наживо.
+I could not see the way.	Не вдалося побачити маршрут.
+save	зберегти
+refresh	оновити
+Kept timetable, good until	Збережений розклад, дійсний до
+. It ends soon: see in timetables if there is another	. Скоро закінчиться: глянь у розкладах, чи є інший
+Porto Digital, at	Porto Digital, о
+Timetable, from Porto Digital	Розклад, від Porto Digital
+No live times now: kept timetable	Зараз немає даних наживо: збережений розклад
+The kept timetable has ended. Update it in timetables.	Збережений розклад закінчився. Онови його в розкладах.
+I could not get the departures over the internet. If you keep this network in timetables, it works without it.	Не вдалося отримати відправлення з інтернету. Якщо зберегти мережу в розкладах, працюватиме без нього.
+This stop is not in the kept timetables. See in timetables if the network is there.	Цієї зупинки немає в збережених розкладах. Глянь, чи є там мережа.
+No departures in the next hours.	Найближчими годинами відправлень немає.
+· tomorrow	· завтра
+timetable	розклад
+cancelled	скасовано
+live	наживо
+min late	хв запізнення
+min early	хв раніше
+now	зараз
+I could not save it. Check the free space.	Не вдалося зберегти. Перевір вільне місце.
+something failed on the phone	щось не вийшло на телефоні
+That did not work. Try again.	Не вийшло. Спробуйте ще раз.
+It took too long. Try again.	Це тривало надто довго. Спробуй ще раз.
+No connection. Check the internet and try again.	Немає з'єднання. Перевір інтернет і спробуй ще раз.
+The phone is out of space.	На телефоні немає місця.
+The phone is out of memory. Close other apps.	Телефону бракує пам'яті. Закрий інші застосунки.
+The server refused the request.	Сервер відхилив запит.
+This is no longer available.	Це більше недоступно.
+Too many requests. Wait a little.	Забагато запитів. Зачекай трохи.
+The server has a problem. Try later.	На сервері проблема. Спробуй пізніше.
+The file is no longer there.	Файлу там більше немає.
+The phone said no. Check this app's permissions.	Телефон відмовив. Перевір дозволи застосунку.
+What failed	Що не вдалося
+The app did not open properly.	Програма відкрилася неправильно.
+try again	спробувати ще раз
+today	сьогодні
+yesterday	вчора
+FIRST STEPS	ПЕРШІ КРОКИ
+Everything is connected.	Усе підключено.
+{0} of {1} done · each one brings more into your phone	{0} з {1} готово · кожен додає щось до телефона
+the session ended: sign in again	сесія завершилась: увійди знову
+sign in	увійти
+look: theme and background picture	вигляд: тема і тло
+look	вигляд
+Theme	Тема
+the phone's	телефону
+dark	темна
+light	світло
+Background	Тло
+no picture	без зображення
+the app's picture	зображення застосунку
+the app's picture (none here)	зображення застосунку (тут немає)
+a photo of mine	моє фото
+Pick the photo below.	Вибери фото нижче.
+choose photo	вибрати фото
+Photo set.	Фото встановлено.
+Veil over the picture	Затемнення зображення
+medium	середній
+strong	сильне
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Діє для всіх застосунків. Дещо зміниться після повторного відкриття. Мова така, як у телефоні.
+No photo chosen.	Фото не вибрано.
+Could not use the photo:	Не вдалося використати фото:
+screen	екран
+scale	масштаб
+text	текст
+system:	система:
+your chats on this phone	твої чати на цьому телефоні
+open	відкрити
+WhatsApp contacts in People	контакти WhatsApp у Людях
+a message button on each contact card	кнопка повідомлення на кожній картці контакту
+bring them	перенести
+WhatsApp always connected	WhatsApp завжди на зв'язку
+messages arrive at once, even with the screen locked	повідомлення приходять одразу, навіть із заблокованим екраном
+turn on	увімкнути
+the feed in Gram, messages in Direct, photos in social	стрічка в Gram, повідомлення в Direct, фото в Social
+posts in social and mention alerts	дописи в соцмережах і сповіщення про згадки
+your communities in social	твої спільноти в соцмережах
+Google account in YouTube	обліковий запис Google у YouTube
+your subscriptions and likes	твої підписки та вподобання
+thanks	подяки
+The newspapers	Газети
+The Windows 10 Mobile community	Спільнота Windows 10 Mobile
+Made by Rocka, not for profit.	Зробив Rocka, без прибутку.
+close	закрити

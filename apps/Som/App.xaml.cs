@@ -38,16 +38,36 @@ namespace Som
         {
             // rocka-som:?radio=<words> or rocka-som:?musica=<words>: that tab, already searched
             OnLaunched(null);
+            if (Rocka.EntrarGoogle.Voltou(args, () => { MainPage page = (Window.Current.Content as Frame)?.Content as MainPage; if (page != null) { var go = page.ShowAccountAsync(); } })) return;   // from Google's page
             ProtocolActivatedEventArgs p = args as ProtocolActivatedEventArgs;
-            MainPage main = (Window.Current.Content as Frame)?.Content as MainPage;
+            Frame frame = Window.Current.Content as Frame;
+            while (p != null && !string.IsNullOrEmpty(p.Uri.Query) && frame != null && frame.CanGoBack) frame.GoBack();   // the player may be over it
+            MainPage main = frame?.Content as MainPage;
             if (p == null || main == null) return;
             var q = Query(p.Uri);
             string w;
-            if (q.TryGetValue("radio", out w)) main.Ask(true, w);
+            if (q.TryGetValue("podcast", out w)) main.AskPodcast(w);
+            else if (q.TryGetValue("radio", out w)) main.Ask(true, w);
             else if (q.TryGetValue("musica", out w)) main.Ask(false, w);
 #if DEBUG
             if (q.TryGetValue("teste", out w)) { if (w == "toca") main.PlayFirst(); else main.TestCommand(w); }
 #endif
+        }
+
+        // songs opened from another app (the files, a message): they play now, in the order they came
+        protected override async void OnFileActivated(FileActivatedEventArgs args)
+        {
+            OnLaunched(null);
+            try
+            {
+                var list = new System.Collections.Generic.List<Track>();
+                foreach (Windows.Storage.IStorageItem i in args.Files) { var f = i as Windows.Storage.StorageFile; if (f != null) list.Add(await Sources.TrackAsync(f)); }
+                Frame frame = Window.Current.Content as Frame;
+                while (frame != null && !(frame.Content is MainPage) && frame.CanGoBack) frame.GoBack();
+                (frame?.Content as MainPage)?.LeaveTube();   // YouTube stops first, or both would sound
+                if (list.Count > 0) await Player.PlayAsync(list, 0);
+            }
+            catch (Exception x) { Rocka.Falhas.Write("som", x, "file"); }
         }
 
         // rocka-<app>:?a=b&c — what the Cortana (or another app) asks this app to open
@@ -67,7 +87,8 @@ namespace Som
         protected override void OnBackgroundActivated(Windows.ApplicationModel.Activation.BackgroundActivatedEventArgs args)
         {
             base.OnBackgroundActivated(args);
-            Rocka.Copia.Serve(args, MinhaCopia.Make);   // the backup, asked by the Cortana
+            if (Rocka.Copia.Serve(args, MinhaCopia.Make)) return;   // the backup, asked by the Cortana
+            Comando.Serve(args);
         }
 
         protected override void OnLaunched(LaunchActivatedEventArgs e)
@@ -81,7 +102,8 @@ namespace Som
                 Rocka.Lang.Attach(root);
                 SystemNavigationManager.GetForCurrentView().BackRequested += (s, a) =>
                 {
-                    if (root.CanGoBack) { root.GoBack(); a.Handled = true; }
+                    Frame now = Window.Current.Content as Frame;   // made anew after the background
+                    if (!a.Handled && now != null && now.CanGoBack) { now.GoBack(); a.Handled = true; }
                 };
             }
             if (root.Content == null) root.Navigate(typeof(MainPage));

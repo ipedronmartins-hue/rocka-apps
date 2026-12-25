@@ -53,7 +53,7 @@ namespace Mapas
                 Rocka.Ui.Aparencia.Ligar(root);
                 Rocka.Lang.Attach(root);
             }
-            string link = p != null && p.Uri.Scheme != "rocka-mapas" ? p.Uri.OriginalString : string.Empty;
+            string link = p != null && p.Uri.Scheme != "rocka-mapas" ? Rocka.Enderecos.Mapa(p.Uri.OriginalString) : string.Empty;
             if (root.Content == null) root.Navigate(typeof(MainPage), link);
             else if (!string.IsNullOrEmpty(link)) (root.Content as MainPage)?.OpenLink(link);
             Window.Current.Activate();

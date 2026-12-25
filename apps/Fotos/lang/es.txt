@@ -1,0 +1,168 @@
+delete album	eliminar álbum
+1 item is not on the phone now.	1 elemento no está ahora en el teléfono.
+items are not on the phone now.	elementos no están ahora en el teléfono.
+The album is empty. Open a photo and choose "add to an album".	El álbum está vacío. Abre una foto y elige «añadir a un álbum».
+take out of the album	quitar del álbum
+Delete the album "	Eliminar el álbum "
+The album goes away. The photos and videos stay on the phone.	El álbum desaparece. Las fotos y vídeos siguen en el teléfono.
+cancel	cancelar
+album name	nombre del álbum
+New album	Álbum nuevo
+create	crear
+name of the first album	nombre del primer álbum
+or the name of a new album	o el nombre de un álbum nuevo
+Add to an album	Añadir a un álbum
+add	añadir
+empty	vacío
+items	elementos
+Clip	Clip
+A short video or a photo, up to 10 seconds, with music over it. It is saved on the phone and can be shared with any app.	Un vídeo corto o una foto, hasta 10 segundos, con música encima. Se guarda en el teléfono y se comparte con cualquier app.
+video or photo	vídeo o foto
+record	grabar
+from the gallery	de la galería
+Nothing chosen.	Nada elegido.
+Starts at (seconds)	Empieza en (segundos)
+Length (seconds)	Duración (segundos)
+Sound of the video	Sonido del vídeo
+music	música
+choose music	elegir música
+no music	sin música
+No music. Choose a music file from the phone.	Sin música. Elige un archivo de música del teléfono.
+The music starts at (seconds)	La música empieza en (segundos)
+Music volume	Volumen de la música
+see and save	ver y guardar
+see	ver
+save	guardar
+share the saved clip	compartir el clip guardado
+I could not open the file:	No pude abrir el archivo:
+· choose how many seconds it stays on screen	· elige cuántos segundos queda en pantalla
+The camera did not open:	La cámara no se abrió:
+Record in the Camera app and choose the video from the gallery.	Graba en la app Cámara y elige el vídeo de la galería.
+This video is too short or cannot be read.	Este vídeo es demasiado corto o no se puede leer.
+· choose where it starts; seconds at most:	· elige dónde empieza; segundos como máximo:
+I could not open the music:	No pude abrir la música:
+I could not show the clip:	No pude mostrar el clip:
+Saving the clip... Do not leave the app.	Guardando el clip... No salgas de la app.
+The phone cannot read this video or this music. Try another file.	El teléfono no puede leer este vídeo o esta música. Prueba con otro archivo.
+The clip was not saved (	El clip no se guardó (
+The clip was not saved:	El clip no se guardó:
+Saved in Videos > Clipe:	Guardado en Vídeos > Clipe:
+Save the clip first.	Guarda primero el clip.
+This folder has no photos.	Esta carpeta no tiene fotos.
+I could not read the folder:	No pude leer la carpeta:
+search	buscar
+camera	cámara
+clip	clip
+refresh	actualizar
+look and thanks	aspecto y agradecimientos
+Photos	Fotos
+recent	recientes
+albums	álbumes
+new album	álbum nuevo
+folders	carpetas
+favourites	favoritos
+There are no photos on the phone yet.	Aún no hay fotos en el teléfono.
+The app has no access to the photos. In Settings, Privacy, turn on access to the picture library for this app.	La app no tiene acceso a las fotos. En Configuración, Privacidad, activa el acceso a la biblioteca de imágenes.
+I could not read the photos:	No pude leer las fotos:
+You have no albums yet. Touch "new album", or open a photo and choose "add to an album".	Aún no tienes álbumes. Toca «álbum nuevo», o abre una foto y elige «añadir a un álbum».
+There are no folders in the picture library.	No hay carpetas en la biblioteca de imágenes.
+Touch the star of a photo to keep it here.	Toca la estrella de una foto para guardarla aquí.
+Search	Buscar
+name, month and year, or 202610	nombre, mes y año, o 202610
+Searches the file name and the date: "October 2026", "2026-10-13" or "202610".	Busca en el nombre y la fecha: "octubre 2026", "2026-10-13" o "202610".
+searching...	buscando...
+Nothing with "	Nada con "
+or more. Write more to narrow it down.	o más. Escribe más para afinar.
+1 result.	1 resultado.
+results.	resultados.
+I could not search:	No pude buscar:
+open with another app	abrir con otra app
+The video is no longer open. Go back and choose it again.	El vídeo ya no está abierto. Vuelve atrás y elígelo otra vez.
+The phone cannot play this video. The format may be newer than the phone.	El teléfono no puede reproducir este vídeo. Quizá el formato sea más nuevo que él.
+favourite	favorito
+share	compartir
+delete	borrar
+add to an album	añadir a un álbum
+make a clip with music	hacer un clip con música
+details	detalles
+Details	Detalles
+open with...	abrir con...
+This video is deleted from the phone:	Este vídeo se elimina del teléfono:
+This photo is deleted from the phone:	Esta foto se elimina del teléfono:
+Delete?	¿Eliminar?
+I could not delete:	No pude eliminar:
+Added to the album "	Añadida al álbum "
+I could not open the video:	No pude abrir el vídeo:
+something failed on the phone	algo falló en el teléfono
+That did not work. Try again.	No ha funcionado. Inténtalo otra vez.
+It took too long. Try again.	Tardó demasiado. Inténtalo de nuevo.
+No connection. Check the internet and try again.	Sin conexión. Comprueba internet e inténtalo de nuevo.
+The phone is out of space.	El teléfono no tiene espacio.
+The phone is out of memory. Close other apps.	El teléfono no tiene memoria. Cierra otras apps.
+The server refused the request.	El servidor rechazó la petición.
+This is no longer available.	Esto ya no está disponible.
+Too many requests. Wait a little.	Demasiadas peticiones. Espera un poco.
+The server has a problem. Try later.	El servidor tiene un problema. Inténtalo más tarde.
+The file is no longer there.	El archivo ya no está ahí.
+The phone said no. Check this app's permissions.	El teléfono dijo que no. Revisa los permisos de esta app.
+What failed	Qué falló
+The app did not open properly.	La app no se abrió bien.
+try again	intentar de nuevo
+today	hoy
+yesterday	ayer
+FIRST STEPS	PRIMEROS PASOS
+Everything is connected.	Todo está conectado.
+{0} of {1} done · each one brings more into your phone	{0} de {1} hechos · cada uno añade algo más a tu teléfono
+the session ended: sign in again	la sesión terminó: entra otra vez
+sign in	iniciar sesión
+look: theme and background picture	aspecto: tema e imagen de fondo
+look	aspecto
+Theme	Tema
+the phone's	el del teléfono
+dark	oscuro
+light	luz
+Background	Fondo
+no picture	sin imagen
+the app's picture	la imagen de la app
+the app's picture (none here)	la imagen de la app (aquí no hay)
+a photo of mine	una foto mía
+Pick the photo below.	Elige la foto abajo.
+choose photo	elegir foto
+Photo set.	Foto puesta.
+Veil over the picture	Velo sobre la imagen
+medium	mediano
+strong	fuerte
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Vale para todas las apps. Algunas partes cambian al volver a abrirlas. El idioma sigue al del teléfono.
+No photo chosen.	Ninguna foto elegida.
+Could not use the photo:	No se pudo usar la foto:
+screen	pantalla
+scale	escala
+text	texto
+system:	sistema:
+your chats on this phone	tus chats en este teléfono
+open	abrir
+WhatsApp contacts in People	Contactos de WhatsApp en Personas
+a message button on each contact card	un botón de mensaje en cada ficha de contacto
+bring them	traerlos
+WhatsApp always connected	WhatsApp siempre conectado
+messages arrive at once, even with the screen locked	los mensajes llegan al momento, aun con la pantalla bloqueada
+turn on	activar
+the feed in Gram, messages in Direct, photos in social	el inicio en Gram, los mensajes en Direct, las fotos en Social
+posts in social and mention alerts	publicaciones en social y avisos de menciones
+your communities in social	tus comunidades en social
+Google account in YouTube	cuenta de Google en YouTube
+your subscriptions and likes	tus suscripciones y me gusta
+thanks	agradecimientos
+The newspapers	Los periódicos
+The Windows 10 Mobile community	La comunidad de Windows 10 Mobile
+Made by Rocka, not for profit.	Hecho por Rocka, sin ánimo de lucro.
+close	cerrar
+This could not be read now. It was left as it was; try again.	No se pudo leer ahora. Quedó como estaba; inténtalo de nuevo.
+The backup file is damaged or incomplete. Nothing was changed.	El archivo de copia está dañado o incompleto. No se cambió nada.
+One of the parts changed during the backup. Try again.	Una de las partes cambió durante la copia. Inténtalo de nuevo.
+This file is not a backup of these apps.	Este archivo no es una copia de estas apps.
+This backup was made by a newer version. Update this app first.	Esta copia la hizo una versión más nueva. Actualiza primero esta app.
+The password does not open this backup.	La contraseña no abre esta copia.
+This was kept by a newer version of this app. Update it first.	Esto lo guardó una versión más nueva de esta app. Actualízala primero.
+The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	El registro de la restauración anterior está dañado y ya no se puede deshacer. Elige «está bien así» para seguir.
+One part was put back by another version of this app. Update it and try again.	Una parte la restauró otra versión de esta app. Actualízala e inténtalo de nuevo.

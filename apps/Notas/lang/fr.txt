@@ -1,0 +1,169 @@
+delete	supprimer
+cancel	annuler
+save in	enregistrer dans
+save	enregistrer
+It did not work:	Ça n'a pas marché :
+Notifications while the app is closed	Alertes quand l'app est fermée
+changing...	modification...
+Not changed:	Non modifié :
+Test notification sent. If it did not show up, this app's notifications are off in Windows settings.	Alerte de test envoyée. Si elle n'est pas apparue, les alertes de cette app sont coupées dans Windows.
+check now	vérifier maintenant
+asking...	demande en cours...
+The theme changes the next time you open the app.	Le thème change à la prochaine ouverture de l'appli.
+signing out...	déconnexion...
+working...	en cours...
+gathering log...	collecte du journal...
+No account connected.	Aucun compte connecté.
+I couldn't read the account:	Impossible de lire le compte :
+Everything is connected.	Tout est connecté.
+done · each one adds more to your phone	faits · chacun ajoute à ton téléphone
+the app's picture (none here)	l'image de l'app (aucune ici)
+the app's picture	l'image de l'app
+Pick the photo below.	Choisis la photo en dessous.
+choose photo	choisir une photo
+Theme	Thème
+look: theme and background picture	aspect : thème et image de fond
+look	apparence
+reminder	rappel
+done	fait
+close	fermer
+dictate	dicter
+NOTES	NOTES
+Notes	Notes
+notes	notes
+on	activé
+off	désactivé
+alerts	alertes
+account	compte
+first steps	premiers pas
+diagnostics	diagnostic
+about	à propos
+general	général
+this app	cette appli
+Written on the lock screen	Écrit sur l'écran de verrouillage
+Reminder	Rappel
+· every day	· chaque jour
+· every week	· chaque semaine
+in 10 minutes	dans 10 minutes
+in 1 hour	dans 1 heure
+tomorrow	demain
+Done	Fini
+Reminders	Rappels
+reminders	rappels
+No reminders. Write below, for example: “call Peter tomorrow at 9”.	Aucun rappel. Écris en dessous, par exemple : « call Peter tomorrow at 9 ».
+No notes. What you write below stays here.	Aucune note. Ce que tu écris en dessous reste ici.
+note or reminder	note ou rappel
+search notes	chercher dans les notes
+undo	annuler
+no time	sans heure
+set	mettre
+once	une fois
+every day	tous les jours
+every week	chaque semaine
+The notes could not be read.	Impossible de lire les notes.
+Done:	Fait :
+Not saved:	Non enregistré :
+What you were writing is kept as a note.	Ce que tu écrivais est gardé en note.
+No note has “	Aucune note avec «
+edit	modifier
+Photo added to the note.	Photo ajoutée à la note.
+The photo was not added:	La photo n'a pas été ajoutée :
+Not pinned:	Non épinglée :
+It is in the calendar.	C'est dans le calendrier.
+Not added to the calendar:	Pas ajouté au calendrier :
+Dictation is not available on this phone.	La dictée n'est pas disponible sur ce téléphone.
+Say the note	Dis la note
+I did not get that. Dictation needs a connection and the speech language installed.	Je n'ai pas compris. La dictée demande une connexion et la langue vocale installée.
+Dictation does not work: check Settings > Privacy > Speech and the microphone.	La dictée ne marche pas : vérifie Paramètres > Confidentialité > Voix et le micro.
+overdue ·	en retard ·
+done ·	fait ·
+now	maintenant
+yesterday	hier
+Done. Back	Fait. Retour
+mark not done	marquer non fait
+remind me in 1 hour	me le rappeler dans 1 heure
+remind me tomorrow at 9	me le rappeler demain à 9 h
+make a checklist	en faire une liste à cocher
+add a photo from the gallery	ajouter une photo de la galerie
+take a photo	prendre une photo
+open the photo	ouvrir la photo
+remove the photo	retirer la photo
+pin to Start	épingler sur l'écran d'accueil
+add to the calendar too	ajouter aussi au calendrier
+copy	copier
+Deleted:	Supprimé :
+I'll remind you	Je te le rappellerai
+editing the note	modification de la note
+editing ·	modification ·
+Note changed.	Note modifiée.
+remind me	rappelle-moi
+today at 18:00	aujourd'hui à 18:00
+tomorrow at 18:00	demain à 18:00
+tomorrow at 9:00	demain à 9:00
+Could not undo:	Impossible d'annuler :
+something failed on the phone	quelque chose a échoué sur le téléphone
+That did not work. Try again.	Cela n'a pas marché. Réessayez.
+It took too long. Try again.	C'était trop long. Réessaie.
+No connection. Check the internet and try again.	Pas de connexion. Vérifie internet et réessaie.
+The phone is out of space.	Le téléphone n'a plus d'espace.
+The phone is out of memory. Close other apps.	Le téléphone manque de mémoire. Ferme d'autres apps.
+The server refused the request.	Le serveur a refusé la demande.
+This is no longer available.	Ce n'est plus disponible.
+Too many requests. Wait a little.	Trop de demandes. Attends un peu.
+The server has a problem. Try later.	Le serveur a un problème. Réessaie plus tard.
+The file is no longer there.	Le fichier n'est plus là.
+The phone said no. Check this app's permissions.	Le téléphone a refusé. Vérifie les autorisations de cette app.
+What failed	Ce qui a échoué
+The app did not open properly.	L'app ne s'est pas bien ouverte.
+try again	réessayer
+Done. Again	Fait. Revient
+today	aujourd'hui
+at {0} o'clock	à {0} heures
+at {0}	à {0}
+This could not be read now. It was left as it was; try again.	Impossible de lire ceci maintenant. Rien n'a changé ; réessaie.
+The backup file is damaged or incomplete. Nothing was changed.	Le fichier de sauvegarde est abîmé ou incomplet. Rien n'a changé.
+One of the parts changed during the backup. Try again.	Une partie a changé pendant la sauvegarde. Réessaie.
+This file is not a backup of these apps.	Ce fichier n'est pas une sauvegarde de ces apps.
+This backup was made by a newer version. Update this app first.	Cette sauvegarde vient d'une version plus récente. Mets d'abord cette app à jour.
+The password does not open this backup.	Le mot de passe n'ouvre pas cette sauvegarde.
+This was kept by a newer version of this app. Update it first.	Ceci vient d'une version plus récente de cette app. Mets-la d'abord à jour.
+The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Le relevé de la restauration précédente est abîmé, elle ne peut plus être annulée. Choisis « c'est bon » pour continuer.
+One part was put back by another version of this app. Update it and try again.	Une partie a été restaurée par une autre version de l'app. Mets-la à jour et réessaie.
+FIRST STEPS	PREMIERS PAS
+{0} of {1} done · each one brings more into your phone	{0} sur {1} faits · chacun ajoute à ton téléphone
+the session ended: sign in again	la session est finie : reconnecte-toi
+sign in	se connecter
+the phone's	du téléphone
+dark	sombre
+light	lumière
+Background	Fond
+no picture	sans image
+a photo of mine	une photo à moi
+Photo set.	Photo mise.
+Veil over the picture	Voile sur l'image
+medium	moyen
+strong	fort
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Vaut pour toutes les apps. Certaines parties changent à la prochaine ouverture. La langue suit celle du téléphone.
+No photo chosen.	Aucune photo choisie.
+Could not use the photo:	Impossible d'utiliser la photo :
+screen	écran
+scale	échelle
+text	texte
+system:	système :
+your chats on this phone	tes discussions sur ce téléphone
+open	ouvrir
+WhatsApp contacts in People	contacts WhatsApp dans Contacts
+a message button on each contact card	un bouton message sur chaque fiche contact
+bring them	les amener
+WhatsApp always connected	WhatsApp toujours connecté
+messages arrive at once, even with the screen locked	les messages arrivent aussitôt, même écran verrouillé
+turn on	activer
+the feed in Gram, messages in Direct, photos in social	le fil dans Gram, les messages dans Direct, les photos dans Social
+posts in social and mention alerts	posts dans social et alertes de mentions
+your communities in social	tes communautés dans social
+Google account in YouTube	compte Google dans YouTube
+your subscriptions and likes	tes abonnements et tes mentions J'aime
+thanks	remerciements
+The newspapers	Les journaux
+The Windows 10 Mobile community	La communauté Windows 10 Mobile
+Made by Rocka, not for profit.	Fait par Rocka, sans but lucratif.

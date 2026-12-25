@@ -76,18 +76,6 @@ namespace Gram
             }
         }
 
-        /// <summary>For the lock screen app: who wrote (and the start of what), without the text in its default.</summary>
-        public static void Conversations(IList<Thread> threads)
-        {
-            Rocka.Resumo r = new Rocka.Resumo { App = "gram", Title = "Instagram", Count = threads.Count(t => t.Unread) };
-            foreach (Thread t in threads.Where(t => t.Unread).Take(3))
-            {
-                r.Lines.Add(t.Title + ": " + (t.Preview ?? string.Empty));
-                r.Private.Add("mensagem de " + t.Title);
-            }
-            Task w = r.WriteAsync();
-        }
-
         /// <summary>The unread conversations, next to the app's icon on the lock screen (and on its tile).</summary>
         public static void Unread(int count)
         {

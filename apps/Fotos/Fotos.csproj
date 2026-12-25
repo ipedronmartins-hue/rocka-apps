@@ -51,6 +51,8 @@
     <IlcTargetPlatformSdkLibPath>$(MSBuildThisFileDirectory)..\..\libfix</IlcTargetPlatformSdkLibPath>
   </PropertyGroup>
   <ItemGroup>
+    <Content Include="en.txt" />
+    <Compile Include="..\Common\Lang.cs"><Link>Common\Lang.cs</Link></Compile>
     <Compile Include="..\Common\Links.cs"><Link>Common\Links.cs</Link></Compile>
     <Compile Include="Shots.cs" />
     <Compile Include="..\Common\Falhas.cs"><Link>Shared\Falhas.cs</Link></Compile>
@@ -59,6 +61,7 @@
     <Compile Include="Models.cs" />
     <Compile Include="MainPage.xaml.cs"><DependentUpon>MainPage.xaml</DependentUpon></Compile>
     <Compile Include="FolderPage.xaml.cs"><DependentUpon>FolderPage.xaml</DependentUpon></Compile>
+    <Compile Include="VideoPage.xaml.cs"><DependentUpon>VideoPage.xaml</DependentUpon></Compile>
     <Compile Include="ViewerPage.xaml.cs"><DependentUpon>ViewerPage.xaml</DependentUpon></Compile>
     <Compile Include="ClipPage.xaml.cs"><DependentUpon>ClipPage.xaml</DependentUpon></Compile>
     <Compile Include="Albums.cs" />
@@ -83,10 +86,18 @@
     <Page Include="..\Common\Theme.xaml"><Link>Theme.xaml</Link><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
     <Page Include="MainPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
     <Page Include="FolderPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="VideoPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
     <Page Include="ViewerPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
     <Page Include="ClipPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
     <Page Include="AlbumPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
     <Page Include="SearchPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="lang\de.txt" />
+    <Content Include="lang\es.txt" />
+    <Content Include="lang\fr.txt" />
+    <Content Include="lang\it.txt" />
+    <Content Include="lang\uk.txt" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NETCore.UniversalWindowsPlatform"><Version>6.2.14</Version></PackageReference>

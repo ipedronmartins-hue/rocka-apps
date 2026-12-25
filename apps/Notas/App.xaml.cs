@@ -29,6 +29,7 @@ namespace Notas
         public App()
         {
             this.InitializeComponent();
+            Rocka.Quando.Words = en => Rocka.Lingua.T(en, en); Rocka.Quando.Calendar = () => Rocka.Lingua.Culture;
             // the 1709 look: the theme and the picture every app shares (docs/design-w10m-plano.md); set here, before the first window
             Rocka.Ui.Aparencia.Arrancar(this, null);
             this.Resuming += (s, e) => Rocka.Ui.Aparencia.Retomar();
@@ -111,6 +112,7 @@ namespace Notas
         private static Pedido FromUri(Uri uri, string caller)
         {
             if (uri == null) return null;
+            if (uri.Scheme == "onenote-cmd") return new Pedido { Text = string.Empty };   // "note", in the action center: an empty one, ready to write
             Dictionary<string, string> q = Query(uri.Query);
             string v;
             if (q.TryGetValue("nota", out v) && v.Length > 0) return new Pedido { ShowId = v };

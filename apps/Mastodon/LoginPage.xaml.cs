@@ -40,7 +40,13 @@ namespace Mastodon
             StatusText.Text = string.Empty;
             try
             {
-                // the page of the server, inside the app: it hands the code back by itself
+                // the page of the server in Metro, with the usual email and password; it comes back here by itself
+                if (await Rocka.Links.MetroAsync((await Api.BeginSignInAsync(server, Api.Return)).AbsoluteUri))
+                {
+                    StatusText.Text = Rocka.Lingua.T("Entra na página do servidor, no Metro, e autoriza. Voltas aqui sozinho.", "Sign in on the server's page, in Metro, and allow it. You come back here by yourself.");
+                    Done(); return;
+                }
+                // without Metro, the page of the server inside the app: it hands the code back by itself
                 Uri callback = WebAuthenticationBroker.GetCurrentApplicationCallbackUri();
                 _redirect = callback.AbsoluteUri;
                 Uri auth = await Api.BeginSignInAsync(server, _redirect);
@@ -98,6 +104,16 @@ namespace Mastodon
             Progress.IsIndeterminate = false;
             Progress.Visibility = Visibility.Collapsed;
             _busy = false;
+        }
+
+        /// <summary>Back from Metro.</summary>
+        internal async void Voltou(Uri answer)
+        {
+            if (_busy) return;
+            _busy = true; Progress.Visibility = Visibility.Visible; Progress.IsIndeterminate = true; StatusText.Text = string.Empty;
+            try { if (await Api.AnswerAsync(answer)) { Enter(); return; } }
+            catch (Exception ex) { StatusText.Text = Rocka.Lingua.T("Não foi possível: ", "It was not possible: ") + Rocka.Falhas.Say(ex); }
+            Done();
         }
 
         private void Enter()

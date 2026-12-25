@@ -24,9 +24,9 @@ namespace Cortana
             var waiting = all.Where(r => r.App != "cortana" && r.Count > 0).OrderByDescending(r => r.Count).ToList();
             if (waiting.Count == 0) return L.T("Não tens nada por ler. Está tudo em dia.", "Nothing unread. You're all caught up.");
 
-            List<string> parts = waiting.Select(r => r.Count + " " + L.T("no", "on") + " " + NetName(r.App)).ToList();
+            List<string> parts = waiting.Select(r => r.Count + " " + L.T("no", "in") + " " + NetName(r.App)).ToList();
             int total = waiting.Sum(r => r.Count);
-            string head = total == 1 ? L.T("Tens 1 mensagem por ler: ", "You have 1 unread message: ") : L.T("Tens " + total + " por ler: ", "You have " + total + " unread: ");
+            string head = total == 1 ? L.T("Tens 1 mensagem por ler: ", "You have 1 unread message: ") : L.F("Tens {0} por ler: ", "You have {0} unread: ", total);
             string list = parts.Count == 1 ? parts[0] : string.Join(", ", parts.Take(parts.Count - 1)) + L.T(" e ", " and ") + parts[parts.Count - 1];
 
             // who wrote, from the lines the apps left ("Ana: até já"): names only, never the words, unless there is just one
@@ -51,7 +51,7 @@ namespace Cortana
             Human found = people.FirstOrDefault(p => Voice.Plain(p.Name).Equals(want))
                 ?? people.FirstOrDefault(p => Voice.Plain(p.Name).StartsWith(want + " ", StringComparison.Ordinal))
                 ?? people.FirstOrDefault(p => Voice.Plain(p.Name).Contains(want));
-            if (found == null) return Tuple.Create(L.T("Não encontrei “" + name + "” nas tuas pessoas.", "I couldn't find “" + name + "” among your people."), (Human)null);
+            if (found == null) return Tuple.Create(L.F("Não encontrei “{0}” nas tuas pessoas.", "I couldn't find “{0}” among your people.", name), (Human)null);
 
             // the summaries keep "who: what" for the unread; that is the freshest thing this person said
             string first = Voice.Plain(found.Name.Split(' ')[0]);

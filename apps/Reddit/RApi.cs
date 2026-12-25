@@ -21,6 +21,7 @@ namespace Reddit
     public sealed class RedditException : Exception
     {
         public bool NeedsLogin;
+        public bool Refused;     // a 403: Reddit does not give this reading, whatever the session
         public RedditException(string message, bool needsLogin = false) : base(message) { NeedsLogin = needsLogin; }
     }
 
@@ -144,6 +145,7 @@ namespace Reddit
     {
         public List<T> Items = new List<T>();
         public string After;
+        public string Note;      // said with the list: what came is not quite what was asked for
     }
 
     // Reddit with the owner's own session (the reddit_session cookie of a browser where he signed in), through the classic web API that
@@ -337,7 +339,7 @@ namespace Reddit
             int code = (int)res.StatusCode;
             Log(what + ": " + code);
             KeepRenewedSession();
-            if (code == 401 || code == 403 && text.Contains("\"error\": 403") && what.StartsWith("/api/me", StringComparison.Ordinal))
+            if (code == 401)   // a 403 is Reddit refusing the reading, not the end of the session
             {
                 if (SignedIn) Rocka.Passos.Session("reddit", "reddit.entrar", false);
                 throw new RedditException("A sessão do Reddit terminou. Entra outra vez.", true);
@@ -367,7 +369,11 @@ namespace Reddit
                 using (HttpRequestMessage again = new HttpRequestMessage(HttpMethod.Get, new Uri("https://www.reddit.com" + r.RequestUri.PathAndQuery)))
                     return await SendAsync(again, "www " + what);
             }
-            if (code == 403) Log(what + ": 403 (" + Why403(text) + ")");
+            if (code == 403)
+            {
+                Log(what + ": 403 (" + Why403(text) + ")");
+                if (r.Method == HttpMethod.Get) throw new RedditException(Rocka.Lang.L("O Reddit não deixa a app ler isto (403).") + " " + Rocka.Lang.L("Motivo:") + " " + Why403(text), false) { Refused = true };
+            }
             if (!res.IsSuccessStatusCode) throw new RedditException("O Reddit recusou (" + code + ").");
             return text;
         }
@@ -498,22 +504,59 @@ namespace Reddit
 
         private static string SortPath(string sort) { return sort == "top" ? "top.json?t=day&" : sort + ".json?"; }
 
+#if DEBUG
+        // entrada.txt with "listas" plays a Reddit that gives only "hot"; "nada", one that gives no list at all
+        private static async Task<RPage<RPost>> PlayListAsync(string sub, string sort)
+        {
+            await Task.Delay(1);
+            string play = System.IO.Path.Combine(ApplicationData.Current.LocalFolder.Path, "entrada.txt");
+            string fail = System.IO.File.Exists(play) ? System.IO.File.ReadAllText(play).Trim() : string.Empty;
+            if (fail == "nada" || fail == "listas" && sort != "hot") throw new RedditException(Rocka.Lang.L("O Reddit não deixa a app ler isto (403).") + " " + Rocka.Lang.L("Motivo:") + " Blocked") { Refused = true };
+            return Fakes.Posts(sub);
+        }
+#else
+        private static async Task<RPage<RPost>> ListAsync(string where, string sort, string after)
+        {
+            return Listing(await GetAsync(where + SortPath(sort) + "limit=25" + (after != null ? "&after=" + after.Replace(HotMark, string.Empty) : string.Empty)));
+        }
+#endif
+
+        private const string HotMark = "hot:";   // before a page's "after": the list went on as "hot", so its next page is asked from "hot" too
+
+        // For some accounts Reddit gives only "hot" and refuses the other orders: then "hot" is shown, and the page says so
+        private static async Task<RPage<RPost>> SortedAsync(Func<string, Task<RPage<RPost>>> read, string sort, string after)
+        {
+            bool hot = after != null && after.StartsWith(HotMark, StringComparison.Ordinal);
+            RedditException refused = null;
+            if (!hot)
+            {
+                try { return await read(sort); }
+                catch (RedditException ex) { if (!ex.Refused || sort == "hot" || after != null) throw; refused = ex; }
+            }
+            RPage<RPost> page;
+            try { page = await read("hot"); }
+            catch (RedditException ex) { if (refused != null && ex.Refused) throw refused; throw; }
+            if (page.After != null) page.After = HotMark + page.After;
+            if (refused != null) page.Note = "O Reddit recusou esta ordem (403): estás a ver em alta.";
+            return page;
+        }
+
         /// <summary>The front page: the communities subscribed to, in Reddit's own order.</summary>
         public static async Task<RPage<RPost>> HomeAsync(string sort, string after)
         {
 #if DEBUG
-            return await System.Threading.Tasks.Task.FromResult(Fakes.Posts(null));
+            return await SortedAsync(s => PlayListAsync(null, s), sort, after);
 #else
-            return Listing(await GetAsync("/" + SortPath(sort) + "limit=25" + (after != null ? "&after=" + after : string.Empty)));
+            return await SortedAsync(s => ListAsync("/", s, after), sort, after);
 #endif
         }
 
         public static async Task<RPage<RPost>> SubAsync(string sub, string sort, string after)
         {
 #if DEBUG
-            return await System.Threading.Tasks.Task.FromResult(Fakes.Posts(sub));
+            return await SortedAsync(s => PlayListAsync(sub, s), sort, after);
 #else
-            return Listing(await GetAsync("/r/" + Uri.EscapeDataString(sub) + "/" + SortPath(sort) + "limit=25" + (after != null ? "&after=" + after : string.Empty)));
+            return await SortedAsync(s => ListAsync("/r/" + Uri.EscapeDataString(sub) + "/", s, after), sort, after);
 #endif
         }
 

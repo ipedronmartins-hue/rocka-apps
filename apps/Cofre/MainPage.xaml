@@ -1,0 +1,43 @@
+<Page
+    x:Class="Cofre.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="using:Rocka.Ui"
+    Background="{ThemeResource W11Base}">
+    <Page.BottomAppBar>
+        <CommandBar>
+            <AppBarButton x:Name="NewButton" Icon="Add" Click="New_Click" />
+            <AppBarButton x:Name="PickButton" Icon="OpenFile" Click="Pick_Click" />
+            <CommandBar.SecondaryCommands>
+                <AppBarButton x:Name="KeyButton" Click="Key_Click" />
+                <AppBarButton x:Name="BackButton2" Click="Restore_Click" />
+                <AppBarButton x:Name="ForgetButton" Click="Forget_Click" />
+                <AppBarButton x:Name="LookButton" Click="Look_Click" />
+            </CommandBar.SecondaryCommands>
+        </CommandBar>
+    </Page.BottomAppBar>
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+        <ui:AppHeader x:Name="Head" AppName="Cofre" />
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Margin="12,12">
+                <TextBlock x:Name="IntroText" Style="{ThemeResource RkBody}" MaxLines="0" TextWrapping="Wrap" />
+                <ComboBox x:Name="Files" HorizontalAlignment="Stretch" Margin="0,8,0,0" SelectionChanged="Files_Changed" />
+                <TextBlock x:Name="KeyText" Style="{StaticResource RkMeta}" MaxLines="0" TextWrapping="Wrap" Margin="0,6,0,0" />
+                <StackPanel x:Name="AskPanel" Margin="0,16,0,0">
+                    <TextBox x:Name="NameBox" Margin="0,0,0,12" Visibility="Collapsed" />
+                    <PasswordBox x:Name="PassBox" KeyDown="Pass_Key" />
+                    <PasswordBox x:Name="AgainBox" Margin="0,12,0,0" Visibility="Collapsed" KeyDown="Pass_Key" />
+                    <TextBlock x:Name="WarnText" Style="{ThemeResource RkBody}" Opacity="0.7" MaxLines="0" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed" />
+                    <Button x:Name="OpenButton" Style="{StaticResource BrandButton}" MinHeight="48" HorizontalAlignment="Stretch" Margin="0,16,0,0" Click="Open_Click" />
+                </StackPanel>
+                <StackPanel x:Name="WorkPanel" Visibility="Collapsed" Margin="0,16,0,0">
+                    <TextBlock x:Name="WorkText" Style="{ThemeResource RkBody}" />
+                    <ProgressBar x:Name="WorkBar" Maximum="1" Height="6" Margin="0,8" Foreground="{StaticResource Brand}" />
+                    <Button x:Name="StopButton" Style="{StaticResource W11Button}" MinHeight="48" HorizontalAlignment="Stretch" Click="Stop_Click" />
+                </StackPanel>
+                <TextBlock x:Name="SayText" Style="{ThemeResource RkBody}" MaxLines="0" TextWrapping="Wrap" Margin="0,16,0,0" AutomationProperties.LiveSetting="Assertive" />
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

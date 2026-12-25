@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Windows.ApplicationModel.Activation;
 using Windows.ApplicationModel.Background;
 using Windows.UI.Core;
@@ -12,6 +12,8 @@ namespace Cortana
     {
         // a tab a toast asked for: "tab:weather", "tab:news", "tab:sport", "tab:agenda"
         public static string PendingTab;
+        /// <summary>A question from another app, and whether it may be answered at once (only the Casa) or waits in the box for a touch.</summary>
+        public static string PendingAsk; public static bool AskNow, Listen;
 
         /// <summary>From the process start: the log says how long the first screen and the fresh data took (docs/aura-global.md H).</summary>
         public static readonly System.Diagnostics.Stopwatch Clock = System.Diagnostics.Stopwatch.StartNew();
@@ -19,6 +21,7 @@ namespace Cortana
         public App()
         {
             this.InitializeComponent();
+            Rocka.Quando.Words = en => L.T(en, en); Rocka.Quando.Calendar = () => L.Culture;
             // the 1709 look: the theme and the picture every app shares (docs/design-w10m-plano.md); set here, before the first window
             Rocka.Ui.Aparencia.Arrancar(this, "ms-appx:///Assets/Hub.jpg");
             this.Resuming += (s, e) => Rocka.Ui.Aparencia.Retomar();
@@ -69,6 +72,14 @@ namespace Cortana
 
         protected override void OnActivated(IActivatedEventArgs args)
         {
+            // rocka-aura:?q=...: a question from another app. From the Casa it was typed by the person, so it is answered; from anywhere
+            // else (a link in a page can call it too) the words only wait in the box: some questions keep reminders
+            ProtocolActivatedEventArgs link = args as ProtocolActivatedEventArgs;
+            if (link != null && link.Uri.Scheme != "ms-cortana")
+            {
+                foreach (string part in link.Uri.Query.TrimStart('?').Split('&'))
+                    if (part.StartsWith("q=", StringComparison.Ordinal)) { string q = Uri.UnescapeDataString(part.Substring(2)).Trim(); PendingAsk = q.Length > 500 ? q.Substring(0, 500) : q; AskNow = (link.CallerPackageFamilyName ?? string.Empty)== "Rocka.Casa_dq4cmwdyh1fdt"; }
+            }
             ToastNotificationActivatedEventArgs toast = args as ToastNotificationActivatedEventArgs;
             Open(toast != null ? toast.Argument : null);
         }
@@ -80,7 +91,7 @@ namespace Cortana
             try
             {
                 Windows.Foundation.Rect b = Window.Current.Bounds;
-                Grid g = new Grid { Width = b.Width, Height = b.Height, Background = new Windows.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 16, 16, 20)) };
+                Grid g = new Grid { Width = b.Width, Height = b.Height, Background = new Windows.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 27, 34, 48)) };
                 g.Children.Add(new Image { Source = new Windows.UI.Xaml.Media.Imaging.BitmapImage(new Uri("ms-appx:///Assets/SplashExtended.png")), Width = b.Width, Stretch = Windows.UI.Xaml.Media.Stretch.Uniform, VerticalAlignment = VerticalAlignment.Center });
                 Windows.UI.Xaml.Controls.Primitives.Popup p = new Windows.UI.Xaml.Controls.Primitives.Popup { Child = g, IsOpen = true };
                 RoutedEventHandler loaded = null;
@@ -115,6 +126,9 @@ namespace Cortana
         private void Open(string arguments)
         {
             if (!string.IsNullOrEmpty(arguments) && arguments.StartsWith("tab:", StringComparison.Ordinal)) PendingTab = arguments.Substring(4);
+            // her own tiles on the start screen (Live.PinAsync): a question already chosen, or listening
+            if (arguments == "ouvir") { PendingTab = null; PendingAsk = null; Listen = true; }
+            else if (arguments != null && arguments.StartsWith("ask:", StringComparison.Ordinal)) { Listen = false; PendingAsk = arguments.Substring(4); AskNow = true; }
             Frame root = Window.Current.Content as Frame;
             if (root == null)
             {
@@ -134,7 +148,8 @@ namespace Cortana
             bool demo = Shots.Wrap(root);
             if (root.Content == null) ExtendedSplash(root);
             if (root.Content == null) root.Navigate(Profile.Done ? typeof(MainPage) : typeof(SetupPage));   // the first start asks who, where, what
-            else (root.Content as MainPage)?.GoToPending();
+            else if (root.Content is MainPage) ((MainPage)root.Content).GoToPending();
+            else if ((Listen || PendingAsk != null) && Profile.Done) root.Navigate(typeof(MainPage));   // an article was open: the question is not left for later
             Window.Current.Activate();
             var register = Live.RegisterAsync();
             if (demo) (root.Content as MainPage)?.Tour();

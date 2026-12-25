@@ -70,7 +70,9 @@
     <Compile Include="App.xaml.cs"><DependentUpon>App.xaml</DependentUpon></Compile>
     <Compile Include="MainPage.xaml.cs"><DependentUpon>MainPage.xaml</DependentUpon></Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Player.cs" />
+    <Compile Include="Player.cs" /><Compile Include="Podcasts.cs" /><Compile Include="Escuta.cs" /><Compile Include="Comando.cs" />
+    <Compile Include="MainPage.Podcasts.cs"><DependentUpon>MainPage.xaml</DependentUpon></Compile>
+    <Compile Include="NowPage.xaml.cs"><DependentUpon>NowPage.xaml</DependentUpon></Compile>
     <Compile Include="Sources.cs" /><Compile Include="ContaTube.cs" />
     <Compile Include="..\Common\YouTubeWeb.cs"><Link>Common\YouTubeWeb.cs</Link></Compile>
     <Compile Include="..\Common\YouTubePlayer.cs"><Link>Common\YouTubePlayer.cs</Link></Compile>
@@ -101,6 +103,7 @@
   <ItemGroup>
     <ApplicationDefinition Include="App.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></ApplicationDefinition>
     <Page Include="..\Common\Theme.xaml"><Link>Theme.xaml</Link><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="NowPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
     <Page Include="MainPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
   </ItemGroup>
   <ItemGroup>

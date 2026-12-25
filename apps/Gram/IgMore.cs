@@ -244,10 +244,54 @@ namespace Gram
         public static async Task MuteThreadAsync(string threadId, bool mute)
         {
 #if DEBUG
-            if (Ig.Fake) return;
+            if (!Ig.Fake)
 #endif
-            InstagramActionResultLite r = await Off(() => Client.MuteThreadAsync(threadId, mute));
-            Check(mute ? "silenciar conversa" : "voltar a avisar", r.StatusCode, r.IsSuccess, r.Message);
+            {
+                InstagramActionResultLite r = await Off(() => Client.MuteThreadAsync(threadId, mute));
+                Check(mute ? "silenciar conversa" : "voltar a avisar", r.StatusCode, r.IsSuccess, r.Message);
+            }
+            lock (_mutes) _mutes[threadId] = new KeyValuePair<DateTime, bool>(DateTime.UtcNow, mute);
+            List<Thread> last = LastInbox;
+            foreach (Thread t in last.Where(t => t.Id == threadId)) t.Muted = mute;
+            Tell(last);   // the lock screen follows at once, not at the next look
+            Action<string, bool> told = MuteChanged;
+            if (told != null) told(threadId, mute);
+        }
+
+        /// <summary>The page with the conversations (one, the newest made): it draws its row, the tile and the number again.</summary>
+        public static Action<string, bool> MuteChanged;
+
+        // an inbox asked for before a change and answered after it still says the old thing
+        private static readonly Dictionary<string, KeyValuePair<DateTime, bool>> _mutes = new Dictionary<string, KeyValuePair<DateTime, bool>>();
+        private static void KeepMutes(List<Thread> list, DateTime asked)
+        {
+            KeyValuePair<DateTime, bool> m;
+            lock (_mutes) foreach (Thread t in list) if (_mutes.TryGetValue(t.Id, out m) && m.Key > asked) t.Muted = m.Value;
+        }
+
+        /// <summary>A conversation opened and seen is no longer news.</summary>
+        public static void Read(string threadId)
+        {
+            foreach (Thread t in LastInbox.Where(t => t.Id == threadId)) t.Unread = false;
+        }
+
+        /// <summary>The conversations as they were last read: a page that only has an id asks here whether it is silenced.</summary>
+        public static List<Thread> LastInbox = new List<Thread>();
+
+        /// <summary>
+        /// The summary the lock screen, the Hub and Aura read: who wrote (and the start of what, which the lock hides by default). Written by
+        /// Shutter and Ping alike, over the same file. A silenced conversation is not in it, nor in its count.
+        /// </summary>
+        public static void Tell(IList<Thread> threads)
+        {
+            List<Thread> loud = threads.Where(t => t.Unread && !t.Muted).ToList();
+            Rocka.Resumo r = new Rocka.Resumo { App = "gram", Title = "Instagram", Count = loud.Count };
+            foreach (Thread t in loud.Take(3))
+            {
+                r.Lines.Add(t.Title + ": " + (t.Preview ?? string.Empty));
+                r.Private.Add("mensagem de " + t.Title);
+            }
+            Task w = r.WriteAsync();
         }
 
         /// <summary>A new group with these people; returns its conversation.</summary>
