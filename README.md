@@ -1,9 +1,11 @@
 # Rocka apps for Windows 10 Mobile
 
-Native UWP apps for phones that still run Windows 10 Mobile, 1703 or newer (1709, build 15254, is best). Made for daily use, on a 5-inch screen, without
-background tricks and without notifications nobody asked for. The apps follow the language of the phone: English, Portuguese, German, Spanish,
+Native UWP apps for phones that still run Windows 10 Mobile, 1703 or newer (1709, build 15254, is best). Made for daily use, on a 5-inch screen,
+with no ads and no server of ours. The apps follow the language of the phone: English, Portuguese, German, Spanish,
 French, Italian and Ukrainian (long set-up guides, the games and the camera probe stay in English or Portuguese; Loja is only in Portuguese). Corrections are welcome:
 `tools/linguas/tabela.txt` and each app's `lang` folder.
+
+**[What each app does, and when it updates](APPS.md)**, including the lock screen.
 
 | App | Folder | What it is |
 | --- | --- | --- |
@@ -19,7 +21,7 @@ French, Italian and Ukrainian (long set-up guides, the games and the camera prob
 | Notícias | `apps/Noticias` | news and matches of nine countries, or international, read inside the app, in seven languages |
 | Mapas | `apps/Mapas` | OpenStreetMap, routes with voice, GPX |
 | Tempo | `apps/Tempo` | weather (IPMA and Open-Meteo) |
-| Nuvem | `apps/Nuvem` | the files of a Google Drive (needs a Google Cloud client of your own) |
+| Nuvem | `apps/Nuvem` | sends files to your Google Drive and shows those our apps put there (needs a Google Cloud client of your own) |
 | Fotos, Clipe | `apps/Fotos`, `apps/Clipe` | photos, and a video editor |
 | Contactos | `apps/Contactos` | brings the contacts of an Android phone (.vcf) into People |
 | Passar | `apps/Passar` | files between phone, PC and other phones on the same Wi-Fi, as LocalSend or with a browser |
