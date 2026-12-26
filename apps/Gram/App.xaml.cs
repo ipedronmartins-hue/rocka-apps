@@ -125,6 +125,7 @@ namespace Gram
         protected override async void OnBackgroundActivated(BackgroundActivatedEventArgs args)
         {
             if (Rocka.Copia.Serve(args, MinhaCopia.Make)) return;   // the backup, asked by the Cortana
+            if (GramNotify.Serve(args)) return;                      // a reply typed on our lock screen
             await GramNotify.RunAsync(args.TaskInstance);
         }
 

@@ -5,7 +5,7 @@
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   IgnorableNamespaces="uap mp">
 
-  <Identity Name="Rocka.Fundos" Publisher="CN=Rocka" Version="1.0.3.0" />
+  <Identity Name="Rocka.Fundos" Publisher="CN=Rocka" Version="1.0.4.0" />
   <mp:PhoneIdentity PhoneProductId="888475e3-b7d4-4721-9b69-62d564615b07" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 
   <Properties>
@@ -24,7 +24,7 @@
 
   <Applications>
     <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="Fundos.App">
-      <uap:VisualElements DisplayName="Fundos" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" Description="Fundos para o ecrã inicial e o de bloqueio" BackgroundColor="#1B2230">
+      <uap:VisualElements DisplayName="Fundos" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" Description="Fundos para o ecrã inicial e o de bloqueio" BackgroundColor="transparent">
         <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square71x71Logo="Assets\Square71x71Logo.png" ShortName="Fundos">
           <uap:ShowNameOnTiles>
             <uap:ShowOn Tile="square150x150Logo" />

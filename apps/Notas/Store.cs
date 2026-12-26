@@ -277,6 +277,7 @@ namespace Notas
             try { Lembretes.Schedule(all); } catch (Exception) { }
             try { await Lembretes.WriteSummaryAsync(all); } catch (Exception) { }
             try { await Lembretes.ShowTileAsync(all); } catch (Exception) { }
+            try { await Cartao.ShowAsync(); } catch (Exception) { }
             if (tell) Changed?.Invoke(null, EventArgs.Empty);
         }
 

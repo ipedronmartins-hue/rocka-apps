@@ -110,6 +110,7 @@ namespace Zap
         protected override async void OnBackgroundActivated(BackgroundActivatedEventArgs args)
         {
             if (Rocka.Copia.Serve(args, MinhaCopia.Make)) return;   // the backup, asked by the Cortana
+            if (Rocka.Procura.Serve(args, Busca.LookAsync)) return;   // the one search, asked by the Aura
             // a reply asked by the Cortana (app service "rocka.zap"), or the alerts' own work
             if (args.TaskInstance.TriggerDetails is Windows.ApplicationModel.AppService.AppServiceTriggerDetails) { await Notify.ServeAsync(args.TaskInstance); return; }
             await Notify.RunAsync(args.TaskInstance);
@@ -139,6 +140,12 @@ namespace Zap
             {
                 Rocka.Pedido draft = Rocka.Pedido.Ler(link);
                 if (draft.Verbo == "escrever" && !string.IsNullOrEmpty(draft["chat"])) { ChatPage.PendingDraft = draft["texto"]; ChatPage.PendingDraftChat = draft["chat"]; }
+            }
+            // procurar: the conversation opens with its own search on those words (from the one search of the Aura)
+            if (link != null && link.Uri.Scheme == "rocka-zap")
+            {
+                Rocka.Pedido look = Rocka.Pedido.Ler(link);
+                if (!string.IsNullOrEmpty(look["chat"]) && !string.IsNullOrEmpty(look["procurar"])) { ChatPage.PendingSearch = look["procurar"]; ChatPage.PendingSearchChat = look["chat"]; }
             }
             Open(toast != null ? toast.Argument : chat);
             // a step of the ecosystem asked from another app (rocka-zap:?fazer=contactos|sempre): done here, after a yes

@@ -161,7 +161,7 @@ namespace Cortana
             if (Windows.UI.StartScreen.SecondaryTile.Exists(id)) return true;
             Uri logo = new Uri("ms-appx:///Assets/" + picture);
             Windows.UI.StartScreen.SecondaryTile t = new Windows.UI.StartScreen.SecondaryTile(id, name, arguments, logo, Windows.UI.StartScreen.TileSize.Square150x150);
-            t.VisualElements.BackgroundColor = Windows.UI.Color.FromArgb(255, 27, 34, 48); t.VisualElements.Square71x71Logo = logo; t.VisualElements.ShowNameOnSquare150x150Logo = true; t.VisualElements.ForegroundText = Windows.UI.StartScreen.ForegroundText.Light;
+            t.VisualElements.BackgroundColor = Windows.UI.Colors.Transparent; t.VisualElements.Square71x71Logo = logo; t.VisualElements.ShowNameOnSquare150x150Logo = true; t.VisualElements.ForegroundText = Windows.UI.StartScreen.ForegroundText.Light;
             return await t.RequestCreateAsync();
         }
 

@@ -64,6 +64,8 @@
     <IlcTargetPlatformSdkLibPath>$(MSBuildThisFileDirectory)..\..\libfix</IlcTargetPlatformSdkLibPath>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="..\Common\Achar.cs"><Link>Common\Achar.cs</Link></Compile>
+    <Compile Include="..\Common\Procura.cs"><Link>Common\Procura.cs</Link></Compile>
     <Compile Include="..\Common\Lang.cs"><Link>Common\Lang.cs</Link></Compile>
     <Compile Include="..\Common\Pedidos.cs"><Link>Common\Pedidos.cs</Link></Compile>
     <Compile Include="..\Common\Partilha.cs"><Link>Common\Partilha.cs</Link></Compile>
@@ -75,6 +77,7 @@
       <DependentUpon>MainPage.xaml</DependentUpon>
     </Compile>
     <Compile Include="..\Common\Share.cs"><Link>Common\Share.cs</Link></Compile>
+    <Compile Include="..\Common\VideoAgora.cs"><Link>Common\VideoAgora.cs</Link></Compile>
     <Compile Include="..\Common\YouTubePlayer.cs"><Link>Common\YouTubePlayer.cs</Link></Compile>
     <Compile Include="..\Common\YouTubeWeb.cs"><Link>Common\YouTubeWeb.cs</Link></Compile>
     

@@ -167,3 +167,14 @@ thanks	подяки
 The newspapers	Газети
 The Windows 10 Mobile community	Спільнота Windows 10 Mobile
 Made by Rocka, not for profit.	Зробив Rocka, без прибутку.
+{0} notes · {1} reminders	{0} нотаток · {1} нагадувань
+Write a note	Написати нотатку
+Turn on Notas in the background apps.	Увімкни Notas у фонових застосунках.
+Notes stay in the action center: write from there.	Нотатки залишаються в центрі сповіщень: пиши звідти.
+Notes are gone from the action center.	Нотаток більше немає в центрі сповіщень.
+notes in the action center	нотатки в центрі сповіщень
+It was not saved. Try again.	Не збережено. Спробуй ще раз.
+change the text	змінити текст
+The photo could not be opened.	Не вдалося відкрити фото.
+Notifications for Notas are off in Settings.	Сповіщення Notas вимкнено в Параметрах.
+A note was not saved. Open Notas.	Одну нотатку не збережено. Відкрий Notas.

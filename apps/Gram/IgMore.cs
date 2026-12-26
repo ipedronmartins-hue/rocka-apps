@@ -289,7 +289,8 @@ namespace Gram
             foreach (Thread t in loud.Take(3))
             {
                 r.Lines.Add(t.Title + ": " + (t.Preview ?? string.Empty));
-                r.Private.Add("mensagem de " + t.Title);
+                r.Chats.Add(t.Id); r.Names.Add(t.Title);   // the lock answers there (rocka.gram)
+                r.Private.Add(string.Format(Rocka.Lingua.T("mensagem de {0}", "message from {0}"), t.Title));
             }
             Task w = r.WriteAsync();
         }
@@ -320,8 +321,7 @@ namespace Gram
         public static async Task SendPhotoAsync(string threadId, Windows.Storage.StorageFile file)
         {
             Insta10.ProtocolProbe.Imaging.ImagePreparer.PreparedImage p = await Insta10.ProtocolProbe.Imaging.ImagePreparer.PrepareAsync(file, false);
-            InstagramDirectSendResult r = await Off(() => Client.SendDirectPhotoAsync(threadId, p.Bytes, p.Width, p.Height));
-            Check("enviar foto", r.StatusCode, r.IsSuccess, r.Message);
+            await Deliver("enviar foto", () => Client.SendDirectPhotoAsync(threadId, p.Bytes, p.Width, p.Height));
         }
 
         /// <summary>A reel or post into a conversation. Returns "partilhado" when Instagram took it as the reel or post itself, and
@@ -334,13 +334,15 @@ namespace Gram
                 try
                 {
                     InstagramDirectSendResult r = await Off(() => Client.ShareMediaToThreadAsync(raw, threadId, p.First.IsVideo));
+                    if (Doubt(r)) throw Unknown("partilhar", r.StatusCode, r.Message);   // the link on top of it could be a second message
                     if (r.IsSuccess) return "partilhado";
                     LastLog += "   > partilha de media recusada: " + r.StatusCode + " " + r.Message + "\n";
                 }
+                catch (IgException ex) when (ex.Unsure) { throw; }
+                catch (Exception ex) when (Doubt(ex)) { throw Unknown("partilhar", 0, ex.GetType().Name); }
                 catch (Exception ex) { LastLog += "   > partilha de media falhou: " + ex.GetType().Name + " " + ex.Message + "\n"; }
             }
-            InstagramDirectSendResult t = await Off(() => Client.SendDirectTextAsync(threadId, p.Link));
-            Check("enviar ligação", t.StatusCode, t.IsSuccess, t.Message);
+            await Deliver("enviar ligação", () => Client.SendDirectTextAsync(threadId, p.Link));
             return "ligação";
         }
 
@@ -357,8 +359,7 @@ namespace Gram
         public static async Task ReplyStoryAsync(Slide s, string ownerId, string text)
         {
             InstagramStoryItem raw = StoryOf(s);
-            InstagramDirectSendResult r = await Off(() => Client.ReplyToStoryAsync(raw, ownerId, text));
-            Check("responder à story", r.StatusCode, r.IsSuccess, r.Message);
+            await Deliver("responder à story", () => Client.ReplyToStoryAsync(raw, ownerId, text));
         }
 
         public static async Task LikeStoryAsync(Slide s, bool like)

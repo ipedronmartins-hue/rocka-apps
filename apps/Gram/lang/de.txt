@@ -500,3 +500,5 @@ The newspapers	Die Zeitungen
 The Windows 10 Mobile community	Die Windows-10-Mobile-Community
 Made by Rocka, not for profit.	Von Rocka gemacht, ohne Gewinn.
 close	schließen
+message from {0}	Nachricht von {0}
+Instagram did not confirm it. It may have been sent: look in the conversation before trying again.	Instagram hat es nicht bestätigt. Vielleicht wurde es gesendet: Sieh in der Unterhaltung nach, bevor du es noch einmal versuchst.

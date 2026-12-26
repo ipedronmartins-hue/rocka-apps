@@ -129,9 +129,13 @@ namespace Insta10.ProtocolProbe.Protocol
         private async Task<HttpResponseMessage> SendPacedAsync(
             HttpClient client,
             HttpRequestMessage request,
-            HttpCompletionOption option = HttpCompletionOption.ResponseContentRead)
+            HttpCompletionOption option = HttpCompletionOption.ResponseContentRead,
+            System.Threading.CancellationToken stop = default(System.Threading.CancellationToken),
+            Func<bool> leaving = null)
         {
-            await _pacer.WaitTurnAsync(_interactiveDepth > 0);
+            await _pacer.WaitTurnAsync(_interactiveDepth > 0, stop);
+            // Rocka: asked at the last moment before it leaves; "no" (given up meanwhile) and it is never sent
+            if (leaving != null && !leaving()) throw new OperationCanceledException();
             // Fase 5.61 — o cronômetro alimenta os cabeçalhos de banda. Só
             // mede o envio em si: a espera do pacer, acima, não é rede.
             var cronometro = Stopwatch.StartNew();
@@ -145,8 +149,11 @@ namespace Insta10.ProtocolProbe.Protocol
             HttpResponseMessage response;
             try
             {
-                using (var limit = new System.Threading.CancellationTokenSource(TimeSpan.FromSeconds(seconds)))
+                using (var limit = System.Threading.CancellationTokenSource.CreateLinkedTokenSource(stop))
+                {
+                    limit.CancelAfter(TimeSpan.FromSeconds(seconds));
                     response = await client.SendRequestAsync(request, option).AsTask(limit.Token);
+                }
             }
             catch (TaskCanceledException)
             {

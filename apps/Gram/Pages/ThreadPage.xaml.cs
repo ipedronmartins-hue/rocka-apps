@@ -204,7 +204,7 @@ namespace Gram
             catch (IgException ex)
             {
                 if (ex.NeedsLogin) { App.ToLogin(); return; }
-                Status.Text = "Não enviada. " + Rocka.Falhas.Say(ex);
+                Status.Text = ex.Unsure ? ex.Message : "Não enviada. " + Rocka.Falhas.Say(ex);
             }
             catch (Exception ex) { Status.Text = "Não enviada: " + Friendly.Pt(Rocka.Falhas.Say(ex)); }
             Send.IsEnabled = true;
@@ -274,7 +274,7 @@ namespace Gram
             catch (IgException ex)
             {
                 if (ex.NeedsLogin) { App.ToLogin(); return; }
-                Status.Text = "Foto não enviada. " + Rocka.Falhas.Say(ex);
+                Status.Text = ex.Unsure ? ex.Message : "Foto não enviada. " + Rocka.Falhas.Say(ex);
             }
             catch (Exception ex) { Status.Text = "A câmara não abriu ou a foto não seguiu: " + Friendly.Pt(Rocka.Falhas.Say(ex)); }
             _sending = false;
@@ -310,7 +310,7 @@ namespace Gram
             catch (IgException ex)
             {
                 if (ex.NeedsLogin) { App.ToLogin(); return; }
-                Status.Text = "Foto não enviada. " + Rocka.Falhas.Say(ex);
+                Status.Text = ex.Unsure ? ex.Message : "Foto não enviada. " + Rocka.Falhas.Say(ex);
             }
             catch (Exception ex) { Status.Text = "Foto não enviada: " + Friendly.Pt(Rocka.Falhas.Say(ex)); }
             _sending = false;
@@ -638,7 +638,7 @@ namespace Gram
             catch (IgException ex)
             {
                 if (ex.NeedsLogin) { App.ToLogin(); return; }
-                Status.Text = Rocka.Lang.L("Nota de voz não enviada. ") + Rocka.Falhas.Say(ex);
+                Status.Text = ex.Unsure ? ex.Message : Rocka.Lang.L("Nota de voz não enviada. ") + Rocka.Falhas.Say(ex);
             }
             catch (Exception ex) { Status.Text = Rocka.Lang.L("Nota de voz não enviada: ") + Friendly.Pt(Rocka.Falhas.Say(ex)); }
             finally

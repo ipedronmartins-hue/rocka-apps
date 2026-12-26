@@ -265,3 +265,5 @@ The newspapers	Los periódicos
 The Windows 10 Mobile community	La comunidad de Windows 10 Mobile
 Made by Rocka, not for profit.	Hecho por Rocka, sin ánimo de lucro.
 close	cerrar
+{0} notifications	{0} notificaciones
+{0} messages	{0} mensajes

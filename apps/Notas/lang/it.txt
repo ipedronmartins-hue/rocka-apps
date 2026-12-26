@@ -166,3 +166,14 @@ thanks	ringraziamenti
 The newspapers	I giornali
 The Windows 10 Mobile community	La comunità di Windows 10 Mobile
 Made by Rocka, not for profit.	Fatto da Rocka, senza scopo di lucro.
+{0} notes · {1} reminders	{0} note · {1} promemoria
+Write a note	Scrivi una nota
+Turn on Notas in the background apps.	Attiva Notas nelle app in background.
+Notes stay in the action center: write from there.	Le note restano nel centro notifiche: scrivi da lì.
+Notes are gone from the action center.	Le note non sono più nel centro notifiche.
+notes in the action center	note nel centro notifiche
+It was not saved. Try again.	Non salvata. Riprova.
+change the text	cambia il testo
+The photo could not be opened.	Non è stato possibile aprire la foto.
+Notifications for Notas are off in Settings.	Le notifiche di Notas sono disattivate in Impostazioni.
+A note was not saved. Open Notas.	Una nota non è stata salvata. Apri Notas.

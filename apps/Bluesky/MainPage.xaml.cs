@@ -70,7 +70,13 @@ namespace Bluesky
             if (_peopleLoaded && string.IsNullOrWhiteSpace(SearchBox.Text)) ShowFollows();
             if (was || Bsky.LoggedIn) LoadSelected();
             LangButton.Label = Bsky.LangFilterOn ? "idiomas: pt e en" : "idiomas: todos";
+            ShowAlerts();
         }
+
+        // the pop-ups on the phone; the tile goes on either way
+        private void ShowAlerts() { AlertsButton.Label = Live.On ? "avisos: ligados" : "avisos: desligados"; }
+
+        private void Alerts_Click(object sender, RoutedEventArgs e) { Live.On = !Live.On; ShowAlerts(); }
 
         private static string SignatureOfFollows()
         {

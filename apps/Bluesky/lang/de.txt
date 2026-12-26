@@ -161,3 +161,6 @@ close	schließen
 {0} reposts	{0} Reposts
 {0} reply	{0} Antwort
 {0} replies	{0} Antworten
+alerts: on	Meldungen: an
+alerts: off	Meldungen: aus
+alerts on the phone	Hinweise auf dem Handy

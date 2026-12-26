@@ -161,3 +161,6 @@ close	cerrar
 {0} reposts	{0} republicaciones
 {0} reply	{0} respuesta
 {0} replies	{0} respuestas
+alerts: on	avisos: activados
+alerts: off	avisos: desactivados
+alerts on the phone	avisos en el teléfono

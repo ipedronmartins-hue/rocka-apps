@@ -489,3 +489,4 @@ The newspapers	Газети
 The Windows 10 Mobile community	Спільнота Windows 10 Mobile
 Made by Rocka, not for profit.	Зробив Rocka, без прибутку.
 close	закрити
+message from {0}	повідомлення від {0}

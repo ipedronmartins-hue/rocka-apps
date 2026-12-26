@@ -18,6 +18,8 @@ namespace Rocka
         public string Title;               // e.g. "WhatsApp"
         public List<string> Lines = new List<string>();     // each line full (who and what)
         public List<string> Private = new List<string>();   // the same, without content (e.g. "3 mensagens da Ana")
+        public List<string> Chats = new List<string>();     // of a messaging app, the conversation of each line, in the same order: the lock can answer there
+        public List<string> Names = new List<string>();     // and whose it is
         public DateTimeOffset Updated = DateTimeOffset.UtcNow;
 
         private const string Folder = "resumos";
@@ -28,7 +30,7 @@ namespace Rocka
             catch (Exception) { return null; }
         }
 
-        public async Task WriteAsync()
+        public async Task WriteAsync(bool poke = true)
         {
             StorageFolder f = Shared();
             if (f == null || string.IsNullOrEmpty(App)) return;
@@ -44,12 +46,19 @@ namespace Rocka
                 foreach (string l in Lines) lines.Add(JsonValue.CreateStringValue(l ?? string.Empty));
                 foreach (string l in Private) priv.Add(JsonValue.CreateStringValue(l ?? string.Empty));
                 o["lines"] = lines; o["private"] = priv;
+                if (Chats.Count > 0 && Chats.Count == Names.Count)
+                {
+                    JsonArray chats = new JsonArray(), names = new JsonArray();
+                    foreach (string c in Chats) chats.Add(JsonValue.CreateStringValue(c ?? string.Empty));
+                    foreach (string c in Names) names.Add(JsonValue.CreateStringValue(c ?? string.Empty));
+                    o["chats"] = chats; o["names"] = names;
+                }
                 StorageFile tmp = await f.CreateFileAsync(App + "." + Windows.ApplicationModel.Package.Current.Id.Name + ".tmp", CreationCollisionOption.ReplaceExisting);
                 await FileIO.WriteTextAsync(tmp, o.Stringify());
                 await tmp.RenameAsync(App + ".json", NameCollisionOption.ReplaceExisting);
             }
             catch (Exception) { }
-            await PokeLockAsync();   // the lock screen is drawn again now, not in up to 15 minutes
+            if (poke) await PokeLockAsync();   // the lock screen is drawn again now, not in up to 15 minutes
         }
 
         private static DateTime _lastPoke = DateTime.MinValue;
@@ -107,6 +116,8 @@ namespace Rocka
                     Resumo r = new Resumo { App = o.GetNamedString("app", string.Empty), Count = (int)o.GetNamedNumber("count", 0), Title = o.GetNamedString("title", string.Empty), Updated = DateTimeOffset.FromUnixTimeSeconds((long)o.GetNamedNumber("updated", 0)) };
                     foreach (IJsonValue v in o.GetNamedArray("lines", new JsonArray())) r.Lines.Add(v.GetString());
                     foreach (IJsonValue v in o.GetNamedArray("private", new JsonArray())) r.Private.Add(v.GetString());
+                    foreach (IJsonValue v in o.GetNamedArray("chats", new JsonArray())) r.Chats.Add(v.GetString());
+                    foreach (IJsonValue v in o.GetNamedArray("names", new JsonArray())) r.Names.Add(v.GetString());
                     list.Add(r);
                 }
                 catch (Exception) { }

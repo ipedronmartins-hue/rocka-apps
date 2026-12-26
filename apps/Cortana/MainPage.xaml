@@ -233,6 +233,23 @@
             <StackPanel VerticalAlignment="Bottom" Margin="0,0,0,8">
                 <TextBlock x:Name="SaidText" Margin="19,0,19,4" FontFamily="Segoe UI Light" FontSize="26" TextWrapping="Wrap" />
                 <TextBlock x:Name="AnswerText" Margin="19,0,19,10" FontFamily="Segoe UI" FontSize="17" Foreground="{ThemeResource MutedText}" TextWrapping="Wrap" />
+                <ListView x:Name="FindList" Visibility="Collapsed" ItemContainerStyle="{StaticResource RowContainer}" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Find_Click">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Background="Transparent" AutomationProperties.Name="{Binding Name}">
+                                <TextBlock Text="{Binding Title}" Visibility="{Binding HeadShown}" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="15" Foreground="{StaticResource Accent}" Margin="19,14,19,2" />
+                                <Grid Visibility="{Binding BodyShown}" Padding="19,7,19,8" MinHeight="48">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Title}" FontFamily="Segoe UI" FontSize="17" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding Say}" Visibility="{Binding SayShown}" FontFamily="Segoe UI" FontSize="14" Foreground="{ThemeResource MutedText}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="1" Text="{Binding When}" FontFamily="Segoe UI" FontSize="13" Foreground="{ThemeResource MutedText}" Margin="12,3,0,0" />
+                                </Grid>
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
                 <ListView x:Name="PeopleList" MaxHeight="300" ItemContainerStyle="{StaticResource RowContainer}" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Person_Click">
                     <ListView.ItemTemplate>
                         <DataTemplate>

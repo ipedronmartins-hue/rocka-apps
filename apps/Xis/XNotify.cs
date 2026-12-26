@@ -87,8 +87,8 @@ namespace Xis
             values["seenN"] = now[0]; values["seenD"] = now[1];
             // for the lock screen app: the counts (the lines are what the latest notifications say, when they were read above)
             Rocka.Resumo resumo = new Rocka.Resumo { App = "x", Title = "X", Count = now[0] + now[1] };
-            if (now[0] > 0) resumo.Private.Add(now[0] == 1 ? "1 notificação" : now[0] + " notificações");
-            if (now[1] > 0) resumo.Private.Add(now[1] == 1 ? "1 mensagem" : now[1] + " mensagens");
+            if (now[0] > 0) resumo.Private.Add(now[0] == 1 ? Rocka.Lingua.T("1 notificação", "1 notification") : string.Format(Rocka.Lingua.T("{0} notificações", "{0} notifications"), now[0]));
+            if (now[1] > 0) resumo.Private.Add(now[1] == 1 ? Rocka.Lingua.T("1 mensagem", "1 message") : string.Format(Rocka.Lingua.T("{0} mensagens", "{0} messages"), now[1]));
             resumo.Lines.AddRange(_lastTexts.Count > 0 ? _lastTexts : resumo.Private);
             await resumo.WriteAsync();
             Badge(now[0] + now[1]);

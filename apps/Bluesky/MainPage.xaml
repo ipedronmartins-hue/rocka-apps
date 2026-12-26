@@ -10,6 +10,7 @@
             <AppBarButton Icon="Refresh" Label="atualizar" Click="Refresh_Click" />
             <CommandBar.SecondaryCommands>
                 <AppBarButton x:Name="AccountButton" Label="entrar" Click="Account_Click" />
+                <AppBarButton x:Name="AlertsButton" Label="avisos no telemóvel" Click="Alerts_Click" />
                 <AppBarButton x:Name="LangButton" Label="idiomas: pt e en" Click="Lang_Click" />
                 <AppBarButton Label="aspeto e agradecimentos" Click="Aspeto_Click" />
             </CommandBar.SecondaryCommands>

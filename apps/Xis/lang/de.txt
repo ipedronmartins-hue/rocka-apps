@@ -265,3 +265,5 @@ The newspapers	Die Zeitungen
 The Windows 10 Mobile community	Die Windows-10-Mobile-Community
 Made by Rocka, not for profit.	Von Rocka gemacht, ohne Gewinn.
 close	schließen
+{0} notifications	{0} Benachrichtigungen
+{0} messages	{0} Nachrichten

@@ -15,6 +15,7 @@ namespace Gram
     {
         public bool NeedsLogin;
         public int Status;
+        public bool Unsure;   // it may have been done: the words say so, and nothing is repeated by itself
         public IgException(string message, bool needsLogin = false, int status = 0) : base(message) { NeedsLogin = needsLogin; Status = status; }
     }
 
@@ -60,6 +61,32 @@ namespace Gram
             string sentence = Friendly.Explain(what, status, message, out login);
             if (login && !SharedSession.IsDirect && Core.Ready) Rocka.Passos.Session("gram", "gram.entrar", false);
             throw new IgException(sentence, login, (int)status);
+        }
+
+        // ---- what goes into a conversation: "not sent" is said only when it surely was not. The line cut, no answer, a fault of the server
+        // or a page of another kind leave it unknown, and a second try has another number: it would be a second message.
+
+        private static bool Doubt(InstagramDirectSendResult r) { return !r.IsProved && !r.NotPosted && (r.IsSuccess || r.StatusCode >= 500 || r.StatusCode == 408); }
+
+        private static bool Doubt(Exception ex)
+        {
+            if (ex is IgException || ex.Data.Contains("notposted") || Rocka.Falhas.NeverLeft(ex)) return false;
+            return ex is TimeoutException || (unchecked((uint)ex.HResult) & 0xFFFFF000) == 0x80072000;
+        }
+
+        private static IgException Unknown(string what, uint status, string message)
+        {
+            Log(what, status, message ?? "sem prova");
+            return new IgException(Rocka.Lang.L("O Instagram não confirmou. Pode ter sido enviado: vê na conversa antes de repetir."), false, (int)status) { Unsure = true };
+        }
+
+        private static async Task Deliver(string what, Func<Task<InstagramDirectSendResult>> send)
+        {
+            InstagramDirectSendResult r;
+            try { r = await Off(send, what); }
+            catch (Exception ex) { if (Doubt(ex)) throw Unknown(what, 0, ex.GetType().Name); throw; }
+            if (Doubt(r)) throw Unknown(what, r.StatusCode, r.Message);
+            Check(what, r.StatusCode, r.IsSuccess, r.Message);
         }
 
         private static Insta10.ProtocolProbe.Protocol.InstagramProbeClient Client
@@ -531,8 +558,7 @@ namespace Gram
 
         public static async Task ReplyAsync(string threadId, DirectItem to, string text)
         {
-            InstagramDirectSendResult r = await Off(() => Client.SendDirectReplyAsync(threadId, text, to.Id, to.ClientContext));
-            Check("responder", r.StatusCode, r.IsSuccess, r.Message);
+            await Deliver("responder", () => Client.SendDirectReplyAsync(threadId, text, to.Id, to.ClientContext));
         }
 
         /// <summary>A voice message recorded on the phone (m4a) into a conversation.</summary>
@@ -540,8 +566,7 @@ namespace Gram
         {
             // Instagram draws the note's bars from this; the phone's recorder gives no levels, so the bars are even
             List<double> wave = Enumerable.Repeat(0.5, Math.Max(1, Math.Min(600, durationMs / 100))).ToList();
-            InstagramDirectSendResult r = await Off(() => Client.SendDirectVoiceAsync(threadId, file, durationMs, wave));
-            Check("enviar nota de voz", r.StatusCode, r.IsSuccess, r.Message);
+            await Deliver("enviar nota de voz", () => Client.SendDirectVoiceAsync(threadId, file, durationMs, wave));
         }
 
         /// <summary>A video of the phone into a conversation (made fit for Instagram first, as in publishing).</summary>
@@ -550,15 +575,13 @@ namespace Gram
             Insta10.ProtocolProbe.Imaging.VideoPreparer.PreparedVideo v;
             try { v = await Insta10.ProtocolProbe.Imaging.VideoPreparer.PrepareAsync(file); }
             catch (Insta10.ProtocolProbe.Imaging.VideoPreparer.VideoRejection ex) { throw new IgException(Friendly.Pt(Rocka.Falhas.Say(ex))); }
-            InstagramDirectSendResult r = await Off(() => Client.SendDirectVideoAsync(threadId, v.File, v.CoverBytes, v.Width, v.Height, v.DurationMs, step));
-            Check("enviar vídeo", r.StatusCode, r.IsSuccess, r.Message);
+            await Deliver("enviar vídeo", () => Client.SendDirectVideoAsync(threadId, v.File, v.CoverBytes, v.Width, v.Height, v.DurationMs, step));
         }
 
         /// <summary>Sends a text to a thread, or with <paramref name="userId"/> to a person. Returns the thread it went to, when known.</summary>
-        public static async Task<string> SendDirectAsync(string threadId, string userId, string text)
+        public static async Task<string> SendDirectAsync(string threadId, string userId, string text, System.Threading.CancellationToken stop = default(System.Threading.CancellationToken), Func<bool> leaving = null)
         {
-            InstagramDirectSendResult r = threadId != null ? await Off(() => Client.SendDirectTextAsync(threadId, text)) : await Off(() => Client.SendDirectTextToUserAsync(userId, text));
-            Check("enviar mensagem", r.StatusCode, r.IsSuccess, r.Message);
+            await Deliver("enviar mensagem", () => threadId != null ? Client.SendDirectTextAsync(threadId, text, stop, leaving) : Client.SendDirectTextToUserAsync(userId, text));
             if (threadId != null) return threadId;
             // a first message makes the thread; the inbox says which one it is
             try

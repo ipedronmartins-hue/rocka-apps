@@ -5,7 +5,7 @@
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   IgnorableNamespaces="uap mp">
 
-  <Identity Name="Rocka.Cofre" Publisher="CN=Rocka" Version="1.0.4.0" />
+  <Identity Name="Rocka.Cofre" Publisher="CN=Rocka" Version="1.0.5.0" />
   <mp:PhoneIdentity PhoneProductId="6f5822aa-7f0b-4111-8b86-2528a24f8547" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 
   <Properties>
@@ -24,7 +24,7 @@
 
   <Applications>
     <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="Cofre.App">
-      <uap:VisualElements DisplayName="Cofre" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" Description="Palavras-passe num cofre KeePass que é teu" BackgroundColor="#1B2230">
+      <uap:VisualElements DisplayName="Cofre" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" Description="Palavras-passe num cofre KeePass que é teu" BackgroundColor="transparent">
         <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square71x71Logo="Assets\Square71x71Logo.png" ShortName="Cofre">
           <uap:ShowNameOnTiles>
             <uap:ShowOn Tile="square150x150Logo" />

@@ -500,3 +500,5 @@ The newspapers	Les journaux
 The Windows 10 Mobile community	La communauté Windows 10 Mobile
 Made by Rocka, not for profit.	Fait par Rocka, sans but lucratif.
 close	fermer
+message from {0}	message de {0}
+Instagram did not confirm it. It may have been sent: look in the conversation before trying again.	Instagram ne l'a pas confirmé. C'est peut-être parti : regarde dans la conversation avant de recommencer.

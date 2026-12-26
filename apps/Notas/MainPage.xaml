@@ -21,7 +21,7 @@
                 </Button>
                 <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="{x:Bind TextMargin}">
                     <TextBlock Text="{x:Bind Text}" Style="{StaticResource RkBody}" Foreground="{x:Bind TextBrush}" MaxLines="4" TextTrimming="CharacterEllipsis" />
-                    <Image Source="{x:Bind Photo}" Visibility="{x:Bind PhotoVisibility}" Height="96" MaxWidth="200" HorizontalAlignment="Left" Stretch="UniformToFill" Margin="0,6,0,0" />
+                    <Image Source="{x:Bind Photo}" Visibility="{x:Bind PhotoVisibility}" Height="96" MaxWidth="200" HorizontalAlignment="Left" Stretch="{x:Bind PhotoStretch}" Margin="0,6,0,0" />
                     <TextBlock Text="{x:Bind Meta}" Style="{StaticResource RkMeta}" Foreground="{x:Bind MetaBrush}" Visibility="{x:Bind MetaVisibility}" Margin="0,2,0,0" />
                 </StackPanel>
             </Grid>
@@ -38,7 +38,10 @@
 
         <ui:AppHeader AppName="Notas">
             <ui:AppHeader.Actions>
+                <StackPanel Orientation="Horizontal">
+                <Button x:Name="CardButton" Style="{StaticResource RkAction}" Content="&#xE718;" Click="Card_Click" />
                 <Button Style="{StaticResource RkAction}" Content="&#xE712;" AutomationProperties.Name="aspeto" Click="Aspeto_Click" />
+                </StackPanel>
             </ui:AppHeader.Actions>
         </ui:AppHeader>
 
@@ -122,6 +125,20 @@
                 </Button>
                 <Button x:Name="MicButton" Grid.Column="2" Style="{StaticResource RkAction}" Content="&#xE720;" AutomationProperties.Name="ditar" FontSize="20" VerticalAlignment="Bottom" Click="Mic_Click" />
                 <Button x:Name="SaveButton" Grid.Column="3" Style="{StaticResource RkAction}" Content="&#xE73E;" AutomationProperties.Name="feito" FontSize="20" Foreground="{StaticResource Brand}" VerticalAlignment="Bottom" IsEnabled="False" Click="Save_Click" />
+            </Grid>
+        </Grid>
+
+        <!-- a note with a picture, whole: two fingers make it bigger -->
+        <Grid x:Name="Viewer" Grid.RowSpan="4" Background="{ThemeResource RkSolid}" Visibility="Collapsed">
+            <Grid.RowDefinitions><RowDefinition Height="*" /><RowDefinition Height="Auto" /><RowDefinition Height="56" /></Grid.RowDefinitions>
+            <ScrollViewer x:Name="ViewerScroll" ZoomMode="Enabled" MinZoomFactor="1" MaxZoomFactor="5" HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" SizeChanged="Viewer_SizeChanged">
+                <Image x:Name="ViewerImage" Stretch="Uniform" ImageFailed="Viewer_Failed" />
+            </ScrollViewer>
+            <TextBlock x:Name="ViewerText" Grid.Row="1" Style="{StaticResource RkBody}" Margin="16,8" MaxLines="3" TextTrimming="CharacterEllipsis" />
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                <Button x:Name="ViewerClose" Style="{StaticResource RkAction}" FontFamily="Segoe UI" FontSize="15" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Click="ViewerClose_Click" />
+                <Button x:Name="ViewerEdit" Grid.Column="1" Style="{StaticResource RkAction}" FontFamily="Segoe UI" FontSize="15" Foreground="{StaticResource Brand}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Click="ViewerEdit_Click" />
             </Grid>
         </Grid>
     </Grid>

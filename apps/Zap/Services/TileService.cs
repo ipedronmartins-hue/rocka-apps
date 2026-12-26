@@ -114,7 +114,8 @@ namespace Zap
                 {
                     string name = store.DisplayName(c.Jid);
                     resumo.Lines.Add(name + ": " + Trim(c.LastText, 80));
-                    resumo.Private.Add(c.Unread == 1 ? "1 mensagem de " + name : c.Unread + " mensagens de " + name);
+                    resumo.Chats.Add(c.Jid); resumo.Names.Add(name);   // the lock answers there (rocka.zap)
+                    resumo.Private.Add(c.Unread == 1 ? string.Format(Rocka.Lingua.T("1 mensagem de {0}", "1 message from {0}"), name) : string.Format(Rocka.Lingua.T("{0} mensagens de {1}", "{0} messages from {1}"), c.Unread, name));
                 }
                 System.Threading.Tasks.Task shared = resumo.WriteAsync();
 

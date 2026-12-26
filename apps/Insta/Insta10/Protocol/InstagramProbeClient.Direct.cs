@@ -208,7 +208,7 @@ namespace Insta10.ProtocolProbe.Protocol
         ///    a chamada com o mesmo valor, o servidor reconhece e nao duplica a
         ///    mensagem. Num Lumia trocando de Wi-Fi para dados isso acontece.
         /// </summary>
-        public async Task<InstagramDirectSendResult> SendDirectTextAsync(string threadId, string text)
+        public async Task<InstagramDirectSendResult> SendDirectTextAsync(string threadId, string text, System.Threading.CancellationToken stop = default(System.Threading.CancellationToken), Func<bool> leaving = null)
         {
             EnsureAuthenticated();
             if (string.IsNullOrWhiteSpace(threadId))
@@ -238,7 +238,7 @@ namespace Insta10.ProtocolProbe.Protocol
             request.Content = new HttpFormUrlEncodedContent(data);
 
             using (request)
-            using (var response = await SendPacedAsync(request, HttpCompletionOption.ResponseContentRead))
+            using (var response = await SendPacedAsync(_http, request, HttpCompletionOption.ResponseContentRead, stop, leaving))
             {
                 var body = response.Content == null ? string.Empty : await response.Content.ReadAsStringAsync();
                 UpdateDynamicHeaders(response);
@@ -324,22 +324,31 @@ namespace Insta10.ProtocolProbe.Protocol
             if (jpegBytes == null || jpegBytes.Length == 0)
                 throw new ArgumentException("Imagem vazia.", nameof(jpegBytes));
 
-            var upload = await UploadIgPhotoAsync(jpegBytes, width, height);
+            var upload = await BeforePostAsync(UploadIgPhotoAsync(jpegBytes, width, height));
             if (!upload.IsSuccess)
                 return new InstagramDirectSendResult
                 {
+                    NotPosted = true,
                     StatusCode = (uint)upload.StatusCode,
                     Message = string.IsNullOrWhiteSpace(upload.Message) ? "O envio da imagem falhou." : upload.Message
                 };
 
             // upload_photo first; configure_photo (what current open-source clients use) when Instagram refuses it
             var first = await PostDirectPhotoAsync(threadId, upload.UploadId, "upload_photo");
-            if (first.IsSuccess) return first;
+            // only a clear refusal goes on to the other: after anything else the photo may be there already
+            if (first.StatusCode < 400 || first.StatusCode >= 500 || first.StatusCode == 408) return first;
             var second = await PostDirectPhotoAsync(threadId, upload.UploadId, "configure_photo");
             if (second.IsSuccess) return second;
             if (string.IsNullOrWhiteSpace(second.Message))
                 second.Message = "upload_photo " + first.StatusCode + " " + first.Message;
             return second;
+        }
+
+        /// <summary>Rocka: an error in here is of the file going up; nothing was put in the conversation.</summary>
+        private static async Task<T> BeforePostAsync<T>(Task<T> work)
+        {
+            try { return await work; }
+            catch (Exception ex) { ex.Data["notposted"] = true; throw; }
         }
 
         private async Task<InstagramDirectSendResult> PostDirectPhotoAsync(string threadId, string uploadId, string method)

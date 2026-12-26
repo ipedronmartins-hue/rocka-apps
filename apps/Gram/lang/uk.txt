@@ -500,3 +500,5 @@ The newspapers	Газети
 The Windows 10 Mobile community	Спільнота Windows 10 Mobile
 Made by Rocka, not for profit.	Зробив Rocka, без прибутку.
 close	закрити
+message from {0}	повідомлення від {0}
+Instagram did not confirm it. It may have been sent: look in the conversation before trying again.	Instagram не підтвердив. Можливо, повідомлення надіслано: перевір у розмові, перш ніж повторювати.

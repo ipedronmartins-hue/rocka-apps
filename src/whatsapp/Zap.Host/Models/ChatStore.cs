@@ -258,6 +258,36 @@ namespace Zap.Host.Models
             }
         }
 
+        /// <summary>The messages of one conversation to look through once: nothing read for this stays in memory, and nothing is changed.</summary>
+        public IList<ZapMessage> Peek(string jid)
+        {
+            List<ZapMessage> all = new List<ZapMessage>();
+            List<string[]> files = new List<string[]>();
+            lock (_gate)
+            {
+                List<string> members = MembersLocked(Canon(jid));
+                if (!members.Contains(jid)) members.Add(jid);
+                foreach (string member in members)
+                {
+                    List<ZapMessage> list;
+                    if (_messages.TryGetValue(member, out list)) { all.AddRange(list); continue; }
+                    if (_stored.Contains(member)) files.Add(new[] { MessagesPrefix, member });
+                    if (_extra.Contains(member)) files.Add(new[] { ExtraPrefix, member });
+                }
+            }
+            // the disk is read with nothing held, so the page never waits for a search; a file being replaced meanwhile is left out this time
+            foreach (string[] f in files)
+            {
+                bool error;
+                List<ZapMessage> list = ReadMessagesFile(f[0], f[1], out error);
+                if (list != null) all.AddRange(list);
+            }
+            HashSet<string> seen = new HashSet<string>(StringComparer.Ordinal);
+            all = all.Where(m => m != null && seen.Add(m.Id + "|" + m.FromMe)).ToList();
+            all.Sort((a, b) => a.Timestamp.CompareTo(b.Timestamp));
+            return all;
+        }
+
         public IList<ZapMessage> GetMessages(string jid)
         {
             lock (_gate)

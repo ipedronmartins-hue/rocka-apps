@@ -489,3 +489,4 @@ The newspapers	Die Zeitungen
 The Windows 10 Mobile community	Die Windows-10-Mobile-Community
 Made by Rocka, not for profit.	Von Rocka gemacht, ohne Gewinn.
 close	schließen
+message from {0}	Nachricht von {0}

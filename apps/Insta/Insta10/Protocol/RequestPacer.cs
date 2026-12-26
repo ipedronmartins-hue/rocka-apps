@@ -82,9 +82,9 @@ namespace Insta10.ProtocolProbe.Protocol
         /// espera e minima — um quarto de segundo, o suficiente para varias
         /// chamadas da mesma acao nao sairem todas no mesmo instante.
         /// </param>
-        public async Task WaitTurnAsync(bool interactive)
+        public async Task WaitTurnAsync(bool interactive, System.Threading.CancellationToken stop = default(System.Threading.CancellationToken))
         {
-            await _gate.WaitAsync();
+            await _gate.WaitAsync(stop);
             try
             {
                 var espera = interactive
@@ -105,7 +105,7 @@ namespace Insta10.ProtocolProbe.Protocol
 
                 var desde = DateTimeOffset.UtcNow - _lastRequest;
                 var restante = espera - (int)desde.TotalMilliseconds;
-                if (restante > 0) await Task.Delay(restante);
+                if (restante > 0) await Task.Delay(restante, stop);
 
                 _lastRequest = DateTimeOffset.UtcNow;
             }

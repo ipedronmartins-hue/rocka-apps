@@ -18,7 +18,7 @@ There is no server of ours, so nothing is pushed to the phone. Each app looks by
 | Aura | when you open it or refresh | every 15 minutes, with internet: weather, news, sport, agenda, tile and alerts. Alerts are on from the start; each kind can be switched off, and the tile goes on |
 | Flock | when you open it, refresh, or come back after 15 minutes | every 15 minutes: alerts and the number on the tile. With alerts off, nothing. The posts on the tile change only when you open it |
 | Mastodon | when you open it or refresh | every 15 minutes: alerts and tile. With alerts off, the tile goes on |
-| Bluesky | when you open it or refresh | every 15 minutes: alerts and tile. There is no switch in the app yet: use Settings > System > Notifications |
+| Bluesky | when you open it or refresh | every 15 minutes: alerts and tile. Switch the alerts off in the ... menu; the tile goes on |
 | Shutter | when you open it, refresh, or come back after 10 minutes | nothing, unless you switch on the alerts in its settings: then messages every 15 minutes |
 | Ping | when you open it, refresh, or come back after a minute | nothing: the tile keeps what it last saw |
 | Relay | messages arrive at once | a look every 15 minutes and when the internet comes back; it can be switched off |
@@ -35,7 +35,7 @@ Installing a new version of an app is always by hand: download it from the relea
 
 ## The lock screen (Bloqueio)
 
-> **Not in the downloads yet**, and for now only in Portuguese. This explains how it works for when it is.
+> **Not in the downloads yet.** This explains how it works for when it is.
 
 Windows 10 Mobile does not let an app replace the lock screen. Bloqueio does what is allowed: it **draws a picture with cards** and sets it as
 your lock screen picture. The clock, the PIN and the icons with numbers are still the system's.
@@ -52,14 +52,14 @@ your lock screen picture. The clock, the PIN and the icons with numbers are stil
 It has no accounts and does not ask the internet for anything. The other apps leave a short summary on the phone and Bloqueio draws it. So it needs
 **Aura** for weather and agenda, and each messaging app for its own card. An app that is not installed simply has no card.
 
-Cards are drawn from the top while there is room. The full weather card is large and can leave no room for the others: switch it off to see them.
+All the cards that are on have to fit in the upper part of the screen. When there are many, the days of the weather go first, then each card
+keeps one row, then the letters get smaller and the greeting goes.
 
 **When it updates**
 
-1. **About every 15 minutes**, with the screen off too, and without internet. If nothing changed, it does not draw again. The temperature alone does
-   not count as a change yet, so the degrees can stay old for a while: *atualizar agora* corrects them.
+1. **About every 15 minutes**, with the screen off too, and without internet. If nothing changed, it does not draw again. A new temperature counts as a change.
 2. **Right away when one of the other apps has something new**, at most once every 20 seconds for each app.
-3. **When you open Bloqueio**, or touch *atualizar agora* (update now).
+3. **When you open Bloqueio**, or touch *update now*.
 
 It is a picture, so it does not move or change while you look at it, and it can be **late**: if Aura looked 15 minutes ago, the card is
 15 minutes old. The Instagram card changes only when you open Shutter or Ping, unless you switch on the alerts of Shutter. A card that got too old is removed instead of showing something wrong: messages of WhatsApp and X after 3 hours, Aura's cards after
@@ -67,22 +67,23 @@ It is a picture, so it does not move or change while you look at it, and it can 
 
 **Privacy.** Anyone who picks up the phone sees the lock screen. That is why it starts without the text: for WhatsApp, how many
 messages and from whom; for Instagram, from whom and how many chats; for X, only the number of notifications and messages; for an appointment, only when
-it is. The text is shown only if you switch on *texto das mensagens*.
+it is. The text is shown only if you switch on *text of the messages*.
 
 **To set it up**
 
 1. Install Bloqueio and Aura, and open each of them once. Windows only lets an app work in the background after it was opened.
 2. In Bloqueio, touch the cards you want: a dim card is off.
 3. Optional: in **Settings > Personalization > Lock screen**, choose Bloqueio as the app that shows detailed status, and the apps whose numbers you want
-   to see. The detailed status shows weather and the next appointment even if their cards are off.
+   to see. The detailed status shows only the cards that are on.
 
-**To go back**, switch off *painel no ecrã de bloqueio* in Bloqueio and choose your own picture in **Settings > Personalization > Lock screen**.
+**To go back**, switch off *panel on the lock screen* in Bloqueio and choose your own picture in **Settings > Personalization > Lock screen**.
 While Bloqueio is on, a lock screen picture set by another app, such as Fundos, is replaced at the next change.
 
 ## Centre
 
 **Aura**: the page of your day. Weather, news, your next event, your club, reminders, and what is waiting in the other apps. Ask by voice or by
-typing. It is not an AI chat: it answers from rules, from the other apps and from public services. No account.
+typing. Say or type *search* and a word (`procura` in Portuguese), and it looks in your contacts, agenda, Notas, Relay chats, the videos and channels of
+Short, and your reading list, all on the phone. It is not an AI chat: it answers from rules, from the other apps and from public services. No account.
 
 ## Internet
 
@@ -122,7 +123,7 @@ own; the app explains how.
 
 ## Day to day
 
-**Notas**: notes and reminders. **Agenda**: the phone's own calendar, with every account you added to Windows; it also opens invitations (.ics).
+**Notas**: notes and reminders. It can keep a silent card in the action center, to write a note from there. **Agenda**: the phone's own calendar, with every account you added to Windows; it also opens invitations (.ics).
 
 **Tempo**: weather, from IPMA in Portugal and Open-Meteo everywhere. **Mapas**: OpenStreetMap, with routes by voice and GPX.
 

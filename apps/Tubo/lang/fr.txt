@@ -256,3 +256,4 @@ close	fermer
 {0} months ago	il y a {0} mois
 {0} year ago	il y a {0} an
 {0} years ago	il y a {0} ans
+channel you follow	chaîne que tu suis

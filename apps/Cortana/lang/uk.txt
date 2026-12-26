@@ -648,3 +648,14 @@ Made by Rocka, not for profit.	Зробив Rocka, без прибутку.
 close	закрити
 {0}: sign in again	{0}: увійди знову
 {0}: {1} unread	{0}: непрочитаних {1}
+Looking in the phone…	Шукаю в телефоні…
+search the Internet	шукати в інтернеті
+Contacts	Контакти
+Read later	Прочитати пізніше
+I found nothing in the phone.	У телефоні нічого не знайдено.
+I found 1 thing.	Знайдено 1 результат.
+I found {0} things.	Знайдено результатів: {0}.
+{0}: did not answer.	{0}: немає відповіді.
+{0}: update the app so I can look there.	{0}: онови застосунок, щоб я могла там шукати.
+It did not open. Try again.	Не відкрилося. Спробуй ще раз.
+(no title)	(без назви)

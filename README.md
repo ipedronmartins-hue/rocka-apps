@@ -9,7 +9,7 @@ French, Italian and Ukrainian (long set-up guides, the games and the camera prob
 
 | App | Folder | What it is |
 | --- | --- | --- |
-| Aura | `apps/Cortana` | the centre of the suite: weather, news, matches, agenda, reminders by voice, cards from the other apps, backup |
+| Aura | `apps/Cortana` | the centre of the suite: weather, news, matches, agenda, reminders by voice, one search for all the apps, cards from the other apps, backup |
 | Metro | `apps/Navegador` | web browser on Venetium's Chromium engine |
 | Stream | `apps/Som` | radio, music on the phone and YouTube music |
 | Short | `apps/Tubo` | YouTube |

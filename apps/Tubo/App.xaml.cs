@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using Windows.ApplicationModel.Activation;
 using Windows.UI.Core;
 using Windows.UI.Xaml;
@@ -28,7 +29,9 @@ namespace Tubo
                 string id = null;
                 foreach (string part in (p.Uri.Query ?? string.Empty).TrimStart('?').Split('&'))
                     if (part.StartsWith("v=", StringComparison.Ordinal)) id = Uri.UnescapeDataString(part.Substring(2));
-                if (!string.IsNullOrEmpty(id)) root.Navigate(typeof(PlayerPage), id);
+                // &t=<second>: it goes on from where the lock screen left it
+                int at;
+                if (!string.IsNullOrEmpty(id)) root.Navigate(typeof(PlayerPage), int.TryParse(Rocka.Pedido.Ler(p)["t"], out at) && at > 0 ? (object)new Video { Id = id, Start = at } : id);
                 // rocka-tubo:?procurar=<words>, from the Cortana
                 foreach (string part in (p.Uri.Query ?? string.Empty).TrimStart('?').Split('&'))
                     if (part.StartsWith("procurar=", StringComparison.Ordinal))
@@ -67,7 +70,25 @@ namespace Tubo
         protected override void OnBackgroundActivated(Windows.ApplicationModel.Activation.BackgroundActivatedEventArgs args)
         {
             base.OnBackgroundActivated(args);
-            Rocka.Copia.Serve(args, MinhaCopia.Make);   // the backup, asked by the Cortana
+            if (Rocka.Copia.Serve(args, MinhaCopia.Make)) return;   // the backup, asked by the Cortana
+            Rocka.Procura.Serve(args, LookAsync);                   // the one search, asked by the Aura
+        }
+
+        // the channels followed and what was watched here: nothing is asked to YouTube
+        private static async System.Threading.Tasks.Task<Rocka.Procura.Volta> LookAsync(string[] words, int from)
+        {
+            Rocka.Procura.Volta r = new Rocka.Procura.Volta();
+            foreach (string name in Api.Channels.Values.ToList())
+            {
+                if (r.Achados.Count >= 3) break;
+                if (Rocka.Achar.Tem(name, words)) r.Achados.Add(new Rocka.Achado { Titulo = name, Diz = Rocka.Lingua.T("canal que segues", "channel you follow"), Abre = "rocka-tubo:?procurar=" + Uri.EscapeDataString(name) });
+            }
+            foreach (Video v in await Api.HistoryAsync())
+            {
+                if (r.Achados.Count >= Rocka.Achar.Most) break;
+                if (Rocka.Achar.Tem(v.Title + " " + v.Channel, words)) r.Achados.Add(new Rocka.Achado { Titulo = v.Title ?? string.Empty, Diz = v.Channel ?? string.Empty, Abre = "rocka-tubo:?v=" + Uri.EscapeDataString(v.Id) });
+            }
+            return r;
         }
 
         protected override void OnLaunched(LaunchActivatedEventArgs e)

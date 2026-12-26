@@ -647,3 +647,14 @@ Made by Rocka, not for profit.	Von Rocka gemacht, ohne Gewinn.
 close	schließen
 {0}: sign in again	{0}: neu anmelden
 {0}: {1} unread	{0}: {1} ungelesen
+Looking in the phone…	Suche im Telefon …
+search the Internet	im Internet suchen
+Contacts	Kontakte
+Read later	Später lesen
+I found nothing in the phone.	Im Telefon habe ich nichts gefunden.
+I found 1 thing.	Ich habe 1 Treffer gefunden.
+I found {0} things.	Ich habe {0} Treffer gefunden.
+{0}: did not answer.	{0}: hat nicht geantwortet.
+{0}: update the app so I can look there.	{0}: Aktualisiere die App, damit ich dort suchen kann.
+It did not open. Try again.	Es hat sich nicht geöffnet. Versuch es noch einmal.
+(no title)	(ohne Titel)

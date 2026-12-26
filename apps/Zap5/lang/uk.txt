@@ -347,3 +347,9 @@ The newspapers	Газети
 The Windows 10 Mobile community	Спільнота Windows 10 Mobile
 Made by Rocka, not for profit.	Зробив Rocka, без прибутку.
 {0} WhatsApp contacts in the People app ({1} new, {2} updated). Each contact card has "message" via Relay.	Контактів WhatsApp у застосунку «Люди»: {0} (нових {1}, оновлених {2}). У картці кожного є «повідомлення» через Relay.
+1 message from {0}	1 повідомлення від {0}
+{0} messages from {1}	Повідомлень від {1}: {0}
+{0} messages	Повідомлень: {0}
+The reply is not confirmed yet. It goes by itself once connected:	Відповідь ще не підтверджена. Вона надійде сама, щойно з'явиться зв'язок:
+I do not know if the reply went. Look in the conversation before sending it again:	Не знаю, чи відповідь надіслано. Перевір у розмові, перш ніж повторювати:
+The reply is not confirmed yet. Open Relay for it to go:	Відповідь ще не підтверджена. Відкрий Relay, щоб вона пішла:

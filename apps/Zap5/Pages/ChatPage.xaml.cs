@@ -40,6 +40,8 @@ namespace Zap
 
         /// <summary>A reply written in another app for this conversation (rocka-zap:?escrever&chat=..&texto=..): filled in, never sent by itself.</summary>
         public static string PendingDraft, PendingDraftChat;
+        /// <summary>Words to look for in this conversation as it opens (rocka-zap:?chat=..&procurar=..).</summary>
+        public static string PendingSearch, PendingSearchChat;
         private Windows.Media.Playback.MediaPlayer _player;
         private StorageFile _viewed;
         private VoiceRecorder _recorder;
@@ -87,7 +89,12 @@ namespace Zap
             App.BackHandler = Back;
             Notify.OpenChat = _jid;
             Notify.Clear(_jid);
-            Rebuild(true);
+            string look = PendingSearchChat == _jid ? PendingSearch : null;
+            PendingSearch = null; PendingSearchChat = null;
+            if (string.IsNullOrEmpty(look)) { Rebuild(true); return; }
+            SearchBar.Visibility = Visibility.Visible;
+            SearchCount.Text = string.Empty;
+            if (SearchBox.Text == look) { _query = look; Rebuild(false); } else SearchBox.Text = look;   // the box asks for the messages itself
         }
 
         protected override async void OnNavigatedFrom(NavigationEventArgs e)
@@ -242,11 +249,7 @@ namespace Zap
 
         private static bool Matches(ZapMessage m, string query)
         {
-            string caption = m.Media != null ? m.Media.Caption : null;
-            string file = m.Media != null ? m.Media.FileName : null;
-            return (m.Text ?? string.Empty).IndexOf(query, StringComparison.CurrentCultureIgnoreCase) >= 0
-                || (caption ?? string.Empty).IndexOf(query, StringComparison.CurrentCultureIgnoreCase) >= 0
-                || (file ?? string.Empty).IndexOf(query, StringComparison.CurrentCultureIgnoreCase) >= 0;
+            return Rocka.Achar.Tem(Busca.Words(m), Rocka.Achar.Palavras(query));   // as the one search does: every word, whatever the accents
         }
 
         // the thumbnails that come inside the messages, decoded once each

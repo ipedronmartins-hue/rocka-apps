@@ -255,3 +255,4 @@ close	chiudi
 {0} months ago	{0} mesi fa
 {0} year ago	{0} anno fa
 {0} years ago	{0} anni fa
+channel you follow	canale che segui

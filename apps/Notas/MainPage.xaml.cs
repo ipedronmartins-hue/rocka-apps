@@ -29,6 +29,7 @@ namespace Notas
         public Visibility MetaVisibility { get { return string.IsNullOrEmpty(Meta) ? Visibility.Collapsed : Visibility.Visible; } }
         public Thickness TextMargin { get; set; }
         public ImageSource Photo { get; set; }
+        public Stretch PhotoStretch { get; set; }   // a drawing of the lock is shown whole, a photo fills its place
         public Visibility PhotoVisibility { get { return Photo == null ? Visibility.Collapsed : Visibility.Visible; } }
     }
 
@@ -54,6 +55,28 @@ namespace Notas
 
         private void Aspeto_Click(object sender, RoutedEventArgs e) { Rocka.Ui.Definicoes.MostrarAspeto(); }
 
+        // the card of the action center: put there, or taken away
+        private async void Card_Click(object sender, RoutedEventArgs e)
+        {
+            CardButton.IsEnabled = false; Cartao.On = !Cartao.Up; bool ok = false;
+            string why = null; try { ok = await Cartao.SetAsync(); } catch (Exception x) { why = x.GetType().Name + " 0x" + x.HResult.ToString("X8"); }
+            Say(why != null ? Lingua.T("Não deu: ", "It did not work: ") + why : !ok ? Lingua.T("Liga as Notas nas apps em segundo plano.", "Turn on Notas in the background apps.")
+                : Cartao.On && Cartao.Muted ? Lingua.T("As notificações das Notas estão desligadas nas Definições.", "Notifications for Notas are off in Settings.")
+                : Cartao.On ? Lingua.T("As notas ficam no centro de ações: escreve a partir de lá.", "Notes stay in the action center: write from there.") : Lingua.T("As notas saíram do centro de ações.", "Notes are gone from the action center."), null, null);
+            ShowCard(); CardButton.IsEnabled = true;
+        }
+        private async void CardAsync()
+        {
+            await Task.Delay(800);
+            try { await Cartao.SetAsync(); } catch (Exception x) { Rocka.Falhas.Write("cartao", null, "start: " + x.GetType().Name + " 0x" + x.HResult.ToString("X8")); }   // an update of the app takes its tasks away
+            ShowCard();
+        }
+        private void ShowCard()
+        {
+            CardButton.Content = Cartao.Up ? "\uE77A" : "\uE718"; if (Cartao.Up) CardButton.Foreground = _brand; else CardButton.ClearValue(Control.ForegroundProperty);
+            Windows.UI.Xaml.Automation.AutomationProperties.SetName(CardButton, Lingua.T("notas no centro de ações", "notes in the action center"));
+        }
+
         public MainPage()
         {
             this.InitializeComponent();
@@ -69,7 +92,7 @@ namespace Notas
             NotesEmpty.Text = Lingua.T("Sem notas. O que escreveres em baixo fica aqui.", "No notes. What you write below stays here.");
             Box.PlaceholderText = Lingua.T("nota ou lembrete", "note or reminder");
             Find.PlaceholderText = Lingua.T("procurar nas notas", "search notes");
-            MicButton.Foreground = _muted;
+            MicButton.Foreground = _muted; ShowCard();
             BarUndo.Content = Lingua.T("desfazer", "undo");
             WhenOff.Content = Lingua.T("sem hora", "no time");
             WhenSet.Content = Lingua.T("pôr", "set");
@@ -102,7 +125,12 @@ namespace Notas
                 catch (Exception) { }
             };
             // the minute turns: "atrasado" and "hoje" must be true when the app comes back
-            Window.Current.VisibilityChanged += async (s, e) => { if (e.Visible) { await Escritas.RecolherAsync(); await ReloadAsync(); } };
+            Window.Current.VisibilityChanged += async (s, e) =>
+            {
+                if (!e.Visible) return;
+                try { await Escritas.RecolherAsync(); await ReloadAsync(); } catch (Exception x) { Rocka.Falhas.Write("voltar", x, null); }
+                try { await Cartao.AgainAsync(); await Cartao.EnsureAsync(); } catch (Exception) { }
+            };
         }
 
         protected override async void OnNavigatedTo(NavigationEventArgs e)
@@ -111,18 +139,21 @@ namespace Notas
             // notes that could not be read must not lose what the app was opened for (a share, the "feito" of a toast)
             Exception unread = null;
             try { await ReloadAsync(); } catch (Exception ex) { unread = ex; }
+            CardAsync();   // whatever the notes do
             Do(e.Parameter as Pedido);
             if (unread != null) { Rocka.Falhas.Tell(Lingua.T("Não consegui ler as notas. ", "The notes could not be read. ") + Rocka.Falhas.Say(unread), unread); return; }
             // the reminders scheduled again and the summary renewed, after the first screen is drawn
             await Task.Delay(800);
             await Escritas.RecolherAsync();   // what was written on the lock screen
             await Store.RefreshAsync();
+            try { await Cartao.AgainAsync(); } catch (Exception) { }   // written on the card and not kept then
         }
 
         /// <summary>What the app was opened for: write something, show a note, or mark one done (the toast's button).</summary>
         public async void Do(Pedido p)
         {
             if (p == null) return;
+            Unsee();
             if (p.Share != null) _share = p.Share;
             if (string.IsNullOrEmpty(p.DoneId) && !await KeepWordsAsync()) return;
             if (!string.IsNullOrEmpty(p.DoneId))
@@ -169,6 +200,7 @@ namespace Notas
         /// <summary>The back key: out of a change first, then out of the app.</summary>
         public bool Back()
         {
+            if (Viewer.Visibility == Visibility.Visible) { Unsee(); return true; }
             if (_editing != null || Box.Text.Length > 0) { Clear(); return true; }
             return false;
         }
@@ -294,11 +326,19 @@ namespace Notas
             catch (Exception) { }
         }
 
-        private static async Task OpenPhotoAsync(string photo)
+        // the picture of a note, inside the app: another one may refuse to open it
+        private Nota _seen;
+        private void See(Nota n)
         {
-            try { Windows.Storage.StorageFile f = await Windows.Storage.ApplicationData.Current.LocalFolder.GetFileAsync("fotos\\" + photo); await Windows.System.Launcher.LaunchFileAsync(f); }
-            catch (Exception) { }
+            _seen = n; ViewerText.Text = n.Text; Viewer.Visibility = Visibility.Visible; Viewer.UpdateLayout(); ViewerScroll.ChangeView(0, 0, 1, true);
+            ViewerImage.Source = new Windows.UI.Xaml.Media.Imaging.BitmapImage(new Uri("ms-appdata:///local/fotos/" + n.Photo));
+            ViewerClose.Content = Lingua.T("fechar", "close"); ViewerEdit.Content = Lingua.T("mudar o texto", "change the text"); ViewerClose.Focus(FocusState.Programmatic);
         }
+        private void Unsee() { Viewer.Visibility = Visibility.Collapsed; ViewerImage.Source = null; _seen = null; }
+        private void Viewer_SizeChanged(object sender, SizeChangedEventArgs e) { ViewerImage.Width = e.NewSize.Width; ViewerImage.Height = e.NewSize.Height; }
+        private void Viewer_Failed(object sender, ExceptionRoutedEventArgs e) { ViewerText.Text = Lingua.T("Não consegui abrir a foto.", "The photo could not be opened."); }
+        private void ViewerClose_Click(object sender, RoutedEventArgs e) { Unsee(); }
+        private void ViewerEdit_Click(object sender, RoutedEventArgs e) { Nota n = _seen; Unsee(); if (n != null) Edit(n, true); }
 
         // ---- a tile on Start for one note ----
 
@@ -395,6 +435,7 @@ namespace Notas
                 Text = Shown(n.Text),
                 Meta = meta,
                 Photo = Thumb(n.Photo),
+                PhotoStretch = n.Photo != null && n.Photo.StartsWith("escrita-", StringComparison.Ordinal) ? Stretch.Uniform : Stretch.UniformToFill,
                 TextBrush = n.Done ? _muted : _ink,
                 MetaBrush = late ? _brand : _muted,
                 TickBrush = n.Done ? _muted : late ? _brand : _muted,
@@ -428,6 +469,7 @@ namespace Notas
             Nota n = l == null ? null : _all.FirstOrDefault(x => x.Id == l.Id);
             if (n == null) return;
             if (IsList(n.Text)) { var show = ShowListAsync(n); return; }
+            if (!string.IsNullOrEmpty(n.Photo)) { See(n); return; }
             Edit(n, true);
         }
 
@@ -470,7 +512,7 @@ namespace Notas
             Add(m, Lingua.T("tirar foto", "take a photo"), async () => await AddPhotoAsync(n, true));
             if (!string.IsNullOrEmpty(n.Photo))
             {
-                Add(m, Lingua.T("ver a foto", "open the photo"), async () => await OpenPhotoAsync(n.Photo));
+                Add(m, Lingua.T("ver a foto", "open the photo"), () => { See(n); return Task.CompletedTask; });
                 Add(m, Lingua.T("tirar a foto da nota", "remove the photo"), async () => { string old = n.Photo; await Store.SetPhotoAsync(n.Id, string.Empty); await DropPhotoAsync(old); });
             }
             Add(m, Lingua.T("fixar no ecrã Iniciar", "pin to Start"), async () => await PinAsync(n));

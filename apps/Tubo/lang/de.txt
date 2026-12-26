@@ -256,3 +256,4 @@ close	schließen
 {0} months ago	vor {0} Monaten
 {0} year ago	vor {0} Jahr
 {0} years ago	vor {0} Jahren
+channel you follow	Kanal, dem du folgst

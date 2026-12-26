@@ -5,7 +5,7 @@
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   IgnorableNamespaces="uap mp">
 
-  <Identity Name="Rocka.Passar" Publisher="CN=Rocka" Version="1.0.3.0" />
+  <Identity Name="Rocka.Passar" Publisher="CN=Rocka" Version="1.0.4.0" />
   <mp:PhoneIdentity PhoneProductId="f6406347-7106-4f61-8c01-8efd8549bd1b" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 
   <Properties>
@@ -24,7 +24,7 @@
 
   <Applications>
     <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="Passar.App">
-      <uap:VisualElements DisplayName="Passar" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" Description="Passa ficheiros entre aparelhos na mesma rede" BackgroundColor="#1B2230">
+      <uap:VisualElements DisplayName="Passar" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" Description="Passa ficheiros entre aparelhos na mesma rede" BackgroundColor="transparent">
         <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square71x71Logo="Assets\Square71x71Logo.png" ShortName="Passar">
           <uap:ShowNameOnTiles>
             <uap:ShowOn Tile="square150x150Logo" />

@@ -11,7 +11,7 @@ using Windows.Media.SpeechSynthesis;
 namespace Cortana
 {
     // What was asked, by voice or typed: a small set of intents in every language of the app, and the rest goes to a web search.
-    internal enum Intent { Weather, News, Sport, Agenda, Call, Message, Search, Home, Unread, FromPerson, Remind, Reminders, NewEvent, Radio, Music, Video, Navigate, WhereAmI, Clip, Day }
+    internal enum Intent { Weather, News, Sport, Agenda, Call, Message, Search, Home, Unread, FromPerson, Remind, Reminders, NewEvent, Radio, Music, Video, Navigate, WhereAmI, Clip, Day, Web }
 
     internal sealed class Ask
     {
@@ -44,6 +44,9 @@ namespace Cortana
         {
             string t = Plain(said);
             string rest;
+            // said plainly where to look: before everything else, or "procura na internet o tempo em Braga" would be the weather
+            if ((rest = Cut(said, WebStarts)) != null) return new Ask { Intent = Intent.Web, Subject = rest };
+            if ((rest = Cut(said, FindStarts)) != null) return new Ask { Intent = Intent.Search, Subject = rest };
             // the Notas (docs/ecossistema.md 2.4): "lembra-me de ligar ao Pedro amanhã às 9" first, or "ligar ao" would make it a call.
             // The subject keeps the words as said (capitals and accents), for the note.
             string folded = Rocka.Quando.Fold(said ?? string.Empty);
@@ -75,7 +78,28 @@ namespace Cortana
             if (Has(t, "noticia", "mundo", "atualidade", "aconteceu", "novidade", "news", "headlines", "noticias", "actualidad", "actualites", "infos", "nachrichten", "schlagzeilen", "notizie", "новини")) return new Ask { Intent = Intent.News };
             if (Has(t, "agenda", "calendario", "reuniao", "compromisso", "evento", "marcado", "amanha tenho", "hoje tenho", "calendar", "meeting", "schedule", "appointment", "reunion", "cita", "calendrier", "rendez-vous", "kalender", "termin", "besprechung", "riunione", "appuntamento", "календар", "зустріч", "розклад")) return new Ask { Intent = Intent.Agenda };
             if (t.Length == 0) return new Ask { Intent = Intent.Home };
-            return new Ask { Intent = Intent.Search, Subject = said.Trim() };
+            // a question is for the Internet; a few words may be something kept in the phone
+            return new Ask { Intent = Rocka.Achar.Pergunta(said) ? Intent.Web : Intent.Search, Subject = said.Trim() };
+        }
+
+        private static readonly string[] WebStarts =
+        {
+            "procura na internet", "procurar na internet", "procura na net", "pesquisa na internet", "pesquisar na internet", "pesquisa na net", "procura no google", "pesquisa no google", "google",
+            "search the internet for", "search the web for", "search online for", "busca en internet", "cherche sur internet", "suche im internet nach", "cerca su internet", "шукай в інтернеті",
+        };
+        private static readonly string[] FindStarts =
+        {
+            "procura no telemovel", "procura por", "procurar por", "procura", "procurar", "pesquisa por", "pesquisa", "pesquisar", "encontra", "search for", "search", "find", "look for",
+            "busca", "buscar", "cherche", "suche nach", "suche", "cerca", "шукай", "знайди",
+        };
+
+        // what follows one of these at the start, with its capitals and accents; null when it does not start with any, or nothing follows
+        private static string Cut(string said, string[] starts)
+        {
+            string raw = (said ?? string.Empty).Trim().Normalize(NormalizationForm.FormC), s = Rocka.Achar.Simples(raw);
+            foreach (string w in starts)
+                if (s.StartsWith(w + " ", StringComparison.Ordinal) && raw.Substring(w.Length).Trim().Length > 0) return raw.Substring(w.Length).Trim();
+            return null;
         }
 
         // folded as Rocka.Quando.Fold does (lower case, no accents); the longest first

@@ -5,7 +5,7 @@
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   IgnorableNamespaces="uap mp">
 
-  <Identity Name="Rocka.Mapas" Publisher="CN=Rocka" Version="1.1.20.0" />
+  <Identity Name="Rocka.Mapas" Publisher="CN=Rocka" Version="1.1.21.0" />
   <mp:PhoneIdentity PhoneProductId="7283f3f6-d66d-4daf-9b62-ec1f9cd3b76e" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 
   <Properties>
@@ -24,7 +24,7 @@
 
   <Applications>
     <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="Mapas.App">
-      <uap:VisualElements DisplayName="Mapas" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" Description="Mapas, pesquisa e percursos" BackgroundColor="#1B2230">
+      <uap:VisualElements DisplayName="Mapas" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" Description="Mapas, pesquisa e percursos" BackgroundColor="transparent">
         <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square71x71Logo="Assets\Square71x71Logo.png" ShortName="Mapas">
           <uap:ShowNameOnTiles>
             <uap:ShowOn Tile="square150x150Logo" />

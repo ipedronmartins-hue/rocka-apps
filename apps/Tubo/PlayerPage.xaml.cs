@@ -39,6 +39,7 @@ namespace Tubo
             // 16:9 at the width of the screen, whichever way the phone is held
             SizeChanged += (s, e) => Fit();
             // the player's own full screen button: the video takes the page, lying down
+            _now.Tick += async (s, e) => await TellAsync();
             Web.ContainsFullScreenElementChanged += (s, e) => Whole(Web.ContainsFullScreenElement);
         }
 
@@ -84,9 +85,10 @@ namespace Tubo
             Loading.IsActive = true;
             bool had = _warm;
             _warm = false;   // until this video plays: leaving before that lets the player go, or it could start with nobody on the page
-            bool kept = had && await Rocka.YouTubePlayer.NextAsync(Web, id);
+            bool kept = had && await Rocka.YouTubePlayer.NextAsync(Web, id, _video.Start);
             if (turn != _turn) return;
-            if (kept) Watch(id, turn, true); else Rocka.YouTubePlayer.Open(Web, id, "rocka.tubo");
+            if (kept) Watch(id, turn, true); else Rocka.YouTubePlayer.Open(Web, id, "rocka.tubo", null, _video.Start);
+            _start = _video.Start;
 
             // the details, from the official API when the person has a key: one unit
             try
@@ -116,6 +118,8 @@ namespace Tubo
             bool whole = Web.ContainsFullScreenElement;
             if (whole) Whole(false);
             _turn++;
+            _now.Stop();
+            var gone = Rocka.VideoAgora.DeixarAsync(null);
             // leaving stops the sound. The player waits, paused, for the next video; a phone short of memory lets it go
             bool tight = Windows.System.MemoryManager.AppMemoryUsageLevel >= Windows.System.AppMemoryUsageLevel.High;
             if (_warm && !tight && !whole) { var stop = Rocka.YouTubePlayer.PlayAsync(Web, false); return; }
@@ -178,9 +182,9 @@ namespace Tubo
                 try { string t = await Web.InvokeScriptAsync("eval", new[] { "(function(){var v=document.querySelector('video');if(!v)return '-';v.muted=true;return v.currentTime.toFixed(1)+' '+v.videoWidth+'x'+v.videoHeight})()" }); System.IO.File.AppendAllText(Windows.Storage.ApplicationData.Current.LocalFolder.Path + "\\player.txt", id + " " + i + "s " + state + " | " + t + "\n"); } catch (Exception) { }
                 if (turn != _turn) return;
 #endif
-                if (state == "playing" || (state == "ready" && i > 4)) { _warm = true; Loading.IsActive = false; return; }
+                if (state == "playing" || (state == "ready" && i > 4)) { _warm = true; Loading.IsActive = false; _still = 0; _now.Start(); return; }
                 // the kept player did not take it: the whole page again, once
-                if (kept && (i >= 10 || state != null && state.StartsWith("error", StringComparison.Ordinal))) { _warm = false; Rocka.YouTubePlayer.Open(Web, id, "rocka.tubo"); return; }
+                if (kept && (i >= 10 || state != null && state.StartsWith("error", StringComparison.Ordinal))) { _warm = false; Rocka.YouTubePlayer.Open(Web, id, "rocka.tubo", null, _start); return; }
                 if (state != null && state.StartsWith("error", StringComparison.Ordinal)) break;
             }
             if (turn != _turn) return;
@@ -195,6 +199,22 @@ namespace Tubo
                 await OpenInMetroAsync();
             }
             else Note.Text = Rocka.Lang.L("O leitor do YouTube não arrancou neste telemóvel.") + (why.Length > 0 ? " (" + why + ")" : string.Empty);
+        }
+
+        // where the video goes, for the lock screen to go on with it (docs/pesquisa-resposta-video.md). The phone being locked stops the video
+        // too, a moment before or after saying the page is not seen: only what is stopped for two looks, in sight, was stopped by the person
+        private readonly DispatcherTimer _now = new DispatcherTimer { Interval = TimeSpan.FromSeconds(5) };
+        private int _start, _still;
+
+        private async System.Threading.Tasks.Task TellAsync()
+        {
+            if (!Window.Current.Visible || _video == null) return;
+            int turn = _turn;
+            string id = _id;
+            int? at = await Rocka.YouTubePlayer.WhereAsync(Web);
+            if (at == null || turn != _turn || !Window.Current.Visible) return;
+            if (at >= 0) { _still = 0; await Rocka.VideoAgora.DeixarAsync(new Rocka.VideoAgora { Id = id, Titulo = _video.Title, Segundo = at.Value }); }
+            else if (++_still == 2) await Rocka.VideoAgora.DeixarAsync(null);
         }
 
         private async void Web_NavigationFailed(object sender, WebViewNavigationFailedEventArgs e)

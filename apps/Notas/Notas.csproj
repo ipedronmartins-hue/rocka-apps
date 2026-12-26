@@ -64,12 +64,14 @@
     <IlcTargetPlatformSdkLibPath>$(MSBuildThisFileDirectory)..\..\libfix</IlcTargetPlatformSdkLibPath>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="..\Common\Achar.cs"><Link>Common\Achar.cs</Link></Compile>
+    <Compile Include="..\Common\Procura.cs"><Link>Common\Procura.cs</Link></Compile>
     <Compile Include="..\Common\Links.cs"><Link>Common\Links.cs</Link></Compile>
     <Compile Include="..\Common\Falhas.cs"><Link>Shared\Falhas.cs</Link></Compile>
     <Compile Include="MinhaCopia.cs" />
     <Compile Include="App.xaml.cs"><DependentUpon>App.xaml</DependentUpon></Compile>
     <Compile Include="MainPage.xaml.cs"><DependentUpon>MainPage.xaml</DependentUpon></Compile>
-    <Compile Include="Store.cs" /><Compile Include="Escritas.cs" />
+    <Compile Include="Store.cs" /><Compile Include="Escritas.cs" /><Compile Include="Cartao.cs" />
     <Compile Include="Lembretes.cs" />
     <Compile Include="..\Common\Lang.cs"><Link>Common\Lang.cs</Link></Compile>
     <Compile Include="..\Common\Quando.cs"><Link>Common\Quando.cs</Link></Compile>

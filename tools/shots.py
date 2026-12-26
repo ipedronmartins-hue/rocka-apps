@@ -6,8 +6,10 @@ from PIL import Image, ImageDraw, ImageFilter
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 LOCAL = os.environ['LOCALAPPDATA']
 TOURS = {
+    'NotasDesenho': ['wait=4500', 'panel=1', 'wait=1200', 'shot=1-row', 'item=NotesList,0', 'wait=1500', 'shot=2-open', 'tap=ViewerEdit', 'wait=800', 'shot=3-edit'],
  'Cortana': ['wait=5000', 'shot=1-today', 'panel=1', 'wait=2500', 'shot=2-social', 'panel=2', 'wait=4000', 'shot=3-read', 'panel=3', 'wait=2000', 'shot=4-weather', 'panel=0', 'wait=1200', 'scroll=430', 'wait=1200', 'shot=5-suite', 'scroll=-2000', 'wait=600', 'tap=LinksLink', 'wait=2000', 'shot=6-apps',
   'tap=MeLink', 'wait=1500', 'shot=7-me', 'tap=cópia de segurança', 'tap=backup', 'wait=1000', 'shot=8-backup', 'tap=guardar agora', 'tap=keep now', 'wait=800', 'shot=9-password', 'tap=MeLink', 'wait=600', 'tap=testar ligações', 'tap=test connections', 'wait=600', 'tap=testar', 'tap=test', 'wait=9000', 'shot=10-connections', 'tap=DayWaiting', 'wait=1500', 'shot=z-unread'],
+ 'CortanaProcura': ['size=360,640', 'wait=5000', 'type=AskBox,procura comboio', 'tap=MicButton', 'wait=300', 'shot=1-looking', 'wait=9000', 'shot=2-found', 'type=AskBox,Procura Bunny', 'tap=MicButton', 'wait=9000', 'shot=3-video'],
  'Zap5': ['wait=4000', 'shot=1-home', 'panel=1', 'wait=1500', 'shot=2-chats', 'panel=2', 'wait=1500', 'shot=3-groups', 'page=Zap.StatusPage', 'wait=2500', 'shot=5-status', 'page=Zap.SettingsPage', 'wait=2000', 'shot=6-settings'],
  'Xis': ['wait=4000', 'panel=0', 'wait=1500', 'shot=1-home', 'panel=1', 'wait=1800', 'shot=2-timeline', 'panel=2', 'wait=1800', 'shot=3-trends', 'panel=3', 'wait=1800', 'shot=4-more', 'page=Xis.TweetPage,demo', 'wait=2500', 'shot=7-post', 'scroll=900', 'wait=800', 'shot=8-replies', 'back', 'wait=600', 'page=Xis.TweetPage,sozinho', 'wait=2500', 'shot=9-unsent', 'back', 'wait=600', 'page=Xis.ProfilePage,demo', 'wait=2000', 'shot=6-profile', 'page=Xis.SettingsPage', 'wait=2000', 'shot=5-settings'],
  'Gram': ['wait=5000', 'shot=1-home', 'panel=1', 'wait=2000', 'shot=2', 'panel=2', 'wait=2000', 'shot=3', 'panel=3', 'wait=2000', 'shot=4', 'page=Gram.SettingsPage', 'wait=2000', 'shot=5-settings'],
@@ -15,7 +17,7 @@ TOURS = {
  'GramDirectCalar': ['size=360,640', 'wait=4000', 'item=Threads,0', 'wait=2500', 'shot=1-chat', 'tap=Quiet', 'wait=1500', 'shot=2-quiet', 'back', 'wait=2500', 'shot=3-inbox'],
  'GramDirect': ['wait=4000', 'shot=1-inbox', 'panel=0', 'wait=300', 'page=Gram.NewPage', 'wait=2500', 'shot=2-new'],
  'Reddit': ['wait=4000', 'shot=1-home', 'page=Reddit.PostPage,demo3', 'wait=3000', 'shot=2-post', 'back', 'wait=800', 'page=Reddit.CommunitiesPage', 'wait=2000', 'shot=3-communities', 'page=Reddit.InboxPage', 'wait=2000', 'shot=4-inbox', 'page=Reddit.SettingsPage', 'wait=2000', 'shot=5-settings'],
- 'Notas': ['wait=3500', 'shot=1-notes', 'panel=1', 'wait=1500', 'shot=2-reminders', 'tap=aspeto', 'wait=1500', 'shot=3-look', 'scroll=99999', 'wait=800', 'shot=4-thanks'],
+ 'Notas': ['wait=3500', 'shot=1-notes', 'panel=1', 'wait=1500', 'shot=2-reminders', 'tap=notas no centro de ações', 'wait=2500', 'shot=2b-card', 'tap=aspeto', 'wait=1500', 'shot=3-look', 'scroll=99999', 'wait=800', 'shot=4-thanks'],
  'Noticias': ['wait=2000', 'tap=atualizar', 'tap=refresh', 'wait=8000', 'shot=1-clube', 'panel=1', 'wait=5000', 'shot=1b-jogos', 'panel=2', 'wait=6000', 'shot=2-desporto', 'panel=3', 'wait=5000', 'shot=3-noticias', 'row=NewsList', 'wait=6000', 'shot=4-ler', 'scroll=99999', 'wait=1200', 'shot=5-fim', 'back', 'wait=800', 'tap=definições', 'tap=settings', 'wait=1500', 'shot=6-definicoes', 'tap=aspeto: tema e fundo', 'tap=look: theme and background', 'wait=1500', 'shot=8-aspeto'],
  'AgendaConvite': ['wait=4500', 'shot=1-ics'],
  'Agenda': ['wait=3500', 'shot=1-agenda', 'panel=1', 'wait=1500', 'shot=2-month'],
@@ -110,7 +112,7 @@ def main():
     if '--theme' in args: i = args.index('--theme'); themes = [int(args[i + 1])]; del args[i:i + 2]
     if '--lang' in args: i = args.index('--lang'); lang = args[i + 1]; del args[i:i + 2]
     for tour in args:
-        app = {'CamaraDeitada': 'Camara', 'BlueskyEntrar': 'Bluesky', 'DocumentosMorte': 'Documentos', 'AgendaConvite': 'Agenda', 'GramDirectCalar': 'GramDirect', 'GramRedondo': 'Gram'}.get(tour, tour)   # a second tour of the same app
+        app = {'CamaraDeitada': 'Camara', 'BlueskyEntrar': 'Bluesky', 'DocumentosMorte': 'Documentos', 'AgendaConvite': 'Agenda', 'GramDirectCalar': 'GramDirect', 'GramRedondo': 'Gram', 'NotasDesenho': 'Notas', 'CortanaProcura': 'Cortana'}.get(tour, tour)   # a second tour of the same app
         fam = 'Rocka.%s_dq4cmwdyh1fdt' % app
         ps("Get-Process '%s' -ErrorAction SilentlyContinue | Where-Object { $_.Path -like '%s*' } | Stop-Process -Force" % (app, os.path.join(ROOT, 'apps', app)))
         home = layout(app)
@@ -124,6 +126,10 @@ def main():
         state = os.path.join(LOCAL, 'Packages', fam, 'LocalState'); os.makedirs(state, exist_ok=True)
         pictures(os.path.join(state, 'demo'))
         if app == 'Notas': notes(state)
+        if tour == 'NotasDesenho':   # an invented drawing, as the lock leaves it
+            from PIL import ImageDraw
+            im = Image.new('RGB', (720, 1100), (14, 40, 60)); ImageDraw.Draw(im).line([(90 + i, 500 + (i * 7) % 160) for i in range(0, 540, 20)], fill=(255, 226, 89), width=10)
+            im.save(os.path.join(LOCAL, 'Publishers', 'dq4cmwdyh1fdt', 'resumos', 'escrita-prova.jpg'))
         if app == 'Contactos': cards(state)
         if app == 'Agenda':   # an invented invitation, only for the tour that shows it
             ics = os.path.join(state, 'prova.ics')

@@ -256,3 +256,4 @@ close	cerrar
 {0} months ago	hace {0} meses
 {0} year ago	hace {0} año
 {0} years ago	hace {0} años
+channel you follow	canal que sigues

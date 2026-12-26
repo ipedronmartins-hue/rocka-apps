@@ -347,3 +347,9 @@ The newspapers	Los periódicos
 The Windows 10 Mobile community	La comunidad de Windows 10 Mobile
 Made by Rocka, not for profit.	Hecho por Rocka, sin ánimo de lucro.
 {0} WhatsApp contacts in the People app ({1} new, {2} updated). Each contact card has "message" via Relay.	{0} contactos de WhatsApp en la app Contactos ({1} nuevos, {2} actualizados). En cada ficha hay «mensaje» con Relay.
+1 message from {0}	1 mensaje de {0}
+{0} messages from {1}	{0} mensajes de {1}
+{0} messages	{0} mensajes
+The reply is not confirmed yet. It goes by itself once connected:	La respuesta aún no está confirmada. Saldrá sola cuando haya conexión:
+I do not know if the reply went. Look in the conversation before sending it again:	No sé si la respuesta salió. Mira en la conversación antes de repetirla:
+The reply is not confirmed yet. Open Relay for it to go:	La respuesta aún no está confirmada. Abre Relay para que salga:

@@ -79,6 +79,7 @@ namespace Gram
             status.Text = string.Empty;
 
             bool sending = false;
+            var had = new HashSet<string>();   // the photo is already there: only the words are missing
             list.ItemClick += async (s, e) =>
             {
                 if (sending) return;
@@ -89,10 +90,11 @@ namespace Gram
                 try
                 {
                     op.ReportStarted();
-                    if (photo != null) await Ig.SendPhotoAsync(id, photo);
+                    if (photo != null && !had.Contains(id)) { await Ig.SendPhotoAsync(id, photo); had.Add(id); }
                     if (!string.IsNullOrEmpty(text)) await Ig.SendDirectAsync(id, null, text);
                     op.ReportCompleted();
                 }
+                catch (IgException ex) when (ex.Unsure) { status.Text = ex.Message; }   // it may be there: not offered again
                 catch (Exception ex) { status.Text = "Não foi enviado: " + Friendly.Pt(Rocka.Falhas.Say(ex)); sending = false; }
             };
         }

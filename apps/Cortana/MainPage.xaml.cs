@@ -489,6 +489,7 @@ namespace Cortana
 
         private void Say(string text)
         {
+            EndSearch();
             Sheet.Visibility = Visibility.Visible;
             SaidText.Text = string.Empty;
             AnswerText.Text = text;
@@ -668,6 +669,7 @@ namespace Cortana
 
         private async void Mic_Click(object sender, RoutedEventArgs e)
         {
+            EndSearch();
             SaidText.Text = L.T("a ouvir...", "listening...");
             AnswerText.Text = string.Empty;
             PeopleList.ItemsSource = null;
@@ -688,6 +690,7 @@ namespace Cortana
         private async Task AnswerAsync(string said)
         {
             AskBox.Text = string.Empty;
+            EndSearch();
             Ask ask = Voice.Understand(said);
             SaidText.Text = string.IsNullOrWhiteSpace(said) ? string.Empty : "“" + said.Trim() + "”";
             AnswerText.Text = string.Empty;
@@ -779,9 +782,10 @@ namespace Cortana
                         PeopleList.ItemsSource = people;
                     }
                     break;
+                case Intent.Search when Rocka.Achar.Palavras(ask.Subject).Length > 0: await FindAsync(ask.Subject); break;
                 default:
                     Sheet.Visibility = Visibility.Collapsed;
-                    await Web.OpenAsync(new Uri("https://www.google.com/search?q=" + Uri.EscapeDataString(ask.Subject)));
+                    await WebAsync(ask.Subject);
                     break;
             }
         }
@@ -813,7 +817,7 @@ namespace Cortana
 
         private void Sheet_Tapped(object sender, TappedRoutedEventArgs e)
         {
-            if (e.OriginalSource == Sheet) Sheet.Visibility = Visibility.Collapsed;
+            if (e.OriginalSource == Sheet) CloseSheet();
         }
 
         // development tour: each tab in turn, as screenshots (see Shots)
@@ -847,6 +851,7 @@ namespace Cortana
         {
             if (Sheet.Visibility != Visibility.Visible) return false;
             Sheet.Visibility = Visibility.Collapsed;
+            EndSearch();
             return true;
         }
     }

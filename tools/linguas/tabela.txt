@@ -1313,3 +1313,69 @@ You have {0} reminders	Du hast {0} Erinnerungen	Tienes {0} recordatorios	Tu as {
 {0} year ago	vor {0} Jahr	hace {0} año	il y a {0} an	{0} anno fa	{0} р. тому
 {0} years ago	vor {0} Jahren	hace {0} años	il y a {0} ans	{0} anni fa	{0} р. тому
 {0} WhatsApp contacts in the People app ({1} new, {2} updated). Each contact card has "message" via Relay.	{0} WhatsApp-Kontakte in der App „Kontakte“ ({1} neu, {2} aktualisiert). Auf jeder Karte gibt es „Nachricht“ über Relay.	{0} contactos de WhatsApp en la app Contactos ({1} nuevos, {2} actualizados). En cada ficha hay «mensaje» con Relay.	{0} contacts WhatsApp dans l'app Contacts ({1} nouveaux, {2} mis à jour). Chaque fiche propose « message » via Relay.	{0} contatti WhatsApp nell'app Contatti ({1} nuovi, {2} aggiornati). In ogni scheda c'è "messaggio" con Relay.	Контактів WhatsApp у застосунку «Люди»: {0} (нових {1}, оновлених {2}). У картці кожного є «повідомлення» через Relay.
+Weather	Wetter	Tiempo	Météo	Meteo	Погода
+Calendar	Kalender	Agenda	Agenda	Agenda	Календар
+{0} unread	{0} ungelesen	{0} sin leer	{0} non lus	{0} da leggere	Непрочитаних: {0}
+Our club	Unser Verein	Nuestro club	Notre club	Il nostro club	Наш клуб
+near you	in deiner Nähe	cerca de ti	près de toi	vicino a te	поруч із тобою
+{0}% rain	{0} % Regen	{0} % de lluvia	{0} % de pluie	{0}% pioggia	дощ {0}%
+no rain expected	kein Regen erwartet	sin lluvia prevista	pas de pluie prévue	nessuna pioggia prevista	без дощу
+Off.	Aus.	Desactivado.	Désactivé.	Disattivato.	Вимкнено.
+This phone does not let apps change the lock screen.	Dieses Handy lässt Apps den Sperrbildschirm nicht ändern.	Este teléfono no deja que las apps cambien la pantalla de bloqueo.	Ce téléphone ne laisse pas les applis changer l'écran de verrouillage.	Questo telefono non permette alle app di cambiare la schermata di blocco.	Цей телефон не дозволяє застосункам змінювати екран блокування.
+Nothing changed since the last panel.	Seit dem letzten Bild hat sich nichts geändert.	Nada ha cambiado desde el último panel.	Rien n'a changé depuis le dernier panneau.	Nulla è cambiato dall'ultimo pannello.	Нічого не змінилося з останнього разу.
+The panel is on the lock screen.	Das Bild ist auf dem Sperrbildschirm.	El panel está en la pantalla de bloqueo.	Le panneau est sur l'écran de verrouillage.	Il pannello è sulla schermata di blocco.	Панель на екрані блокування.
+The system refused the picture.	Das System hat das Bild abgelehnt.	El sistema rechazó la imagen.	Le système a refusé l'image.	Il sistema ha rifiutato l'immagine.	Система відхилила зображення.
+your screen	dein Bildschirm	tu pantalla	ton écran	il tuo schermo	твій екран
+update now	jetzt aktualisieren	actualizar ahora	actualiser	aggiorna ora	оновити зараз
+weather	Wetter	tiempo	météo	meteo	погода
+calendar	Kalender	agenda	agenda	agenda	календар
+messages	Nachrichten	mensajes	messages	messaggi	повідомлення
+your club	dein Verein	tu club	ton club	la tua squadra	твій клуб
+settings	Einstellungen	ajustes	paramètres	impostazioni	налаштування
+panel on the lock screen	Bild auf dem Sperrbildschirm	panel en la pantalla de bloqueo	panneau sur l'écran de verrouillage	pannello sulla schermata di blocco	панель на екрані блокування
+on	an	activado	activé	attivo	увімкнено
+off	aus	desactivado	désactivé	disattivato	вимкнено
+text of the messages	Text der Nachrichten	texto de los mensajes	texte des messages	testo dei messaggi	текст повідомлень
+hidden: only who and how many	verborgen: nur wer und wie viele	oculto: solo quién y cuántos	masqué : seulement qui et combien	nascosto: solo chi e quanti	приховано: лише хто і скільки
+seen by anyone who picks up the phone	sichtbar für jeden, der das Handy nimmt	visible para quien coja el teléfono	visible par qui prend le téléphone	visibile a chi prende il telefono	бачить кожен, хто візьме телефон
+a photo from your Instagram	ein Foto aus deinem Instagram	una foto de tu Instagram	une photo de ton Instagram	una foto dal tuo Instagram	фото з твого Instagram
+black	schwarz	negro	noir	nero	чорне
+The panel changes when the other apps have something new, and looks every 15 minutes. Weather and calendar come from Aura; messages from Relay, Shutter or Ping, and Flock. The icons with numbers are chosen in Settings › Personalization › Lock screen.	Das Bild ändert sich, wenn die anderen Apps etwas Neues haben, und prüft alle 15 Minuten. Wetter und Kalender kommen von Aura, Nachrichten von Relay, Shutter oder Ping und Flock. Die Symbole mit Zahlen wählst du unter Einstellungen › Personalisierung › Sperrbildschirm.	El panel cambia cuando las otras apps tienen algo nuevo, y mira cada 15 minutos. El tiempo y la agenda vienen de Aura; los mensajes, de Relay, Shutter o Ping, y Flock. Los iconos con números se eligen en Configuración › Personalización › Pantalla de bloqueo.	Le panneau change quand les autres applis ont du nouveau, et regarde toutes les 15 minutes. La météo et l'agenda viennent d'Aura ; les messages, de Relay, Shutter ou Ping, et Flock. Les icônes avec des nombres se choisissent dans Paramètres › Personnalisation › Écran de verrouillage.	Il pannello cambia quando le altre app hanno novità, e controlla ogni 15 minuti. Meteo e agenda arrivano da Aura; i messaggi da Relay, Shutter o Ping, e Flock. Le icone con i numeri si scelgono in Impostazioni › Personalizzazione › Schermata di blocco.	Панель змінюється, коли в інших застосунках є щось нове, і перевіряє кожні 15 хвилин. Погода й календар надходять з Aura, повідомлення з Relay, Shutter або Ping і Flock. Значки з числами вибирають у Налаштування › Персоналізація › Екран блокування.
+Aura has not left the weather or the calendar yet: open it once.	Aura hat Wetter und Kalender noch nicht hinterlegt: öffne sie einmal.	Aura aún no ha dejado el tiempo ni la agenda: ábrela una vez.	Aura n'a pas encore laissé la météo ni l'agenda : ouvre-la une fois.	Aura non ha ancora lasciato il meteo né l'agenda: aprila una volta.	Aura ще не залишила погоду й календар: відкрий її один раз.
+no panel yet	noch kein Bild	aún sin panel	pas encore de panneau	ancora nessun pannello	панелі ще немає
+updated at {0}	aktualisiert um {0}	actualizado a las {0}	actualisé à {0}	aggiornato alle {0}	оновлено о {0}
+drawing...	wird gezeichnet...	dibujando...	dessin en cours...	disegno in corso...	малюю...
+Failed:	Fehlgeschlagen:	Falló:	Échec :	Non riuscito:	Не вдалося:
+alerts on the phone	Hinweise auf dem Handy	avisos en el teléfono	alertes sur le téléphone	avvisi sul telefono	сповіщення на телефоні
+1 message from {0}	1 Nachricht von {0}	1 mensaje de {0}	1 message de {0}	1 messaggio da {0}	1 повідомлення від {0}
+{0} messages from {1}	{0} Nachrichten von {1}	{0} mensajes de {1}	{0} messages de {1}	{0} messaggi da {1}	Повідомлень від {1}: {0}
+message from {0}	Nachricht von {0}	mensaje de {0}	message de {0}	messaggio da {0}	повідомлення від {0}
+{0} notifications	{0} Benachrichtigungen	{0} notificaciones	{0} notifications	{0} notifiche	Сповіщень: {0}
+{0} messages	{0} Nachrichten	{0} mensajes	{0} messages	{0} messaggi	Повідомлень: {0}
+Off. The last picture stays until you choose another in Settings › Personalization › Lock screen.	Aus. Das letzte Bild bleibt, bis du unter Einstellungen › Personalisierung › Sperrbildschirm ein anderes wählst.	Desactivado. La última imagen queda hasta que elijas otra en Configuración › Personalización › Pantalla de bloqueo.	Désactivé. La dernière image reste jusqu'à ce que tu en choisisses une autre dans Paramètres › Personnalisation › Écran de verrouillage.	Disattivato. L'ultima immagine resta finché non ne scegli un'altra in Impostazioni › Personalizzazione › Schermata di blocco.	Вимкнено. Останнє зображення лишається, доки не вибереш інше в Налаштування › Персоналізація › Екран блокування.
+Write a note	Notiz schreiben	Escribir una nota	Écrire une note	Scrivi una nota	Написати нотатку
+{0} notes · {1} reminders	{0} Notizen · {1} Erinnerungen	{0} notas · {1} recordatorios	{0} notes · {1} rappels	{0} note · {1} promemoria	{0} нотаток · {1} нагадувань
+Turn on Notas in the background apps.	Schalte Notas bei den Hintergrund-Apps ein.	Activa Notas en las apps en segundo plano.	Active Notas dans les applis en arrière-plan.	Attiva Notas nelle app in background.	Увімкни Notas у фонових застосунках.
+Notes stay in the action center: write from there.	Die Notizen bleiben im Info-Center: schreib von dort aus.	Las notas se quedan en el centro de actividades: escribe desde allí.	Les notes restent dans le centre de notifications : écris de là.	Le note restano nel centro notifiche: scrivi da lì.	Нотатки залишаються в центрі сповіщень: пиши звідти.
+Notes are gone from the action center.	Die Notizen sind aus dem Info-Center verschwunden.	Las notas ya no están en el centro de actividades.	Les notes ne sont plus dans le centre de notifications.	Le note non sono più nel centro notifiche.	Нотаток більше немає в центрі сповіщень.
+notes in the action center	Notizen im Info-Center	notas en el centro de actividades	notes dans le centre de notifications	note nel centro notifiche	нотатки в центрі сповіщень
+It was not saved. Try again.	Nicht gespeichert. Versuche es noch einmal.	No se ha guardado. Inténtalo otra vez.	Pas enregistrée. Réessaie.	Non salvata. Riprova.	Не збережено. Спробуй ще раз.
+change the text	Text ändern	cambiar el texto	modifier le texte	cambia il testo	змінити текст
+The photo could not be opened.	Das Foto ließ sich nicht öffnen.	No se pudo abrir la foto.	La photo n’a pas pu être ouverte.	Non è stato possibile aprire la foto.	Не вдалося відкрити фото.
+Notifications for Notas are off in Settings.	Die Benachrichtigungen von Notas sind in den Einstellungen aus.	Las notificaciones de Notas están desactivadas en Configuración.	Les notifications de Notas sont désactivées dans Paramètres.	Le notifiche di Notas sono disattivate in Impostazioni.	Сповіщення Notas вимкнено в Параметрах.
+A note was not saved. Open Notas.	Eine Notiz wurde nicht gespeichert. Öffne Notas.	Una nota no se guardó. Abre Notas.	Une note n’a pas été enregistrée. Ouvre Notas.	Una nota non è stata salvata. Apri Notas.	Одну нотатку не збережено. Відкрий Notas.
+Looking in the phone…	Suche im Telefon …	Buscando en el teléfono…	Recherche dans le téléphone…	Cerco nel telefono…	Шукаю в телефоні…
+search the Internet	im Internet suchen	buscar en Internet	chercher sur Internet	cerca su Internet	шукати в інтернеті
+Contacts	Kontakte	Contactos	Contacts	Contatti	Контакти
+Read later	Später lesen	Leer más tarde	À lire plus tard	Da leggere più tardi	Прочитати пізніше
+I found nothing in the phone.	Im Telefon habe ich nichts gefunden.	No he encontrado nada en el teléfono.	Je n'ai rien trouvé dans le téléphone.	Non ho trovato nulla nel telefono.	У телефоні нічого не знайдено.
+I found 1 thing.	Ich habe 1 Treffer gefunden.	He encontrado 1 cosa.	J'ai trouvé 1 résultat.	Ho trovato 1 cosa.	Знайдено 1 результат.
+I found {0} things.	Ich habe {0} Treffer gefunden.	He encontrado {0} cosas.	J'ai trouvé {0} résultats.	Ho trovato {0} cose.	Знайдено результатів: {0}.
+{0}: did not answer.	{0}: hat nicht geantwortet.	{0}: no ha respondido.	{0} : n'a pas répondu.	{0}: non ha risposto.	{0}: немає відповіді.
+{0}: update the app so I can look there.	{0}: Aktualisiere die App, damit ich dort suchen kann.	{0}: actualiza la app para que pueda buscar ahí.	{0} : mets l'app à jour pour que je puisse y chercher.	{0}: aggiorna l'app perché possa cercare lì.	{0}: онови застосунок, щоб я могла там шукати.
+It did not open. Try again.	Es hat sich nicht geöffnet. Versuch es noch einmal.	No se ha abierto. Inténtalo de nuevo.	Ça ne s'est pas ouvert. Réessaie.	Non si è aperto. Riprova.	Не відкрилося. Спробуй ще раз.
+channel you follow	Kanal, dem du folgst	canal que sigues	chaîne que tu suis	canale che segui	канал, на який ти підписаний
+Instagram did not confirm it. It may have been sent: look in the conversation before trying again.	Instagram hat es nicht bestätigt. Vielleicht wurde es gesendet: Sieh in der Unterhaltung nach, bevor du es noch einmal versuchst.	Instagram no lo ha confirmado. Puede que se haya enviado: mira en la conversación antes de repetir.	Instagram ne l'a pas confirmé. C'est peut-être parti : regarde dans la conversation avant de recommencer.	Instagram non l'ha confermato. Potrebbe essere stato inviato: guarda nella conversazione prima di riprovare.	Instagram не підтвердив. Можливо, повідомлення надіслано: перевір у розмові, перш ніж повторювати.
+The reply is not confirmed yet. It goes by itself once connected:	Die Antwort ist noch nicht bestätigt. Sie geht von selbst, sobald verbunden:	La respuesta aún no está confirmada. Saldrá sola cuando haya conexión:	La réponse n'est pas encore confirmée. Elle partira d'elle-même une fois connecté :	La risposta non è ancora confermata. Partirà da sola quando ci sarà connessione:	Відповідь ще не підтверджена. Вона надійде сама, щойно з'явиться зв'язок:
+I do not know if the reply went. Look in the conversation before sending it again:	Ich weiß nicht, ob die Antwort raus ist. Sieh in der Unterhaltung nach, bevor du sie noch einmal sendest:	No sé si la respuesta salió. Mira en la conversación antes de repetirla:	Je ne sais pas si la réponse est partie. Regarde dans la conversation avant de la renvoyer :	Non so se la risposta è partita. Guarda nella conversazione prima di ripeterla:	Не знаю, чи відповідь надіслано. Перевір у розмові, перш ніж повторювати:
+The reply is not confirmed yet. Open Relay for it to go:	Die Antwort ist noch nicht bestätigt. Öffne Relay, damit sie rausgeht:	La respuesta aún no está confirmada. Abre Relay para que salga:	La réponse n'est pas encore confirmée. Ouvre Relay pour qu'elle parte :	La risposta non è ancora confermata. Apri Relay perché parta:	Відповідь ще не підтверджена. Відкрий Relay, щоб вона пішла:

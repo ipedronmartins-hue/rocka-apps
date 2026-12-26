@@ -86,8 +86,8 @@ namespace Insta10.ProtocolProbe.Protocol
         {
             EnsureAuthenticated();
             var uploadId = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds().ToString(CultureInfo.InvariantCulture);
-            var up = await UploadIgVideoAsync(uploadId, audioFile, 0, 0, durationMs, true);
-            if (!up.IsSuccess) return new InstagramDirectSendResult { StatusCode = up.StatusCode, Message = string.IsNullOrWhiteSpace(up.Message) ? "O envio da nota de voz falhou." : up.Message };
+            var up = await BeforePostAsync(UploadIgVideoAsync(uploadId, audioFile, 0, 0, durationMs, true));
+            if (!up.IsSuccess) return new InstagramDirectSendResult { NotPosted = true, StatusCode = up.StatusCode, Message = string.IsNullOrWhiteSpace(up.Message) ? "O envio da nota de voz falhou." : up.Message };
             var wave = new JsonArray();
             foreach (var v in waveform ?? new List<double>()) wave.Add(JsonValue.CreateNumberValue(Math.Round(Math.Max(0, Math.Min(1, v)), 2)));
             InstagramDirectSendResult last = null;
@@ -115,11 +115,11 @@ namespace Insta10.ProtocolProbe.Protocol
             EnsureAuthenticated();
             var uploadId = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds().ToString(CultureInfo.InvariantCulture);
             if (step != null) step.Report("video");
-            var video = await UploadIgVideoAsync(uploadId, videoFile, width, height, durationMs);
-            if (!video.IsSuccess) return new InstagramDirectSendResult { StatusCode = video.StatusCode, Message = string.IsNullOrWhiteSpace(video.Message) ? "O envio do vídeo falhou." : video.Message };
+            var video = await BeforePostAsync(UploadIgVideoAsync(uploadId, videoFile, width, height, durationMs));
+            if (!video.IsSuccess) return new InstagramDirectSendResult { NotPosted = true, StatusCode = video.StatusCode, Message = string.IsNullOrWhiteSpace(video.Message) ? "O envio do vídeo falhou." : video.Message };
             if (step != null) step.Report("cover");
-            var cover = await UploadIgPhotoAsync(coverBytes, width, height, uploadId, "2");
-            if (!cover.IsSuccess) return new InstagramDirectSendResult { StatusCode = cover.StatusCode, Message = string.IsNullOrWhiteSpace(cover.Message) ? "O envio da capa falhou." : cover.Message };
+            var cover = await BeforePostAsync(UploadIgPhotoAsync(coverBytes, width, height, uploadId, "2"));
+            if (!cover.IsSuccess) return new InstagramDirectSendResult { NotPosted = true, StatusCode = cover.StatusCode, Message = string.IsNullOrWhiteSpace(cover.Message) ? "O envio da capa falhou." : cover.Message };
             InstagramDirectSendResult last = null;
             var form = DirectForm(threadId);   // one token for every try: a try accepted late is never a second video
             for (int attempt = 0; attempt < 6; attempt++)

@@ -321,6 +321,11 @@ namespace Zap
                 var answer = e.GetDeferral();
                 Enter();
                 var result = new Windows.Foundation.Collections.ValueSet();
+                // estado: "enviada"; "segue" (kept here, it goes by itself when it can: never to be sent again); "fica" (kept here, it goes when the app is opened); "nao" (surely not sent)
+                DateTime deadline = DateTime.UtcNow.AddSeconds(25);   // from the asking on: a run in the background has about 30
+                string kept = null;
+                Zap.Host.Models.OutboxEntry entry = null;
+                ZapClient sent = null, by = null;
                 try
                 {
                     string what = e.Request.Message.ContainsKey("do") ? e.Request.Message["do"] as string : null;
@@ -330,25 +335,44 @@ namespace Zap
                     else if (what != "reply" || string.IsNullOrEmpty(jid) || text.Length == 0) result["error"] = "pedido incompleto";
                     else
                     {
-                        await AppCore.StartAsync();
-                        ZapClient client = AppCore.Client;
-                        if (client == null || !client.IsPaired) result["error"] = "o Zap não está ligado a nenhuma conta";
-                        else
-                        {
-                            Zap.Host.Models.OutboxEntry entry = client.Queue(jid, text, null, true);
-                            // not confirmed: it stays in the conversation, to be sent again with the same id (never twice)
-                            if (!await SendBeforeAsync(client, entry, DateTime.UtcNow.AddSeconds(25), stop.Token))
-                                throw new InvalidOperationException("guardada na conversa, por confirmar");
-                            client.MarkChatRead(jid);
-                            Clear(jid);
-                            Note("resposta enviada pela Cortana");
-                            result["ok"] = true;
-                            await FinishAsync(client);
-                        }
+                        // as in ActAsync: the words are kept before the app starts, which the system may end halfway
+                        kept = Keep(jid, text);
+                        Task start = Task.Run(() => AppCore.StartAsync());
+                        if (await Task.WhenAny(start, Task.Delay(TimeSpan.FromSeconds(22), stop.Token)) != start) throw new TimeoutException("o arranque não acabou a tempo");
+                        await start;
+                        ZapClient client = by = AppCore.Client;
+                        if (client == null || !client.IsPaired) { Drop(kept); kept = null; throw new InvalidOperationException("o Zap não está ligado a nenhuma conta"); }
+                        entry = client.Queue(jid, text, null, true);
+                        Drop(kept); kept = null;
+                        // not confirmed: it stays in the conversation, to be sent again with the same id (never twice)
+                        if (!await SendBeforeAsync(client, entry, deadline, stop.Token)) throw new TimeoutException("não ficou confirmada");
+                        result["ok"] = true;
+                        result["estado"] = "enviada";   // whatever fails from here on, it was sent
+                        sent = client;
+                        Note("resposta enviada por outra app");
                     }
                 }
-                catch (Exception ex) { result["error"] = ex.Message; Note("resposta da Cortana falhou: " + ex.Message); }
+                catch (Exception ex)
+                {
+                    bool waits = entry != null || kept != null;
+                    // refused by WhatsApp: it would never go, so it leaves the conversation and the words stay where they were typed
+                    // (unless an earlier try had no answer: then it may be there, and it stays, to be repeated only with the same id)
+                    bool no = entry != null && by.Refused(entry.Id), doubt = no && by.InDoubt(entry.Id);
+                    if (no) waits = false;
+                    if (no && !doubt) try { await by.DiscardAsync(entry.Id); } catch (Exception) { }
+                    result["error"] = waits || doubt ? "guardada na conversa, por confirmar" : ex.Message;
+                    // with the alerts off there are no runs in the background: it goes when the app is opened
+                    result["estado"] = doubt ? "talvez" : !waits ? "nao" : On ? "segue" : "fica";
+                    Note("resposta de outra app: " + ex.Message);
+                }
+                if (!result.ContainsKey("estado")) result["estado"] = "nao";
+                bool later = (string)result["estado"] == "segue";
+                if (kept != null) Release(kept);
                 try { await e.Request.SendResponseAsync(result); } catch (Exception) { }
+                if (sent != null)
+                    try { sent.MarkChatRead((string)e.Request.Message["chat"]); Clear((string)e.Request.Message["chat"]); await FinishAsync(sent); }
+                    catch (Exception ex) { Note("depois da resposta: " + ex.GetType().Name); }
+                if (later) try { await AgainAsync(); } catch (Exception) { }
                 try { await LeaveAsync(); } catch (Exception) { }
                 answer.Complete();
                 deferral.Complete();
@@ -407,6 +431,7 @@ namespace Zap
             ZapClient client = null;
             Zap.Host.Models.OutboxEntry entry = null;
             string kept = reply ? Keep(jid, text) : null;
+            bool sent = false;
             try
             {
                 Task start = Task.Run(() => AppCore.StartAsync());
@@ -417,6 +442,7 @@ namespace Zap
                 if (!client.IsPaired) { Drop(kept); kept = null; throw new InvalidOperationException("sem conta ligada"); }
                 if (reply) { entry = client.Queue(jid, text, null, true); Drop(kept); kept = null; }
                 if (!await SendBeforeAsync(client, entry, deadline, stop)) throw new TimeoutException("não ficou confirmada");
+                sent = true;   // whatever fails from here on, it went
                 client.MarkChatRead(jid);
                 Clear(jid);
                 Note(reply ? "resposta enviada pelo aviso" : "marcada como lida pelo aviso");
@@ -424,12 +450,13 @@ namespace Zap
             catch (Exception ex)
             {
                 Note("ação do aviso falhou: " + ex.Message);
-                if (reply)
+                if (reply && !sent)
                 {
                     string name = client != null ? client.Chats.DisplayName(jid) : null;
-                    Plain(name, Rocka.Lang.L(entry != null || kept != null ? "A resposta ainda não saiu. Segue sozinha quando houver ligação: " : "A resposta não foi enviada: ") + text, jid, Late(jid));
+                    bool goes = entry != null ? !client.Refused(entry.Id) : kept != null;
+                    Plain(name, Rocka.Lang.L(goes && !On ? "A resposta ainda não está confirmada. Abre o Relay para ela seguir: " : goes ? "A resposta ainda não está confirmada. Segue sozinha quando houver ligação: " : entry != null && client.InDoubt(entry.Id) ? "Não sei se a resposta foi. Vê na conversa antes de repetir: " : "A resposta não foi enviada: ") + text, jid, Late(jid));
                     if (kept != null) Release(kept);
-                    if (entry != null || kept != null) await AgainAsync();
+                    if (goes) await AgainAsync();
                 }
             }
             if (client != null) await FinishAsync(client);

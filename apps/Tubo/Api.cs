@@ -24,6 +24,7 @@ namespace Tubo
         public string Description { get; set; }
         public long Views = -1;
         public DateTimeOffset When;
+        public int Start;   // the second to begin at, when it comes from the lock screen; never kept
 
         // made anew each time a row asks, at the width it is drawn: a list of pictures kept decoded is what ends an app on a phone with 1 GB
         public ImageSource Thumb

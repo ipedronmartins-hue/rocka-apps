@@ -11,7 +11,7 @@ import glob, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LANGS = ('de', 'es', 'fr', 'it', 'uk')
-SKIP = {'Bloqueio', 'Camara', 'Casa', 'Loja', 'Social', 'SiteChatGPT', 'SiteClaude', 'Trinco', 'Gmail', 'Zap', 'Galeria', 'Insta', 'Costa', 'Marginal', 'Pista'}
+SKIP = {'Camara', 'Casa', 'Loja', 'Social', 'SiteChatGPT', 'SiteClaude', 'Trinco', 'Gmail', 'Zap', 'Galeria', 'Insta', 'Costa', 'Marginal', 'Pista'}
 LIT = r'"((?:[^"\\]|\\.)*)"'
 PAIR = re.compile(r'(?<![\w])[TF]\(\s*' + LIT + r'\s*,\s*' + LIT)
 WORD = re.compile(r'(?<!\w)W\(' + LIT + r'\)')   # the words of Quando

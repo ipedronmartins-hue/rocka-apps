@@ -265,3 +265,5 @@ The newspapers	Газети
 The Windows 10 Mobile community	Спільнота Windows 10 Mobile
 Made by Rocka, not for profit.	Зробив Rocka, без прибутку.
 close	закрити
+{0} notifications	Сповіщень: {0}
+{0} messages	Повідомлень: {0}

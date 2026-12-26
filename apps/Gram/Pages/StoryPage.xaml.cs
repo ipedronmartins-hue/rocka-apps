@@ -286,8 +286,8 @@ namespace Gram
             catch (IgException ex)
             {
                 if (ex.NeedsLogin) { App.ToLogin(); return; }
-                if (!reaction) Reply.Text = draft;
-                Status.Text = Rocka.Lang.L("Não enviou. ") + Rocka.Falhas.Say(ex);
+                if (!reaction && !ex.Unsure) Reply.Text = draft;
+                Status.Text = ex.Unsure ? ex.Message : Rocka.Lang.L("Não enviou. ") + Rocka.Falhas.Say(ex);
             }
             catch (Exception ex) { if (!reaction) Reply.Text = draft; Status.Text = Rocka.Lang.L("Não enviou: ") + Friendly.Pt(Rocka.Falhas.Say(ex)); }
             finally { _sending = false; }

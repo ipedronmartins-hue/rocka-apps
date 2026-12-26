@@ -51,6 +51,9 @@
     <IlcTargetPlatformSdkLibPath>$(MSBuildThisFileDirectory)..\..\libfix</IlcTargetPlatformSdkLibPath>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="..\Common\Achar.cs"><Link>Common\Achar.cs</Link></Compile>
+    <Compile Include="Busca.cs" />
+    <Compile Include="..\Common\Procura.cs"><Link>Common\Procura.cs</Link></Compile>
     <Compile Include="..\Common\Lang.cs"><Link>Common\Lang.cs</Link></Compile>
     <Compile Include="..\Common\Links.cs"><Link>Common\Links.cs</Link></Compile>
     

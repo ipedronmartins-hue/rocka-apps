@@ -120,7 +120,7 @@ namespace Notas
             return LiveTile.ShowAsync(faces);
         }
 
-        private static string Esc(string s)
+        internal static string Esc(string s)
         {
             if (s.Length > 200) s = s.Substring(0, 200);
             return s.Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("\"", "&quot;");

@@ -7,7 +7,7 @@
   xmlns:uap2="http://schemas.microsoft.com/appx/manifest/uap/windows10/2"
   IgnorableNamespaces="uap uap2 mp rescap">
 
-  <Identity Name="Rocka.Ferramentas" Publisher="CN=Rocka" Version="1.0.3.0" />
+  <Identity Name="Rocka.Ferramentas" Publisher="CN=Rocka" Version="1.0.4.0" />
   <mp:PhoneIdentity PhoneProductId="03c83002-8df1-474e-a5ee-83df1e75799e" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 
   <Properties>
@@ -26,7 +26,7 @@
 
   <Applications>
     <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="Ferramentas.App">
-      <uap:VisualElements DisplayName="Ferramentas" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" Description="Bateria, espaço, conversor, bússola, nível e bloqueio de chamadas" BackgroundColor="#1B2230">
+      <uap:VisualElements DisplayName="Ferramentas" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" Description="Bateria, espaço, conversor, bússola, nível e bloqueio de chamadas" BackgroundColor="transparent">
         <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square71x71Logo="Assets\Square71x71Logo.png" ShortName="Ferramentas">
           <uap:ShowNameOnTiles>
             <uap:ShowOn Tile="square150x150Logo" />

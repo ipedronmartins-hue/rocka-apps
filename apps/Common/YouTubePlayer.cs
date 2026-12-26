@@ -33,9 +33,10 @@ namespace Rocka
         }
 
         /// <param name="mark">Put in the address, for SongAsync to know this page from the one before of the same song.</param>
-        public static void Open(WebView web, string id, string app, string mark = null)
+        /// <param name="start">The second to begin at.</param>
+        public static void Open(WebView web, string id, string app, string mark = null, int start = 0)
         {
-            HttpRequestMessage go = new HttpRequestMessage(HttpMethod.Get, new Uri("https://www.youtube.com/embed/" + Uri.EscapeDataString(id) + "?autoplay=1&playsinline=1&rel=0" + (mark == null ? string.Empty : "&rk=" + mark)));
+            HttpRequestMessage go = new HttpRequestMessage(HttpMethod.Get, new Uri("https://www.youtube.com/embed/" + Uri.EscapeDataString(id) + "?autoplay=1&playsinline=1&rel=0" + (mark == null ? string.Empty : "&rk=" + mark) + (start > 0 ? "&start=" + start : string.Empty)));
             go.Headers.Referer = new Uri("https://" + app + "/");
             web.NavigateWithHttpRequestMessage(go);
         }
@@ -44,14 +45,30 @@ namespace Rocka
         /// Another video in the player that is already there: its two megabytes of script are not read again, which on the phone is most of
         /// the wait. False when there is no player that can be asked (then Open).
         /// </summary>
-        public static async Task<bool> NextAsync(WebView web, string id)
+        public static async Task<bool> NextAsync(WebView web, string id, int start = 0)
         {
             try
             {
                 return await web.InvokeScriptAsync("eval", new[] { "(function(){var m=document.getElementById('movie_player');if(location.pathname.indexOf('/embed/')!==0||!m||!m.loadVideoById||!document.querySelector('video'))return '';" +
-                    "var d=m.getVideoData&&m.getVideoData();if(d&&d.errorCode)return '';m.loadVideoById('" + Uri.EscapeDataString(id).Replace("'", "%27") + "');return 'ok'})()" }) == "ok";
+                    "var d=m.getVideoData&&m.getVideoData();if(d&&d.errorCode)return '';m.loadVideoById('" + Uri.EscapeDataString(id).Replace("'", "%27") + "'" + (start > 0 ? "," + start : string.Empty) + ");return 'ok'})()" }) == "ok";
             }
             catch (Exception) { return false; }
+        }
+
+        /// <summary>
+        /// The second the video is in while it plays; -1 when it is stopped or over; null while there is none, or an advert has its place
+        /// (whose seconds are not the video's), or the page cannot be asked.
+        /// </summary>
+        public static async Task<int?> WhereAsync(WebView web)
+        {
+            try
+            {
+                string s = await web.InvokeScriptAsync("eval", new[] { "(function(){var p=document.querySelector('.html5-video-player'),v=document.querySelector('video');if(!p||!v||v.readyState<2||/ad-showing/.test(p.className))return '';" +
+                    "return v.paused||v.ended||/ended-mode/.test(p.className)?'-1':String(Math.floor(v.currentTime))})()" });
+                int n;
+                return int.TryParse(s, out n) ? n : (int?)null;
+            }
+            catch (Exception) { return null; }
         }
 
         /// <summary>As StateAsync, but "loading" while the player still has the video before this one.</summary>

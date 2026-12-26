@@ -657,11 +657,13 @@ namespace Zap.Host
             string id = messageId ?? MessageContent.GenerateMessageId(MyJid ?? string.Empty);
             Exception last = null;
             int refusals = 0, closes = _closes;
+            bool flying = false, unsure = false;   // a try with no answer may have reached the server
             try
             {
             for (int attempt = 0; attempt < 4; attempt++)
             {
                 stop.ThrowIfCancellationRequested();   // the caller's time is up: nothing goes on behind its back
+                if (flying) { unsure = true; flying = false; }
                 if (!await WaitLiveAsync(TimeSpan.FromSeconds(attempt == 0 ? 25 : 35), closes, stop).ConfigureAwait(false))
                 {
                     last = new InvalidOperationException("sem ligacao ao WhatsApp");
@@ -679,12 +681,22 @@ namespace Zap.Host
                     }
                     TaskCompletionSource<string> ack = new TaskCompletionSource<string>();
                     _acks[id] = ack;
+                    flying = true;
                     MessageEnvelope sent = await RequireMessages().Send.ExecuteAsync(jid, content, id).ConfigureAwait(false);
                     // the server's own answer to this message: taken, or refused with a code (then it reached no one)
-                    if (await Task.WhenAny(ack.Task, Task.Delay(TimeSpan.FromSeconds(10), stop)).ConfigureAwait(false) == ack.Task)
+                    bool said = await Task.WhenAny(ack.Task, Task.Delay(TimeSpan.FromSeconds(10), stop)).ConfigureAwait(false) == ack.Task, live = false;
+                    if (!said)
+                    {
+                        stop.ThrowIfCancellationRequested();
+                        // no answer in time: it counts only if the connection still answers right after, and no refusal came meanwhile
+                        live = await ProbeAsync(TimeSpan.FromSeconds(8)).ConfigureAwait(false);
+                        said = await Task.WhenAny(ack.Task, Task.Delay(500)).ConfigureAwait(false) == ack.Task;
+                    }
+                    if (said)
                     {
                         string refused = ack.Task.Result;
                         if (refused.Length == 0) return sent;
+                        flying = false;
                         last = new InvalidOperationException("o WhatsApp recusou a mensagem (erro " + refused + ")");
                         if (++refusals >= 2) break;
                         // a stale member list or key is the usual cause: both renewed before the one resend
@@ -696,9 +708,7 @@ namespace Zap.Host
                         await Task.Delay(1000).ConfigureAwait(false);
                         continue;
                     }
-                    stop.ThrowIfCancellationRequested();
-                    // no answer in time: it counts only if the connection still answers right after
-                    if (await ProbeAsync(TimeSpan.FromSeconds(8)).ConfigureAwait(false)) return sent;
+                    if (live) return sent;
                     _log.Info("envio: sem resposta depois de enviar " + id + ", a religar e reenviar");
                     Task again = ReopenUnlessLeftAsync(closes);
                 }
@@ -712,6 +722,7 @@ namespace Zap.Host
             }
             }
             finally { TaskCompletionSource<string> gone; _acks.TryRemove(id, out gone); }
+            if (refusals >= 2 && unsure) lock (_doubts) _doubts.Add(id);
             if (refusals >= 2) throw new SendRefusedException("Nao enviada: " + last.Message);
             throw new InvalidOperationException("Nao enviada: " + (last != null ? last.GetBaseException().Message : "a ligacao nao respondeu"));
         }
@@ -757,6 +768,14 @@ namespace Zap.Host
             Task kept = _outbox.AddAsync(entry);
             return entry;
         }
+
+        /// <summary>True when WhatsApp refused that answer: it waits for a touch. One no longer in the queue has gone, and was not refused.</summary>
+        public bool Refused(string id) { OutboxEntry e = _outbox.Find(id); return e != null && e.Failed && !e.Auto && !e.Typed; }
+
+        private readonly HashSet<string> _doubts = new HashSet<string>(StringComparer.Ordinal);
+
+        /// <summary>Refused in the end, but an earlier try had no answer: it may be there.</summary>
+        public bool InDoubt(string id) { lock (_doubts) return _doubts.Contains(id); }
 
         /// <summary>Texts of this conversation not yet taken by WhatsApp.</summary>
         public List<OutboxEntry> Unsent(string jid) { return _outbox.For(jid); }

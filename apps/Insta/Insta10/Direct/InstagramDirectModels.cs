@@ -251,6 +251,15 @@ namespace Insta10.ProtocolProbe.Direct
             }
         }
 
+        /// <summary>Rocka: it stopped before the step that puts it in the conversation (the file did not go up): surely not there.</summary>
+        public bool NotPosted { get; set; }
+
+        /// <summary>Rocka: Instagram itself said that it took the message. A page of another kind (maintenance, a check of the account) is also a 200.</summary>
+        public bool IsProved
+        {
+            get { return IsSuccess && (string.Equals(Status, "ok", StringComparison.OrdinalIgnoreCase) || !string.IsNullOrEmpty(ItemId)); }
+        }
+
         public string ToSafeLog()
         {
             var text = "Enviar mensagem: HTTP " + StatusCode + " | " + (IsSuccess ? "OK" : "falhou");

@@ -74,3 +74,6 @@ abrir ligação = open link
 conversa = conversation
 a ler a conversa... = reading the conversation...
 Esta publicação já não está disponível. = This post is no longer available.
+avisos: ligados = alerts: on
+avisos: desligados = alerts: off
+avisos no telemóvel = alerts on the phone

@@ -128,22 +128,10 @@ namespace Gram
             object typed;
             string text = action.UserInput.TryGetValue("text", out typed) ? ((typed as string) ?? string.Empty).Trim() : string.Empty;
             if (text.Length == 0) return;
-            bool asked = false, unsure = false;
-            try
+            string how = await SendAsync(threadId, text, run);
+            if (how != "enviada")
             {
-                bool done = await Rocka.Falhas.InTimeAsync(run, async () =>
-                {
-                    if (!await Core.RestoreAsync(false)) throw new InvalidOperationException("sem sessão");
-                    asked = true;
-                    await Ig.SendDirectAsync(threadId, null, text);
-                });
-                if (!done) throw new TimeoutException();
-                Ui.Trace("avisos: resposta enviada");
-            }
-            catch (Exception ex)
-            {
-                Ui.Trace("avisos: resposta falhou " + ex.Message);
-                unsure = asked && !(ex is IgException) && !Rocka.Falhas.NeverLeft(ex);   // the line fell with the message on its way: it may be there
+                bool unsure = how != "nao";
                 try
                 {
                     XmlDocument x = new XmlDocument();
@@ -152,6 +140,84 @@ namespace Gram
                 }
                 catch (Exception) { }
             }
+        }
+
+        /// <summary>
+        /// Sends and says what became of it: "enviada", "nao" (surely not sent) or "talvez" (the line fell, or Instagram answered something
+        /// that is neither a yes nor a clear no, with the message on its way: it may be there, and must not be sent again unseen).
+        /// </summary>
+        private static async Task<string> SendAsync(string threadId, string text, IBackgroundTaskInstance run)
+        {
+            int stage = 0;   // 1: leaving for Instagram; 2: given up before that, so it never leaves
+            System.Threading.CancellationTokenSource stop = new System.Threading.CancellationTokenSource();
+            try
+            {
+                bool done = await Rocka.Falhas.InTimeAsync(run, async () =>
+                {
+                    if (!await Core.RestoreAsync(false)) throw new IgException("sem sessão", true);
+                    // the engine may make it wait its turn (half a minute after refusals): it counts as asked only when it leaves
+                    await Ig.SendDirectAsync(threadId, null, text, stop.Token, () => System.Threading.Interlocked.CompareExchange(ref stage, 1, 0) == 0);
+                });
+                string how = done ? "enviada" : System.Threading.Interlocked.CompareExchange(ref stage, 2, 0) == 0 ? "nao" : "talvez";
+                // what is still going is cut here: left hanging in a sleeping app, it could go out when the app is next opened
+                if (!done) stop.Cancel();
+                Ui.Trace("avisos: resposta " + how);
+                return how;
+            }
+            catch (Exception ex)
+            {
+                Ui.Trace("avisos: resposta falhou " + ex.Message);
+                IgException ig = ex as IgException;
+                bool refused = ig != null && (ig.NeedsLogin || ig.Status >= 400 && ig.Status < 500 && ig.Status != 408);
+                return stage != 1 || refused || Rocka.Falhas.NeverLeft(ex) ? "nao" : "talvez";
+            }
+        }
+
+        // the conversation answered leaves the summary, or the lock would go on offering to answer it until the next look at the inbox
+        private static async Task AnsweredAsync(string threadId)
+        {
+            Rocka.Resumo r = (await Rocka.Resumo.ReadAllAsync()).FirstOrDefault(x => x.App == "gram");
+            int i = r == null ? -1 : r.Chats.IndexOf(threadId);
+            if (i < 0) return;
+            r.Chats.RemoveAt(i);
+            if (i < r.Lines.Count) r.Lines.RemoveAt(i);
+            if (i < r.Names.Count) r.Names.RemoveAt(i);
+            if (i < r.Private.Count) r.Private.RemoveAt(i);
+            r.Count = Math.Max(0, r.Count - 1);
+            r.Updated = DateTimeOffset.UtcNow;
+            await r.WriteAsync(false);
+        }
+
+        /// <summary>
+        /// A reply typed on our lock screen (app service "rocka.gram", docs/pesquisa-resposta-video.md). Only the Trinco is answered; there the
+        /// person typed the words and touched "enviar". False when it is not this service.
+        /// </summary>
+        public static bool Serve(Windows.ApplicationModel.Activation.BackgroundActivatedEventArgs args)
+        {
+            var d = args.TaskInstance.TriggerDetails as Windows.ApplicationModel.AppService.AppServiceTriggerDetails;
+            if (d == null || d.Name != "rocka.gram") return false;
+            BackgroundTaskDeferral stay = args.TaskInstance.GetDeferral();
+            // the Trinco closes the line as soon as it has its answer: the run ends then, but never halfway through a request
+            int busy = 1;
+            Action left = () => { if (System.Threading.Interlocked.Decrement(ref busy) == 0) stay.Complete(); };
+            args.TaskInstance.Canceled += (s, why) => left();
+            if (d.CallerPackageFamilyName != "Rocka.Trinco_dq4cmwdyh1fdt") { left(); return true; }
+            d.AppServiceConnection.RequestReceived += async (s, e) =>
+            {
+                System.Threading.Interlocked.Increment(ref busy);
+                var hold = e.GetDeferral();
+                var r = new Windows.Foundation.Collections.ValueSet();
+                object chat, text;
+                e.Request.Message.TryGetValue("chat", out chat); e.Request.Message.TryGetValue("text", out text);
+                string words = ((text as string) ?? string.Empty).Trim();
+                r["estado"] = string.IsNullOrEmpty(chat as string) || words.Length == 0 ? "nao" : await SendAsync((string)chat, words, args.TaskInstance);
+                // before the answer: the lock reads the summary again as soon as it has it
+                if ((string)r["estado"] == "enviada") try { await Task.WhenAny(AnsweredAsync((string)chat), Task.Delay(2000)); } catch (Exception ex) { Ui.Trace("avisos: resumo " + ex.GetType().Name); }
+                try { await e.Request.SendResponseAsync(r); } catch (Exception) { }
+                hold.Complete();
+                left();
+            };
+            return true;
         }
     }
 }

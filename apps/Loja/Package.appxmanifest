@@ -5,7 +5,7 @@
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   IgnorableNamespaces="uap mp">
 
-  <Identity Name="Rocka.Loja" Publisher="CN=Rocka" Version="1.0.9.0" />
+  <Identity Name="Rocka.Loja" Publisher="CN=Rocka" Version="1.0.10.0" />
   <mp:PhoneIdentity PhoneProductId="bef98bb0-ec93-4ec9-9320-594c4378c216" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 
   <Properties>
@@ -24,7 +24,7 @@
 
   <Applications>
     <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="Loja.App">
-      <uap:VisualElements DisplayName="Loja" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" Description="Instala e atualiza as apps Rocka" BackgroundColor="#1B2230">
+      <uap:VisualElements DisplayName="Loja" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" Description="Instala e atualiza as apps Rocka" BackgroundColor="transparent">
         <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square71x71Logo="Assets\Square71x71Logo.png" ShortName="Loja">
           <uap:ShowNameOnTiles>
             <uap:ShowOn Tile="square150x150Logo" />

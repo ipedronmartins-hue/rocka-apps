@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.Activation;
 using Windows.ApplicationModel.AppService;
@@ -100,6 +101,7 @@ namespace Notas
         private static Pedido FromArgument(string arg)
         {
             if (string.IsNullOrEmpty(arg)) return null;
+            if (arg == "cartao") return new Pedido { Text = string.Empty };   // a touch on the card: ready to write
             if (arg.StartsWith("nota=", StringComparison.Ordinal)) return new Pedido { ShowId = arg.Substring(5) };
             if (arg.StartsWith("feito=", StringComparison.Ordinal)) return new Pedido { DoneId = arg.Substring(6) };
             return null;
@@ -142,11 +144,27 @@ namespace Notas
             return d;
         }
 
+        private static async Task<Rocka.Procura.Volta> LookAsync(string[] words, int from)
+        {
+            Rocka.Procura.Volta r = new Rocka.Procura.Volta();
+            foreach (Nota n in (await Store.AllAsync()).Where(n => Rocka.Achar.Tem(n.Text, words)).OrderByDescending(n => Math.Max(n.Updated, n.Created)).Take(Rocka.Achar.Most))
+            {
+                // the first line names the note; what was found shows under it when it is not there
+                string[] lines = n.Text.Split(new[] { '\n' }, 2);
+                bool there = Rocka.Achar.Tem(lines[0], words);
+                string rest = lines.Length > 1 ? lines[1].Trim() : string.Empty;
+                r.Achados.Add(new Rocka.Achado { Titulo = Rocka.Achar.Excerto(lines[0], words, 70), Diz = there && rest.Length > 90 ? rest.Substring(0, 90).TrimEnd() + "…" : there ? rest : Rocka.Achar.Excerto(n.Text, words), Quando = n.IsReminder ? n.When : Math.Max(n.Updated, n.Created), Abre = "rocka-notas:?nota=" + Uri.EscapeDataString(n.Id) });
+            }
+            return r;
+        }
+
         // ---- the app service "rocka.notas": the Cortana saves and asks without opening the app ----
 
         protected override void OnBackgroundActivated(BackgroundActivatedEventArgs args)
         {
             if (Rocka.Copia.Serve(args, MinhaCopia.Make)) return;   // the backup, asked by the Cortana
+            if (Rocka.Procura.Serve(args, LookAsync)) return;       // the one search, asked by the Aura
+            if (Cartao.Serve(args.TaskInstance)) return;   // the card in the action center
             base.OnBackgroundActivated(args);
             AppServiceTriggerDetails details = args.TaskInstance.TriggerDetails as AppServiceTriggerDetails;
             if (details == null) return;
@@ -179,14 +197,8 @@ namespace Notas
                 string text = Get(m, "texto").Trim();
                 long when = Number(m, "quando");
                 int repeat = (int)Number(m, "repetir");
-                if (when == 0 && text.Length > 0)
-                {
-                    // a sentence with its time still in it: read here too
-                    Rocka.Quando q = Rocka.Quando.Parse(text, DateTime.Now);
-                    if (q.When.HasValue) { when = Nota.Unix(q.When.Value); repeat = q.Repeat; if (q.Text.Length > 0) text = q.Text; }
-                }
                 if (text.Length == 0) { r["ok"] = false; r["erro"] = "vazio"; return r; }
-                Nota n = await Store.PutAsync(null, text, when, repeat < 0 || repeat > 2 ? 0 : repeat);
+                Nota n = await KeepAsync(text, when, repeat);
                 r["ok"] = true;
                 r["id"] = n.Id;
                 r["quando"] = n.When;
@@ -201,6 +213,17 @@ namespace Notas
             r["ok"] = false;
             r["erro"] = "pedido";
             return r;
+        }
+
+        internal static Task<Nota> KeepAsync(string text, long when, int repeat)
+        {
+            if (when == 0)
+            {
+                // a sentence with its time still in it: read here too
+                Rocka.Quando q = Rocka.Quando.Parse(text, DateTime.Now);
+                if (q.When.HasValue) { when = Nota.Unix(q.When.Value); repeat = q.Repeat; if (q.Text.Length > 0) text = q.Text; }
+            }
+            return Store.PutAsync(null, text, when, repeat < 0 || repeat > 2 ? 0 : repeat);
         }
 
         private static string Get(ValueSet m, string key)
