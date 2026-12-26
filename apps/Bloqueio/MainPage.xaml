@@ -1,0 +1,107 @@
+﻿<Page
+    x:Class="Bloqueio.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Black">
+    <Page.Resources>
+        <!-- a card's tile: its colour square with the icon and the name under it; dim when the card is off -->
+        <Style x:Key="CardTile" TargetType="Grid">
+            <Setter Property="Height" Value="104" />
+            <Setter Property="Margin" Value="0,0,8,8" />
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style x:Key="TileName" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Margin" Value="10,0,8,8" />
+            <Setter Property="VerticalAlignment" Value="Bottom" />
+        </Style>
+        <Style x:Key="TileIcon" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+            <Setter Property="FontSize" Value="30" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Margin" Value="10,10,0,0" />
+        </Style>
+        <Style x:Key="RowIcon" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+            <Setter Property="FontSize" Value="22" />
+            <Setter Property="Foreground" Value="{StaticResource Brand}" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+            <Setter Property="Margin" Value="0,22,14,0" />
+        </Style>
+    </Page.Resources>
+
+    <ScrollViewer Background="Black">
+        <StackPanel Margin="20,6,20,28">
+            <TextBlock Text="BLOQUEIO" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="14" Foreground="#FF9A9AA0" />
+            <TextBlock x:Name="TitleText" FontFamily="Segoe UI Light" FontSize="44" Margin="-2,0,0,14" />
+
+            <!-- the panel as it is on the lock screen, inside a phone -->
+            <Grid HorizontalAlignment="Center">
+                <Border Width="232" Height="412" CornerRadius="22" Background="#FF1C1C1E" Padding="8,22,8,22">
+                    <Border Background="Black">
+                        <Grid>
+                            <Image x:Name="Preview" Stretch="UniformToFill" />
+                            <!-- where the system draws its clock: shown here so the panel reads as it will -->
+                            <StackPanel Margin="12,0,0,46" VerticalAlignment="Bottom" IsHitTestVisible="False">
+                                <TextBlock x:Name="ClockPreview" FontFamily="Segoe UI Light" FontSize="44" Foreground="White" />
+                                <TextBlock x:Name="DatePreview" FontFamily="Segoe UI" FontSize="13" Foreground="White" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Border>
+            </Grid>
+            <TextBlock x:Name="Updated" FontFamily="Segoe UI" FontSize="13" Foreground="#FF9A9AA0" HorizontalAlignment="Center" Margin="0,10,0,0" />
+            <Button x:Name="PaintButton" Style="{StaticResource W11AccentButton}" HorizontalAlignment="Stretch" Margin="0,14,0,0" Click="Paint_Click" />
+            <TextBlock x:Name="Status" FontFamily="Segoe UI" FontSize="13" Foreground="#FF9A9AA0" TextWrapping="Wrap" Margin="0,8,0,0" />
+
+            <!-- what goes on the panel: one tile per card, touched to turn on or off -->
+            <TextBlock x:Name="CardsText" FontFamily="Segoe UI Light" FontSize="30" Margin="0,22,0,10" />
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid x:Name="WeatherTile" Style="{StaticResource CardTile}" Background="#FF0078D7" Tapped="Tile_Tapped" Tag="weather">
+                    <TextBlock Text="&#xE706;" Style="{StaticResource TileIcon}" />
+                    <TextBlock x:Name="WeatherName" Style="{StaticResource TileName}" />
+                </Grid>
+                <Grid x:Name="AgendaTile" Grid.Column="1" Style="{StaticResource CardTile}" Background="#FFE38F00" Tapped="Tile_Tapped" Tag="agenda">
+                    <TextBlock Text="&#xE787;" Style="{StaticResource TileIcon}" />
+                    <TextBlock x:Name="AgendaName" Style="{StaticResource TileName}" />
+                </Grid>
+                <Grid x:Name="MessagesTile" Grid.Row="1" Style="{StaticResource CardTile}" Background="#FF25D366" Tapped="Tile_Tapped" Tag="messages">
+                    <TextBlock Text="&#xE8BD;" Style="{StaticResource TileIcon}" />
+                    <TextBlock x:Name="MessagesName" Style="{StaticResource TileName}" />
+                </Grid>
+                <Grid x:Name="ClubTile" Grid.Row="1" Grid.Column="1" Style="{StaticResource CardTile}" Background="#FF1B3A8C" Tapped="Tile_Tapped" Tag="club">
+                    <TextBlock Text="&#xE734;" Style="{StaticResource TileIcon}" />
+                    <TextBlock x:Name="ClubName" Style="{StaticResource TileName}" />
+                </Grid>
+            </Grid>
+
+            <TextBlock x:Name="SetText" FontFamily="Segoe UI Light" FontSize="30" Margin="0,18,0,0" />
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                <TextBlock Text="&#xE72E;" Style="{StaticResource RowIcon}" />
+                <ToggleSwitch x:Name="OnSwitch" Grid.Column="1" Toggled="Changed" />
+            </Grid>
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                <TextBlock Text="&#xE890;" Style="{StaticResource RowIcon}" />
+                <ToggleSwitch x:Name="TextSwitch" Grid.Column="1" Toggled="Changed" />
+            </Grid>
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                <TextBlock Text="&#xE91B;" Style="{StaticResource RowIcon}" />
+                <ToggleSwitch x:Name="PhotoSwitch" Grid.Column="1" Toggled="Changed" />
+            </Grid>
+            <TextBlock x:Name="AboutText" FontFamily="Segoe UI" FontSize="13" Foreground="#FF9A9AA0" TextWrapping="Wrap" Margin="0,16,0,0" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

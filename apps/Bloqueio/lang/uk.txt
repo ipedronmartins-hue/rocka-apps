@@ -1,0 +1,53 @@
+Off.	Вимкнено.
+This phone does not let apps change the lock screen.	Цей телефон не дозволяє застосункам змінювати екран блокування.
+Nothing changed since the last panel.	Нічого не змінилося з останнього разу.
+The panel is on the lock screen.	Панель на екрані блокування.
+The system refused the picture.	Система відхилила зображення.
+your screen	твій екран
+update now	оновити зараз
+cards	картки
+weather	погода
+calendar	календар
+messages	повідомлення
+your club	твій клуб
+settings	налаштування
+panel on the lock screen	панель на екрані блокування
+on	увімкнено
+off	вимкнено
+text of the messages	текст повідомлень
+hidden: only who and how many	приховано: лише хто і скільки
+seen by anyone who picks up the phone	бачить кожен, хто візьме телефон
+background	тло
+a photo from your Instagram	фото з твого Instagram
+black	чорне
+The panel changes when the other apps have something new, and looks every 15 minutes. Weather and calendar come from Aura; messages from Relay, Shutter or Ping, and Flock. The icons with numbers are chosen in Settings › Personalization › Lock screen.	Панель змінюється, коли в інших застосунках є щось нове, і перевіряє кожні 15 хвилин. Погода й календар надходять з Aura, повідомлення з Relay, Shutter або Ping і Flock. Значки з числами вибирають у Налаштування › Персоналізація › Екран блокування.
+Failed:	Не вдалося:
+Aura has not left the weather or the calendar yet: open it once.	Aura ще не залишила погоду й календар: відкрий її один раз.
+dddd, d MMMM	dddd, d MMMM
+no panel yet	панелі ще немає
+updated at {0}	оновлено о {0}
+drawing...	малюю...
+Weather	Погода
+Calendar	Календар
+{0} unread	Непрочитаних: {0}
+Our club	Наш клуб
+near you	поруч із тобою
+{0}% rain	дощ {0}%
+no rain expected	без дощу
+save	зберегти
+something failed on the phone	щось не вийшло на телефоні
+That did not work. Try again.	Не вийшло. Спробуйте ще раз.
+It took too long. Try again.	Це тривало надто довго. Спробуй ще раз.
+No connection. Check the internet and try again.	Немає з'єднання. Перевір інтернет і спробуй ще раз.
+The phone is out of space.	На телефоні немає місця.
+The phone is out of memory. Close other apps.	Телефону бракує пам'яті. Закрий інші застосунки.
+The server refused the request.	Сервер відхилив запит.
+This is no longer available.	Це більше недоступно.
+Too many requests. Wait a little.	Забагато запитів. Зачекай трохи.
+The server has a problem. Try later.	На сервері проблема. Спробуй пізніше.
+The file is no longer there.	Файлу там більше немає.
+The phone said no. Check this app's permissions.	Телефон відмовив. Перевір дозволи застосунку.
+What failed	Що не вдалося
+The app did not open properly.	Програма відкрилася неправильно.
+try again	спробувати ще раз
+Off. The last picture stays until you choose another in Settings › Personalization › Lock screen.	Вимкнено. Останнє зображення лишається, доки не вибереш інше в Налаштування › Персоналізація › Екран блокування.

@@ -1,0 +1,15 @@
+﻿<Application
+    x:Class="Bloqueio.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    RequestedTheme="Dark">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ms-appx:///Theme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <SolidColorBrush x:Key="Brand" Color="#FF3B6FE0" />
+            <SolidColorBrush x:Key="Muted" Color="#FF9A9AA0" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

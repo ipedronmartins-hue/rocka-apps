@@ -30,6 +30,7 @@ French, Italian and Ukrainian (long set-up guides, the games and the camera prob
 | Documentos | `apps/Documentos` | reads PDF, Word, Excel, PowerPoint and text; scans paper to PDF |
 | Ferramentas | `apps/Ferramentas` | torch, compass, level, units and currencies, blocked numbers, the state of the phone |
 | Fundos | `apps/Fundos` | wallpapers for the start and lock screens |
+| Bloqueio | `apps/Bloqueio` | draws weather, agenda and messages on the lock screen picture |
 | Transportes | `apps/Transportes` | public transport of the Porto area, Portugal |
 | Loja | `apps/Loja` | installs and updates apps from a private catalogue of your own; there is no public one, so it is not in the releases |
 | Pista 95, Costa Neon, Marginal | `apps/Pista`, `apps/Costa`, `apps/Marginal` | games |

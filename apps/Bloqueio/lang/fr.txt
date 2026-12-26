@@ -1,0 +1,53 @@
+Off.	Désactivé.
+This phone does not let apps change the lock screen.	Ce téléphone ne laisse pas les applis changer l'écran de verrouillage.
+Nothing changed since the last panel.	Rien n'a changé depuis le dernier panneau.
+The panel is on the lock screen.	Le panneau est sur l'écran de verrouillage.
+The system refused the picture.	Le système a refusé l'image.
+your screen	ton écran
+update now	actualiser
+cards	cartes
+weather	météo
+calendar	agenda
+messages	messages
+your club	ton club
+settings	paramètres
+panel on the lock screen	panneau sur l'écran de verrouillage
+on	activé
+off	désactivé
+text of the messages	texte des messages
+hidden: only who and how many	masqué : seulement qui et combien
+seen by anyone who picks up the phone	visible par qui prend le téléphone
+background	fond
+a photo from your Instagram	une photo de ton Instagram
+black	noir
+The panel changes when the other apps have something new, and looks every 15 minutes. Weather and calendar come from Aura; messages from Relay, Shutter or Ping, and Flock. The icons with numbers are chosen in Settings › Personalization › Lock screen.	Le panneau change quand les autres applis ont du nouveau, et regarde toutes les 15 minutes. La météo et l'agenda viennent d'Aura ; les messages, de Relay, Shutter ou Ping, et Flock. Les icônes avec des nombres se choisissent dans Paramètres › Personnalisation › Écran de verrouillage.
+Failed:	Échec :
+Aura has not left the weather or the calendar yet: open it once.	Aura n'a pas encore laissé la météo ni l'agenda : ouvre-la une fois.
+dddd, d MMMM	dddd d MMMM
+no panel yet	pas encore de panneau
+updated at {0}	actualisé à {0}
+drawing...	dessin en cours...
+Weather	Météo
+Calendar	Agenda
+{0} unread	{0} non lus
+Our club	Notre club
+near you	près de toi
+{0}% rain	{0} % de pluie
+no rain expected	pas de pluie prévue
+save	enregistrer
+something failed on the phone	quelque chose a échoué sur le téléphone
+That did not work. Try again.	Cela n'a pas marché. Réessayez.
+It took too long. Try again.	C'était trop long. Réessaie.
+No connection. Check the internet and try again.	Pas de connexion. Vérifie internet et réessaie.
+The phone is out of space.	Le téléphone n'a plus d'espace.
+The phone is out of memory. Close other apps.	Le téléphone manque de mémoire. Ferme d'autres apps.
+The server refused the request.	Le serveur a refusé la demande.
+This is no longer available.	Ce n'est plus disponible.
+Too many requests. Wait a little.	Trop de demandes. Attends un peu.
+The server has a problem. Try later.	Le serveur a un problème. Réessaie plus tard.
+The file is no longer there.	Le fichier n'est plus là.
+The phone said no. Check this app's permissions.	Le téléphone a refusé. Vérifie les autorisations de cette app.
+What failed	Ce qui a échoué
+The app did not open properly.	L'app ne s'est pas bien ouverte.
+try again	réessayer
+Off. The last picture stays until you choose another in Settings › Personalization › Lock screen.	Désactivé. La dernière image reste jusqu'à ce que tu en choisisses une autre dans Paramètres › Personnalisation › Écran de verrouillage.

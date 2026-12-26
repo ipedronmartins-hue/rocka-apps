@@ -1,0 +1,53 @@
+Off.	Disattivato.
+This phone does not let apps change the lock screen.	Questo telefono non permette alle app di cambiare la schermata di blocco.
+Nothing changed since the last panel.	Nulla è cambiato dall'ultimo pannello.
+The panel is on the lock screen.	Il pannello è sulla schermata di blocco.
+The system refused the picture.	Il sistema ha rifiutato l'immagine.
+your screen	il tuo schermo
+update now	aggiorna ora
+cards	carte
+weather	meteo
+calendar	agenda
+messages	messaggi
+your club	la tua squadra
+settings	impostazioni
+panel on the lock screen	pannello sulla schermata di blocco
+on	attivo
+off	disattivato
+text of the messages	testo dei messaggi
+hidden: only who and how many	nascosto: solo chi e quanti
+seen by anyone who picks up the phone	visibile a chi prende il telefono
+background	sfondo
+a photo from your Instagram	una foto dal tuo Instagram
+black	nero
+The panel changes when the other apps have something new, and looks every 15 minutes. Weather and calendar come from Aura; messages from Relay, Shutter or Ping, and Flock. The icons with numbers are chosen in Settings › Personalization › Lock screen.	Il pannello cambia quando le altre app hanno novità, e controlla ogni 15 minuti. Meteo e agenda arrivano da Aura; i messaggi da Relay, Shutter o Ping, e Flock. Le icone con i numeri si scelgono in Impostazioni › Personalizzazione › Schermata di blocco.
+Failed:	Non riuscito:
+Aura has not left the weather or the calendar yet: open it once.	Aura non ha ancora lasciato il meteo né l'agenda: aprila una volta.
+dddd, d MMMM	dddd d MMMM
+no panel yet	ancora nessun pannello
+updated at {0}	aggiornato alle {0}
+drawing...	disegno in corso...
+Weather	Meteo
+Calendar	Agenda
+{0} unread	{0} da leggere
+Our club	Il nostro club
+near you	vicino a te
+{0}% rain	{0}% pioggia
+no rain expected	nessuna pioggia prevista
+save	salva
+something failed on the phone	qualcosa non ha funzionato sul telefono
+That did not work. Try again.	Non ha funzionato. Riprova.
+It took too long. Try again.	Ci è voluto troppo. Riprova.
+No connection. Check the internet and try again.	Nessuna connessione. Controlla internet e riprova.
+The phone is out of space.	Il telefono non ha più spazio.
+The phone is out of memory. Close other apps.	Il telefono non ha più memoria. Chiudi altre app.
+The server refused the request.	Il server ha rifiutato la richiesta.
+This is no longer available.	Non è più disponibile.
+Too many requests. Wait a little.	Troppe richieste. Aspetta un po'.
+The server has a problem. Try later.	Il server ha un problema. Riprova più tardi.
+The file is no longer there.	Il file non c'è più.
+The phone said no. Check this app's permissions.	Il telefono ha detto di no. Controlla i permessi dell'app.
+What failed	Cosa non ha funzionato
+The app did not open properly.	L'app non si è aperta bene.
+try again	riprova
+Off. The last picture stays until you choose another in Settings › Personalization › Lock screen.	Disattivato. L'ultima immagine resta finché non ne scegli un'altra in Impostazioni › Personalizzazione › Schermata di blocco.

@@ -1,0 +1,53 @@
+Off.	Aus.
+This phone does not let apps change the lock screen.	Dieses Handy lässt Apps den Sperrbildschirm nicht ändern.
+Nothing changed since the last panel.	Seit dem letzten Bild hat sich nichts geändert.
+The panel is on the lock screen.	Das Bild ist auf dem Sperrbildschirm.
+The system refused the picture.	Das System hat das Bild abgelehnt.
+your screen	dein Bildschirm
+update now	jetzt aktualisieren
+cards	Karten
+weather	Wetter
+calendar	Kalender
+messages	Nachrichten
+your club	dein Verein
+settings	Einstellungen
+panel on the lock screen	Bild auf dem Sperrbildschirm
+on	an
+off	aus
+text of the messages	Text der Nachrichten
+hidden: only who and how many	verborgen: nur wer und wie viele
+seen by anyone who picks up the phone	sichtbar für jeden, der das Handy nimmt
+background	Hintergrund
+a photo from your Instagram	ein Foto aus deinem Instagram
+black	schwarz
+The panel changes when the other apps have something new, and looks every 15 minutes. Weather and calendar come from Aura; messages from Relay, Shutter or Ping, and Flock. The icons with numbers are chosen in Settings › Personalization › Lock screen.	Das Bild ändert sich, wenn die anderen Apps etwas Neues haben, und prüft alle 15 Minuten. Wetter und Kalender kommen von Aura, Nachrichten von Relay, Shutter oder Ping und Flock. Die Symbole mit Zahlen wählst du unter Einstellungen › Personalisierung › Sperrbildschirm.
+Failed:	Fehlgeschlagen:
+Aura has not left the weather or the calendar yet: open it once.	Aura hat Wetter und Kalender noch nicht hinterlegt: öffne sie einmal.
+dddd, d MMMM	dddd, d. MMMM
+no panel yet	noch kein Bild
+updated at {0}	aktualisiert um {0}
+drawing...	wird gezeichnet...
+Weather	Wetter
+Calendar	Kalender
+{0} unread	{0} ungelesen
+Our club	Unser Verein
+near you	in deiner Nähe
+{0}% rain	{0} % Regen
+no rain expected	kein Regen erwartet
+save	speichern
+something failed on the phone	etwas ist auf dem Handy fehlgeschlagen
+That did not work. Try again.	Das hat nicht geklappt. Versuch es noch einmal.
+It took too long. Try again.	Es hat zu lange gedauert. Versuch es noch einmal.
+No connection. Check the internet and try again.	Keine Verbindung. Prüfe das Internet und versuch es noch einmal.
+The phone is out of space.	Der Speicher des Handys ist voll.
+The phone is out of memory. Close other apps.	Dem Handy fehlt Arbeitsspeicher. Schließe andere Apps.
+The server refused the request.	Der Server hat die Anfrage abgelehnt.
+This is no longer available.	Das gibt es nicht mehr.
+Too many requests. Wait a little.	Zu viele Anfragen. Warte ein wenig.
+The server has a problem. Try later.	Der Server hat ein Problem. Versuch es später.
+The file is no longer there.	Die Datei ist nicht mehr da.
+The phone said no. Check this app's permissions.	Das Handy hat es verweigert. Prüfe die Berechtigungen dieser App.
+What failed	Was fehlgeschlagen ist
+The app did not open properly.	Die App wurde nicht richtig geöffnet.
+try again	erneut versuchen
+Off. The last picture stays until you choose another in Settings › Personalization › Lock screen.	Aus. Das letzte Bild bleibt, bis du unter Einstellungen › Personalisierung › Sperrbildschirm ein anderes wählst.

@@ -1,0 +1,53 @@
+Off.	Desactivado.
+This phone does not let apps change the lock screen.	Este teléfono no deja que las apps cambien la pantalla de bloqueo.
+Nothing changed since the last panel.	Nada ha cambiado desde el último panel.
+The panel is on the lock screen.	El panel está en la pantalla de bloqueo.
+The system refused the picture.	El sistema rechazó la imagen.
+your screen	tu pantalla
+update now	actualizar ahora
+cards	tarjetas
+weather	tiempo
+calendar	agenda
+messages	mensajes
+your club	tu club
+settings	ajustes
+panel on the lock screen	panel en la pantalla de bloqueo
+on	activado
+off	desactivado
+text of the messages	texto de los mensajes
+hidden: only who and how many	oculto: solo quién y cuántos
+seen by anyone who picks up the phone	visible para quien coja el teléfono
+background	fondo
+a photo from your Instagram	una foto de tu Instagram
+black	negro
+The panel changes when the other apps have something new, and looks every 15 minutes. Weather and calendar come from Aura; messages from Relay, Shutter or Ping, and Flock. The icons with numbers are chosen in Settings › Personalization › Lock screen.	El panel cambia cuando las otras apps tienen algo nuevo, y mira cada 15 minutos. El tiempo y la agenda vienen de Aura; los mensajes, de Relay, Shutter o Ping, y Flock. Los iconos con números se eligen en Configuración › Personalización › Pantalla de bloqueo.
+Failed:	Falló:
+Aura has not left the weather or the calendar yet: open it once.	Aura aún no ha dejado el tiempo ni la agenda: ábrela una vez.
+dddd, d MMMM	dddd, d 'de' MMMM
+no panel yet	aún sin panel
+updated at {0}	actualizado a las {0}
+drawing...	dibujando...
+Weather	Tiempo
+Calendar	Agenda
+{0} unread	{0} sin leer
+Our club	Nuestro club
+near you	cerca de ti
+{0}% rain	{0} % de lluvia
+no rain expected	sin lluvia prevista
+save	guardar
+something failed on the phone	algo falló en el teléfono
+That did not work. Try again.	No ha funcionado. Inténtalo otra vez.
+It took too long. Try again.	Tardó demasiado. Inténtalo de nuevo.
+No connection. Check the internet and try again.	Sin conexión. Comprueba internet e inténtalo de nuevo.
+The phone is out of space.	El teléfono no tiene espacio.
+The phone is out of memory. Close other apps.	El teléfono no tiene memoria. Cierra otras apps.
+The server refused the request.	El servidor rechazó la petición.
+This is no longer available.	Esto ya no está disponible.
+Too many requests. Wait a little.	Demasiadas peticiones. Espera un poco.
+The server has a problem. Try later.	El servidor tiene un problema. Inténtalo más tarde.
+The file is no longer there.	El archivo ya no está ahí.
+The phone said no. Check this app's permissions.	El teléfono dijo que no. Revisa los permisos de esta app.
+What failed	Qué falló
+The app did not open properly.	La app no se abrió bien.
+try again	intentar de nuevo
+Off. The last picture stays until you choose another in Settings › Personalization › Lock screen.	Desactivado. La última imagen queda hasta que elijas otra en Configuración › Personalización › Pantalla de bloqueo.

@@ -35,8 +35,6 @@ Installing a new version of an app is always by hand: download it from the relea
 
 ## The lock screen (Bloqueio)
 
-> **Not in the downloads yet.** This explains how it works for when it is.
-
 Windows 10 Mobile does not let an app replace the lock screen. Bloqueio does what is allowed: it **draws a picture with cards** and sets it as
 your lock screen picture. The clock, the PIN and the icons with numbers are still the system's.
 
