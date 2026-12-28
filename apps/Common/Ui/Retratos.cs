@@ -119,7 +119,8 @@ namespace Rocka.Ui
         {
             if (Panorama.Last != null && Panorama.Last.IsAlive && frame.Content == PageOf(((Panorama)Panorama.Last.Target).Host)) { ((Panorama)Panorama.Last.Target).Show(n); return; }
             Pivot pivot = All(frame).OfType<Pivot>().FirstOrDefault();
-            if (pivot != null) pivot.SelectedIndex = n;
+            if (pivot != null) { pivot.SelectedIndex = n; return; }
+            FlipView flip = All(frame).OfType<FlipView>().FirstOrDefault(); if (flip != null) flip.SelectedIndex = n;
         }
 
         // the first row of a list that is a story or a post, touched
@@ -143,8 +144,10 @@ namespace Rocka.Ui
         {
             IEnumerable<DependencyObject> all = All(Window.Current.Content);
             foreach (var p in VisualTreeHelper.GetOpenPopups(Window.Current)) all = all.Concat(All(p.Child));
+            Page bar = all.OfType<Page>().LastOrDefault();   // the bar at the bottom hangs outside the page
+            if (bar != null && bar.BottomAppBar != null) all = all.Concat(All(bar.BottomAppBar));
             foreach (ButtonBaseLike b in all.OfType<Windows.UI.Xaml.Controls.Primitives.ButtonBase>().Select(x => new ButtonBaseLike { It = x }))
-                if (b.It.Name == what || (b.It.Content as string) == what || Windows.UI.Xaml.Automation.AutomationProperties.GetName(b.It).StartsWith(what, StringComparison.Ordinal))
+                if (b.It.Name == what || (b.It.Content as string) == what || (b.It is AppBarButton && ((AppBarButton)b.It).Label == what) || Windows.UI.Xaml.Automation.AutomationProperties.GetName(b.It).StartsWith(what, StringComparison.Ordinal))
                 {
                     AutomationPeer peer = FrameworkElementAutomationPeer.CreatePeerForElement(b.It);
                     IInvokeProvider invoke = peer.GetPattern(PatternInterface.Invoke) as IInvokeProvider;
@@ -191,6 +194,9 @@ namespace Rocka.Ui
             UIElement sheet = VisualTreeHelper.GetOpenPopups(Window.Current).Select(p => p.Child).OfType<Grid>().Where(g => g.ActualHeight > 300).FirstOrDefault();
             // the bar at the foot lives in a popup too
             if (page != null && page.BottomAppBar != null) sheet = null;
+            // a question on the page: the picture is of the question
+            UIElement question = VisualTreeHelper.GetOpenPopups(Window.Current).Select(p => p.Child).OfType<ContentDialog>().FirstOrDefault();
+            if (question != null) sheet = question;
             if (sheet != null) page = null;
             await rtb.RenderAsync(sheet ?? Window.Current.Content, 720, 0);
             byte[] shot = (await rtb.GetPixelsAsync()).ToArray();

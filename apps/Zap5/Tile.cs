@@ -68,8 +68,7 @@ namespace Zap
         // a message line made safe for the tile: no control characters or lone surrogates (invalid XML), a sticker said in words
         private static string Clean(string s)
         {
-            s = (s ?? string.Empty).Replace('\n', ' ');
-            if (s.Trim() == "[sticker]") return Rocka.Lang.L("autocolante");
+            s = Ui.Brief(s).Replace('\n', ' ');
             System.Text.StringBuilder b = new System.Text.StringBuilder(s.Length);
             for (int i = 0; i < s.Length; i++)
             {

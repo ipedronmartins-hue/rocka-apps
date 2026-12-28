@@ -189,7 +189,7 @@ namespace Gram
         }
 
         /// <summary>
-        /// A reply typed on our lock screen (app service "rocka.gram", docs/pesquisa-resposta-video.md). Only the Trinco is answered; there the
+        /// A reply typed on our lock screen (app service "rocka.gram", docs/pesquisa-resposta-video.md). Only the Trinco and the Casa are answered; there the
         /// person typed the words and touched "enviar". False when it is not this service.
         /// </summary>
         public static bool Serve(Windows.ApplicationModel.Activation.BackgroundActivatedEventArgs args)
@@ -201,7 +201,8 @@ namespace Gram
             int busy = 1;
             Action left = () => { if (System.Threading.Interlocked.Decrement(ref busy) == 0) stay.Complete(); };
             args.TaskInstance.Canceled += (s, why) => left();
-            if (d.CallerPackageFamilyName != "Rocka.Trinco_dq4cmwdyh1fdt") { left(); return true; }
+            // anybody else is told that nothing was sent: silence would read as "nobody knows"
+            bool known = d.CallerPackageFamilyName == "Rocka.Trinco_dq4cmwdyh1fdt" || d.CallerPackageFamilyName == "Rocka.Casa_dq4cmwdyh1fdt";
             d.AppServiceConnection.RequestReceived += async (s, e) =>
             {
                 System.Threading.Interlocked.Increment(ref busy);
@@ -210,7 +211,7 @@ namespace Gram
                 object chat, text;
                 e.Request.Message.TryGetValue("chat", out chat); e.Request.Message.TryGetValue("text", out text);
                 string words = ((text as string) ?? string.Empty).Trim();
-                r["estado"] = string.IsNullOrEmpty(chat as string) || words.Length == 0 ? "nao" : await SendAsync((string)chat, words, args.TaskInstance);
+                r["estado"] = !known || string.IsNullOrEmpty(chat as string) || words.Length == 0 ? "nao" : await SendAsync((string)chat, words, args.TaskInstance);
                 // before the answer: the lock reads the summary again as soon as it has it
                 if ((string)r["estado"] == "enviada") try { await Task.WhenAny(AnsweredAsync((string)chat), Task.Delay(2000)); } catch (Exception ex) { Ui.Trace("avisos: resumo " + ex.GetType().Name); }
                 try { await e.Request.SendResponseAsync(r); } catch (Exception) { }

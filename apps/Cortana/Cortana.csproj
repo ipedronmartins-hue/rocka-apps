@@ -64,6 +64,7 @@
     <IlcTargetPlatformSdkLibPath>$(MSBuildThisFileDirectory)..\..\libfix</IlcTargetPlatformSdkLibPath>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="..\Common\Atualiza.cs"><Link>Common\Atualiza.cs</Link></Compile>
     <Compile Include="..\Common\Achar.cs"><Link>Common\Achar.cs</Link></Compile>
     <Compile Include="Procurar.cs" />
     <Compile Include="MainPage.Procurar.cs" />

@@ -132,3 +132,5 @@ The newspapers	Les journaux
 The Windows 10 Mobile community	La communauté Windows 10 Mobile
 Made by Rocka, not for profit.	Fait par Rocka, sans but lucratif.
 close	fermer
+The light is the camera's: allow the camera in Settings, Privacy.	La lumière est celle de l’appareil photo : autorisez-le dans Paramètres, Confidentialité.
+The torch did not light.	La lampe ne s’est pas allumée.

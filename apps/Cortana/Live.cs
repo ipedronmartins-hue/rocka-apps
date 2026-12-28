@@ -36,22 +36,30 @@ namespace Cortana
             catch (Exception) { }
         }
 
+        /// <summary>Fetches everything and leaves it for the others; true when the weather or the news came. Says something only when it is her own hour and not when another app asked.</summary>
+        internal static async Task<bool> OnceAsync(bool tell)
+        {
+            WeatherNow w = null;
+            List<Headline> news = null, sport = null;
+            Task<WeatherNow> tw = Data.WeatherAsync(); Task<List<Headline>> tn = Data.FeedsAsync(Data.NewsFeeds, 30), ts = Data.FeedsAsync(Data.SportFeeds, 30);   // together: who asked is waiting
+            try { w = await tw; } catch (Exception) { }
+            try { news = await tn; Data.Keep("news", Data.Pack(news)); } catch (Exception) { }
+            try { sport = await ts; Data.Keep("sport", Data.Pack(sport)); } catch (Exception) { }
+            List<Appt> agenda = await Data.AgendaAsync(2);
+            if (!tell && w == null) return false;   // asked by hand and without weather: what was there is better than a blank with the hour of now
+            Tile(w, news, sport, agenda, null, await WaitingAsync());
+            if (tell) { Alerts(w, news, sport, agenda); await WarningsAsync(w); }
+            await ShareAsync(w, sport, agenda, tell);
+            return w != null || news != null && news.Count > 0;
+        }
+
         // one turn: fetch, redraw the tile, and say what is worth saying
         public static async Task RunAsync(IBackgroundTaskInstance task)
         {
             BackgroundTaskDeferral deferral = task.GetDeferral();
             try
             {
-                WeatherNow w = null;
-                List<Headline> news = null, sport = null;
-                try { w = await Data.WeatherAsync(); } catch (Exception) { }
-                try { news = await Data.FeedsAsync(Data.NewsFeeds, 30); Data.Keep("news", Data.Pack(news)); } catch (Exception) { }
-                try { sport = await Data.FeedsAsync(Data.SportFeeds, 30); Data.Keep("sport", Data.Pack(sport)); } catch (Exception) { }
-                List<Appt> agenda = await Data.AgendaAsync(2);
-                Tile(w, news, sport, agenda, null, await WaitingAsync());
-                Alerts(w, news, sport, agenda);
-                await WarningsAsync(w);
-                await ShareAsync(w, sport, agenda);
+                await OnceAsync(true);
             }
             catch (Exception) { }
             finally { deferral.Complete(); }
@@ -61,7 +69,7 @@ namespace Cortana
         /// For the lock screen app, in a fixed order: [0] the weather (her word and the numbers), [1] the next appointment, [2] the club's
         /// newest headline. Title is her greeting. In the private version the appointment says only when, not what.
         /// </summary>
-        public static async Task ShareAsync(WeatherNow w, List<Headline> sport, List<Appt> agenda)
+        public static async Task ShareAsync(WeatherNow w, List<Headline> sport, List<Appt> agenda, bool poke = true)
         {
             Rocka.Resumo r = new Rocka.Resumo { App = "cortana", Title = Persona.Greeting() };
             // her word, then the numbers on their own line: the lock screen shows the word large and the numbers under it
@@ -77,7 +85,7 @@ namespace Cortana
             string now = w == null ? string.Empty : w.Temp + "|" + w.Glyph + "|" + w.Text + "|" + w.Min + "|" + w.Max + "|" + w.RainNext12;
             string days = w == null ? string.Empty : string.Join(";", w.Days.Take(5).Select(d => d.Name + "|" + d.Glyph + "|" + d.Max + "|" + d.Min));
             foreach (List<string> list in new[] { r.Lines, r.Private }) { list.Add(now); list.Add(days); }
-            await r.WriteAsync();
+            await r.WriteAsync(poke);
         }
 
         // ---- the tile: frames that turn, as Windows tiles do ----

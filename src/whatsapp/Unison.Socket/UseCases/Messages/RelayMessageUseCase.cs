@@ -69,6 +69,18 @@ namespace Unison.Socket.UseCases.Messages
 
     public sealed class RelayMessageUseCase
     {
+        /// <summary>A status sealed for no one: nothing left the phone.</summary>
+        public sealed class NobodyToReceiveException : InvalidOperationException
+        {
+            public NobodyToReceiveException() : base("Cannot publish a status without anyone to receive it") { }
+        }
+
+        private static bool SameUser(string device, string me)
+        {
+            if (string.IsNullOrEmpty(device) || string.IsNullOrEmpty(me)) return false;
+            return device.Split('@')[0].Split(':')[0] == me.Split('@')[0].Split(':')[0] && device.Substring(device.IndexOf('@') + 1) == me.Substring(me.IndexOf('@') + 1);
+        }
+
         private const string StatusJid = "status@broadcast";
 
         /// <summary>Prefix of the entry that stamps a sender key memory list with its key id.</summary>
@@ -490,6 +502,17 @@ namespace Unison.Socket.UseCases.Messages
                     StringComparer.Ordinal);
             }
 
+            // A status has no member list on the server: the devices named in the stanza are the only ones it reaches, so the key
+            // goes to all of them every time, also to those that hold it.
+            if (isStatus)
+            {
+                alreadyHasKey.Clear();
+                if (result.Devices.Count == 0)
+                {
+                    throw new NobodyToReceiveException();
+                }
+            }
+
             var needSenderKey = new List<string>();
 
             foreach (var device in result.Devices)
@@ -537,7 +560,16 @@ namespace Unison.Socket.UseCases.Messages
                 // Only the devices a copy was actually sealed for: one whose encryption failed (no session, bad bundle)
                 // must stay off the list, or it is skipped for good and never reads this group.
                 result.SenderKeyMemory = senderKeyMemory;
-                result.NewlyKeyedDevices.AddRange(nodes.EncryptedFor.Where(alreadyHasKey.Add));
+                // A status gives the key to everyone each time: there is nothing to remember.
+                if (!isStatus)
+                {
+                    result.NewlyKeyedDevices.AddRange(nodes.EncryptedFor.Where(alreadyHasKey.Add));
+                }
+                else if (!nodes.EncryptedFor.Any(d => !SameUser(d, meId) && !SameUser(d, meLid)))
+                {
+                    // sealed for no device but our own: it would be told as published and nobody could open it
+                    throw new NobodyToReceiveException();
+                }
 
                 _log.Debug("[Send] Distributed the sender key of " + jid + " to " + nodes.EncryptedFor.Count + " of " + needSenderKey.Count + " device(s)");
             }
@@ -824,7 +856,7 @@ namespace Unison.Socket.UseCases.Messages
                 return;
             }
 
-            if (JidUtils.IsGroup(destinationJid))
+            if (JidUtils.IsGroup(destinationJid) || destinationJid == StatusJid)
             {
                 attrs["to"] = destinationJid;
                 attrs["participant"] = participant.Jid;

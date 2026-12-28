@@ -48,8 +48,12 @@ namespace Navegador
             Open(p != null ? p.Uri.AbsoluteUri : string.Empty);
         }
 
+        /// <summary>A site's own package turns what it was asked for into a page of its site (SiteReddit/Entrada.cs); in the others this is nothing.</summary>
+        static partial void SiteAddress(ref string url);
+
         private static void Open(string url)
         {
+            SiteAddress(ref url);
             MainPage.SignInAsked(url);
             Frame root = Window.Current.Content as Frame;
             if (root == null)

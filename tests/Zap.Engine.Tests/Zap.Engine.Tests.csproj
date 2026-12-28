@@ -11,6 +11,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="..\..\apps\Insta\Insta10\Diagnostics\Redactor.cs"><Link>Redactor.cs</Link></Compile>
+    <None Include="webp\*.webp" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="..\..\src\whatsapp\Zap.Host\Zap.Host.csproj" />
   </ItemGroup>
 </Project>

@@ -96,7 +96,7 @@ namespace Unison.Socket.Messages.Content
             var raw = content as RawContent;
             if (raw != null)
             {
-                return Simple(raw.Message);
+                return new BuiltMessage { Content = raw.Message, Nodes = raw.Nodes };
             }
 
             var location = content as LocationContent;
@@ -417,7 +417,10 @@ namespace Unison.Socket.Messages.Content
 
         private static BuiltMessage BuildEdit(EditContent content)
         {
-            var edited = new global::Proto.Message { Conversation = content.Text ?? string.Empty };
+            // an edited text keeps its mentions only if they go with it again
+            var again = new TextContent(content.Text);
+            foreach (var mention in content.Mentions) again.Mentions.Add(mention);
+            var edited = BuildText(again);
 
             return new BuiltMessage
             {

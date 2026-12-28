@@ -290,7 +290,7 @@ namespace Zap
                 long wasTime;
                 unread.TryGetValue(c.Jid, out was);
                 times.TryGetValue(c.Jid, out wasTime);
-                if (c.Unread > was || (c.Unread > 0 && c.LastTimestamp > wasTime)) { Toast(client, c.Jid, c.LastText, c.Unread); shown++; }
+                if (c.Unread > was || (c.Unread > 0 && c.LastTimestamp > wasTime)) { Toast(client, c.Jid, Ui.Brief(c.LastText), c.Unread); shown++; }
             }
             Note("corrida: chegaram " + arrived + ", avisos " + shown);
             await FinishAsync(client);
@@ -551,7 +551,7 @@ namespace Zap
             if (client == null) return;
             ZapChat chat = client.Chats.GetChat(m.ChatJid);
             if (chat != null && chat.Archived) return;
-            string text = m.Text;
+            string text = Ui.Brief(m.Text);
             if (chat != null && chat.IsGroup && !string.IsNullOrEmpty(m.SenderJid)) text = client.Chats.DisplayName(m.SenderJid) + ": " + text;
             Toast(client, m.ChatJid, text, chat != null ? chat.Unread : 1);
         }

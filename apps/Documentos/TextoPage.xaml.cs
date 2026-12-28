@@ -82,7 +82,7 @@ namespace Documentos
             if (head && b.Nivel == 9) { text.Text = T("diapositivo ", "slide ") + b.Texto; text.FontSize = 13; text.Opacity = .6; text.Margin = new Thickness(12, 28, 12, 0); return text; }
             if (b.Tipo == Tipo.Ponto) text.Inlines.Add(new Run { Text = "•  " });
             foreach (Pedaco p in b.Pedacos) { Run r = new Run { Text = p.Texto }; if (p.Forte && !head) r.FontWeight = FontWeights.SemiBold; if (p.Deitado) r.FontStyle = Windows.UI.Text.FontStyle.Italic; text.Inlines.Add(r); }
-            if (head) { text.FontSize = size + new[] { 0, 13, 7, 4, 2 }[Math.Min(4, b.Nivel)]; text.FontWeight = b.Nivel <= 1 ? FontWeights.Light : FontWeights.SemiBold; }
+            if (head) { text.FontSize = size + new[] { 0, 13, 7, 4, 2 }[Math.Min(4, b.Nivel)]; text.FontWeight = b.Nivel <= 1 ? FontWeights.Bold : FontWeights.SemiBold; }
             text.Margin = new Thickness(b.Tipo == Tipo.Ponto ? 20 + b.Nivel * 16 : 12, head ? 16 : 4, 12, 4); return text;
         }
 

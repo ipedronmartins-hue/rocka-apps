@@ -24,6 +24,7 @@ namespace Navegador
             {
                 if (string.IsNullOrWhiteSpace(title) || title == _last) return;
                 string name = SiteConfig.Name;
+                if (name == "Reddit") return;   // what somebody reads there is not for the Start screen
                 // the site's own home title ("Claude", "ChatGPT") says nothing new; a conversation's title does
                 string clean = title.Replace(" - " + name, string.Empty).Replace(" | " + name, string.Empty).Trim();
                 if (clean.Length == 0 || string.Equals(clean, name, StringComparison.OrdinalIgnoreCase) || (url ?? string.Empty).StartsWith("about:")) return;

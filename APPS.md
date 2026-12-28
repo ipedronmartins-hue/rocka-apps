@@ -19,10 +19,11 @@ There is no server of ours, so nothing is pushed to the phone. Each app looks by
 | Flock | when you open it, refresh, or come back after 15 minutes | every 15 minutes: alerts and the number on the tile. With alerts off, nothing. The posts on the tile change only when you open it |
 | Mastodon | when you open it or refresh | every 15 minutes: alerts and tile. With alerts off, the tile goes on |
 | Bluesky | when you open it or refresh | every 15 minutes: alerts and tile. Switch the alerts off in the ... menu; the tile goes on |
-| Shutter | when you open it, refresh, or come back after 10 minutes | nothing, unless you switch on the alerts in its settings: then messages every 15 minutes |
-| Ping | when you open it, refresh, or come back after a minute | nothing: the tile keeps what it last saw |
+| Shutter | when you open it, refresh, or come back after 10 minutes; once you looked at the messages, new ones arrive at once | nothing, unless you switch on the alerts in its settings: then messages every 15 minutes |
+| Ping | messages arrive at once | nothing: the tile keeps what it last saw |
 | Relay | messages arrive at once | a look every 15 minutes and when the internet comes back; it can be switched off |
-| Reddit, Short, Notícias | when you open them or refresh | nothing: the tile keeps what the app last saw |
+| Reddit | it is the site itself | nothing |
+| Short, Notícias | when you open them or refresh | nothing: the tile keeps what the app last saw |
 | Tempo | when you open it or refresh | nothing new is fetched: the tile follows the last forecast, hour by hour, for up to two days |
 | Notas, Agenda | at once | reminders ring at their time, because the system keeps them |
 | All the others | when you use them | nothing |
@@ -94,7 +95,8 @@ normal email and password. The app that asked receives only the permission, neve
 
 Not official, except where the network is open: see [Before you use them](README.md#before-you-use-them).
 
-**Relay**: WhatsApp chats. You link it with the WhatsApp of your main phone, by QR code or an 8-letter code. Not for commercial use.
+**Relay**: WhatsApp chats and groups. You link it with the WhatsApp of your main phone, by QR code or an 8-letter code. It makes polls, publishes
+status (text, photo, video up to 90 seconds), blocks people, and creates and manages groups. No calls and no channels. Not for commercial use.
 
 **Shutter**: Instagram, with feed, stories and messages. You sign in inside the app.
 
@@ -103,7 +105,7 @@ and of the lock screen.
 
 **Flock**: X (Twitter). Signing in needs a PC once; the app shows how, step by step.
 
-**Reddit**: communities, posts, comments and inbox. Reddit refuses some accounts with error 403, and that is not solved; Metro is the sure way.
+**Reddit**: the full Reddit site as an app, on a dark background. You sign in on Reddit's own page and stay signed in. It carries the engine of Metro, so it is about 117 MB.
 
 **Bluesky, Mastodon**: open networks. Bluesky signs in on its site, in Metro, or with an app password.
 

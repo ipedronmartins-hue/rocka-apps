@@ -50,7 +50,7 @@ namespace Cortana
                 new CopiaDe { Name = "tubo", Package = "Tubo", Title = "Short" }, new CopiaDe { Name = "som", Package = "Som", Title = "Stream" },
                 new CopiaDe { Name = "mapas", Package = "Mapas", Title = "Mapas" }, new CopiaDe { Name = "fotos", Package = "Fotos", Title = "Fotos" },
                 new CopiaDe { Name = "noticias", Package = "Noticias", Title = "Notícias" }, new CopiaDe { Name = "tempo", Package = "Tempo", Title = "Tempo" },
-                new CopiaDe { Name = "xis", Package = "Xis", Title = "Flock" }, new CopiaDe { Name = "reddit", Package = "Reddit", Title = "Reddit" },
+                new CopiaDe { Name = "xis", Package = "Xis", Title = "Flock" },
                 new CopiaDe { Name = "gram", Package = "Gram", Title = "Shutter" }, new CopiaDe { Name = "zap", Package = "Zap5", Title = "Relay" }
             };
         }

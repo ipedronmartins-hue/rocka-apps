@@ -124,13 +124,31 @@ namespace Zap.Host.Models
             else if (message.PtvMessage != null) { kind = "video"; caption = message.PtvMessage.Caption; thumb = message.PtvMessage.JpegThumbnail; }
             else if (message.AudioMessage != null) { kind = "audio"; }
             else if (message.DocumentMessage != null) { kind = "document"; fileName = message.DocumentMessage.FileName; caption = message.DocumentMessage.Caption; }
+            else if (message.StickerMessage != null) { kind = "sticker"; }
             if (kind == null) return null;
 
             Unison.Socket.Media.MediaAttachment attachment = Unison.Socket.Media.MediaAttachment.TryRead(message);
             if (attachment == null || !attachment.CanDownload) return null;
 
+            int seconds = 0, width = 0, height = 0;
+            string wave = null;
+            if (message.ImageMessage != null) { width = (int)message.ImageMessage.Width; height = (int)message.ImageMessage.Height; }
+            else if (message.VideoMessage != null) { width = (int)message.VideoMessage.Width; height = (int)message.VideoMessage.Height; seconds = (int)message.VideoMessage.Seconds; }
+            else if (message.PtvMessage != null) { width = (int)message.PtvMessage.Width; height = (int)message.PtvMessage.Height; seconds = (int)message.PtvMessage.Seconds; }
+            else if (message.StickerMessage != null) { width = (int)message.StickerMessage.Width; height = (int)message.StickerMessage.Height; }
+            else if (message.AudioMessage != null)
+            {
+                seconds = (int)message.AudioMessage.Seconds;
+                Google.Protobuf.ByteString w = message.AudioMessage.Waveform;
+                if (w != null && w.Length > 0 && w.Length <= 256) wave = System.Convert.ToBase64String(w.ToByteArray());
+            }
+
             return new ZapMedia
             {
+                Seconds = seconds < 0 ? 0 : seconds,
+                Width = width < 0 ? 0 : width,
+                Height = height < 0 ? 0 : height,
+                Wave = wave,
                 Kind = kind,
                 MimeType = attachment.Mimetype,
                 FileName = fileName,
@@ -155,19 +173,109 @@ namespace Zap.Host.Models
                 message = inner;
             }
 
-            ContextInfo ctx = null;
-            if (message.ExtendedTextMessage != null) ctx = message.ExtendedTextMessage.ContextInfo;
-            else if (message.ImageMessage != null) ctx = message.ImageMessage.ContextInfo;
-            else if (message.VideoMessage != null) ctx = message.VideoMessage.ContextInfo;
-            else if (message.AudioMessage != null) ctx = message.AudioMessage.ContextInfo;
-            else if (message.DocumentMessage != null) ctx = message.DocumentMessage.ContextInfo;
-            else if (message.StickerMessage != null) ctx = message.StickerMessage.ContextInfo;
-            else if (message.ContactMessage != null) ctx = message.ContactMessage.ContextInfo;
-            else if (message.LocationMessage != null) ctx = message.LocationMessage.ContextInfo;
+            ContextInfo ctx = ContextOf(message);
             if (ctx == null || string.IsNullOrEmpty(ctx.StanzaId)) return null;
 
             string text = ctx.QuotedMessage != null ? Describe(ctx.QuotedMessage) : null;
             return new ZapQuote { Id = ctx.StanzaId, Sender = ctx.Participant, Text = string.IsNullOrEmpty(text) ? "mensagem" : text };
+        }
+
+        private static Message Open(Message message)
+        {
+            for (int depth = 0; depth < 5 && message != null; depth++)
+            {
+                Message inner = Unwrap(message);
+                if (inner == null) break;
+                message = inner;
+            }
+            return message;
+        }
+
+        // what a message carries beside its content: the one it answers, who it mentions, how long it lives
+        private static ContextInfo ContextOf(Message m)
+        {
+            if (m.ExtendedTextMessage != null) return m.ExtendedTextMessage.ContextInfo;
+            if (m.ImageMessage != null) return m.ImageMessage.ContextInfo;
+            if (m.VideoMessage != null) return m.VideoMessage.ContextInfo;
+            if (m.PtvMessage != null) return m.PtvMessage.ContextInfo;
+            if (m.AudioMessage != null) return m.AudioMessage.ContextInfo;
+            if (m.DocumentMessage != null) return m.DocumentMessage.ContextInfo;
+            if (m.StickerMessage != null) return m.StickerMessage.ContextInfo;
+            if (m.ContactMessage != null) return m.ContactMessage.ContextInfo;
+            if (m.ContactsArrayMessage != null) return m.ContactsArrayMessage.ContextInfo;
+            if (m.LocationMessage != null) return m.LocationMessage.ContextInfo;
+            if (m.LiveLocationMessage != null) return m.LiveLocationMessage.ContextInfo;
+            global::Proto.Message.Types.PollCreationMessage poll = m.PollCreationMessage ?? m.PollCreationMessageV2 ?? m.PollCreationMessageV3;
+            return poll != null ? poll.ContextInfo : null;
+        }
+
+        /// <summary>Seconds this message lives in a conversation with disappearing messages; 0 when it stays.</summary>
+        public static int Lifetime(Message message)
+        {
+            message = Open(message);
+            ContextInfo c = message == null ? null : ContextOf(message);
+            return c == null || c.Expiration == 0 || c.Expiration > 366u * 86400 ? 0 : (int)c.Expiration;
+        }
+
+        /// <summary>The place in a message, or null.</summary>
+        public static ZapPlace ExtractPlace(Message message)
+        {
+            message = Open(message);
+            if (message == null) return null;
+            ZapPlace p;
+            Google.Protobuf.ByteString thumb;
+            if (message.LocationMessage != null)
+            {
+                Message.Types.LocationMessage l = message.LocationMessage;
+                p = new ZapPlace { Latitude = l.DegreesLatitude, Longitude = l.DegreesLongitude, Name = l.Name, Address = l.Address, Live = l.IsLive };
+                thumb = l.JpegThumbnail;
+            }
+            else if (message.LiveLocationMessage != null)
+            {
+                Message.Types.LiveLocationMessage l = message.LiveLocationMessage;
+                p = new ZapPlace { Latitude = l.DegreesLatitude, Longitude = l.DegreesLongitude, Name = l.Caption, Live = true };
+                thumb = l.JpegThumbnail;
+            }
+            else return null;
+            if (!(p.Latitude >= -90 && p.Latitude <= 90 && p.Longitude >= -180 && p.Longitude <= 180)) return null;
+            if (thumb != null && thumb.Length > 0 && thumb.Length < 200000) p.Thumb = System.Convert.ToBase64String(thumb.ToByteArray());
+            return p;
+        }
+
+        /// <summary>The people in a contact message, or null.</summary>
+        public static System.Collections.Generic.List<ZapPerson> ExtractPeople(Message message)
+        {
+            message = Open(message);
+            if (message == null) return null;
+            System.Collections.Generic.List<ZapPerson> all = new System.Collections.Generic.List<ZapPerson>();
+            if (message.ContactMessage != null) all.Add(Person(message.ContactMessage));
+            else if (message.ContactsArrayMessage != null) foreach (Message.Types.ContactMessage c in message.ContactsArrayMessage.Contacts.Take(50)) all.Add(Person(c));
+            return all.Count == 0 ? null : all;
+        }
+
+        private static ZapPerson Person(Message.Types.ContactMessage c)
+        {
+            ZapPerson p = new ZapPerson { Name = c.DisplayName, Phones = new System.Collections.Generic.List<string>() };
+            // a line that begins with a space goes on from the one before (RFC 2426)
+            string card = (c.Vcard ?? string.Empty).Replace("\r\n", "\n").Replace("\n ", string.Empty).Replace("\n\t", string.Empty);
+            foreach (string line in card.Split('\n'))
+            {
+                int at = line.IndexOf(':');
+                if (at <= 0) continue;
+                string head = line.Substring(0, at), value = line.Substring(at + 1).Trim();
+                string[] parts = head.Split(';');
+                string name = parts[0].Substring(parts[0].IndexOf('.') + 1).ToUpperInvariant();   // "item1.TEL"
+                if (name == "FN" && string.IsNullOrWhiteSpace(p.Name)) p.Name = value.Replace("\\,", ",").Replace("\\;", ";");
+                if (name != "TEL" || value.Length == 0 || value.Length > 40 || p.Phones.Count >= 8) continue;
+                if (!p.Phones.Contains(value)) p.Phones.Add(value);
+                foreach (string part in parts)
+                    if (p.WhatsApp == null && part.StartsWith("waid=", System.StringComparison.OrdinalIgnoreCase))
+                    {
+                        string digits = new string(part.Substring(5).Where(ch => ch >= '0' && ch <= '9').ToArray());
+                        if (digits.Length >= 6 && digits.Length <= 16) p.WhatsApp = digits;
+                    }
+            }
+            return p;
         }
 
         private static Message Unwrap(Message m)

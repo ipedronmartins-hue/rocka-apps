@@ -463,3 +463,4 @@ Conversa silenciada: chega na mesma, sem aviso. = Chat muted: messages still arr
 Os avisos desta conversa voltaram. = Notifications for this chat are back on.
 mais = more
 O Instagram não confirmou. Pode ter sido enviado: vê na conversa antes de repetir. = Instagram did not confirm it. It may have been sent: look in the conversation before trying again.
+a escrever... = typing...

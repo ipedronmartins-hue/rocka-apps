@@ -283,6 +283,8 @@ namespace Insta10.ProtocolProbe.Direct
         public int PendingRequests { get; set; }
         public bool IsPending { get; set; }
         public int UnseenCount { get; set; }
+        public string Seq { get; set; }          // where the inbox stands, for the live connection
+        public string SnapshotAt { get; set; }
         public string OldestCursor { get; set; }
         public bool HasOlder { get; set; }
 

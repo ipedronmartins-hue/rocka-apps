@@ -132,3 +132,5 @@ The newspapers	Газети
 The Windows 10 Mobile community	Спільнота Windows 10 Mobile
 Made by Rocka, not for profit.	Зробив Rocka, без прибутку.
 close	закрити
+The light is the camera's: allow the camera in Settings, Privacy.	Світло належить камері: дозвольте камеру в Параметрах, Конфіденційність.
+The torch did not light.	Ліхтарик не ввімкнувся.

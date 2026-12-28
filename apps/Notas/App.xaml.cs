@@ -163,7 +163,7 @@ namespace Notas
         protected override void OnBackgroundActivated(BackgroundActivatedEventArgs args)
         {
             if (Rocka.Copia.Serve(args, MinhaCopia.Make)) return;   // the backup, asked by the Cortana
-            if (Rocka.Procura.Serve(args, LookAsync)) return;       // the one search, asked by the Aura
+            if (Rocka.Procura.Serve(args, LookAsync, true)) return;       // the one search, asked by the Aura or in the Casa
             if (Cartao.Serve(args.TaskInstance)) return;   // the card in the action center
             base.OnBackgroundActivated(args);
             AppServiceTriggerDetails details = args.TaskInstance.TriggerDetails as AppServiceTriggerDetails;

@@ -1,0 +1,42 @@
+<Page
+    x:Class="Zap.GroupPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Zap"
+    xmlns:ui="using:Rocka.Ui"
+    xmlns:rk="using:Rocka"
+    Background="{ThemeResource RkPage}">
+    <!-- who is in a group: administrators first; a touch opens the conversation with that person, or, to an administrator, what can be done -->
+    <Page.BottomAppBar>
+        <CommandBar x:Name="Bar" Visibility="Collapsed" ClosedDisplayMode="Compact" Background="{ThemeResource RkCard2}">
+            <AppBarButton x:Name="AddButton" Icon="AddFriend" Label="adicionar" Click="Add_Click" />
+            <AppBarButton x:Name="LinkButton" Icon="Link" Label="convidar" Click="Link_Click" />
+            <CommandBar.SecondaryCommands>
+                <AppBarButton x:Name="NameButton" Label="mudar o nome" Click="Name_Click" />
+                <AppBarButton x:Name="AboutButton" Label="mudar a descrição" Click="About_Click" />
+                <AppBarButton x:Name="TimerButton" Label="mensagens temporárias" Click="Timer_Click" />
+                <AppBarButton x:Name="WriteButton" Label="quem pode escrever" Click="Write_Click" />
+                <AppBarButton x:Name="EditButton" Label="quem pode mudar o grupo" Click="Edit_Click" />
+                <AppBarButton Label="sair do grupo" Click="Leave_Click" />
+            </CommandBar.SecondaryCommands>
+        </CommandBar>
+    </Page.BottomAppBar>
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+        <StackPanel Margin="19,12,19,8">
+            <TextBlock x:Name="GroupName" rk:Lang.Skip="True" Style="{StaticResource PageTitle}" MaxLines="2" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" />
+            <TextBlock x:Name="Facts" Style="{StaticResource Caption}" Foreground="{StaticResource ZapGreenDarkBrush}" Margin="0,4,0,0" />
+        </StackPanel>
+        <ListView x:Name="People" Grid.Row="1" SelectionMode="None" IsItemClickEnabled="True" ItemClick="People_ItemClick" ItemContainerStyle="{StaticResource RowItem}">
+            <ListView.Header>
+                <TextBlock x:Name="About" rk:Lang.Skip="True" Visibility="Collapsed" Style="{StaticResource Caption}" FontSize="15" Margin="19,4,19,12" />
+            </ListView.Header>
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="local:ChatRow">
+                    <ui:PersonRow PersonName="{x:Bind Name}" Line="{x:Bind Line}" Time="{x:Bind Time}" PhotoUrl="{x:Bind PhotoUrl}" />
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+        <ProgressRing x:Name="Busy" Grid.Row="1" Width="40" Height="40" Foreground="{StaticResource ZapGreenDarkBrush}" />
+    </Grid>
+</Page>

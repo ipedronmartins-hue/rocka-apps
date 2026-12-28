@@ -171,8 +171,9 @@ namespace Agenda
                     FontWeight = d == DateTime.Today ? Windows.UI.Text.FontWeights.Bold : Windows.UI.Text.FontWeights.Normal,
                     Opacity = d.Month == _month.Month ? 1 : 0.4
                 });
+                if (d == DateTime.Today) ((TextBlock)cell.Children[0]).Foreground = new SolidColorBrush(Colors.White);   // on the filled square
                 if (count > 0)
-                    cell.Children.Add(new TextBlock { Text = count > 3 ? "•••" : new string('•', count), HorizontalAlignment = HorizontalAlignment.Center, Foreground = brand, FontSize = 12, LineHeight = 10 });
+                    cell.Children.Add(new TextBlock { Text = count > 3 ? "•••" : new string('•', count), HorizontalAlignment = HorizontalAlignment.Center, Foreground = d == DateTime.Today ? new SolidColorBrush(Colors.White) : brand, FontSize = 12, LineHeight = 10 });
                 Button b = new Button
                 {
                     Content = cell,
@@ -181,10 +182,11 @@ namespace Agenda
                     VerticalAlignment = VerticalAlignment.Stretch,
                     HorizontalContentAlignment = HorizontalAlignment.Center,
                     Padding = new Thickness(0),
+                    MinHeight = 0,   // the shared 44 is more than the row leaves it
                     Margin = new Thickness(1),
-                    Background = d == _picked ? (Brush)Application.Current.Resources["BrandSoft"] : new SolidColorBrush(Colors.Transparent),
-                    BorderBrush = d == DateTime.Today ? brand : new SolidColorBrush(Colors.Transparent),
-                    BorderThickness = new Thickness(d == DateTime.Today ? 1 : 0)
+                    Background = d == DateTime.Today ? brand : d == _picked ? (Brush)Application.Current.Resources["BrandSoft"] : new SolidColorBrush(Colors.Transparent),
+                    BorderBrush = d == _picked ? brand : new SolidColorBrush(Colors.Transparent),
+                    BorderThickness = new Thickness(d == _picked && d != DateTime.Today ? 2 : 0)
                 };
                 b.Click += Day_Click;
                 Grid.SetRow(b, i / 7);

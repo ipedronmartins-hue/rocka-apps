@@ -469,3 +469,4 @@ conta = account
 sobre = about
 sim = yes
 não = no
+a escrever... = typing...

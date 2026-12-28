@@ -16,6 +16,7 @@ namespace Rocka.Ui
             this.InitializeComponent();
             Brush brand = (Brush)Application.Current.Resources["Brand"];
             GlyphText.Foreground = brand;
+            PassosView.Suave(ActionButton);
             ActionButton.Background = brand;
         }
 

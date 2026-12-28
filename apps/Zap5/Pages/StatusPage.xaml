@@ -5,12 +5,19 @@
     xmlns:local="using:Zap"
     xmlns:ui="using:Rocka.Ui"
     Background="{ThemeResource RkPage}">
+    <Page.BottomAppBar>
+        <CommandBar x:Name="Bar" ClosedDisplayMode="Compact" Background="{ThemeResource RkCard2}">
+            <AppBarButton Icon="Edit" Label="escrever" Click="Write_Click" />
+            <AppBarButton Icon="Pictures" Label="foto" Click="Photo_Click" />
+            <AppBarButton Icon="Video" Label="vídeo" Click="Video_Click" />
+        </CommandBar>
+    </Page.BottomAppBar>
     <!-- the status updates of the last 24 hours: who has them, and one at a time over the page -->
     <Grid>
         <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
         <StackPanel Margin="19,12,19,8">
             <TextBlock Text="estados" Style="{StaticResource PageTitle}" />
-            <TextBlock Text="Das últimas 24 horas. Quem os publicou não fica a saber que os viste." Style="{StaticResource Caption}" Margin="0,4,0,0" />
+            <TextBlock x:Name="Sub" Text="Das últimas 24 horas. Quem os publicou não fica a saber que os viste." Style="{StaticResource Caption}" Margin="0,4,0,0" />
         </StackPanel>
         <ListView x:Name="People" Grid.Row="1" SelectionMode="None" IsItemClickEnabled="True" ItemClick="People_ItemClick" ItemContainerStyle="{StaticResource RowItem}">
             <ListView.ItemTemplate>
@@ -45,6 +52,10 @@
                 <ScrollViewer x:Name="CaptionBox" MaxHeight="140" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
                     <TextBlock x:Name="CaptionText" Foreground="White" FontFamily="Segoe UI" FontSize="15" TextWrapping="Wrap" Margin="16,10,16,4" />
                 </ScrollViewer>
+                <Grid x:Name="MineBar" Visibility="Collapsed" Height="48" Margin="8,0">
+                    <Button x:Name="ViewsButton" Style="{StaticResource IconButton}" FontFamily="Segoe UI" FontSize="15" Width="Auto" Height="48" Padding="8,0" HorizontalAlignment="Left" Foreground="White" Click="Views_Click" />
+                    <Button Style="{StaticResource IconButton}" FontFamily="Segoe UI" FontSize="15" Width="Auto" Height="48" Padding="8,0" HorizontalAlignment="Right" Foreground="White" Content="apagar" Click="Delete_Click" />
+                </Grid>
                 <Button x:Name="ChatButton" Style="{StaticResource IconButton}" FontFamily="Segoe UI" FontSize="15" Width="Auto" Height="48" HorizontalAlignment="Center" Foreground="White" Content="abrir a conversa" Click="Chat_Click" />
             </StackPanel>
         </Grid>

@@ -595,6 +595,8 @@ namespace Insta10.ProtocolProbe.Protocol
             page.Status = GetString(root, "status");
             page.Message = GetString(root, "message");
             page.PendingRequests = GetInt(root, "pending_requests_total");
+            page.Seq = GetScalarString(root, "seq_id");
+            page.SnapshotAt = GetScalarString(root, "snapshot_at_ms");
             foreach (var pair in root)
             {
                 if (string.IsNullOrWhiteSpace(pair.Key)) continue;

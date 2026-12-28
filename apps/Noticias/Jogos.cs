@@ -117,11 +117,14 @@ namespace Noticias
 
         private static Task<List<Jogo>> MonthAsync(string slug, string name, string month)
         {
+            lock (Months)   // the page and what the home asks run at the same time
+            {
             Tuple<DateTime, Task<List<Jogo>>> kept;
             if (Months.TryGetValue(slug + month, out kept) && DateTime.UtcNow - kept.Item1 < TimeSpan.FromSeconds(30) && !(kept.Item2.IsCompleted && kept.Item2.Result == null)) return kept.Item2;
             Task<List<Jogo>> ask = BoardAsync(slug, name, month);
             Months[slug + month] = Tuple.Create(DateTime.UtcNow, ask);
             return ask;
+            }
         }
 
         // null when it did not answer; read away from the screen (a month is hundreds of KB)

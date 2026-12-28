@@ -489,3 +489,4 @@ The Windows 10 Mobile community	La comunità di Windows 10 Mobile
 Made by Rocka, not for profit.	Fatto da Rocka, senza scopo di lucro.
 close	chiudi
 message from {0}	messaggio da {0}
+typing...	sta scrivendo...

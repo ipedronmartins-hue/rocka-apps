@@ -7,7 +7,7 @@
   xmlns:uap2="http://schemas.microsoft.com/appx/manifest/uap/windows10/2"
   IgnorableNamespaces="uap uap2 mp rescap">
 
-  <Identity Name="Rocka.Ferramentas" Publisher="CN=Rocka" Version="1.0.4.0" />
+  <Identity Name="Rocka.Ferramentas" Publisher="CN=Rocka" Version="1.0.7.0" />
   <mp:PhoneIdentity PhoneProductId="03c83002-8df1-474e-a5ee-83df1e75799e" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 
   <Properties>
@@ -48,6 +48,7 @@
     <uap:Capability Name="phoneCall" />
     <uap2:Capability Name="phoneCallHistoryPublic" />
     <rescap:Capability Name="phoneCallHistorySystem" />
+    <DeviceCapability Name="webcam" />
   </Capabilities>
   <Extensions>
     <Extension Category="windows.publisherCacheFolders"><PublisherCacheFolders><Folder Name="Rocka" /><Folder Name="resumos" /></PublisherCacheFolders></Extension>

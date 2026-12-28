@@ -37,6 +37,19 @@ namespace Zap
         private int _extra;
         private ZapMessage _replyTo, _editing;
         private Bubble _playing;
+        private bool _againEnd, _atOpen;      // the first drawing goes to what is new, or to the end
+        private string _newsId;               // the first message not read yet when the conversation was opened
+        private int _news, _missed;           // how many those were; how many came while reading further up
+        private long _firstAt;
+        private int _settle;                  // each seeking of the end stops the one before
+        private ScrollViewer _viewer;
+        private DispatcherTimer _playTimer, _typeTimer, _goneTimer;
+        // kept past the page: a text half written with a name in it is finished later
+        private static readonly Dictionary<string, List<ZapMember>> _allMembers = new Dictionary<string, List<ZapMember>>();
+        private static readonly Dictionary<string, Dictionary<string, string>> _allNamed = new Dictionary<string, Dictionary<string, string>>();
+        private List<ZapMember> _members;
+        private Dictionary<string, string> _named = new Dictionary<string, string>();   // the names picked with @, and who they are
+        private DateTime _said = DateTime.MinValue;
 
         /// <summary>A reply written in another app for this conversation (rocka-zap:?escrever&chat=..&texto=..): filled in, never sent by itself.</summary>
         public static string PendingDraft, PendingDraftChat;
@@ -53,6 +66,76 @@ namespace Zap
             List.ItemsSource = _rows;
         }
 
+#if DEBUG
+        // on the PC, with no account: an invented conversation, so the page can be seen. Never in a Release build.
+        private void ShowFakes()
+        {
+            Title.Text = "Marta";
+            Sub.Text = "a escrever…";
+            Face.Fill = Zap.Ui.Face(null, 3);
+            FaceInitials.Text = "M";
+            long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds() - 3000;
+            Random dice = new Random(4);
+            byte[] wave = new byte[64];
+            for (int i = 0; i < wave.Length; i++) wave[i] = (byte)(8 + dice.Next(90) * (0.4 + 0.6 * Math.Abs(Math.Sin(i / 5.0))));
+            string sound = Convert.ToBase64String(wave);
+            ZapMessage[] all =
+            {
+                new ZapMessage { Text = "Bom dia! Sábado sempre vais?" },
+                new ZapMessage { Text = "O comboio das *nove* tem lugares, vê em www.cp.pt", Reactions = "x=👍" },
+                new ZapMessage { FromMe = true, Status = "lida", Text = "Vou sim" },
+                new ZapMessage { FromMe = true, Status = "entregue", Text = "Encontramo-nos na estação? Levo o lanche e o termo do café", QuotedId = "q", QuotedText = "O comboio das nove tem lugares" },
+                new ZapMessage { Text = "[mensagem de voz]", Media = new ZapMedia { Kind = "audio", MediaType = "ptt", Seconds = 12, Wave = sound } },
+                new ZapMessage { FromMe = true, Status = "lida", Text = "[audio]", Media = new ZapMedia { Kind = "audio", MediaType = "ptt", Seconds = 47, Wave = sound } },
+                new ZapMessage { Text = "[foto]", Media = new ZapMedia { Kind = "image", Width = 1200, Height = 700 } },
+                new ZapMessage { Text = "[sticker]", Media = new ZapMedia { Kind = "sticker" } },
+                new ZapMessage { Text = "[documento]", Media = new ZapMedia { Kind = "document", FileName = "Bilhetes de sábado.pdf", Length = 245000 } },
+                new ZapMessage { Text = "[localizacao]", Place = new ZapPlace { Latitude = 38.71, Longitude = -9.12, Name = "Santa Apolónia", Address = "Av. Infante Dom Henrique, Lisboa" } },
+                new ZapMessage { FromMe = true, Status = "enviada", Text = "[contacto]", People = new List<ZapPerson> { new ZapPerson { Name = "Inês Duarte", Phones = new List<string> { "+351 900 000 000" } } } },
+                new ZapMessage { FromMe = true, Status = "falhou", Text = "Até já!" },
+                new ZapMessage { Text = "🎉" }
+            };
+            List<Bubble> built = new List<Bubble> { Bubble.Day(DateTime.Now) };
+            for (int i = 0; i < all.Length; i++)
+            {
+                all[i].Id = "demo" + i;
+                all[i].Timestamp = now + i * 40;
+                if (i == 8) built.Add(Bubble.News());
+                Bubble b = Bubble.From(all[i], null, null, "Marta", 15);
+                if (i == 1) b.Text = b.Text + " " + Rico.Open + "@Rui" + Rico.Close;
+                built.Add(b);
+            }
+            MarkRuns(built, "demo");
+            Zap.Ui.Sync(_rows, built);
+            DemoPictures();
+        }
+
+        // a sticker that went through the real decoder, when the tour left one in the app's folder
+        private async void DemoPictures()
+        {
+            try
+            {
+                foreach (Bubble b in _rows.Where(r => r.Kind == "sticker"))
+                {
+                    byte[] webp = Convert.FromBase64String(DemoSticker);
+                    WebP w = await Task.Run(() => WebP.Decode(webp));
+                    WriteableBitmap bitmap = new WriteableBitmap(w.Width, w.Height);
+                    byte[] px = w.Pixels;
+                    for (int i = 0; i < px.Length; i += 4) for (int k = 0; k < 3; k++) px[i + k] = (byte)(px[i + k] * px[i + 3] / 255);
+                    using (System.IO.Stream s = bitmap.PixelBuffer.AsStream()) s.Write(px, 0, px.Length);
+                    b.Image = bitmap;
+                }
+            }
+            catch (Exception) { }
+            List.UpdateLayout();
+            List.ScrollIntoView(_rows[_demoEnd ? _rows.Count - 1 : 0]);
+            _demoEnd = !_demoEnd;
+        }
+
+        private static bool _demoEnd;
+        private const string DemoSticker = "UklGRuoNAABXRUJQVlA4WAoAAAAQAAAAKwEAKwEAQUxQSB0CAAABDzD/ERFCbrXttG0xBEIlKEVplKYUJQgFhv9c9vr/77PmOtckov8T4P4fXCLhgiUiEmhDvqSdrxJpyEvSeZUoXV5XylJIYIg2E7qqEpZKAu7oEqyJvsCGQWDLElDHkkBNrAU0TAKaNo/ZtogRe4Y0QIEMgEAmwiMWIiAOIiEEmQENUgADIoCJ8baFCbaNibaDSaYm2GLqoGoaIDFNlLcsVLBsVLQcVLIIOhsarBg6rBoGTN5i4rxu4YJu46Lu4JJO8PkNGqGoOqGqBkHeYDK8ZjGCZjPifYeRNMLM1zVKua5TqmJQ5LrJ8bctTrhtc+Jth5NuE26+rJHKZZ1UH2mQ5LLJ8k+0WOGJNis+0WGlzyXs/LEarXysTqu/BYMmfxwmz/8/MnjuT0On1d+CRisfy9Hy5zqs9Lk2Kz7RYoUnmiz/RIPl7uqk+kiNVC5zpHzb4aTbNifetjjhtsnxtw2Ou61TqqJRynWOku87jKTZjHjfYgTNZHjNYLj7OqGqGqGoHCG/w8El3cZF3cIF3cR53cC5d+iwamiwYnCwbDmoZNmoaFmoYJkobxkoZ+2gamqgYnIHk2wbE20LE2wT420D4+wNUgAOkhEHkRALERAT4RED4ZANUCAOkDHbFjHT5jHD5rDNVEDuWBJqWQJqWBy6GQrMHV3CLV3AdVV1RFVmLE1gdEV11PMqccYrRz5fJdb4ytHXT4Hnlkhw/8IDAFZQOCCmCwAA8FMAnQEqLAEsAT6dTJ5KpaSioal3GWiwE4ljbuFtpTpcGb/9B+Y2xY+m/tn7gc2VyH9M4RZGPrF8qzkvML/WzpR+Yb9rPWl9JP9u9QD+u9Rv6Bvl3ey//af+x6Zmqy+Wf8Z+In6MfXT6X331vZyLsBlExH+RB+eMQJ4ru0fX3sE9Gr0Jf2cLmXM9gMtjYPK0utZMDU+WCPkx1b8oMXo8FYetg+Imf83fiBwq5TYPK0t6Samzf9MHuR4/+nGGz6Mu798ebNUpk9trP2li4djlXWuFbmewF8JD8SAJDpyzxEtPS2tdiicKZZZvz6L+4rvVZnh2q8OAr5bOykgP2DytMk4xHgQe/oJVKwz246mFaONClXOzpDDrJgdZJKWv/VbYUtRIdOyS8wDWvzXPsrs7ziP7rZU+k2/BVdGQbeyKmKCWo0ih8x6WvktduJhvIYK9HqYMRE0PaRH44ySyL3qLgiAftp0pDlDdUPpjcGUuV7926Fo0B1uuQKLXHbJ9NrLeI/0zRDrM3PLd5uSmrifF2ns033dhOJiThzuNC+eWY+W+xrWTMRIdba6dcLUV0hAT20cycN7KpmfnikRhvpccb5nQNYXMNVvmVycfIpD3yChs+wHkgB2Z6xFhpD+GHFEksal42+Si6X9K9GIeA5TEL2XB6IzpfXl1NC96nrxVTV44XGiwxuFbgvpO6oUr8Z1twSRQpstux5Kdhglcp8sSnyFBdvK6tMqLFE0ttDppJURPmT1wBksip0yl8uj4r0LENTEufhMQJmUKOxBvh3AH1F7vlG6Uv+Gx+eVpCRKNVPgNy1pSRz5g568zElVvSNXoNIpaplbTFqpPxpm5MSbmjJx5cz2Av8xtnK0AoQbY+visEhGu2UmfVIYLxsHlaXWsYN5N1jYPKtgA/v54AAACz6Vo80LDEwbST2TSX4gRz2GcbVdf99n2YYkgkiSB88TSql6OBYawiQ+Iq1S4AKHrnBikbJSM8NnCa548gyFUyEufzNLeHzje5enHmAZ1F7INvu7hasrJ6KwwW+vmM1qdTv2pqCB4gJyutlOfcMAX/EswoE/P3fEpr4mu0abRCq8XGQAIKBVbHghnVBdbRZZDWSMXQ+Z9OQyIffh/XGbyUnflDmdHDQFZAwbF+l0VoE+bOkI3kzeK1ycdFulxi2lGr0/BFCefLWzT0SHmiqIjk7oLLqObkkwctLlvw3Cp1hUtq6jqCIwhq2jn+4YnQZyC8yjUY+8eX53g10j4/qolBVobjdW5MdAkrZAxpC0SOlWXS+QcuhPDjDaobk3kIN6vt0cfZeIhKzv1T2khBNUmOzcRHQgFHqnm1TZkD+K3CsM6frYNHmjjvP/csvem6Pk/yuTto46G34owLSgQd0i46gcrqqZAAtT+lY05Obi6h8wzlp7bnieAABGkls++NU8CnWQTqMAsO2nGh0ucvgWTdmOfnOT1XcI5heMChIMgeklEjmFnZbW2MWFv2HuboHHrxv+Gfq/blg8Sf1WDgIdoQyOv2JaQAPwQDWnHtVoYabTLaimaPALCZ8ecoRUXXWgMa5gviOzzpx820F7sfWQlej8P1HfBoG5JoAAxhBFUE8GXBb5uNJb3HrLBM4szObZMShPEd1cVnbBvcxclLTrJm90+6zarAwTkwMBtxAQVenaIEO4Up7GlG16MBDcPcROMWOpwRFLnj4u+jiDFUVB7Hs5hHCFvlwFVrB0cuLxgtdSN+xMjb9noRUHgJF0M6vjCAXo88dQSz2UtIofxzmCMy6sN0b148j841yWMF9h6eTXm6Szl9WEdfaF7FKmLAJ8fNloCb74dKVMpVaVMkHpBQ0wCnPbfQtQhuSeHyNpDeHECoxmMOMi0Q1QihoId8LbxHYMXQumX86YO4ymGoycfsn1NG4OO6i5goeuaje2v1Ty3TWVy0yq4pWPxj6b4vks276TAsZiENiO2AoYRcoIs+6peyeI6pmAVBYt55gPqFdt+OWB+f+SoO0ypZ7NcVs5ppFK6swZxP79/KVgOuuCsI2FdDjvM+zELdjeWvVSxRl7OlWflVv80bHSq/Br4oyK74k91fQAl8FnNFp0No5tYLnfn1DJnNtdSssNVA5JMTHMBXbgeZxHH0z0bkzVhCxwswaavxIOPaYmQFhfLHXMmYt3ddlwKVKkhCh2b734tv3tZG+KmKtnzwsKaEaz7z94K9D3Rvld5LS3lsHkbyIkkc+buBZipNcpUGXsCv//D3wu98sNuWpCoRegf5GF3c6TowqJTrBPBUCnLFQ6O/g0MeLpdDQb5vMz2Ayoj3kwBZq4iNyPqxEFv4g2agpeG7mAjtBxIi10HyhntfZcG/c7/KZTX6UlLc4H8Ea3dmD6M9Yo0a05IxtkMPf3qfaCy9XuhP0854AyOon18f91M8vXAqEizCzeFvLuAtEgaSD6aS0+uqNUfC4JkfapMGp903MxHccw8Blv8KSJBnHAAMAM2YE3Iuzb26rSGgwC+smeXW3VOBqYtryHy9Tc7v+3BzTUQdvIHDB/TgUo9CjINP9mPehEILEaemOlhGRdksV388Hxu04Ny5Qjqx5NpHEIuW2w4refS9F9cqpg5hVM6hgYTIOQAZfV9mro4t7CiqUmHROkTvinMixwNT3LpMFhlc/wmo5O0hHb2IloDZ8Dj2K8UaDWdAxTZmWiwL79Es0CwlVYxsWWMWhC7Urv2SzvrWM7VIpAsDYnNeAhccvLDdLmVZkj5lFZwGCNGW/otd9sFnOleYdz7NF5KKdU0DVC0nQgcDXa5SDs5kl2bpGfHnKG/DdRMKmYXhEwi75m9VzkOvH35Jf+ospUICCxH88Uyp15SDC403sHh7qQRtnsW6tPbRXB3OaPm9vDj1VOWJvno5mOsRNmd9VWVzt17HrD+Z8GYOP8FJFJbHAAHBezj1Jv79jd9RRzfSh77REV4Bw3sXy/Vr32FK6X45y8kM8q73HubE7L1Ri+E65Dm3pL9qA850lswiKIIDhNLpm5v4GaYbhTcz8pp5Vh/vQAnpGh9DL5IXIz2qn/KMDWtuiCbM2kxPCgR44RrrVJOcgy0jCC6BhlOjsyw+S16xzh2T7T+KzvcBlyT0LXpuDw5k5kQYK+yNqRT5+B16zYHvvDzhSt4z2s+fqaMoEm9WGOqCaFwl+mKnpcLYXtYTxotNyT36UBJoD/h33QN/D+KKLjQ14gfNPxLtqildceYEnskvcZ+Wg8zHaWXdU937GnV/K3M9OU5FG7ZTTLNbp80OI5HDTVPJ2q1MoItRFyuT9BXRpv8ay1vwbFCwOsT+Tury0tf267HA62Qe1+49oKtw3eXf+RVykc4ZIa7lW5EDOSw9uPTW7H5Vu1nd/w4tRmU2CX7+ZgoUbSh7YPTM30jHwHyjnWY6gS6ILpYR2xLmwdIm0r3Jwj3Zg1yGy1T8yFHeiRtEq2X5pF4QsoSe5n1oByjwFBqBgJ2p98RzqUdRKm8a3zcnH1Gtbu1IB84Z2cxxz4FAVlupnWTKXU8E2nC2AK12GyesNrkRITpwh/dvJ9g+6+gOrWtJhTyFfMup0TEyan22jK5MXoaqrbjhpVYoAdsDKaWTwPFL27RhcXjDO9DVtJksfM/L/sIDGKbTU+MnammtbVLKSeMnamqguwGWotwcDjrzYHE498ML9566kJIYaVuO+KgOj8BoHg8SaL/m0EqawUALzjweIXeCLPWwAAjs2Zdo/jvv0h0QJ8yBtd8uM3bHJAgOyIabFD93TOwzYoNf2U9uu+Fs4dPiKby5WoO/Xs2Yi7Pmm82IozBDLogvjohotnxbgooy/PR735Y8VPT7r07I2D3WV2G384HwYHz31T+mYlRoEqAS2ORQnuPznAuo/D1qnfiM/+CleI5ctjivzSpJaXyhDKCt3PeWGEIRhWWzWzwc3vcd0eGzhqjXbjnAHXYkdC1DX+B8+B3pdF+Rm/AKWFV+5+N3LYgAAAABVjNEL5EZsAAAAAA";
+#endif
+
         private void OnUi(Action a)
         {
             var ignore = Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () => a());
@@ -65,6 +148,9 @@ namespace Zap
             _jid = e.Parameter as string;
             _visible = true;
             ZapClient client = AppCore.Client;
+#if DEBUG
+            if (client == null && _jid != null && _jid.StartsWith("demo", StringComparison.Ordinal)) { ShowFakes(); return; }
+#endif
             if (client == null || _jid == null) return;
             ZapChat chat = client.Chats.GetChat(_jid);
             _isGroup = chat != null ? chat.IsGroup : _jid.EndsWith("@g.us", StringComparison.Ordinal);
@@ -76,6 +162,11 @@ namespace Zap
             AvatarCache.RequestLarge(new[] { _jid }, client);
             ShowSub(null);
             // a reply written elsewhere (the Cortana's social tab): already in the box, sent only by the touch on "enviar"
+            if (_isGroup)
+            {
+                _allMembers.TryGetValue(_jid, out _members);
+                if (!_allNamed.TryGetValue(_jid, out _named)) _allNamed[_jid] = _named = new Dictionary<string, string>();
+            }
             if (PendingDraft != null && PendingDraftChat == _jid) { Input.Text = PendingDraft; Input.SelectionStart = Input.Text.Length; }
             PendingDraft = null; PendingDraftChat = null;
 
@@ -86,6 +177,22 @@ namespace Zap
 
             client.Chats.Changed += OnChanged;
             client.StatusChanged += OnStatus;
+            client.PresenceChanged += OnPresence;
+            client.BlockedChanged += OnBlocked;
+            Window.Current.VisibilityChanged += OnSeen;
+            Windows.UI.ViewManagement.InputPane pane = Windows.UI.ViewManagement.InputPane.GetForCurrentView();
+            pane.Showing += OnKeyboard;
+            pane.Hiding += OnKeyboardGone;
+            Task there = client.WatchAsync(_jid);
+            _atOpen = true;
+            _news = chat != null ? chat.Unread : 0;
+            if (_goneTimer == null)
+            {
+                // messages that run out of time leave the page too, not only the phone
+                _goneTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(60) };
+                _goneTimer.Tick += (s, a) => { ZapClient c = AppCore.Client; if (_visible && c != null && c.Chats.TimerOf(_jid) > 0) Rebuild(false); };
+            }
+            _goneTimer.Start();
             App.BackHandler = Back;
             Notify.OpenChat = _jid;
             Notify.Clear(_jid);
@@ -107,7 +214,18 @@ namespace Zap
             {
                 client.Chats.Changed -= OnChanged;
                 client.StatusChanged -= OnStatus;
+                client.PresenceChanged -= OnPresence;
+                client.BlockedChanged -= OnBlocked;
+                Task quiet = client.TypingAsync(_jid, false);
+                Task away = client.WatchAsync(null);
             }
+            Window.Current.VisibilityChanged -= OnSeen;
+            Windows.UI.ViewManagement.InputPane pane = Windows.UI.ViewManagement.InputPane.GetForCurrentView();
+            pane.Showing -= OnKeyboard;
+            pane.Hiding -= OnKeyboardGone;
+            _settle++;
+            if (_goneTimer != null) _goneTimer.Stop();
+            if (_typeTimer != null) _typeTimer.Stop();
             App.BackHandler = null;
             Notify.OpenChat = null;
             StopPlaying();
@@ -136,10 +254,79 @@ namespace Zap
             if (c == null || _jid == null) return;
             if (c.State == ZapState.Connected && !_linked) AvatarCache.RequestLarge(new[] { _jid }, c);
             _linked = c.State == ZapState.Connected;
-            if (!string.IsNullOrEmpty(doing)) { Sub.Text = doing; return; }
+            if (!string.IsNullOrEmpty(doing)) { Sub.Text = doing; _said = DateTime.UtcNow; return; }
             string words = c.StatusText ?? string.Empty;
             if (c.State == ZapState.Connected && words == "ligado") words = string.Empty;
-            Sub.Text = words.Length > 0 ? words : (_isGroup ? "grupo" : ChatStore.FormatJid(_jid));
+            if (words.Length == 0 && !_isGroup && c.IsBlocked(_jid)) words = Rocka.Lang.L("bloqueado por ti");
+            if (words.Length == 0) words = c.State == ZapState.Connected ? Presence(c) : null;
+            if (string.IsNullOrEmpty(words)) words = _isGroup ? Rocka.Lang.L("grupo · toca para ver quem está") : ChatStore.FormatJid(_jid);
+            int life = c.Chats.TimerOf(_jid);
+            Sub.Text = words + (life > 0 ? "  ·  \u23F1 " + Zap.Ui.Span(life) : string.Empty);
+        }
+
+        // "online", "a escrever…", "Marta está a escrever…", or when they were last here; null when nothing is known
+        private string Presence(ZapClient c)
+        {
+            ZapPresence p = c.PresenceOf(_jid);
+            if (p == null) return null;
+            string doing = p.Doing == "typing" ? Rocka.Lang.L("a escrever…") : p.Doing == "recording" ? Rocka.Lang.L("a gravar…") : p.Doing == "online" && !_isGroup ? "online" : null;
+            if (doing != null) return _isGroup && p.Who != null ? c.Chats.DisplayName(p.Who).Split(' ')[0] + ": " + doing : doing;
+            return p.LastSeen > 0 && !_isGroup ? Rocka.Lang.L("visto por último: ") + Zap.Ui.When(p.LastSeen) : null;
+        }
+
+        private void OnPresence(string jid)
+        {
+            OnUi(async () =>
+            {
+                ZapClient c = AppCore.Client;
+                if (!_visible || c == null || !c.Chats.Same(jid, _jid)) return;
+                // something just said to the person (a failure, a sending) is not wiped off by it
+                if ((DateTime.UtcNow - _said).TotalSeconds > 6) ShowSub(null);
+                await Task.Delay(21000);   // a writing that nothing follows is over by then
+                if (_visible && (DateTime.UtcNow - _said).TotalSeconds > 6) ShowSub(null);
+            });
+        }
+
+        // "online" is said only with the conversation in front: with the screen off or in another app the main phone must alert again
+        private void OnSeen(object sender, VisibilityChangedEventArgs e)
+        {
+            ZapClient c = AppCore.Client;
+            if (c == null) return;
+            if (!e.Visible) { Task quiet = c.TypingAsync(_jid, false); }
+            Task told = c.WatchAsync(e.Visible && _visible ? _jid : null);
+            if (e.Visible && _visible) Rebuild(false);   // what came meanwhile is read now
+        }
+
+        // ---- the keyboard ----
+
+        // the page gives the keyboard its room, instead of the system pushing the whole page (and the name on top) off the screen
+        private void OnKeyboard(Windows.UI.ViewManagement.InputPane pane, Windows.UI.ViewManagement.InputPaneVisibilityEventArgs e)
+        {
+            object focused = FocusManager.GetFocusedElement();
+            if (focused != Input && focused != SearchBox) return;   // a box in a dialog: the system's own way
+            try
+            {
+                double bottom = TransformToVisual(null).TransformPoint(new Windows.Foundation.Point(0, 0)).Y + ActualHeight;
+                bool end = AtEnd();
+                Room.Margin = new Thickness(0, 0, 0, Math.Max(0, bottom - e.OccludedRect.Top));
+                e.EnsuredFocusedElementInView = true;
+                if (end) { List.UpdateLayout(); ToEnd(); }
+            }
+            catch (Exception ex) { AppCore.Log.Warn("conversa: teclado", ex); }
+        }
+
+        private void OnKeyboardGone(Windows.UI.ViewManagement.InputPane pane, Windows.UI.ViewManagement.InputPaneVisibilityEventArgs e)
+        {
+            if (Room.Margin.Bottom == 0) return;
+            Room.Margin = new Thickness(0);
+            e.EnsuredFocusedElementInView = true;
+        }
+
+        private void Head_Tapped(object sender, TappedRoutedEventArgs e)
+        {
+            if (!_isGroup || _jid == null) return;
+            for (DependencyObject o = e.OriginalSource as DependencyObject; o != null; o = VisualTreeHelper.GetParent(o)) if (o is Button) return;
+            Frame.Navigate(typeof(GroupPage), _jid);
         }
 
         // ---- the list ----
@@ -153,7 +340,7 @@ namespace Zap
 
         private async void Rebuild(bool toEnd)
         {
-            if (_building) { _again = true; return; }
+            if (_building) { _again = true; _againEnd |= toEnd; return; }
             _building = true;
             try
             {
@@ -176,10 +363,13 @@ namespace Zap
                     // the window starts at the same message as before, so new ones only add rows at the end
                     int start = -1;
                     if (_firstId != null) for (int i = 0; i < all.Count; i++) if (all[i].Id == _firstId) { start = i; break; }
+                    // that one disappeared: from the next that is left, not from the last page
+                    if (start < 0 && _firstId != null) for (int i = 0; i < all.Count; i++) if (all[i].Timestamp >= _firstAt) { start = i; break; }
                     if (start < 0) start = Math.Max(0, all.Count - PageSize);
                     start = Math.Max(0, start - _extra);
                     _extra = 0;
                     _firstId = all.Count > start ? all[start].Id : null;
+                    _firstAt = all.Count > start ? all[start].Timestamp : 0;
                     older = start > 0;
                     shown = all.Skip(start).ToList();
                     _unsent.Clear();
@@ -199,10 +389,16 @@ namespace Zap
                 string me = client.MyJid;
                 List<Bubble> built = new List<Bubble>(shown.Count + 8);
                 DateTime lastDay = DateTime.MinValue;
+                if (_atOpen && _news > 0 && _query.Length == 0)
+                {
+                    int left = _news;
+                    for (int i = shown.Count - 1; i >= 0 && left > 0; i--) if (!shown[i].FromMe) { _newsId = shown[i].Id; left--; }
+                }
                 foreach (ZapMessage m in shown)
                 {
                     DateTime day = Zap.Ui.FromUnix(m.Timestamp).Date;
                     if (day != lastDay) { built.Add(Bubble.Day(day)); lastDay = day; }
+                    if (m.Id == _newsId && _query.Length == 0) built.Add(Bubble.News());
                     string sender = null;
                     Brush senderBrush = null;
                     if (_isGroup && !m.FromMe && !string.IsNullOrEmpty(m.SenderJid) && m.SenderJid != jid)
@@ -212,7 +408,7 @@ namespace Zap
                     }
                     string quoteWho = null;
                     if (!string.IsNullOrEmpty(m.QuotedId))
-                        quoteWho = m.QuotedSender == me ? "tu" : (string.IsNullOrEmpty(m.QuotedSender) ? "mensagem" : store.DisplayName(m.QuotedSender));
+                        quoteWho = m.QuotedSender == me || (client.MyLid != null && m.QuotedSender == client.MyLid) ? Rocka.Lang.L("tu") : (string.IsNullOrEmpty(m.QuotedSender) ? "mensagem" : store.DisplayName(m.QuotedSender));
                     Bubble b = Bubble.From(m, sender, senderBrush, quoteWho, size);
                     ImageSource thumb;
                     if (_thumbs.TryGetValue(m.Id, out thumb)) b.Image = thumb;
@@ -220,30 +416,44 @@ namespace Zap
                 }
 
                 MarkRuns(built, jid);
-                int added = Zap.Ui.Sync(_rows, built);
+                bool wasEnd = _rows.Count == 0 || AtEnd();
+                string lastWas = LastId();
+                HashSet<string> had = new HashSet<string>(_rows.Where(r => r.Source != null).Select(r => r.Source.Id));
+                Zap.Ui.Sync(_rows, built);
+                if (_playing != null)
+                {
+                    // the row of what is being heard may have been drawn again (it was marked as read): the playing goes on in the new one
+                    Bubble now = _rows.FirstOrDefault(r => r.Source != null && r.Source.Id == _playing.Source.Id);
+                    if (now != null && now != _playing) { now.Playing = true; now.Played = _playing.Played; _playing = now; }
+                }
                 Older.Visibility = older ? Visibility.Visible : Visibility.Collapsed;
                 LoadThumbs();
-                client.MarkChatRead(jid);
+                if (Window.Current.Visible) client.MarkChatRead(jid);   // with the screen off nobody read it
 
                 if (_rows.Count > 0)
                 {
-                    Bubble target = null;
-                    ScrollIntoViewAlignment align = ScrollIntoViewAlignment.Default;
-                    if (_keepId != null) { target = _rows.FirstOrDefault(r => r.Source != null && r.Source.Id == _keepId); align = ScrollIntoViewAlignment.Leading; _keepId = null; }
-                    else if (toEnd || added > 0) target = _rows[_rows.Count - 1];
-                    if (target != null)
+                    bool more = LastId() != lastWas;
+                    if (_keepId != null)
+                    {
+                        Bubble keep = _rows.FirstOrDefault(r => r.Source != null && r.Source.Id == _keepId);
+                        _keepId = null;
+                        if (keep != null) { _settle++; List.UpdateLayout(); List.ScrollIntoView(keep, ScrollIntoViewAlignment.Leading); }
+                    }
+                    else if (_atOpen && _query.Length == 0 && _news > 5 && _newsId != null && _rows.Any(r => r.IsNews))
                     {
                         List.UpdateLayout();
-                        List.ScrollIntoView(target, align);
-                        if (align == ScrollIntoViewAlignment.Default) SettleAtEnd();
+                        List.ScrollIntoView(_rows.First(r => r.IsNews), ScrollIntoViewAlignment.Leading);
                     }
+                    else if (toEnd || (more && wasEnd)) ToEnd();
+                    else if (more) { _missed += _rows.Count(r => r.Source != null && !r.Mine && !had.Contains(r.Source.Id)); ShowDown(); }   // reading further up: told, not taken away
                 }
+                if (_query.Length == 0) _atOpen = false;
             }
             catch (Exception ex) { AppCore.Log.Warn("conversa: falhou a montar", ex); }
             finally
             {
                 _building = false;
-                if (_again) { _again = false; Rebuild(false); }
+                if (_again) { bool end = _againEnd; _again = _againEnd = false; Rebuild(end); }
             }
         }
 
@@ -257,10 +467,10 @@ namespace Zap
         {
             foreach (Bubble b in _rows.ToList())
             {
-                if (b.Image != null || !b.HasThumb || b.FileLine != null) continue;
+                if (b.Image != null || !b.HasThumb || !b.HasPicture) continue;
                 try
                 {
-                    ImageSource image = await Media.ThumbAsync(b.Source.Media.Thumb);
+                    ImageSource image = await Media.ThumbAsync(b.Thumb);
                     _thumbs[b.Source.Id] = image;
                     b.Image = image;
                 }
@@ -298,18 +508,95 @@ namespace Zap
             finally { _prefetching = false; }
         }
 
-        // pictures and long texts grow after the first layout and push the last message off the screen: the end is sought again a few
-        // times in the first moment and a half, unless the person has scrolled up meanwhile
+        // stickers are fetched and opened as they come into view, one at a time
+        private void List_ContainerContentChanging(ListViewBase sender, ContainerContentChangingEventArgs args)
+        {
+            Bubble b = args.Item as Bubble;
+            if (!args.InRecycleQueue && b != null && b.Kind == "sticker" && b.Image == null) LoadSticker(b, false);
+        }
+
+        private readonly HashSet<string> _stickers = new HashSet<string>();   // asked for already, so a failure is not tried at each scroll
+
+        private async void LoadSticker(Bubble b, bool again)
+        {
+            ZapClient client = AppCore.Client;
+            if (client == null || b.Source == null || b.Source.Media == null || _unsent.Contains(b.Source.Id)) return;
+            string id = b.Source.Id;
+            if (!_stickers.Add(id) && !again) return;
+            try
+            {
+                StorageFile file = await Media.StickerAsync(client, b.Source);
+                if (file == null || !_visible) return;
+                BitmapImage picture = new BitmapImage { DecodePixelWidth = 150, DecodePixelType = DecodePixelType.Logical };
+                using (IRandomAccessStream s = await file.OpenReadAsync()) await picture.SetSourceAsync(s);
+                _thumbs[id] = picture;
+                foreach (Bubble row in _rows.Where(r => r.Source != null && r.Source.Id == id)) row.Image = picture;   // the row may be another by now
+            }
+            catch (Exception ex)
+            {
+                AppCore.Log.Warn("autocolante: nao abriu", ex);
+                if (!client.IsSocketConnected) _stickers.Remove(id);   // tried again when it comes back into view
+            }
+        }
+
+        // ---- where the list is ----
+
+        private string LastId()
+        {
+            for (int i = _rows.Count - 1; i >= 0; i--) if (_rows[i].Source != null) return _rows[i].Source.Id;
+            return null;
+        }
+
+        private ScrollViewer Scroller()
+        {
+            if (_viewer != null) return _viewer;
+            _viewer = FindViewer(List);
+            if (_viewer != null)
+            {
+                _viewer.DirectManipulationStarted += (s, e) => _settle++;   // a finger on the list: it goes where the person takes it
+                _viewer.ViewChanged += (s, e) => { if (!e.IsIntermediate) ShowDown(); };
+            }
+            return _viewer;
+        }
+
+        private bool AtEnd()
+        {
+            ScrollViewer v = Scroller();
+            return v == null || v.ScrollableHeight - v.VerticalOffset < 160;
+        }
+
+        private void ToEnd()
+        {
+            if (_rows.Count == 0) return;
+            List.UpdateLayout();
+            List.ScrollIntoView(_rows[_rows.Count - 1]);
+            SettleAtEnd();
+        }
+
+        private void ShowDown()
+        {
+            bool end = AtEnd();
+            if (end) _missed = 0;
+            Down.Visibility = end || _rows.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
+            DownBox.Visibility = _missed > 0 ? Visibility.Visible : Visibility.Collapsed;
+            DownCount.Text = _missed > 99 ? "99+" : _missed.ToString();
+        }
+
+        private void Down_Click(object sender, RoutedEventArgs e) { ToEnd(); }
+
+        // long texts are measured after the first layout and push the last message off the screen: the end is sought again a few times in
+        // the first second, by one seeker only, and never once the person has touched the list
         private async void SettleAtEnd()
         {
-            ScrollViewer v = FindViewer(List);
-            foreach (int wait in new[] { 150, 400, 800, 1500 })
+            int turn = ++_settle;
+            foreach (int wait in new[] { 80, 250, 700 })
             {
-                await System.Threading.Tasks.Task.Delay(wait);
-                if (_rows.Count == 0 || v == null) return;
-                if (v.ScrollableHeight - v.VerticalOffset > 400 && wait > 150) return;   // scrolled up to read: left alone
-                v.ChangeView(null, v.ScrollableHeight, null, true);
+                await Task.Delay(wait);
+                ScrollViewer v = Scroller();
+                if (turn != _settle || !_visible || _rows.Count == 0 || v == null) return;
+                if (v.ScrollableHeight - v.VerticalOffset > 1) v.ChangeView(null, v.ScrollableHeight, null, true);
             }
+            ShowDown();
         }
 
         private static ScrollViewer FindViewer(DependencyObject root)
@@ -343,6 +630,7 @@ namespace Zap
 
         private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
         {
+            if (SearchBar.Visibility == Visibility.Collapsed) return;   // emptied on closing: the conversation is already being shown
             string q = SearchBox.Text.Trim();
             _query = q.Length >= 2 ? q : string.Empty;
             if (_query.Length == 0) SearchCount.Text = string.Empty;
@@ -355,7 +643,7 @@ namespace Zap
             SearchBar.Visibility = Visibility.Collapsed;
             _query = string.Empty;
             SearchBox.Text = string.Empty;
-            if (around != null) { _firstId = around.Id; _extra = 6; _keepId = around.Id; }
+            if (around != null) { _firstId = around.Id; _firstAt = around.Timestamp; _extra = 6; _keepId = around.Id; }
             Rebuild(around == null);
         }
 
@@ -369,6 +657,20 @@ namespace Zap
         private void Input_TextChanged(object sender, TextChangedEventArgs e)
         {
             ShowAction();
+            ShowNames();
+            ZapClient writing = AppCore.Client;
+            if (writing != null && _jid != null && Input.FocusState != FocusState.Unfocused)
+            {
+                if (_typeTimer == null)
+                {
+                    _typeTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(5) };
+                    _typeTimer.Tick += (s, a) => { _typeTimer.Stop(); ZapClient c = AppCore.Client; if (c != null) { Task over = c.TypingAsync(_jid, false); } };
+                }
+                _typeTimer.Stop();
+                bool on = Input.Text.Trim().Length > 0;
+                Task told = writing.TypingAsync(_jid, on);
+                if (on) _typeTimer.Start();
+            }
             // the draft is written a second after the last key, so closing the app in a conversation keeps it too
             if (_draftTimer == null)
             {
@@ -405,7 +707,9 @@ namespace Zap
             {
                 ZapMessage edited = _editing;
                 ClearReply();
-                if (text != edited.Text) Do("a editar...", c => c.EditTextAsync(edited, text));
+                List<string> named;
+                text = Travel(text, out named);
+                if (text != edited.Text) Do("a editar...", c => c.EditTextAsync(edited, text, named));
                 return;
             }
             ZapMessage replyTo = _replyTo;
@@ -414,7 +718,7 @@ namespace Zap
             SendText(text, replyTo);
         }
 
-        private void SendText(string text, ZapMessage replyTo)
+        private async void SendText(string text, ZapMessage replyTo)
         {
             ZapClient client = AppCore.Client;
             if (client == null)
@@ -424,15 +728,124 @@ namespace Zap
                 ShowSub("Sem ligação ao WhatsApp: a mensagem ficou na caixa.");
                 return;
             }
-            OutboxEntry entry = client.Queue(_jid, text, replyTo, false, true);
-            Task cleared = client.SetDraftAsync(_jid, null);
+            string jid = _jid;
+            if (!_isGroup && client.IsBlocked(jid) && await AskUnblockAsync(client, jid))
+            {
+                if (_jid == jid && Input.Text.Length == 0) Input.Text = text;   // what was written is not lost
+                return;
+            }
+            if (_isGroup && text.IndexOf('@') >= 0 && _members == null) await LoadMembers(client, 5000);   // who the names are
+            List<string> named;
+            OutboxEntry entry = client.Queue(jid, Travel(text, out named), replyTo, false, true, named);
+            if (_typeTimer != null) _typeTimer.Stop();
+            Task quiet = client.TypingAsync(jid, false);
+            Task cleared = Input.Text.Trim().Length > 0 && jid == _jid ? null : client.SetDraftAsync(jid, null);
             Watch(Task.Run(() => client.SendEntryAsync(entry)));
         }
 
-        private void Retry(string id)
+        // ---- mentions ----
+
+        private bool _askingMembers;
+
+        // the word being written, when it begins with @: where it is, and what follows the @
+        private bool Naming(out int at, out string typed)
+        {
+            string text = Input.Text;
+            int caret = Math.Min(Input.SelectionStart, text.Length);
+            at = caret > 0 ? text.LastIndexOf('@', caret - 1) : -1;
+            typed = null;
+            if (!_isGroup || at < 0 || caret - at > 25 || (at > 0 && !char.IsWhiteSpace(text[at - 1]))) return false;
+            typed = text.Substring(at + 1, caret - at - 1);
+            return typed.IndexOf('\n') < 0 && typed.IndexOf('\r') < 0;
+        }
+
+        private List<ZapMember> _offered;
+
+        private async void ShowNames()
+        {
+            int at;
+            string typed;
+            if (!Naming(out at, out typed)) { Names.Visibility = Visibility.Collapsed; return; }
+            ZapClient client = AppCore.Client;
+            if (_members == null)
+            {
+                if (_askingMembers || client == null || !client.IsSocketConnected) return;
+                await LoadMembers(client, 20000);
+                if (_members == null || !_visible || !Naming(out at, out typed)) return;
+            }
+            string start = typed;
+            _offered = _members.Where(m => !m.IsMe && !string.IsNullOrEmpty(m.Name) && (start.Length == 0 || m.Name.Split(' ').Any(w => w.StartsWith(start, StringComparison.CurrentCultureIgnoreCase)) || m.Name.StartsWith(start, StringComparison.CurrentCultureIgnoreCase))).Take(20).ToList();
+            Names.ItemsSource = _offered.Select(m => m.Name).ToList();
+            Names.Visibility = _offered.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        private async Task LoadMembers(ZapClient client, int wait)
+        {
+            string jid = _jid;
+            _askingMembers = true;
+            try
+            {
+                Task<ZapGroup> asked = Task.Run(() => client.GroupAsync(jid));
+                if (await Task.WhenAny(asked, Task.Delay(wait)) != asked) { Task seen = asked.ContinueWith(t => t.Exception); return; }
+                List<ZapMember> all = (await asked).Members;
+                // each has a name of their own: two called Ana, or people of unknown name, get the end of their number too
+                foreach (IGrouping<string, ZapMember> same in all.Where(m => !string.IsNullOrEmpty(m.Name)).GroupBy(m => m.Name).ToList())
+                {
+                    if (same.Count() == 1 && same.Key != "Contacto") continue;
+                    foreach (ZapMember m in same.ToList())
+                    {
+                        string user = m.Jid.Split('@')[0].Split(':')[0], end = user.Substring(Math.Max(0, user.Length - 4));
+                        m.Name = same.Key + " " + (same.Count(x => x.Jid.Split('@')[0].Split(':')[0].EndsWith(end, StringComparison.Ordinal)) > 1 ? user : end);
+                    }
+                }
+                _allMembers[jid] = all;
+                if (jid == _jid) _members = all;
+            }
+            catch (Exception ex) { AppCore.Log.Warn("grupo: nao li os membros", ex); }
+            finally { _askingMembers = false; }
+        }
+
+        private void Names_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            int at;
+            string typed;
+            ZapMember who = _offered == null ? null : _offered.FirstOrDefault(m => m.Name == e.ClickedItem as string);
+            Names.Visibility = Visibility.Collapsed;
+            if (who == null || !Naming(out at, out typed)) return;
+            _named[who.Name] = who.Jid;
+            string text = Input.Text;
+            Input.Text = text.Substring(0, at) + "@" + who.Name + " " + text.Substring(at + 1 + typed.Length);
+            Input.SelectionStart = at + who.Name.Length + 2;
+            Input.Focus(FocusState.Programmatic);
+        }
+
+        /// <summary>The text as WhatsApp carries it: each "@Name" of this group as "@number", with the list of who they are.</summary>
+        private string Travel(string text, out List<string> named)
+        {
+            named = new List<string>();
+            if (!_isGroup || text.IndexOf('@') < 0) return text;
+            Dictionary<string, string> all = new Dictionary<string, string>(_named);
+            foreach (ZapMember m in _members ?? new List<ZapMember>()) if (!m.IsMe && !string.IsNullOrEmpty(m.Name) && !all.ContainsKey(m.Name)) all[m.Name] = m.Jid;
+            foreach (KeyValuePair<string, string> p in all.OrderByDescending(x => x.Key.Length))   // "Ana Maria" before "Ana"
+            {
+                string mark = "@" + p.Key, number = "@" + p.Value.Split('@')[0].Split(':')[0];
+                for (int i = text.IndexOf(mark, StringComparison.Ordinal); i >= 0; i = text.IndexOf(mark, i + 1, StringComparison.Ordinal))
+                {
+                    int end = i + mark.Length;
+                    if ((end < text.Length && char.IsLetterOrDigit(text[end])) || (i > 0 && char.IsLetterOrDigit(text[i - 1]))) continue;
+                    text = text.Substring(0, i) + number + text.Substring(end);
+                    if (!named.Contains(p.Value)) named.Add(p.Value);
+                }
+                // already as a number (an edit where two people share the name)
+                if (!named.Contains(p.Value) && System.Text.RegularExpressions.Regex.IsMatch(text, @"(?<![\w@])" + number + @"(?!\d)")) named.Add(p.Value);
+            }
+            return text;
+        }
+
+        private async void Retry(string id)
         {
             ZapClient client = AppCore.Client;
-            if (client != null) Watch(Task.Run(() => client.RetryAsync(id)));
+            if (client != null && !await AskUnblockAsync(client, _jid)) Watch(Task.Run(() => client.RetryAsync(id)));
         }
 
         private async void Discard(string id)
@@ -459,7 +872,7 @@ namespace Zap
             Rebuild(true);
             try { await sending; }
             catch (Exception ex) { if (!Later(ex)) ShowSub("Não enviada: " + Rocka.Falhas.Say(ex)); }
-            Rebuild(true);
+            Rebuild(false);
         }
 
         // something sent to WhatsApp about a message or a file; the line under the name says how it went
@@ -488,7 +901,7 @@ namespace Zap
             if (_editing != null) ClearReply();
             _replyTo = source;
             ReplyWho.Text = who;
-            ReplyText.Text = string.IsNullOrEmpty(source.Text) ? "mensagem" : source.Text;
+            ReplyText.Text = string.IsNullOrEmpty(source.Text) ? Rocka.Lang.L("mensagem") : Zap.Ui.Brief(source.Text);
             ReplyBar.Visibility = Visibility.Visible;
             Input.Focus(FocusState.Programmatic);
         }
@@ -497,13 +910,33 @@ namespace Zap
         {
             ClearReply();
             _editing = source;
+            string words = Named(source.Text);
             ReplyWho.Text = "a editar";
-            ReplyText.Text = source.Text ?? string.Empty;
+            ReplyText.Text = words;
             ReplyBar.Visibility = Visibility.Visible;
-            Input.Text = source.Text ?? string.Empty;
+            Input.Text = words;
             Input.SelectionStart = Input.Text.Length;
             Input.Focus(FocusState.Programmatic);
             ShowAction();
+        }
+
+        // the text with names, remembering who each one is, so the edit still mentions them
+        private string Named(string text)
+        {
+            ZapClient client = AppCore.Client;
+            if (client == null || string.IsNullOrEmpty(text) || text.IndexOf('@') < 0) return text ?? string.Empty;
+            foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(text, @"@(\d{6,20})(?!\d)"))
+                foreach (string server in new[] { "@lid", "@s.whatsapp.net" })
+                {
+                    string jid = m.Groups[1].Value + server, name = client.Chats.WithNames(m.Value, null);
+                    if (name == m.Value) continue;
+                    string known;
+                    // two people of the same name: the numbers stay, so neither is taken for the other
+                    if (_named.TryGetValue(name.Substring(1), out known) && !client.Chats.Same(known, jid)) return text;
+                    // the address the group knows them by: the one whose number is in the text
+                    if (server == "@lid" ? client.Chats.MainJid(jid) != jid || client.Chats.DisplayName(jid) == name.Substring(1) : !_named.ContainsKey(name.Substring(1))) _named[name.Substring(1)] = jid;
+                }
+            return client.Chats.WithNames(text, null);
         }
 
         private void ClearReply()
@@ -536,7 +969,7 @@ namespace Zap
             if (b == null || b.Source == null || client == null) return;
             ZapMessage m = b.Source;
             MenuFlyout menu = new MenuFlyout();
-            string plain = m.Media != null ? m.Media.Caption : m.Text;
+            string plain = m.Media != null ? m.Media.Caption : m.Place != null || m.People != null ? null : client.Readable(m.Text, Rocka.Lang.L("tu"));
 
             if (_unsent.Contains(m.Id))
             {
@@ -583,7 +1016,7 @@ namespace Zap
                     Clipboard.SetContent(package);
                 });
             }
-            Add(menu, "reencaminhar", () => Forward(m));
+            if (m.Place == null && m.People == null) Add(menu, "reencaminhar", () => Forward(m));   // those would arrive as words only
             if (m.Media != null && m.Media.Kind != "audio") Add(menu, "guardar no telemóvel", () => SaveMedia(b));
             if (_query.Length > 0) Add(menu, "ver na conversa", () => CloseSearch(m));
 
@@ -613,7 +1046,7 @@ namespace Zap
         {
             ZapClient client = AppCore.Client;
             if (client == null) return;
-            List<ZapChat> chats = client.Chats.GetChats(true).Where(c => c.Jid != _jid).Take(60).ToList();
+            List<ZapChat> chats = client.Chats.GetChats(true).Where(c => c.Jid != _jid && !client.IsBlocked(c.Jid)).Take(60).ToList();
             ListView list = new ListView { SelectionMode = ListViewSelectionMode.Single, MaxHeight = 340 };
             foreach (ZapChat c in chats) list.Items.Add(client.Chats.DisplayName(c.Jid));
             ContentDialog d = new ContentDialog { Title = "Reencaminhar para", Content = list, PrimaryButtonText = "enviar", SecondaryButtonText = "cancelar" };
@@ -623,7 +1056,7 @@ namespace Zap
             string target = chats[list.SelectedIndex].Jid;
             string name = client.Chats.DisplayName(target);
 
-            if (m.Media == null) { Do("a reencaminhar para " + name + "...", c => c.SendTextAsync(target, m.Text)); return; }
+            if (m.Media == null) { string words = client.Readable(m.Text, client.Chats.DisplayName(client.MyJid)); Do("a reencaminhar para " + name + "...", c => c.SendTextAsync(target, words)); return; }
             ShowSub("a reencaminhar para " + name + "...");
             try
             {
@@ -638,7 +1071,7 @@ namespace Zap
                 }
                 else
                 {
-                    string fileName = string.IsNullOrEmpty(media.FileName) ? file.Name : media.FileName;
+                    string fileName = media.Kind == "sticker" ? null : string.IsNullOrEmpty(media.FileName) ? file.Name : media.FileName;
                     await Task.Run(() => client.SendFileAsync(target, data, fileName, media.MimeType, media.Caption));
                 }
                 ShowSub(null);
@@ -664,7 +1097,7 @@ namespace Zap
 
         private static bool SameRun(Bubble a, Bubble b, string chatJid)
         {
-            if (a.Source == null || b.Source == null || a.Mine != b.Mine || a.Jumbo || b.Jumbo) return false;
+            if (a.Source == null || b.Source == null || a.Mine != b.Mine || a.Bare || b.Bare) return false;
             if (!a.Mine && (a.Source.SenderJid ?? chatJid) != (b.Source.SenderJid ?? chatJid)) return false;
             return Math.Abs(b.Source.Timestamp - a.Source.Timestamp) <= 180;
         }
@@ -676,9 +1109,124 @@ namespace Zap
             if (b == null || b.Source == null) return;
             if (_query.Length > 0) { CloseSearch(b.Source); return; }
             if (b.Source.Poll != null && !b.Source.Deleted) { VotePoll(b.Source); return; }
+            if (b.Source.Deleted) return;
+            if (b.Source.Place != null) { OpenPlace(b.Source.Place); return; }
+            if (b.Source.People != null && b.Source.People.Count > 0) { PeopleMenu(element, b.Source.People); return; }
+            if (b.Kind == "sticker" && !_unsent.Contains(b.Source.Id)) { if (b.Image == null) LoadSticker(b, true); return; }
             if (b.Source.Media != null && !b.Source.Deleted && !_unsent.Contains(b.Source.Id)) OpenMedia(b);
             else if (_unsent.Contains(b.Source.Id) && b.Source.Status == "falhou") Retry(b.Source.Id);
         }
+
+        // in the phone's maps, with the pin and its name
+        private async void OpenPlace(ZapPlace place)
+        {
+            System.Globalization.CultureInfo plain = System.Globalization.CultureInfo.InvariantCulture;
+            string lat = place.Latitude.ToString("0.######", plain), lon = place.Longitude.ToString("0.######", plain);
+            string name = Uri.EscapeDataString((string.IsNullOrWhiteSpace(place.Name) ? Rocka.Lang.L("localização") : place.Name).Replace('_', ' ').Replace('~', ' '));
+            try
+            {
+                if (!await Windows.System.Launcher.LaunchUriAsync(new Uri("bingmaps:?collection=point." + lat + "_" + lon + "_" + name + "&cp=" + lat + "~" + lon + "&lvl=16"))) ShowSub("Não há nenhuma app de mapas para abrir a localização.");
+            }
+            catch (Exception ex) { ShowSub("Não abri o mapa: " + Rocka.Falhas.Say(ex)); }
+        }
+
+        // what can be done with a contact someone sent: talk, call, keep, copy
+        private void PeopleMenu(FrameworkElement element, List<ZapPerson> people)
+        {
+            MenuFlyout menu = new MenuFlyout();
+            foreach (ZapPerson one in people.Take(10))
+            {
+                ZapPerson p = one;
+                IList<MenuFlyoutItemBase> into = menu.Items;
+                if (people.Count > 1) { MenuFlyoutSubItem sub = new MenuFlyoutSubItem { Text = p.Name ?? string.Empty }; menu.Items.Add(sub); into = sub.Items; }
+                string number = p.Phones != null && p.Phones.Count > 0 ? p.Phones[0] : p.WhatsApp != null ? "+" + p.WhatsApp : null;
+                if (p.WhatsApp != null) Put(into, "enviar mensagem", () => { AppCore.Client.Chats.SetNotify(p.WhatsApp + "@s.whatsapp.net", p.Name); Frame.Navigate(typeof(ChatPage), p.WhatsApp + "@s.whatsapp.net"); });
+                if (number == null) { if (p.WhatsApp == null) Put(into, "sem número", () => { }); continue; }
+                string dial = new string(number.Where(ch => (ch >= '0' && ch <= '9') || ch == '+').ToArray());
+                Put(into, "ligar", async () => { try { await Windows.System.Launcher.LaunchUriAsync(new Uri("tel:" + dial)); } catch (Exception ex) { ShowSub("Não deu: " + Rocka.Falhas.Say(ex)); } });
+                Put(into, "guardar nas Pessoas", () =>
+                {
+                    try
+                    {
+                        Windows.ApplicationModel.Contacts.Contact card = new Windows.ApplicationModel.Contacts.Contact { FirstName = p.Name ?? number };
+                        foreach (string phone in p.Phones.DefaultIfEmpty(number)) card.Phones.Add(new Windows.ApplicationModel.Contacts.ContactPhone { Number = phone, Kind = Windows.ApplicationModel.Contacts.ContactPhoneKind.Mobile });
+                        Windows.ApplicationModel.Contacts.ContactManager.ShowFullContactCard(card, new Windows.ApplicationModel.Contacts.FullContactCardOptions());
+                    }
+                    catch (Exception ex) { ShowSub("Não deu: " + Rocka.Falhas.Say(ex)); }
+                });
+                Put(into, "copiar número", () => { DataPackage package = new DataPackage(); package.SetText(number); Clipboard.SetContent(package); });
+            }
+            menu.ShowAt(element);
+        }
+
+        private static void Put(IList<MenuFlyoutItemBase> into, string text, Action act)
+        {
+            MenuFlyoutItem item = new MenuFlyoutItem { Text = text };
+            item.Click += (s, a) => act();
+            into.Add(item);
+        }
+
+        /// <summary>The people of that group changed: who can be named is asked for again.</summary>
+        internal static void ForgetMembers(string jid) { if (jid != null) _allMembers.Remove(jid); }
+
+        private static Dialogos.Poll _halfPoll;   // one that did not go: what was written is not lost
+
+        private async void NewPoll()
+        {
+            string jid = _jid;
+            ZapClient client = AppCore.Client;
+            if (client == null || await AskUnblockAsync(client, jid)) return;
+            Dialogos.Poll p = await Dialogos.PollAsync(_halfPoll);
+            if (p == null) return;
+            _halfPoll = p;
+            if (_jid == jid) ShowSub("a enviar a sondagem...");
+            try
+            {
+                await Task.Run(() => client.CreatePollAsync(jid, p.Question, p.Options, p.Several));
+                _halfPoll = null;
+                if (_jid != jid) return;
+                ShowSub(null);
+                Rebuild(true);
+            }
+            catch (Exception ex)
+            {
+                AppCore.Log.Warn("sondagem: envio falhou", ex);
+                bool maybe = ex is ZapClient.MaybeSentException;
+                if (maybe) _halfPoll = null;
+                string why = (maybe ? string.Empty : Rocka.Lang.L("A sondagem não foi enviada: ")) + Dialogos.Why(ex);
+                if (_visible && _jid == jid) { ShowSub(why); Rebuild(false); } else Notify.NotSent(jid, why);
+            }
+        }
+
+        // ---- blocked ----
+
+        // nothing goes to someone who is blocked: it is said, and unblocking is offered. True: do not send.
+        private async Task<bool> AskUnblockAsync(ZapClient client, string jid)
+        {
+            if (_isGroup || !client.IsBlocked(jid)) return false;
+            string name = client.Chats.DisplayName(jid);
+            if (!await Zap.Ui.ConfirmAsync("Está bloqueado", string.Format(Rocka.Lang.L("Bloqueaste {0}. Para lhe escreveres tens de desbloquear."), name), "desbloquear")) return true;
+            return !await BlockAsync(client, jid, false);
+        }
+
+        private async Task<bool> BlockAsync(ZapClient client, string jid, bool block)
+        {
+            if (_jid == jid) ShowSub(block ? "a bloquear..." : "a desbloquear...");
+            try
+            {
+                await Task.Run(() => client.BlockAsync(jid, block));
+                if (_jid == jid) ShowSub(null);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                AppCore.Log.Warn("bloquear: falhou", ex);
+                if (_jid == jid) ShowSub("Não deu: " + Dialogos.Why(ex));
+                return false;
+            }
+        }
+
+        private void OnBlocked() { OnUi(() => { if (_visible && (DateTime.UtcNow - _said).TotalSeconds > 6) ShowSub(null); }); }
 
         // a poll: its options to tick (one or several), with the counts so far; "votar" sends it
         private async void VotePoll(ZapMessage m)
@@ -731,7 +1279,7 @@ namespace Zap
             ZapClient client = AppCore.Client;
             ZapMessage m = b.Source;
             if (client == null) return;
-            if (_playing == b) { StopPlaying(); return; }
+            if (_playing != null && _playing.Source.Id == m.Id) { StopPlaying(); return; }
             try
             {
                 b.Note = "a descarregar...";
@@ -758,27 +1306,35 @@ namespace Zap
                     int peak = await Task.Run(async () => WavPeak((await FileIO.ReadBufferAsync(playable)).ToArray()));
                     AppCore.Log.Info("áudio: nível máximo " + peak);
                     if (peak == 0) { b.Note = "Este áudio ficou em silêncio ao converter (" + (size / 1024) + " KB)."; return; }
+                    b.Note = null;
+                    if (!_visible) return;   // left while it was being prepared
+                    StopPlaying();
+                    b = _rows.FirstOrDefault(r => r.Source != null && r.Source.Id == m.Id) ?? b;   // its row may have been drawn again meanwhile
                     _playing = b;   // set before the source: a failure right away still finds the bubble to tell
-                    b.Note = "a tocar · toca para parar";
+                    b.Playing = true;
                     // the system player, not a hidden MediaElement: it does not depend on the element being laid out on screen
                     Windows.Media.Playback.MediaPlayer player = new Windows.Media.Playback.MediaPlayer { AudioCategory = Windows.Media.Playback.MediaPlayerAudioCategory.Media, Volume = 1.0 };
-                    Bubble playing = b;
-                    int level = peak * 100 / 32767;
-                    player.MediaOpened += (s, a) =>
-                    {
-                        int secs = (int)s.PlaybackSession.NaturalDuration.TotalSeconds;
-                        AppCore.Log.Info("áudio: aberto, " + secs + " s");
-                        var t = Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () => { if (_playing == playing) playing.Note = "a tocar · " + secs + " s · volume do áudio " + level + "% · toca para parar"; });
-                    };
-                    player.MediaEnded += (s, a) => { var t = Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () => { if (_playing == playing) StopPlaying(); }); };
+                    player.MediaEnded += (s, a) => { var t = Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () => { if (_player == s) StopPlaying(); }); };
                     player.MediaFailed += (s, a) =>
                     {
                         AppCore.Log.Warn("áudio: o leitor recusou - " + a.Error + " " + a.ErrorMessage, null);
-                        var t = Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () => { if (_playing == playing) { StopPlaying(); playing.Note = "O telemóvel não toca este áudio (" + a.Error + ")"; } });
+                        var t = Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () => { if (_player != s) return; Bubble failed = _playing; StopPlaying(); if (failed != null) failed.Note = "O telemóvel não toca este áudio (" + a.Error + ")"; });
                     };
                     _player = player;
                     player.Source = Windows.Media.Core.MediaSource.CreateFromStorageFile(playable);
                     player.Play();
+                    if (_playTimer == null)
+                    {
+                        _playTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(250) };
+                        _playTimer.Tick += (s, a) =>
+                        {
+                            Windows.Media.Playback.MediaPlayer now = _player;
+                            if (now == null || _playing == null) { _playTimer.Stop(); return; }
+                            try { double all = now.PlaybackSession.NaturalDuration.TotalSeconds; if (all > 0) _playing.Played = Math.Min(1, now.PlaybackSession.Position.TotalSeconds / all); }
+                            catch (Exception) { }
+                        };
+                    }
+                    _playTimer.Start();
                 }
                 else
                 {
@@ -807,7 +1363,8 @@ namespace Zap
             _player = null;
             if (player != null) { try { player.Pause(); player.Dispose(); } catch (Exception) { } }
             Player.Stop();
-            if (_playing != null) _playing.Note = null;
+            if (_playTimer != null) _playTimer.Stop();
+            if (_playing != null) _playing.Playing = false;
             _playing = null;
         }
 
@@ -865,14 +1422,17 @@ namespace Zap
 
         // ---- sending files ----
 
-        private void Attach_Click(object sender, RoutedEventArgs e)
+        private async void Attach_Click(object sender, RoutedEventArgs e)
         {
+            ZapClient client = AppCore.Client;
+            if (client != null && _jid != null && await AskUnblockAsync(client, _jid)) return;
             MenuFlyout menu = new MenuFlyout();
             Add(menu, "câmara", TakePhoto);   // straight from the conversation, as on the WhatsApp
             Add(menu, "foto", PickPhoto);
             Add(menu, "filmar", TakeVideo);
             Add(menu, "vídeo", PickVideo);
             Add(menu, "ficheiro", PickFile);
+            Add(menu, "sondagem", NewPoll);
             menu.ShowAt(sender as FrameworkElement);
         }
 
@@ -910,23 +1470,7 @@ namespace Zap
         // the photo as it will be seen, with a box for its words (the ones already typed come in it); null when it is not sent
         private async Task<string> PreviewPhotoAsync(StorageFile file, string words, string question = "Enviar esta foto?")
         {
-            Image picture = new Image { MaxHeight = 280, Stretch = Windows.UI.Xaml.Media.Stretch.Uniform, HorizontalAlignment = HorizontalAlignment.Center };
-            try
-            {
-                using (Windows.Storage.FileProperties.StorageItemThumbnail thumb = await file.GetThumbnailAsync(Windows.Storage.FileProperties.ThumbnailMode.PicturesView, 520))
-                {
-                    BitmapImage bitmap = new BitmapImage();
-                    await bitmap.SetSourceAsync(thumb);
-                    picture.Source = bitmap;
-                }
-            }
-            catch (Exception) { }   // no picture to show: the words and the buttons are still there
-            TextBox box = new TextBox { Text = words ?? string.Empty, PlaceholderText = "legenda (opcional)", TextWrapping = TextWrapping.Wrap, AcceptsReturn = true, MaxHeight = 110, Margin = new Thickness(0, 10, 0, 0), InputScope = new Windows.UI.Xaml.Input.InputScope { Names = { new Windows.UI.Xaml.Input.InputScopeName(Windows.UI.Xaml.Input.InputScopeNameValue.Chat) } } };
-            StackPanel content = new StackPanel();
-            content.Children.Add(picture);
-            content.Children.Add(box);
-            ContentDialog dialog = new ContentDialog { Title = question, Content = new ScrollViewer { Content = content, MaxHeight = 440 }, PrimaryButtonText = "enviar", SecondaryButtonText = "cancelar" };
-            try { return await dialog.ShowAsync() == ContentDialogResult.Primary ? box.Text.Trim() : null; }
+            try { return await Dialogos.PreviewAsync(file, words, question); }
             catch (Exception) { ShowSub("Não consegui mostrar a pré-visualização; tenta outra vez."); return null; }   // another dialog was open: nothing is sent
         }
 
@@ -941,11 +1485,9 @@ namespace Zap
             ShowSub("a enviar a foto... (espera pela ligação, se for preciso)");
             try
             {
-                await PhotoPrep.PrepareAsync(file, jid);   // reduced and with its thumbnail, as WhatsApp wants them
-                Outbox.Ready = false;
-                int width = Outbox.Width, height = Outbox.Height;
-                byte[] main = await PhotoPrep.ReadAsync(Outbox.MainFile);
-                byte[] thumb = await PhotoPrep.ReadAsync(Outbox.ThumbFile);
+                PhotoPrep.Ready photo = await PhotoPrep.PrepareAsync(file);   // reduced and with its thumbnail, as WhatsApp wants them
+                int width = photo.Width, height = photo.Height;
+                byte[] main = photo.Main, thumb = photo.Thumb;
                 await Task.Run(() => client.SendPhotoAsync(jid, main, thumb, width, height, caption.Length > 0 ? caption : null));
                 if (typed.Length > 0 && caption == typed && Input.Text.Trim() == typed) Input.Text = string.Empty;   // words that did not go stay in the box
                 ShowSub(null);
@@ -1034,7 +1576,9 @@ namespace Zap
         {
             FileOpenPicker picker = new FileOpenPicker { ViewMode = PickerViewMode.List, SuggestedStartLocation = PickerLocationId.DocumentsLibrary };
             picker.FileTypeFilter.Add("*");
-            StorageFile file = await picker.PickSingleFileAsync();
+            StorageFile file;
+            try { file = await picker.PickSingleFileAsync(); }
+            catch (Exception ex) { ShowSub("Não consegui abrir os ficheiros: " + Rocka.Falhas.Say(ex)); return; }
             if (file == null) return;
             string jid = _jid;
             ZapClient client = AppCore.Client;
@@ -1061,6 +1605,8 @@ namespace Zap
         private async void StartRecording()
         {
             if (_recorder != null) return;
+            ZapClient client = AppCore.Client;
+            if (client != null && !_isGroup && _jid != null && client.IsBlocked(_jid)) { await AskUnblockAsync(client, _jid); return; }   // the microphone is touched again once unblocked
             StopPlaying();
             VoiceRecorder recorder = new VoiceRecorder();
             try
@@ -1072,7 +1618,10 @@ namespace Zap
                 ShowSub(ex is UnauthorizedAccessException ? "Dá acesso ao microfone em Definições > Privacidade > Microfone." : "O microfone não arrancou: " + Rocka.Falhas.Say(ex));
                 return;
             }
+            if (!_visible) { try { await recorder.StopAsync(false); } catch (Exception) { } return; }   // left before the microphone was ready
             _recorder = recorder;
+            ZapClient heard = AppCore.Client;
+            if (heard != null) { Task told = heard.TypingAsync(_jid, true, true); }
             WriteBar.Visibility = Visibility.Collapsed;
             RecBar.Visibility = Visibility.Visible;
             RecTime.Text = "0:00";
@@ -1084,6 +1633,8 @@ namespace Zap
                     VoiceRecorder r = _recorder;
                     if (r == null) return;
                     TimeSpan t = DateTime.UtcNow - r.Started;
+                    ZapClient hears = AppCore.Client;
+                    if (hears != null) { Task again = hears.TypingAsync(_jid, true, true); }   // said again every eight seconds
                     RecTime.Text = (int)t.TotalMinutes + ":" + t.Seconds.ToString("00");
                     if (t.TotalMinutes >= 5) FinishRecording(true);   // the note is held in memory: five minutes is plenty
                 };
@@ -1101,6 +1652,7 @@ namespace Zap
             if (recorder == null) return;
             _recorder = null;
             _recTimer.Stop();
+            if (AppCore.Client != null) { Task over = AppCore.Client.TypingAsync(_jid, false); }
             RecBar.Visibility = Visibility.Collapsed;
             WriteBar.Visibility = Visibility.Visible;
             string jid = _jid;
@@ -1145,7 +1697,13 @@ namespace Zap
                     package.SetText(ChatStore.FormatJid(jid));
                     Clipboard.SetContent(package);
                 });
+                if (client.IsBlocked(jid)) Add(menu, "desbloquear", async () => { await BlockAsync(client, jid, false); });
+                else Add(menu, "bloquear", async () =>
+                {
+                    if (await Zap.Ui.ConfirmAsync("Bloquear?", string.Format(Rocka.Lang.L("{0} deixa de te poder ligar e escrever pelo WhatsApp, em todos os teus aparelhos. Não é avisado."), client.Chats.DisplayName(jid)), "bloquear")) await BlockAsync(client, jid, true);
+                });
             }
+            else Add(menu, "ver e gerir o grupo", () => Frame.Navigate(typeof(GroupPage), jid));
             Add(menu, "apagar conversa", async () =>
             {
                 if (!await Zap.Ui.ConfirmAsync("Apagar conversa?", "A conversa é apagada deste telemóvel. O WhatsApp principal não é afetado.", "apagar")) return;

@@ -40,7 +40,6 @@ namespace Rocka
                     new[] { "zap.sempre", Lingua.T("WhatsApp sempre ligado", "WhatsApp always connected"), Lingua.T("as mensagens chegam na hora, mesmo com o ecrã bloqueado", "messages arrive at once, even with the screen locked"), Lingua.T("ligar", "turn on"), "rocka-zap:?fazer=sempre" },
                     new[] { "gram.entrar", "Instagram", Lingua.T("o feed no Gram, as mensagens no Direct e as fotos no social", "the feed in Gram, messages in Direct, photos in social"), Lingua.T("abrir", "open"), "rocka-gram:" },
                     new[] { "x.entrar", "X", Lingua.T("os posts no social e os avisos de menções", "posts in social and mention alerts"), Lingua.T("abrir", "open"), "rocka-x:" },
-                    new[] { "reddit.entrar", "Reddit", Lingua.T("as tuas comunidades no social", "your communities in social"), Lingua.T("abrir", "open"), "rocka-reddit:" },
                     new[] { "tubo.google", Lingua.T("Conta Google no YouTube", "Google account in YouTube"), Lingua.T("as tuas subscrições e os gostos", "your subscriptions and likes"), Lingua.T("entrar", "sign in"), "rocka-tubo:?fazer=google" },
                 };
             }
@@ -90,7 +89,6 @@ namespace Rocka
                     if (s[0] == "zap.contactos") done |= files.Contains("pessoas-zap.json");
                     if (s[0] == "gram.entrar") done |= files.Contains("social-gram.json") || files.Contains("gram.partilha.bin");
                     if (s[0] == "x.entrar") done |= files.Contains("social-x.json");
-                    if (s[0] == "reddit.entrar") done |= files.Contains("social-reddit.json");
                 }
                 list.Add(new Passo { Id = s[0], Title = s[1], Why = s[2], Action = s[3], Link = s[4], Done = done, Expired = state == Ended });
             }

@@ -189,7 +189,8 @@ namespace Zap.Host.Models
                         Unread = parts.Sum(p => p.Unread),
                         IsGroup = parts.Any(p => p.IsGroup),
                         Archived = parts.All(p => p.Archived),
-                        Pinned = parts.Any(p => p.Pinned)
+                        Pinned = parts.Any(p => p.Pinned),
+                        Timer = parts.Max(p => p.Timer)
                     };
                     merged.Add(chat);
                 }
@@ -283,13 +284,125 @@ namespace Zap.Host.Models
                 if (list != null) all.AddRange(list);
             }
             HashSet<string> seen = new HashSet<string>(StringComparer.Ordinal);
-            all = all.Where(m => m != null && seen.Add(m.Id + "|" + m.FromMe)).ToList();
+            long now = NowSeconds();
+            all = all.Where(m => m != null && (m.Expires <= 0 || m.Expires > now) && seen.Add(m.Id + "|" + m.FromMe)).ToList();
             all.Sort((a, b) => a.Timestamp.CompareTo(b.Timestamp));
             return all;
         }
 
+        /// <summary>Messages that ran out of time and were taken away (their ids): what was kept of them goes too. Any thread.</summary>
+        public static Action<IList<string>> Expired;
+
+        /// <summary>Takes away what was meant to disappear by now, from one conversation. The list line follows.</summary>
+        public void DropExpired(string jid)
+        {
+            List<string> gone = new List<string>();
+            lock (_gate)
+            {
+                long now = NowSeconds();
+                List<string> members = MembersLocked(Canon(jid));
+                if (!members.Contains(jid)) members.Add(jid);
+                foreach (string member in members)
+                {
+                    List<ZapMessage> list;
+                    if (!TryMessagesLocked(member, out list)) continue;
+                    int before = gone.Count;
+                    ZapChat chat;
+                    _chats.TryGetValue(member, out chat);
+                    for (int i = list.Count - 1; i >= 0; i--)
+                        if (list[i].Expires > 0 && list[i].Expires <= now) { gone.Add(list[i].Id); list.RemoveAt(i); }
+                    long next = list.Where(x => x.Expires > 0).Select(x => x.Expires).DefaultIfEmpty(0).Min();
+                    if (chat != null && chat.NextExpiry != next) { chat.NextExpiry = next; _dirtyIndex = true; }
+                    if (gone.Count == before) continue;
+                    _dirtyMessages.Add(member);
+                    if (chat != null) { chat.LastText = list.Count == 0 ? string.Empty : list[list.Count - 1].Text; _dirtyIndex = true; }
+                }
+            }
+            if (gone.Count == 0) return;
+            Action<IList<string>> told = Expired;
+            if (told != null) told(gone);
+            Touched();
+        }
+
+        /// <summary>Takes away what ran out in every conversation. Only the ones with something due are opened, and none is kept in memory for it.</summary>
+        public void Sweep()
+        {
+            List<string> due;
+            long now = NowSeconds();
+            lock (_gate) due = _chats.Values.Where(c => c.NextExpiry > 0 && c.NextExpiry <= now).Select(c => c.Jid).ToList();
+            foreach (string jid in due)
+            {
+                DropExpired(jid);
+                lock (_gate) EvictLocked();
+            }
+        }
+
+        /// <summary>Seconds a message lives in this conversation (0: for ever).</summary>
+        public int TimerOf(string jid)
+        {
+            lock (_gate)
+            {
+                int most = 0;
+                ZapChat chat;
+                foreach (string member in MembersLocked(Canon(jid))) if (_chats.TryGetValue(member, out chat)) most = Math.Max(most, chat.Timer);
+                return most;
+            }
+        }
+
+        /// <summary>Set for every address of the same person, so none keeps an old value.</summary>
+        public void SetTimer(string jid, int seconds, long said = 0)
+        {
+            if (string.IsNullOrEmpty(jid)) return;
+            if (seconds < 0) seconds = 0;
+            bool changed = false;
+            lock (_gate)
+            {
+                foreach (string member in MembersLocked(Canon(jid)))
+                {
+                    ZapChat chat = _chats[member];
+                    if (said > 0 && said < chat.TimerAt) continue;   // from before the last change
+                    if (chat.Timer == seconds) continue;
+                    chat.Timer = seconds;
+                    chat.TimerAt = said > 0 ? said : NowSeconds();
+                    changed = _dirtyIndex = true;
+                }
+            }
+            if (changed) Touched();
+        }
+
+        /// <summary>True when both addresses are the same conversation (a number and its inner identifier).</summary>
+        public bool Same(string a, string b)
+        {
+            if (string.IsNullOrEmpty(a) || string.IsNullOrEmpty(b)) return false;
+            lock (_gate) return Canon(a) == Canon(b);
+        }
+
+        /// <summary>The address a conversation goes by: the phone number when it is known.</summary>
+        public string MainJid(string jid) { lock (_gate) return Canon(jid); }
+
+        private static readonly System.Text.RegularExpressions.Regex At = new System.Text.RegularExpressions.Regex(@"(?<![\w@])@(\d{6,20})(?!\d)");
+
+        /// <summary>A text as people read it: "@351912345678" (how a mention travels) with the person's name, between the marks given.</summary>
+        public string WithNames(string text, string[] me, string you = "tu", string open = "", string close = "")
+        {
+            if (string.IsNullOrEmpty(text) || text.IndexOf('@') < 0) return text;
+            return At.Replace(text, m =>
+            {
+                string user = m.Groups[1].Value;
+                foreach (string server in new[] { "@lid", "@s.whatsapp.net" })
+                {
+                    string jid = user + server;
+                    if (me != null && me.Contains(jid)) return open + "@" + you + close;
+                    string name = DisplayName(jid);
+                    if (!string.IsNullOrEmpty(name) && name != FormatJid(jid) && name != "Contacto") return open + "@" + name + close;
+                }
+                return m.Value;
+            });
+        }
+
         public IList<ZapMessage> GetMessages(string jid)
         {
+            DropExpired(jid);
             lock (_gate)
             {
                 // todas as mensagens da mesma pessoa, venham por onde vierem, sem repetidas, por ordem
@@ -331,6 +444,30 @@ namespace Zap.Host.Models
                 }
                 return list;
             }
+        }
+
+        /// <summary>
+        /// The people with a saved name, each once: address (the number when it is known) and name, by name. Groups are not in it.
+        /// </summary>
+        public List<string[]> Contacts()
+        {
+            var all = new Dictionary<string, string>(StringComparer.Ordinal);
+            lock (_gate)
+            {
+                foreach (KeyValuePair<string, string> n in _names)
+                {
+                    if (string.IsNullOrWhiteSpace(n.Value) || !(n.Key.EndsWith("@s.whatsapp.net", StringComparison.Ordinal) || n.Key.EndsWith("@lid", StringComparison.Ordinal))) continue;
+                    string main = Canon(n.Key);
+                    if (!all.ContainsKey(main) || main == n.Key) all[main] = n.Value.Trim();
+                }
+            }
+            return all.OrderBy(p => p.Value, StringComparer.CurrentCultureIgnoreCase).Select(p => new[] { p.Key, p.Value }).ToList();
+        }
+
+        /// <summary>Takes one message out as if it had never been here: it was shown before it was known that it did not go.</summary>
+        public void Forget(string chatJid, string messageId)
+        {
+            if (Mutate(chatJid, messageId, m => { m.Expires = 1; return true; })) DropExpired(chatJid);
         }
 
         /// <summary>O nome a mostrar: agenda, depois o nome que a pessoa usa, depois o numero.</summary>
@@ -479,6 +616,7 @@ namespace Zap.Host.Models
                     _chats[message.ChatJid] = chat;
                 }
 
+                if (message.Expires > 0 && (chat.NextExpiry == 0 || message.Expires < chat.NextExpiry)) chat.NextExpiry = message.Expires;
                 if (message.Timestamp >= chat.LastTimestamp)
                 {
                     chat.LastTimestamp = message.Timestamp;

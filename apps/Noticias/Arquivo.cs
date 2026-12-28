@@ -52,6 +52,9 @@ namespace Noticias
         }
 
         /// <summary>Minutes since this answer was kept; a large number when never.</summary>
+        /// <summary>When what is kept came, in Unix seconds; 0 for never.</summary>
+        public static long At(string key) { object v; return ApplicationData.Current.LocalSettings.Values.TryGetValue("t." + key, out v) && v is long ? (long)v : 0; }
+
         public static long Age(string key)
         {
             object v;
@@ -125,12 +128,12 @@ namespace Noticias
         }
 
         /// <summary>noticias.json in the shared folder, as the other apps' summaries (count 0: news is not a message).</summary>
-        public static async Task ShareAsync(List<string> clubLines, List<Noticia> clubNews)
+        public static async Task ShareAsync(List<string> clubLines, List<Noticia> clubNews, bool poke = true)
         {
             Resumo r = new Resumo { App = "noticias", Title = "Notícias", Count = 0 };
             foreach (string l in clubLines.Take(3)) { r.Lines.Add(l); r.Private.Add(l); }
             foreach (Noticia n in clubNews.Take(2)) { r.Lines.Add(n.Title); r.Private.Add(n.Title); }
-            try { await r.WriteAsync(); } catch (Exception) { }
+            try { await r.WriteAsync(poke); } catch (Exception) { }
         }
 
         /// <summary>The tile: the club's matches, then the club's newest headlines.</summary>

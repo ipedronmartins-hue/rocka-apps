@@ -60,7 +60,7 @@ namespace Rocka.Ui
             Ler();
 #if DEBUG
             int asked = Retratos.Read();
-            if (asked >= 0) { Tema = asked; Fundo = picture != null ? Fundo : 0; }
+            if (asked >= 0) { Tema = asked; Fundo = picture != null ? Fundo : 0; if (File.Exists(Path.Combine(ApplicationData.Current.LocalFolder.Path, "demo-fundo.jpg"))) { ImagemDaApp = "ms-appdata:///local/demo-fundo.jpg"; Fundo = FundoApp; } }
 #endif
             try { app.RequestedTheme = Escuro ? ApplicationTheme.Dark : ApplicationTheme.Light; } catch (Exception) { }
             PintarFichas();
@@ -88,7 +88,8 @@ namespace Rocka.Ui
                 {
                     int t = Tema, f = Fundo, v = Veu;
                     Ler();
-                    if (t != Tema || f != Fundo || v != Veu || f == FundoMinha) AplicarAoFrame();
+                    // the same photo again would only make it blink
+                    if (t != Tema || f != Fundo || v != Veu || Fundo == FundoMinha && Marca() != _marca) AplicarAoFrame();
                 });
             }
             catch (Exception) { }
@@ -275,8 +276,17 @@ namespace Rocka.Ui
             catch (Exception) { }
         }
 
+        private static string _marca;
+        /// <summary>Which photo is on the disk now: another app may have put a new one with the same name.</summary>
+        private static string Marca()
+        {
+            try { FileInfo i = new FileInfo(Path.Combine(PastaPartilhada() ?? ApplicationData.Current.LocalFolder.Path, PhotoName)); return i.Exists ? i.LastWriteTimeUtc.Ticks + "|" + i.Length : null; }
+            catch (Exception) { return null; }
+        }
+
         private static void AplicarAoFrame()
         {
+            _marca = Fundo == FundoMinha ? Marca() : null;
             PintarFichas();
             if (_frame != null)
             {

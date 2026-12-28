@@ -26,7 +26,7 @@ namespace Rocka.Ui
             SizeChanged += (s, e) => Paint();
         }
 
-        public static readonly DependencyProperty AppNameProperty = DependencyProperty.Register("AppName", typeof(string), typeof(AppHeader), new PropertyMetadata(null, (d, e) => ((AppHeader)d).NameText.Text = (e.NewValue as string ?? string.Empty).ToUpperInvariant()));
+        public static readonly DependencyProperty AppNameProperty = DependencyProperty.Register("AppName", typeof(string), typeof(AppHeader), new PropertyMetadata(null, (d, e) => ((AppHeader)d).NameText.Text = (e.NewValue as string ?? string.Empty)));
         public static readonly DependencyProperty ActionsProperty = DependencyProperty.Register("Actions", typeof(object), typeof(AppHeader), new PropertyMetadata(null, (d, e) => ((AppHeader)d).ActionsHost.Content = e.NewValue));
 
         public string AppName { get { return (string)GetValue(AppNameProperty); } set { SetValue(AppNameProperty, value); } }

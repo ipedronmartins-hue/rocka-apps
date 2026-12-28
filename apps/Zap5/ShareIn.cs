@@ -95,11 +95,9 @@ namespace Zap
                     if (!started) { started = true; op.ReportStarted(); }
                     if (photo != null)
                     {
-                        await PhotoPrep.PrepareAsync(photo, jid);
-                        Outbox.Ready = false;
-                        int w = Outbox.Width, h = Outbox.Height;
-                        byte[] main = await PhotoPrep.ReadAsync(Outbox.MainFile);
-                        byte[] thumb = await PhotoPrep.ReadAsync(Outbox.ThumbFile);
+                        PhotoPrep.Ready ready = await PhotoPrep.PrepareAsync(photo);
+                        int w = ready.Width, h = ready.Height;
+                        byte[] main = ready.Main, thumb = ready.Thumb;
                         string caption = text;
                         await Task.Run(() => client.SendPhotoAsync(jid, main, thumb, w, h, string.IsNullOrEmpty(caption) ? null : caption));
                     }

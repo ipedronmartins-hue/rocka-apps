@@ -12,18 +12,18 @@ namespace Rocka
 {
     /// <summary>
     /// The service "rocka.procura": this app looks in its own data for what was asked in the Aura (docs/pesquisa-resposta-video.md). Only
-    /// the Aura is answered. Nothing of what was asked or found is written anywhere.
+    /// the Aura is answered, and the Casa by the apps that say so (the Notas). Nothing of what was asked or found is written anywhere.
     /// In: do=procurar, texto, desde. Out: ok, achados (JSON), segue (0 when all was seen).
     /// </summary>
     internal static class Procura
     {
         public const string Service = "rocka.procura";
-        private const string Cortana = "Rocka.Cortana_dq4cmwdyh1fdt";
+        private const string Cortana = "Rocka.Cortana_dq4cmwdyh1fdt", Casa = "Rocka.Casa_dq4cmwdyh1fdt";
 
         internal sealed class Volta { public List<Achado> Achados = new List<Achado>(); public int Segue; }
 
         /// <summary>In OnBackgroundActivated: true when it was this service and it is being answered.</summary>
-        public static bool Serve(BackgroundActivatedEventArgs args, Func<string[], int, Task<Volta>> look)
+        public static bool Serve(BackgroundActivatedEventArgs args, Func<string[], int, Task<Volta>> look, bool home = false)
         {
             AppServiceTriggerDetails details = args.TaskInstance.TriggerDetails as AppServiceTriggerDetails;
             if (details == null || details.Name != Service) return false;
@@ -31,7 +31,7 @@ namespace Rocka
             int done = 0;
             Action finish = () => { if (Interlocked.Exchange(ref done, 1) == 0) try { deferral.Complete(); } catch (Exception) { } };
             args.TaskInstance.Canceled += (s, r) => finish();
-            bool ours = details.CallerPackageFamilyName == Cortana;
+            bool ours = details.CallerPackageFamilyName == Cortana || home && details.CallerPackageFamilyName == Casa;
             details.AppServiceConnection.ServiceClosed += (s, e) => finish();
             details.AppServiceConnection.RequestReceived += async (c, e) =>
             {

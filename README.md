@@ -14,7 +14,7 @@ French, Italian and Ukrainian (long set-up guides, the games and the camera prob
 | Stream | `apps/Som` | radio, music on the phone and YouTube music |
 | Short | `apps/Tubo` | YouTube |
 | Flock | `apps/Xis` | X (Twitter) |
-| Reddit | `apps/Reddit` | Reddit |
+| Reddit | `apps/SiteReddit` | the full Reddit site, dark, as an app on the engine of Metro (it needs `apps/Navegador`) |
 | Shutter, Ping | `apps/Gram`, `apps/GramDirect` | Instagram and its direct messages (they need `apps/Insta`) |
 | Bluesky, Mastodon | `apps/Bluesky`, `apps/Mastodon` | the open networks |
 | Notas, Agenda | `apps/Notas`, `apps/Agenda` | notes with reminders, and the calendar |
@@ -48,7 +48,7 @@ You need Windows with the Visual Studio build tools for UWP and the Windows SDK 
 3. `powershell -File tools\build_app.ps1 Notas` makes `apps/Notas/AppPackages/…_ARM.appx`.
    `tools\check_x64.ps1 "Notas,Tempo"` only compiles, to find mistakes quickly.
 
-Metro also needs the engine: take it from [venetium-w10m](https://github.com/Computershik73/venetium-w10m) and put its files in
+Metro and Reddit also need the engine: take it from [venetium-w10m](https://github.com/Computershik73/venetium-w10m) and put its files in
 `engine/venetium/`.
 
 ## Before you use them
@@ -57,19 +57,17 @@ The Instagram, X, WhatsApp and Reddit apps are **not official**. They use interf
 working at any time, and an account that uses them can be limited or closed. Use them at your own risk. Nothing here is affiliated with
 Meta, X Corp, Reddit, Google or Microsoft.
 
-Reddit no longer lets anyone read without an account, and its sign-in page may not open in the web engine of these phones. The Reddit app
-can use a session brought from a PC browser, but **that is not enough for everyone**: Reddit may still refuse the lists of posts with error 403,
-which is not solved. The sure way is to open Reddit in Metro. Signing in with an official token would need an API client approved by Reddit, and
-there is none here.
+Reddit closed the access the old Reddit app read from. Since version 5 the app shows Reddit's own site, on a dark background, with the same
+engine as Metro: you sign in on Reddit's page, and what the site offers is what you get. It is a big package (about 117 MB).
 
-On phones without interop unlock the system does not allow Metro its fast JavaScript, and pages are slower. Metro says so once.
+On phones without interop unlock the system does not allow Metro and Reddit their fast JavaScript, and pages are slower. Metro says so once.
 
 No keys, sessions or accounts of anyone are in this source. Each person signs in with their own, and the phone keeps them.
 
 ## Licences
 
-The apps' own code is under the MIT licence (`LICENSE`), with these exceptions: Metro (`apps/Navegador`) is GPL-3.0 because of its engine
-(its files `Reader.cs` and `ArticleView.cs`, used by other apps too, are also offered under MIT), and what others made keeps its own licence.
+The apps' own code is under the MIT licence (`LICENSE`), with these exceptions: Metro (`apps/Navegador`) and Reddit (`apps/SiteReddit`) are GPL-3.0 because of their engine
+(the files `Reader.cs` and `ArticleView.cs` of Metro, used by other apps too, are also offered under MIT), and what others made keeps its own licence.
 See `THIRD-PARTY.md`.
 
 ## Thanks

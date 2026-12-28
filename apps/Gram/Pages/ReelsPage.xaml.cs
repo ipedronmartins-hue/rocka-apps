@@ -27,6 +27,8 @@ namespace Gram
         private string _next;
         private bool _loading, _started, _paused;
         private int _tapSerial;
+        private Post _fromFile;   // the reel on screen plays from the phone (ReelAhead)
+        private readonly System.Diagnostics.Stopwatch _clock = new System.Diagnostics.Stopwatch();
         private static bool _muted;   // kept while the app is open
 
         public ReelsPage()
@@ -42,15 +44,82 @@ namespace Gram
         {
             if (_player != null) return;
             _player = new MediaPlayer { IsLoopingEnabled = true, AutoPlay = true, IsMuted = _muted };
-            _player.MediaOpened += (s, a) => Ui(() => { Busy.IsActive = false; Player.Opacity = 1; });
-            _player.MediaFailed += (s, a) => Ui(() => { Busy.IsActive = false; Note.Text = Rocka.Lang.L("Este reel não abriu. Desliza para o seguinte."); });
+            _player.MediaOpened += (s, a) => { int n = Of(s); Ui(() => { if (n == _serial) Opened(); }); };   // a late word about the reel before is not about this one
+            _player.MediaFailed += (s, a) => { int n = Of(s); Ui(() => { if (n == _serial) Failed(); }); };
             Player.SetMediaPlayer(_player);
+        }
+
+        private MediaSource _source;
+        private int _serial;
+
+        private int Of(MediaPlayer p)
+        {
+            try { MediaSource m = p.Source as MediaSource; object n; return m != null && m.CustomProperties.TryGetValue("n", out n) && n is int ? (int)n : _serial; }
+            catch (Exception) { return _serial; }
+        }
+
+        // the source before is closed at once: until then it holds its file
+        private void Give(MediaSource next)
+        {
+            MediaSource before = _source;
+            next.CustomProperties["n"] = ++_serial;
+            _source = next;
+            _player.Source = next;
+            if (before != null) before.Dispose();
+        }
+
+        // the next one is fetched when this one has all come; on a free network, after a few seconds at the latest
+        private async void AheadSoon()
+        {
+            int n = _serial;
+            for (int i = 0; i < 120 && _fromFile == null; i++)
+            {
+                await Task.Delay(500);
+                if (n != _serial || _player == null) return;
+                double come = 0;
+                try { come = _player.PlaybackSession.DownloadProgress; } catch (Exception) { }
+                if (come > 0.95 || (i >= 7 && Net.Room > 1)) break;
+                if (i == 119) return;
+            }
+            if (n == _serial && _onScreen) Ahead(true);
+        }
+
+        private bool _onScreen;
+
+        private void Opened()
+        {
+            Busy.IsActive = false;
+            Player.Opacity = 1;
+            if (_clock.IsRunning) { _clock.Stop(); Perf.Note(_fromFile != null ? "reel adiantado" : "reel da rede", _clock.ElapsedMilliseconds); }
+            AheadSoon();
+        }
+
+        private void Failed()
+        {
+            Post p = Current;
+            if (_fromFile != null && _fromFile == p && _player != null)
+            {
+                // the kept copy did not play: the network's own is tried
+                _fromFile = null;
+                try { Give(MediaSource.CreateFromUri(new Uri(p.First.VideoUrl))); ReelAhead.Drop(p); return; } catch (Exception) { }
+                ReelAhead.Drop(p);
+            }
+            Busy.IsActive = false;
+            Note.Text = Rocka.Lang.L("Este reel não abriu. Desliza para o seguinte.");
+            Ahead(true);
+        }
+
+        private void Ahead(bool start)
+        {
+            if (_player == null || Flip.SelectedIndex < 0) return;
+            ReelAhead.Want(_reels.Skip(Flip.SelectedIndex + 1).Take(ReelAhead.Many), start, Current);
         }
 
         private void Ui(Windows.UI.Core.DispatchedHandler a) { Task t = Dispatcher.RunAsync(Windows.UI.Core.CoreDispatcherPriority.Normal, a).AsTask(); }
 
         protected override void OnNavigatedTo(NavigationEventArgs e)
         {
+            _onScreen = true;
             MakePlayer();
             ReelsArgs given = e.Parameter as ReelsArgs;
             if (e.NavigationMode == NavigationMode.New && given != null && given.Items.Count > 0)
@@ -64,21 +133,26 @@ namespace Gram
                 if (Flip.SelectedIndex < 0) Flip.SelectedIndex = 0;
                 return;
             }
-            if (_started) { if (!_paused) _player.Play(); return; }   // back from the comments or a profile: the same reel goes on
+            if (_started) { if (!_paused) _player.Play(); AheadSoon(); return; }   // back from the comments or a profile: the same reel goes on
             _started = true;
             LoadMore();
         }
 
         protected override void OnNavigatedFrom(NavigationEventArgs e)
         {
+            _onScreen = false;
             if (_player == null) return;
             _player.Pause();
+            ReelAhead.Want(new Post[0], false, Current);
             if (e.NavigationMode != NavigationMode.Back) return;
             // left for good: the decoder goes, and a later visit starts afresh
             Player.SetMediaPlayer(null);
             _player.Source = null;
             _player.Dispose();
             _player = null;
+            if (_source != null) { _source.Dispose(); _source = null; }
+            _fromFile = null;
+            ReelAhead.Clear();
             _started = false;
             _next = null;
             _reels.Clear();
@@ -121,7 +195,11 @@ namespace Gram
             if (_player == null) return;
             _paused = false;
             Paused.Visibility = Visibility.Collapsed;
-            try { _player.Source = MediaSource.CreateFromUri(new Uri(p.First.VideoUrl)); }
+            Ahead(false);   // the reel on screen has the network to itself until it opens
+            _clock.Restart();
+            Windows.Storage.StorageFile kept = ReelAhead.Get(p);
+            _fromFile = kept != null ? p : null;
+            try { Give(kept != null ? MediaSource.CreateFromStorageFile(kept) : MediaSource.CreateFromUri(new Uri(p.First.VideoUrl))); }
             catch (Exception) { Busy.IsActive = false; Note.Text = Rocka.Lang.L("Este reel não abriu. Desliza para o seguinte."); }
             // the next page is asked for a few reels before the end
             if (Flip.SelectedIndex >= _reels.Count - 3) LoadMore();

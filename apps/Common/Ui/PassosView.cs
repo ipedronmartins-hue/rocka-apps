@@ -17,6 +17,13 @@ namespace Rocka.Ui
     {
         public PassosView() { Padding = new Thickness(14, 10, 14, 10); }
 
+        /// <summary>The rounded button of the shared look, where the app has it; its own colour and size stay.</summary>
+        internal static void Suave(Button button)
+        {
+            object style;
+            if (Application.Current.Resources.TryGetValue("RkButton", out style) && style is Style) button.Style = (Style)style;
+        }
+
         /// <summary>In the sheet of an app on the 1709 look: a last line that opens the look (theme and picture), reachable from every app.</summary>
         public bool ComAspeto;
 
@@ -46,6 +53,7 @@ namespace Rocka.Ui
                 {
                     string link = p.Link;
                     Button go = new Button { Content = p.Expired ? Rocka.Lingua.T("entrar", "sign in") : p.Action, MinHeight = 44, MinWidth = 0, Padding = new Thickness(14, 0, 14, 0), Background = accent, Foreground = new SolidColorBrush(Windows.UI.Colors.White), BorderThickness = new Thickness(0), FontFamily = new FontFamily("Segoe UI"), FontSize = 14, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(10, 0, 0, 0) };
+                    Suave(go);
                     go.Click += async (s, e) => { await Links.OpenAsync(link); };
                     Grid.SetColumn(go, 2);
                     row.Children.Add(go);

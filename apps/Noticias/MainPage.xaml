@@ -11,7 +11,7 @@
             <Grid Background="Transparent">
                 <TextBlock Visibility="{x:Bind HeadVisibility}" Text="{x:Bind Head}" Foreground="{StaticResource Brand}" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="15" CharacterSpacing="20" Margin="16,18,16,6" />
                 <TextBlock Visibility="{x:Bind EmptyVisibility}" Text="{x:Bind Title}" Style="{StaticResource RkMeta}" TextWrapping="Wrap" MaxLines="0" Margin="16,8,16,8" />
-                <Grid Visibility="{x:Bind GameVisibility}" Padding="16,8,16,8" MinHeight="56">
+                <Grid Visibility="{x:Bind GameVisibility}" Background="{ThemeResource RkCard}" Margin="16,0,16,8" Padding="14,10,14,10" MinHeight="56">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="52" />
                         <ColumnDefinition Width="*" />
@@ -28,7 +28,7 @@
                         <TextBlock Text="{x:Bind AwayScore}" Style="{StaticResource RkBody}" FontWeight="SemiBold" HorizontalAlignment="Right" />
                     </StackPanel>
                 </Grid>
-                <Grid Visibility="{x:Bind NewsVisibility}" Padding="16,10,16,10">
+                <Grid Visibility="{x:Bind NewsVisibility}" Background="{ThemeResource RkCard}" Margin="16,0,16,8" Padding="14,12,12,12">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
@@ -37,7 +37,7 @@
                         <TextBlock Text="{x:Bind Title}" Style="{StaticResource RkBody}" MaxLines="3" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" />
                         <TextBlock Text="{x:Bind Meta}" Style="{StaticResource RkMeta}" Margin="0,4,0,0" MaxLines="1" TextTrimming="CharacterEllipsis" />
                     </StackPanel>
-                    <Image Grid.Column="1" Visibility="{x:Bind ThumbVisibility}" Source="{x:Bind ThumbImage}" Width="72" Height="72" Stretch="UniformToFill" Margin="12,0,0,0" VerticalAlignment="Top" />
+                    <Border Grid.Column="1" Visibility="{x:Bind ThumbVisibility}" Width="72" Height="72" Margin="12,0,0,0" VerticalAlignment="Top"><Border.Background><ImageBrush ImageSource="{x:Bind ThumbImage}" Stretch="UniformToFill" /></Border.Background></Border>
                 </Grid>
             </Grid>
         </DataTemplate>

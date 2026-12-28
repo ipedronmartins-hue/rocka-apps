@@ -9,7 +9,7 @@
         <StackPanel VerticalAlignment="Center" Margin="32,210,32,0">
             <ProgressBar x:Name="Busy" IsIndeterminate="True" Foreground="White" />
             <TextBlock x:Name="Status" FontFamily="Segoe UI" FontSize="14" Foreground="White" TextWrapping="Wrap" TextAlignment="Center" Margin="0,16,0,0" />
-            <Button x:Name="Retry" Content="tentar de novo" Visibility="Collapsed" HorizontalAlignment="Center" Margin="0,20,0,0" Background="#FF0F9D58" BorderBrush="White" Foreground="White" MinHeight="44" Click="Retry_Click" />
+            <Button x:Name="Retry" Style="{StaticResource RkButton}" Content="tentar de novo" Visibility="Collapsed" HorizontalAlignment="Center" Margin="0,20,0,0" Background="#FF0F9D58" BorderBrush="White" Foreground="White" MinHeight="44" Click="Retry_Click" />
         </StackPanel>
     </Grid>
 </Page>

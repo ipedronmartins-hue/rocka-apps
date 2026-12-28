@@ -64,6 +64,7 @@
     <IlcTargetPlatformSdkLibPath>$(MSBuildThisFileDirectory)..\..\libfix</IlcTargetPlatformSdkLibPath>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="..\Common\Atualiza.cs"><Link>Common\Atualiza.cs</Link></Compile>
     <Compile Include="..\Common\Falhas.cs"><Link>Shared\Falhas.cs</Link></Compile>
     <Compile Include="MinhaCopia.cs" />
     <Compile Include="App.xaml.cs"><DependentUpon>App.xaml</DependentUpon></Compile>
@@ -77,7 +78,7 @@
     <Compile Include="Jogos.cs" />
     <Compile Include="Clubes.cs" />
     <Compile Include="Linhas.cs" />
-    <Compile Include="Arquivo.cs" />
+    <Compile Include="Arquivo.cs" /><Compile Include="Renovar.cs" />
     <Compile Include="..\Common\Feeds.cs"><Link>Common\Feeds.cs</Link></Compile>
     <Compile Include="..\Common\Links.cs"><Link>Common\Links.cs</Link></Compile>
     <Compile Include="..\Common\Resumo.cs"><Link>Common\Resumo.cs</Link></Compile>

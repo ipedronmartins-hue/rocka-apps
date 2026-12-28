@@ -151,6 +151,8 @@ namespace Gram
         public static async Task ForgetSavedSessionAsync()
         {
             Ui.Trace("sessao recusada pelo Instagram: apagada");
+            Ready = false;   // first: nothing may connect again with this session
+            AoVivo.Forget();
             try { await InstagramSessionStore.DeleteAsync(); } catch (Exception) { }
             await SharedSession.DeleteAsync();
             Rocka.Passos.Session("gram", "gram.entrar", false);
@@ -162,7 +164,10 @@ namespace Gram
 
         public static async Task SignOutAsync()
         {
-            try { if (Client != null && Ready) await Client.LogoutAsync(); } catch (Exception) { }
+            bool was = Ready;
+            Ready = false;
+            AoVivo.Forget();
+            try { if (Client != null && was) await Client.LogoutAsync(); } catch (Exception) { }
             try { await InstagramSessionStore.DeleteAsync(); } catch (Exception) { }
             await SharedSession.DeleteAsync();
             if (Client != null) Client.Dispose();

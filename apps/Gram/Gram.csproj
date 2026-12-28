@@ -98,7 +98,7 @@
     <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.AuthPlatform.cs"><Link>Engine\Protocol\InstagramProbeClient.AuthPlatform.cs</Link></Compile>
     <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.Caa.cs"><Link>Engine\Protocol\InstagramProbeClient.Caa.cs</Link></Compile>
     <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.Challenge.cs"><Link>Engine\Protocol\InstagramProbeClient.Challenge.cs</Link></Compile>
-    <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.Direct.cs"><Link>Engine\Protocol\InstagramProbeClient.Direct.cs</Link></Compile><Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.DirectMore.cs"><Link>Engine\Protocol\InstagramProbeClient.DirectMore.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.Direct.cs"><Link>Engine\Protocol\InstagramProbeClient.Direct.cs</Link></Compile><Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.AoVivo.cs"><Link>Engine\Protocol\InstagramProbeClient.AoVivo.cs</Link></Compile><Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.DirectMore.cs"><Link>Engine\Protocol\InstagramProbeClient.DirectMore.cs</Link></Compile>
     <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.Discovery.cs"><Link>Engine\Protocol\InstagramProbeClient.Discovery.cs</Link></Compile>
     <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.Explore.cs"><Link>Engine\Protocol\InstagramProbeClient.Explore.cs</Link></Compile>
     <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.Facebook.cs"><Link>Engine\Protocol\InstagramProbeClient.Facebook.cs</Link></Compile>
@@ -124,7 +124,7 @@
     <Compile Include="..\Insta\Insta10\Stories\InstagramStoryModels.cs"><Link>Engine\Stories\InstagramStoryModels.cs</Link></Compile>
     <Compile Include="..\Insta\WebPreferred.cs"><Link>Engine\WebPreferred.cs</Link></Compile>
     <Compile Include="Core.cs" />
-    <Compile Include="Ig.cs" /><Compile Include="LockScreenPhotos.cs" /><Compile Include="GramNotify.cs" />
+    <Compile Include="Ig.cs" /><Compile Include="Mqttot.cs" /><Compile Include="AoVivo.cs" /><Compile Include="Adiante.cs" /><Compile Include="LockScreenPhotos.cs" /><Compile Include="GramNotify.cs" />
     <Compile Include="IgMore.cs" />
     <Compile Include="..\Common\Share.cs"><Link>Common\Share.cs</Link></Compile><Compile Include="SharedSession.cs" />
     <Compile Include="Models.cs" />

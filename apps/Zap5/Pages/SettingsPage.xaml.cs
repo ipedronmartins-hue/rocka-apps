@@ -31,6 +31,7 @@ namespace Zap
             _loading = true;
             EnterSwitch.IsOn = Prefs.EnterSends;
             TileSwitch.IsOn = Tile.Private;
+            OnlineSwitch.IsOn = Prefs.ShowOnline;
             SizeSlider.Value = Prefs.TextSize;
             Sample.FontSize = Prefs.TextSize;
             AlwaysSwitch.IsOn = AlwaysOn.Wanted;
@@ -99,6 +100,20 @@ namespace Zap
                 try { return await ContactsSync.RunAsync(AppCore.Client); }
                 catch (Exception ex) { AppCore.Log.Warn("contactos: falhou", ex); return "Não consegui: " + ex.Message; }
             }));
+            o.Acoes.Add(new KeyValuePair<string, Func<Task<string>>>("pessoas bloqueadas", async () =>
+            {
+                ZapClient client = AppCore.Client;
+                if (client == null) return "Sem conta ligada.";
+                await Task.Run(() => client.ReadBlockedAsync());
+                List<string> all = client.Blocked;
+                if (all == null) return "Sem ligação ao WhatsApp: não consegui ver a lista.";
+                if (all.Count == 0) return "Não tens ninguém bloqueado. Bloqueia-se no menu de uma conversa.";
+                List<string> names = all.Select(j => client.Chats.DisplayName(j)).ToList();
+                int pick = await Dialogos.ChooseAsync("Pessoas bloqueadas", null, names, -1, "desbloquear");
+                if (pick < 0) return string.Empty;
+                try { await Task.Run(() => client.BlockAsync(all[pick], false)); return Rocka.Lang.L("Desbloqueado: ") + names[pick]; }
+                catch (Exception ex) { return "Não consegui: " + Dialogos.Why(ex); }
+            }));
             // pins, archive and mute as on the main phone, asked for again from scratch, with what the sync said
             o.Acoes.Add(new KeyValuePair<string, Func<Task<string>>>("trazer as afixadas e arquivadas", async () =>
             {
@@ -139,6 +154,11 @@ namespace Zap
             if (_loading) return;
             Tile.Private = TileSwitch.IsOn;
             Tile.Update(AppCore.Client);
+        }
+
+        private void Online_Toggled(object sender, RoutedEventArgs e)
+        {
+            if (!_loading) Prefs.ShowOnline = OnlineSwitch.IsOn;
         }
 
         private void Enter_Toggled(object sender, RoutedEventArgs e)

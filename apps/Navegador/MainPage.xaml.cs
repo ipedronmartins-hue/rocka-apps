@@ -73,6 +73,7 @@ namespace Navegador
                 Bar.Visibility = Visibility.Collapsed;
                 Start.Visibility = Visibility.Collapsed;
                 Splash.Visibility = Visibility.Visible;
+                Room.Background = new Windows.UI.Xaml.Media.SolidColorBrush(Windows.UI.Colors.Black);   // no white behind a dark page
             }
         }
 
@@ -117,7 +118,7 @@ namespace Navegador
             if (error != null)
             {
                 Log.Write("navegador: " + error);
-                ShowNotice(Rocka.Lang.L("O motor não carregou. ") + error);
+                Fatal(Rocka.Lang.L("O motor não carregou. ") + error);
                 return;
             }
             WireEvents();
@@ -185,7 +186,7 @@ namespace Navegador
             string switches = "--vw-ui=shell --force-device-scale-factor=" + Browser.PageScale + dark + Browser.Tuning + " " + SiteConfig.Switches;
             Log.Write("navegador: arranque " + w + "x" + h + (Browser.IsLowRam ? " (pouca memória)" : string.Empty) + " " + (switches.Length > 600 ? switches.Substring(0, 600) + "..." : switches));
             _started = Engine.Start(Package.Current.InstalledLocation.Path, profile, System.IO.Path.Combine(data.LocalCacheFolder.Path, "Cache"), data.TemporaryFolder.Path, w, h, _raw, jit, switches, url);
-            if (!_started) { ShowNotice("O motor não arrancou."); return; }
+            if (!_started) { Fatal(Rocka.Lang.L("O motor não arrancou.")); return; }
             _slow = !jit;
             PushSize();
             DispatcherTimer t = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(80) };
@@ -330,6 +331,7 @@ namespace Navegador
             if (!loading)
             {
                 if (IsWeb(t.Url)) Greet();
+                if (Browser.IsSite) SiteOffline();
                 if (!SignIn(t.Url)) RecordRecent(t);   // the way into an account is not a place to come back to
                 if (!SignIn(t.Url) && !Browser.IsSite && !t.IsBlank && t.Url.StartsWith("http", StringComparison.OrdinalIgnoreCase))
                 {
@@ -384,7 +386,7 @@ namespace Navegador
             if (t != _current) return;
             _current = null;
             if (_tabs.Count > 0) ShowTab(_tabs[Math.Min(i, _tabs.Count - 1)]);
-            else Engine.venetium_w10m_tab_create(Engine.U8("about:blank"), 1);
+            else Engine.venetium_w10m_tab_create(Engine.U8(Browser.IsSite ? SiteConfig.Url : "about:blank"), 1);
         }
 
         private void Select(Tab t)
@@ -419,7 +421,7 @@ namespace Navegador
         // a tap before the engine is up waits for its first tab
         private void Go(string text)
         {
-            if (_stopped) { ShowNotice(Rocka.Lang.L(StoppedText)); return; }
+            if (_stopped) { Fatal(Rocka.Lang.L(StoppedText)); return; }
             SayIfOffline();
             Start.Visibility = Visibility.Collapsed;
             if (_current == null) { _pendingUrl = text; return; }
@@ -430,7 +432,7 @@ namespace Navegador
         {
             CloseSheets();   // or it would open behind them
             if (url.EndsWith(ReadingMark, StringComparison.Ordinal)) { var ignore = ReadAsync(url.Substring(0, url.Length - ReadingMark.Length)); return; }
-            if (_stopped) { ShowNotice(Rocka.Lang.L(StoppedText)); return; }
+            if (_stopped) { Fatal(Rocka.Lang.L(StoppedText)); return; }
             SayIfOffline();
             _arriving = url; _arrivingAt = DateTime.UtcNow;
             if (_started && Engine.venetium_w10m_open_url(Engine.U8(Browser.Resolve(url))) == 1) return;
@@ -710,13 +712,14 @@ namespace Navegador
 
         private int _noticeSerial;
 
-        private async void ShowNotice(string text, Action onTap = null)
+        private async void ShowNotice(string text, Action onTap = null, bool stay = false)
         {
             _noticeAction = onTap;
             Notice.IsHitTestVisible = onTap != null;   // a plain notice never takes the page's touches
             int serial = ++_noticeSerial;
             NoticeText.Text = text;
             Notice.Visibility = Visibility.Visible;
+            if (stay) return;
             await Task.Delay(5000);
             if (serial == _noticeSerial) Notice.Visibility = Visibility.Collapsed;
         }

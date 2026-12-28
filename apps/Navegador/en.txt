@@ -167,3 +167,7 @@ A transferência parou a meio. Tenta outra vez. = The download stopped halfway. 
 fechar = close
 anterior = previous
 seguinte = next
+Guardado. Abre o Reddit para acabar a publicação. = Saved. Open Reddit to finish the post.
+O motor parou. = The engine stopped.
+Toca aqui para fechar a app e abre-a outra vez. = Tap here to close the app, then open it again.
+Toca aqui para tentar outra vez. = Tap here to try again.

@@ -31,6 +31,7 @@ namespace Cortana
 
         protected override async void OnBackgroundActivated(BackgroundActivatedEventArgs args)
         {
+            if (Rocka.Atualiza.Serve(args, async () => await Live.OnceAsync(false) ? Rocka.Resumo.PokeLockAsync : (Func<System.Threading.Tasks.Task>)null)) return;
             await Live.RunAsync(args.TaskInstance);
         }
 

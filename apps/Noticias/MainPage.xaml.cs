@@ -70,6 +70,7 @@ namespace Noticias
 
         private void ShowKept(int tab)
         {
+            _shown[tab] = Arquivo.At(KeyOf(tab));
             DateTime now = DateTime.Now;
             if (tab == 0)
             {
@@ -77,8 +78,8 @@ namespace Noticias
                 Dictionary<string, List<Noticia>> news = new Dictionary<string, List<Noticia>>();
                 foreach (Clube c in _clubs)
                 {
-                    games[c.Name] = Arquivo.UnpackGames(Arquivo.Kept("clube.j." + Safe(c.Name)));
-                    news[c.Name] = Feeds.Unpack(Arquivo.Kept("clube.n." + Safe(c.Name)));
+                    games[c.Name] = Arquivo.UnpackGames(Arquivo.Kept("clube.j." + Renovar.Safe(c.Name)));
+                    news[c.Name] = Feeds.Unpack(Arquivo.Kept("clube.n." + Renovar.Safe(c.Name)));
                 }
                 ClubList.ItemsSource = ClubRows(games, news, now);
             }
@@ -92,7 +93,7 @@ namespace Noticias
         {
             if (tab < 0 || tab > 3 || _loading[tab]) return;
             Pais.CheckKept();
-            if (!force && Arquivo.Age(KeyOf(tab)) < FreshMinutes && !(tab == 0 && _clubsChanged)) return;
+            if (!force && Arquivo.Age(KeyOf(tab)) < FreshMinutes && !(tab == 0 && _clubsChanged)) { if (Arquivo.At(KeyOf(tab)) != _shown[tab]) ShowKept(tab); return; }   // the home had it fetched meanwhile
             _loading[tab] = true;
             Pais country = Pais.Now;
             Say("a atualizar…");
@@ -134,9 +135,10 @@ namespace Noticias
         // and once more when the country was changed while the tile or the summary was being written
         private void Done(int tab, Pais asked)
         {
-            _loading[tab] = false;
+            _loading[tab] = false; _shown[tab] = Arquivo.At(KeyOf(tab));
             if (asked != Pais.Now) Load(tab, true);
         }
+        private readonly long[] _shown = new long[4];   // when what is on the screen came
 
         // the country was changed while this was coming: it is not shown nor kept, and the new one is asked for
         private bool Again(int tab, Pais asked)
@@ -154,38 +156,10 @@ namespace Noticias
             List<Clube> clubs = _clubs.ToList();
             Pais country = Pais.Now;
             if (clubs.Count == 0) { ClubList.ItemsSource = ClubRows(new Dictionary<string, List<Jogo>>(), new Dictionary<string, List<Noticia>>(), DateTime.Now); Arquivo.Keep("clube", "1"); return true; }
-            Task<List<Jogo>>[] games = clubs.Select(c => Jogos.ClubAsync(c, Arquivo.UnpackGames(Arquivo.Kept("clube.j." + Safe(c.Name))))).ToArray();
-            Task<List<Noticia>[]> news = Clubes.NewsAsync(clubs, 6);
-            await Task.WhenAll(games.Cast<Task>().Concat(new Task[] { news }));
-            if (country != Pais.Now) return await LoadClubsAsync();
-            Dictionary<string, List<Jogo>> g = new Dictionary<string, List<Jogo>>();
-            Dictionary<string, List<Noticia>> n = new Dictionary<string, List<Noticia>>();
-            bool came = false;
-            for (int i = 0; i < clubs.Count; i++)
-            {
-                string key = Safe(clubs[i].Name);
-                List<Jogo> gi = games[i].Result;
-                List<Noticia> ni = news.Result[i];
-                // what did not come keeps what was there: a missing answer is not "no matches"
-                if (gi == null) gi = Arquivo.UnpackGames(Arquivo.Kept("clube.j." + key)); else { came |= gi.Count > 0 || clubs[i].Espn.Length > 0 || clubs[i].Calendars.Count > 0; Arquivo.Keep("clube.j." + key, Arquivo.PackGames(gi)); }
-                if (ni.Count == 0) ni = Feeds.Unpack(Arquivo.Kept("clube.n." + key)); else { came = true; Arquivo.Keep("clube.n." + key, Feeds.Pack(ni)); }
-                g[clubs[i].Name] = gi;
-                n[clubs[i].Name] = ni;
-            }
-            if (came) Arquivo.Keep("clube", "1");
-            DateTime now = DateTime.Now;
-            ClubList.ItemsSource = ClubRows(g, n, now);
-            // the summary for the lock screen and the Cortana, and the tile
-            List<string> lines = Arquivo.ClubLines(clubs, g, now);
-            List<Noticia> top = clubs.SelectMany(c => n[c.Name].Take(2)).OrderByDescending(x => x.Date).ToList();
-            await Arquivo.ShareAsync(lines, top);
-            await Arquivo.TileAsync(lines, top);
-            return came;
-        }
-
-        private static string Safe(string name)
-        {
-            return new string((name ?? string.Empty).ToLowerInvariant().Where(char.IsLetterOrDigit).ToArray());
+            Renovar.Vindo r = await Renovar.ClubesAsync(clubs); if (country != Pais.Now) return await LoadClubsAsync();
+            ClubList.ItemsSource = ClubRows(r.Jogos, r.Noticias, DateTime.Now);
+            await Renovar.PartilharAsync(clubs, r);
+            return r.Veio;
         }
 
         // ---- the rows ----

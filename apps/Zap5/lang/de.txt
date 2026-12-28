@@ -353,3 +353,169 @@ Made by Rocka, not for profit.	Von Rocka gemacht, ohne Gewinn.
 The reply is not confirmed yet. It goes by itself once connected:	Die Antwort ist noch nicht bestätigt. Sie geht von selbst, sobald verbunden:
 I do not know if the reply went. Look in the conversation before sending it again:	Ich weiß nicht, ob die Antwort raus ist. Sieh in der Unterhaltung nach, bevor du sie noch einmal sendest:
 The reply is not confirmed yet. Open Relay for it to go:	Die Antwort ist noch nicht bestätigt. Öffne Relay, damit sie rausgeht:
+you	du
+document	Dokument
+photo	Foto
+contact	Kontakt
+contacts	Kontakte
+{0} contacts	{0} Kontakte
+location	Standort
+live location	Live-Standort
+tap to see it on the map	tippen, um es auf der Karte zu sehen
+call	Anruf
+group invitation	Gruppeneinladung
+new messages	neue Nachrichten
+hour	Stunde
+hours	Stunden
+days	Tage
+typing…	schreibt…
+recording…	nimmt auf…
+last seen: 	zuletzt online: 
+group · tap to see who is in it	Gruppe · tippen, um zu sehen, wer dabei ist
+{0} members	{0} Mitglieder
+only administrators write	nur Admins schreiben
+Messages disappear after {0}	Nachrichten verschwinden nach {0}
+administrator	Admin
+WhatsApp did not answer. Check the connection and try again.	WhatsApp hat nicht geantwortet. Prüfe die Verbindung und versuche es noch einmal.
+I could not see the members: 	Mitglieder nicht geladen: 
+Show that you are online and typing	Zeigen, dass du online bist und schreibst
+Only while a conversation is open. When off, you do not see when others are online or typing either.	Nur solange eine Unterhaltung offen ist. Ausgeschaltet siehst du auch nicht, wann andere online sind oder schreiben.
+go to the end	zum Ende
+send a message	Nachricht senden
+call them	anrufen
+save to People	in Kontakte speichern
+no number	keine Nummer
+There is no maps app to open the location.	Es gibt keine Karten-App, um den Standort zu öffnen.
+I could not open the map: 	Karte nicht geöffnet: 
+I could not open the files: 	Dateien nicht geöffnet: 
+question	Frage
+several can be chosen	mehrere wählbar
+option	Option
+New poll	Neue Umfrage
+poll	Umfrage
+The question is missing.	Die Frage fehlt.
+At least two options are needed.	Es braucht mindestens zwei Optionen.
+Some options are repeated.	Einige Optionen sind doppelt.
+write here	hier schreiben
+colour	Farbe
+New status	Neuer Status
+post	posten
+add people	Personen hinzufügen
+add	hinzufügen
+Choose who joins.	Wähle, wer dabei ist.
+Type a number	Nummer eingeben
+creating the group...	Gruppe wird erstellt...
+adding...	wird hinzugefügt...
+Not everyone was added	Nicht alle sind dabei
+Group created	Gruppe erstellt
+Not added, perhaps because they only accept invitations: 	Nicht dabei, vielleicht weil sie nur Einladungen annehmen: 
+You can send them the group link.	Du kannst ihnen den Gruppenlink schicken.
+It was not done	Nicht erledigt
+create	erstellen
+number	Nummer
+new group	neue Gruppe
+group name	Gruppenname
+There are no contacts to show. Tap "number" to type one.	Keine Kontakte vorhanden. Tippe auf „Nummer“, um eine einzugeben.
+open the conversation	Unterhaltung öffnen
+remove as administrator	kein Admin mehr
+make administrator	zum Admin machen
+remove from the group	aus der Gruppe entfernen
+Remove from the group?	Aus der Gruppe entfernen?
+{0} stops getting this group's messages, and the group will know.	{0} erhält keine Nachrichten dieser Gruppe mehr, und die Gruppe erfährt es.
+remove	entfernen
+removing...	wird entfernt...
+leaving...	wird verlassen...
+copy the group link	Gruppenlink kopieren
+cancel the link and make a new one	Link ungültig machen und neuen erstellen
+Cancel the link?	Link ungültig machen?
+Whoever has the old link can no longer join with it.	Wer den alten Link hat, kann damit nicht mehr beitreten.
+cancel it	ungültig machen
+WhatsApp did not give the link.	WhatsApp hat keinen Link gegeben.
+Link copied	Link kopiert
+Whoever has it can join the group. Paste it in a conversation.	Wer ihn hat, kann der Gruppe beitreten. Füge ihn in eine Unterhaltung ein.
+Group name	Gruppenname
+Group description	Gruppenbeschreibung
+description	Beschreibung
+Disappearing messages	Selbstlöschende Nachrichten
+disappearing messages	selbstlöschende Nachrichten
+New messages disappear for everyone after:	Neue Nachrichten verschwinden für alle nach:
+never	nie
+everyone	alle
+only administrators	nur Admins
+Who can write	Wer schreiben darf
+who can write	wer schreiben darf
+Who can change the group	Wer die Gruppe ändern darf
+who can change the group	wer die Gruppe ändern darf
+The name, the description and disappearing messages.	Name, Beschreibung und selbstlöschende Nachrichten.
+Leave the group?	Gruppe verlassen?
+You stop getting its messages, and the group will know. To come back, someone has to add you. The conversation stays here.	Du erhältst keine Nachrichten mehr, und die Gruppe erfährt es. Um zurückzukommen, muss dich jemand hinzufügen. Die Unterhaltung bleibt hier.
+leave	verlassen
+invite	einladen
+change the name	Namen ändern
+change the description	Beschreibung ändern
+leave the group	Gruppe verlassen
+seen by {0}	gesehen von {0}
+checking who can see your status...	prüfe, wer deinen Status sehen darf...
+There is no one to show the status to: this phone does not know your WhatsApp contacts yet.	Es gibt niemanden, dem der Status gezeigt werden kann: Dieses Telefon kennt deine WhatsApp-Kontakte noch nicht.
+Only for those you chose in WhatsApp: {0}.	Nur für die in WhatsApp Ausgewählten: {0}.
+For your contacts, except those you left out: {0}.	Für deine Kontakte, außer den Ausgeschlossenen: {0}.
+For your contacts: {0}.	Für deine Kontakte: {0}.
+It disappears after 24 hours.	Er verschwindet nach 24 Stunden.
+The status was not posted	Status nicht gepostet
+posting... (the first time takes longer)	wird gepostet... (beim ersten Mal dauert es länger)
+Post this photo?	Dieses Foto posten?
+Post this video?	Dieses Video posten?
+A status can last 90 seconds at most: trim the video first in Photos.	Ein Status darf höchstens 90 Sekunden dauern: Kürze das Video zuerst in Fotos.
+The video is too big, even reduced.	Das Video ist selbst verkleinert zu groß.
+Who saw it	Wer ihn gesehen hat
+No one yet, as far as is known. Those with read receipts off do not show.	Noch niemand, soweit bekannt. Wer Lesebestätigungen ausgeschaltet hat, erscheint nicht.
+Delete the status?	Status löschen?
+It disappears for everyone you showed it to.	Er verschwindet für alle, denen du ihn gezeigt hast.
+The status was not deleted	Status nicht gelöscht
+write	schreiben
+blocked by you	von dir blockiert
+sending the poll...	Umfrage wird gesendet...
+The poll was not sent: 	Umfrage nicht gesendet: 
+Blocked	Blockiert
+You blocked {0}. To write to them you have to unblock them.	Du hast {0} blockiert. Um zu schreiben, musst du die Blockierung aufheben.
+unblock	Blockierung aufheben
+blocking...	wird blockiert...
+unblocking...	Blockierung wird aufgehoben...
+block	blockieren
+Block?	Blockieren?
+{0} can no longer call or write to you on WhatsApp, on any of your devices. They are not told.	{0} kann dich auf WhatsApp nicht mehr anrufen oder dir schreiben, auf allen deinen Geräten. Es gibt keinen Hinweis.
+see and manage the group	Gruppe ansehen und verwalten
+blocked people	blockierte Personen
+Blocked people	Blockierte Personen
+No connection to WhatsApp: I could not see the list.	Keine Verbindung zu WhatsApp: Liste nicht geladen.
+You have no one blocked. Blocking is in a conversation's menu.	Du hast niemanden blockiert. Blockieren geht im Menü einer Unterhaltung.
+Unblocked: 	Nicht mehr blockiert: 
+has blocked you	hat dich blockiert
+only joins by invitation; send them the group link	tritt nur per Einladung bei; schicke den Gruppenlink
+has no WhatsApp or is no longer in the group	hat kein WhatsApp oder ist nicht mehr in der Gruppe
+left recently; send them the group link	ist vor Kurzem gegangen; schicke den Gruppenlink
+is already in the group	ist schon in der Gruppe
+the group is full	die Gruppe ist voll
+WhatsApp did not accept (	WhatsApp hat abgelehnt (
+WhatsApp did not accept it	WhatsApp hat es abgelehnt
+WhatsApp did not give the link	WhatsApp hat keinen Link gegeben
+WhatsApp did not create the group	WhatsApp hat die Gruppe nicht erstellt
+WhatsApp did not confirm the group. See whether it is in the list before trying again.	WhatsApp hat die Gruppe nicht bestätigt. Sieh in der Liste nach, bevor du es erneut versuchst.
+: no answer. Check the connection; it may have been done.	: keine Antwort. Prüfe die Verbindung; vielleicht hat es geklappt.
+: you are not allowed to do this (perhaps only administrators can).	: Du darfst das nicht (vielleicht nur Admins).
+: it no longer exists, or you are no longer in it.	: existiert nicht mehr, oder du gehörst nicht mehr dazu.
+: something in what you wrote is not allowed.	: Etwas in deinem Text ist nicht erlaubt.
+: too many requests in a short time; wait a little.	: zu viele Anfragen in kurzer Zeit; warte etwas.
+I could not confirm who you have blocked; try again.	Ich konnte nicht prüfen, wen du blockiert hast; versuche es noch einmal.
+There is someone you hide your status from that I cannot identify here. Post from the main phone.	Du verbirgst deinen Status vor jemandem, den ich hier nicht erkenne. Poste vom Haupttelefon.
+WhatsApp did not say who can see your status; try again.	WhatsApp hat nicht gesagt, wer deinen Status sehen darf; versuche es noch einmal.
+I did not understand your setting for who sees your status. Post from the main phone.	Ich habe deine Einstellung, wer den Status sieht, nicht verstanden. Poste vom Haupttelefon.
+There is no one to show the status to.	Es gibt niemanden, dem der Status gezeigt werden kann.
+I do not know whether it was posted	Unklar, ob gepostet
+Deleted, but perhaps not for everyone	Gelöscht, aber vielleicht nicht für alle
+It was posted from another device, and this one does not know to whom. Check on the main phone.	Er wurde von einem anderen Gerät gepostet, und dieses weiß nicht, an wen. Prüfe es auf dem Haupttelefon.
+Those who have not seen it yet no longer can.	Wer ihn noch nicht gesehen hat, kann es nicht mehr.
+You left the group.	Du hast die Gruppe verlassen.
+WhatsApp did not confirm; it may have been sent. Check on another device before repeating.	WhatsApp hat nicht bestätigt; vielleicht wurde es gesendet. Prüfe es auf einem anderen Gerät, bevor du es wiederholst.
+This person is blocked: unblock them to write to them.	Diese Person ist blockiert: Hebe die Blockierung auf, um zu schreiben.
+I could not prepare the status for anyone; try again.	Der Status konnte für niemanden vorbereitet werden; versuche es noch einmal.

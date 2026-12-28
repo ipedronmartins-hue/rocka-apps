@@ -212,6 +212,18 @@ namespace Gram
 
         private bool _shaped;
 
+        /// <summary>The picture's true size, once known.</summary>
+        internal void Shape(int width, int height)
+        {
+            if (width <= 0 || _shaped) return;
+            _shaped = true;
+            double ratio = (double)height / width;
+            if (Math.Abs(ratio - Ratio) < 0.02) return;
+            _ratio = ratio;
+            PropertyChangedEventHandler h = PropertyChanged;
+            if (h != null) { h(this, new PropertyChangedEventArgs("Height")); h(this, new PropertyChangedEventArgs("FeedHeight")); }
+        }
+
         // The engine does not pass on a picture's shape, so it is square until it arrives and takes its own shape then.
         // A new BitmapImage each time a row asks: kept in the model, every picture ever scrolled past stayed decoded in memory, which on a
         // phone with 1 GB grows until the system ends the app. The system's own cache makes the second fetch of one instant.
@@ -224,16 +236,7 @@ namespace Gram
                 image.ImageFailed += (s, e) => Ui.ImageFailed(ImageUrl, e.ErrorMessage);
                 if (!_shaped)
                 {
-                    image.ImageOpened += (s, e) =>
-                    {
-                        if (image.PixelWidth <= 0 || _shaped) return;
-                        _shaped = true;
-                        double ratio = (double)image.PixelHeight / image.PixelWidth;
-                        if (Math.Abs(ratio - Ratio) < 0.02) return;
-                        _ratio = ratio;
-                        PropertyChangedEventHandler h = PropertyChanged;
-                        if (h != null) { h(this, new PropertyChangedEventArgs("Height")); h(this, new PropertyChangedEventArgs("FeedHeight")); }
-                    };
+                    image.ImageOpened += (s, e) => Shape(image.PixelWidth, image.PixelHeight);
                 }
                 return image;
             }
@@ -253,21 +256,15 @@ namespace Gram
         {
             get
             {
+                BitmapImage ready = FeedAhead.Get(ImageUrl);
+                if (ready != null) return ready;   // fetched before the row came
+                if (!string.IsNullOrEmpty(ImageUrl)) FeedAhead.Asked(ImageUrl);
                 BitmapImage image = Ui.Image(ImageUrl, (int)FeedWidth, Ui.LowMemory ? 480 : 720);   // sharp at the width shown   // a preview, as the 8.1 Gram: small, the whole picture in the post   // a preview: smaller than the post page's picture
                 if (image == null) return null;
                 image.ImageFailed += (s, e) => Ui.ImageFailed(ImageUrl, e.ErrorMessage);
                 if (!_shaped)
                 {
-                    image.ImageOpened += (s, e) =>
-                    {
-                        if (image.PixelWidth <= 0 || _shaped) return;
-                        _shaped = true;
-                        double ratio = (double)image.PixelHeight / image.PixelWidth;
-                        if (Math.Abs(ratio - Ratio) < 0.02) return;
-                        _ratio = ratio;
-                        PropertyChangedEventHandler h = PropertyChanged;
-                        if (h != null) { h(this, new PropertyChangedEventArgs("Height")); h(this, new PropertyChangedEventArgs("FeedHeight")); }
-                    };
+                    image.ImageOpened += (s, e) => Shape(image.PixelWidth, image.PixelHeight);
                 }
                 return image;
             }
@@ -382,6 +379,23 @@ namespace Gram
         /// <summary>For the shared PersonRow: -1 is "new, no count" (Instagram does not say how many), drawn as a dot.</summary>
         public int UnreadMark { get { return Unread ? -1 : 0; } }
         public string Photo { get { return string.IsNullOrEmpty(Pic) ? null : Pic; } }
+
+        // the picture's address changes each time it is asked for: a row is not drawn again only for that
+        internal bool Same(Thread o) { return Id == o.Id && Title == o.Title && Preview == o.Preview && When == o.When && Unread == o.Unread && Muted == o.Muted && Folder == o.Folder && (Pic == null) == (o.Pic == null); }
+
+        /// <summary>The list on screen becomes the wanted one, touching only the rows that changed: nothing blinks when a message comes.</summary>
+        public static void Sync(System.Collections.ObjectModel.ObservableCollection<Thread> shown, System.Collections.Generic.IList<Thread> wanted)
+        {
+            for (int i = 0; i < wanted.Count; i++)
+            {
+                int at = -1;
+                for (int j = i; j < shown.Count && at < 0; j++) if (shown[j].Id == wanted[i].Id) at = j;
+                if (at < 0) { shown.Insert(i, wanted[i]); continue; }
+                if (at != i) shown.Move(at, i);
+                if (!ReferenceEquals(shown[i], wanted[i]) && !shown[i].Same(wanted[i])) shown[i] = wanted[i];
+            }
+            while (shown.Count > wanted.Count) shown.RemoveAt(shown.Count - 1);
+        }
     }
 
     public sealed class DirectItem : INotifyPropertyChanged
@@ -470,8 +484,7 @@ namespace Gram
         public Visibility TextVisibility { get { return string.IsNullOrEmpty(Text) ? Visibility.Collapsed : Visibility.Visible; } }
         public HorizontalAlignment Side { get { return Mine ? HorizontalAlignment.Right : HorizontalAlignment.Left; } }
         // square, as Windows Phone's Messaging: the tail says whose it is
-        // slightly rounded (decided 14/12/2026); the corner where the tail sits stays square so the tail joins it
-        public CornerRadius Corners { get { return new CornerRadius(TopTailVisibility == Visibility.Visible ? 0 : 8, 8, BottomTailVisibility == Visibility.Visible ? 0 : 8, 8); } }
+        public CornerRadius Corners { get { return new CornerRadius(0); } }
         public Thickness Gap
         {
             get

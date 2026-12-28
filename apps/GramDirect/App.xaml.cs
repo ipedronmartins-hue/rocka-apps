@@ -31,7 +31,7 @@ namespace Gram
             // back from the background: Gram may have newer cookies since
             this.Resuming += async (s, e) =>
             {
-                try { var session = await SharedSession.ImportAsync(); if (session != null && Core.Client != null) Core.Client.RestoreSession(session); } catch (Exception) { }
+                try { var session = await SharedSession.ImportAsync(); if (session != null && Core.Client != null) { string before = Core.Client.LiveKeys()?.Authorization; Core.Client.RestoreSession(session); if (Core.Client.LiveKeys()?.Authorization != before) AoVivo.Renew(); } } catch (Exception) { }
             };
             this.UnhandledException += (s, e) =>
             {
@@ -115,6 +115,7 @@ namespace Gram
         /// <summary>Instagram refused the session: Direct never signs in itself, so it sends to Gram.</summary>
         public static void ToLogin()
         {
+            AoVivo.Forget();
             Core.Ready = false;
             Ask("O Instagram pediu para entrares outra vez. Abre o Shutter e entra; depois volta ao Ping.");
         }

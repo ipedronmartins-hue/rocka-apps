@@ -126,7 +126,7 @@
                             </VisualStateGroup>
                         </VisualStateManager.VisualStateGroups>
                         <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" Padding="{TemplateBinding Padding}"
-                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" />
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -159,11 +159,11 @@
         <Setter Property="Padding" Value="0" />
         <Setter Property="MinHeight" Value="0" />
     </Style>
-    <!-- Metro: square buttons with a 2 px outline, inputs with a 2 px border -->
+    <!-- the button of 1709: a grey fill of the theme, no corners, no outline -->
     <Style TargetType="Button">
         <Setter Property="BorderThickness" Value="2" />
-        <Setter Property="BorderBrush" Value="{ThemeResource W11Text}" />
-        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="Background" Value="{ThemeResource W11Control}" />
         <Setter Property="Foreground" Value="{ThemeResource W11Text}" />
         <Setter Property="Padding" Value="14,6" />
     </Style>
@@ -208,7 +208,7 @@
                         <ContentPresenter x:Name="HeaderContentPresenter" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}"
                                           Foreground="{ThemeResource W11Text2}" FontSize="14" Margin="0,0,0,6" Visibility="Collapsed" x:DeferLoadStrategy="Lazy" />
                         <Border x:Name="Frame" Grid.Row="1" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" />
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="0" />
                         <ScrollViewer x:Name="ContentElement" Grid.Row="1" Margin="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}"
                                       Foreground="{TemplateBinding Foreground}" IsTabStop="False" ZoomMode="Disabled" AutomationProperties.AccessibilityView="Raw"
                                       HorizontalScrollMode="{TemplateBinding ScrollViewer.HorizontalScrollMode}" HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"

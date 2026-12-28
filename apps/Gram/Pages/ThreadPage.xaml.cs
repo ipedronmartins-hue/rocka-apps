@@ -9,20 +9,21 @@ using Windows.UI.Xaml.Navigation;
 
 namespace Gram
 {
-    // a direct conversation: read on opening and every ten seconds while it is on screen
+    // a direct conversation: read on opening, when the live connection says there is something new, and every ten seconds without that connection
     public sealed partial class ThreadPage : Page
     {
         private readonly ObservableCollection<DirectItem> _items = new ObservableCollection<DirectItem>();
         private readonly DispatcherTimer _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(10) };
         private ThreadArgs _args;
-        private bool _busy;
+        private bool _busy, _again;
+        private DateTime _readAt;
         private string _lastId, _seenId;
 
         public ThreadPage()
         {
             this.InitializeComponent();
             Items.ItemsSource = _items;
-            _timer.Tick += (s, e) => Load(false);
+            _timer.Tick += (s, e) => { if (!AoVivo.On || (DateTime.UtcNow - _readAt).TotalSeconds > 60) Load(false); };   // live: only a look now and then
             Loaded += (s, e) => Input_TextChanged(null, null);
         }
 
@@ -35,12 +36,57 @@ namespace Gram
             PaintQuiet();
             if (_args.ThreadId != null) { Load(true); _timer.Start(); }
             else Status.Text = "Escreve a primeira mensagem.";
+            AoVivo.Arrived -= Live_Arrived; AoVivo.Arrived += Live_Arrived;
+            AoVivo.Writes -= Live_Writes; AoVivo.Writes += Live_Writes;
+            AoVivo.Start();
+        }
+
+        private void Live_Arrived(string thread, bool seen)
+        {
+            if (!_active || _args == null || _args.ThreadId == null || (thread != null && thread != _args.ThreadId)) return;
+            if (!seen) StopWriting();
+            Soon(seen ? 8 : 4);
+        }
+
+        // the first is read at once; in a burst, once every four seconds (eight when it is only a "seen")
+        private async void Soon(int apart)
+        {
+            if (_again || !AoVivo.MayRead) return;
+            _again = true;
+            double wait = apart - (DateTime.UtcNow - _readAt).TotalSeconds;
+            await Task.Delay(wait > 0.15 ? (int)(wait * 1000) : 150);
+            for (int i = 0; i < 40 && (_busy || _texting); i++) await Task.Delay(300);   // what is being read now may not have it yet
+            _again = false;
+            if (_active && AoVivo.MayRead) Load(false);
+        }
+
+        private int _writing;
+        private bool _texting;   // a text on its way: read after it, or it would show twice
+
+        private async void Live_Writes(Mqttot.Writing w)
+        {
+            if (!_active || _args == null || w.Thread != _args.ThreadId || _sending || _args.Pending) return;
+            if (!w.On) { StopWriting(); return; }
+            string says = Rocka.Lang.L("a escrever...");
+            if (Status.Text.Length > 0 && Status.Text != says) return;   // an error or a send in progress is worth more
+            Status.Text = says;
+            int turn = ++_writing;
+            await Task.Delay(w.Milliseconds);
+            if (turn == _writing) StopWriting();
+        }
+
+        private void StopWriting()
+        {
+            _writing++;
+            if (Status.Text == Rocka.Lang.L("a escrever...")) Status.Text = string.Empty;
         }
 
         protected override void OnNavigatedFrom(NavigationEventArgs e)
         {
             _timer.Stop();
             _active = false;
+            AoVivo.Arrived -= Live_Arrived;
+            AoVivo.Writes -= Live_Writes;
             StopPlaying();
             if (_player != null) { _player.Dispose(); _player = null; }
             if (_rec != null) FinishRecording(false);
@@ -88,6 +134,7 @@ namespace Gram
         {
             if (_busy || _args == null || _args.ThreadId == null) return;
             _busy = true;
+            _readAt = DateTime.UtcNow;
             if (first) Status.Text = "a carregar...";
             try
             {
@@ -118,6 +165,9 @@ namespace Gram
                             while (_items.Count > 0 && _items[_items.Count - 1].IsDay) _items.RemoveAt(_items.Count - 1);
                             for (int i = anchor + 1; i < list.Count; i++) _items.Add(list[i]);
                         }
+                        else if (list[anchor].Mine)
+                            // it was already here when the sent one was added as "local"
+                            for (int i = _items.Count - 1; i >= 0; i--) if (_items[i].Id == "local" && _items[i].Text == list[anchor].Text) _items.RemoveAt(i);
                         if (atEnd && _items.Count > 0)
                         {
                             Items.UpdateLayout();
@@ -159,7 +209,7 @@ namespace Gram
                     Task mark = Ig.MarkReadAsync(_args.ThreadId, newest.Id);
                 }
                 if (_timer.Interval.TotalSeconds > 10) _timer.Interval = TimeSpan.FromSeconds(10);
-                if (!_sending) Status.Text = _args.Pending ? Rocka.Lang.L("Pedido de mensagem: aceita-o na lista para responder.") : string.Empty;
+                if (!_sending && Status.Text != Rocka.Lang.L("a escrever...")) Status.Text = _args.Pending ? Rocka.Lang.L("Pedido de mensagem: aceita-o na lista para responder.") : string.Empty;
             }
             catch (IgException ex)
             {
@@ -179,6 +229,7 @@ namespace Gram
             if (_args == null) return;
             if (text.Length == 0) { if (!_sending) StartRecording(); return; }   // an empty box: the button is the microphone
             if (_args.Pending) { Status.Text = Rocka.Lang.L("Pedido de mensagem: aceita-o na lista para responder."); return; }
+            _texting = true;
             Send.IsEnabled = false;
             Status.Text = "a enviar...";
             try
@@ -207,6 +258,7 @@ namespace Gram
                 Status.Text = ex.Unsure ? ex.Message : "Não enviada. " + Rocka.Falhas.Say(ex);
             }
             catch (Exception ex) { Status.Text = "Não enviada: " + Friendly.Pt(Rocka.Falhas.Say(ex)); }
+            _texting = false;
             Send.IsEnabled = true;
         }
 

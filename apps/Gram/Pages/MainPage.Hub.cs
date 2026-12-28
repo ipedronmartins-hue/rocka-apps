@@ -148,6 +148,7 @@ namespace Gram
             Thread t = _opened;
             _opened = null;
             if (t == null) return;
+            foreach (Thread same in _threadsAll) if (same.Id == t.Id) same.Unread = false;   // the row on screen may be an older copy
             t.Unread = false;   // and it may have been silenced in there: its row is drawn again
             int at = _threads.IndexOf(t);
             if (at >= 0) _threads[at] = t; else ApplyThreads();
@@ -228,7 +229,11 @@ namespace Gram
                 Ig.Page<Post> page = await Ig.GridAsync(Ig.Reels, Ig.MyId, null);
                 List<Post> reels = page.Items.Where(p => p != null && p.Slides != null && p.Slides.Count > 0 && p.First.IsVideo).ToList();
                 if (reels.Count == 0) Say(Rocka.Lang.L("O Instagram não mandou reels. Tenta daqui a pouco."));
-                else DrawReels(reels, page.Next);
+                else
+                {
+                    DrawReels(reels, page.Next);
+                    if (ReelAhead.Many > 1 && _hub.Panel == Reels && Frame != null && Frame.Content == this) ReelAhead.Want(reels.Take(1), true);   // the large one, most likely touched; not with mobile data
+                }
             });
             _reelsBusy = false;
             _reelsLoaded = ReelTiles.Children.Count > 0;   // nothing came: tried again the next time the person gets here

@@ -56,6 +56,7 @@ namespace Gram
         private static void Check(string what, uint status, bool ok, string message)
         {
             Log(what, status, ok ? null : message);
+            if (what == "mensagens" || what == "conversa") AoVivo.Answered((int)status, ok);
             if (ok) { if (!SharedSession.IsDirect && Core.Ready) Rocka.Passos.Session("gram", "gram.entrar", true); return; }   // one writer: the Gram, whose account it is
             bool login;
             string sentence = Friendly.Explain(what, status, message, out login);
@@ -462,6 +463,7 @@ namespace Gram
             DateTime asked = DateTime.UtcNow;
             InstagramDirectInbox inbox = await Off(() => Client.GetDirectInboxAsync());
             Check("mensagens", inbox.StatusCode, inbox.IsSuccess, inbox.Message);
+            AoVivo.Point(inbox.Seq, inbox.SnapshotAt);
             List<Thread> list = new List<Thread>();
             foreach (InstagramDirectThread t in inbox.Threads)
             {

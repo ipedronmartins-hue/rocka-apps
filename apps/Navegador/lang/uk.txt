@@ -190,3 +190,7 @@ The password does not open this backup.	Пароль не відкриває ц�
 This was kept by a newer version of this app. Update it first.	Це зберегла новіша версія застосунку. Спершу онови його.
 The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Запис попереднього відновлення пошкоджений, скасувати його вже не можна. Вибери «усе гаразд», щоб продовжити.
 One part was put back by another version of this app. Update it and try again.	Одну частину відновила інша версія застосунку. Онови його і спробуй ще раз.
+Saved. Open Reddit to finish the post.	Збережено. Відкрий Reddit, щоб завершити допис.
+The engine stopped.	Рушій зупинився.
+Tap here to close the app, then open it again.	Торкнись тут, щоб закрити програму, і відкрий її знову.
+Tap here to try again.	Торкнись тут, щоб спробувати ще раз.

@@ -88,7 +88,7 @@
                                                     <ColumnDefinition Width="*" />
                                                     <ColumnDefinition Width="Auto" />
                                                 </Grid.ColumnDefinitions>
-                                                <TextBox PlaceholderText="a tua resposta" AcceptsReturn="True" TextWrapping="Wrap" MaxHeight="120" MinHeight="44" BorderThickness="0,0,0,2" BorderBrush="{StaticResource Brand}" Background="#66000000" Foreground="White" FontFamily="Segoe UI" FontSize="16" InputScope="Chat" />
+                                                <TextBox PlaceholderText="a tua resposta" AcceptsReturn="True" TextWrapping="Wrap" MaxHeight="120" MinHeight="44" FontFamily="Segoe UI" FontSize="16" InputScope="Chat" />
                                                 <Button Grid.Column="1" Style="{StaticResource RkAction}" Foreground="{StaticResource Brand}" Content="&#xE724;" AutomationProperties.Name="enviar" FontSize="20" Width="48" VerticalAlignment="Bottom" Click="SocialSend_Click" />
                                             </Grid>
                                             <TextBlock Visibility="Collapsed" FontFamily="Segoe UI" FontSize="13" Foreground="{ThemeResource RkMuted}" Margin="10,0,0,8" TextWrapping="Wrap" />

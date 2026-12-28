@@ -19,6 +19,7 @@ namespace Noticias
         protected override void OnBackgroundActivated(Windows.ApplicationModel.Activation.BackgroundActivatedEventArgs args)
         {
             base.OnBackgroundActivated(args);
+            if (Rocka.Atualiza.Serve(args, Renovar.TudoAsync)) return;
             Rocka.Copia.Serve(args, MinhaCopia.Make);   // the backup, asked by the Cortana
         }
 

@@ -2,7 +2,7 @@
     x:Class="Zap.SettingsPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+    Background="{ThemeResource RkPage}">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -22,6 +22,8 @@
                     <ToggleSwitch x:Name="AlwaysSwitch" Header="Sempre ligado" OnContent="mensagens na hora" OffContent="desligado" Toggled="Always_Toggled" />
                     <TextBlock Style="{StaticResource Caption}" Text="Usa a localização (só a da rede, raramente) para o telemóvel não adormecer a app. Gasta mais bateria e mostra o ícone da localização. A poupança de bateria e fechar a app no seletor desligam-no até a voltares a abrir." />
                     <TextBlock x:Name="AlwaysState" Style="{StaticResource Caption}" Foreground="{StaticResource ZapGreenBrush}" Margin="0,6,0,0" />
+                    <ToggleSwitch x:Name="OnlineSwitch" Header="Mostrar que estás online e a escrever" OnContent="ligado" OffContent="desligado" Margin="0,14,0,0" Toggled="Online_Toggled" />
+                    <TextBlock Style="{StaticResource Caption}" Text="Só enquanto tens uma conversa aberta. Desligado, também não vês quando os outros estão online ou a escrever." />
                     <ToggleSwitch x:Name="EnterSwitch" Header="A tecla Enter envia" OnContent="ligado" OffContent="desligado" Margin="0,14,0,0" Toggled="Enter_Toggled" />
                     <ToggleSwitch x:Name="TileSwitch" Header="Tile privado (só o número de mensagens)" OnContent="ligado" OffContent="desligado" Margin="0,14,0,0" Toggled="Tile_Toggled" />
                     <Slider x:Name="SizeSlider" Header="Tamanho do texto" Minimum="13" Maximum="22" StepFrequency="1" Margin="0,6,0,0" ValueChanged="Size_Changed" />

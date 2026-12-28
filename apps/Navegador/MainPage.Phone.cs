@@ -78,7 +78,29 @@ namespace Navegador
             KeepRunning();
             Splash.Visibility = Visibility.Collapsed;
             if (!Browser.IsSite) Bar.Visibility = Start.Visibility = Visibility.Visible;   // a site's own app has neither
-            ShowNotice(Rocka.Lang.L(StoppedText));
+            Fatal(Rocka.Lang.L(StoppedText));
+        }
+
+        // nothing works any more. A site's own app has no bar and no start page to fall back on: the words stay, and a touch closes the app
+        private void Fatal(string text)
+        {
+            if (!Browser.IsSite) { ShowNotice(text); return; }
+            Splash.Visibility = Visibility.Collapsed;   // it would hide the words
+            if (text == Rocka.Lang.L(StoppedText)) text = Rocka.Lang.L("O motor parou.");
+            ShowNotice(text + " " + Rocka.Lang.L("Toca aqui para fechar a app e abre-a outra vez."), () => Application.Current.Exit(), true);
+        }
+
+        private bool _offline;
+
+        // a site's own app has no reload button: without a network the words stay until a touch tries again, or a page comes
+        private void SiteOffline()
+        {
+            bool off = false;
+            try { off = Windows.Networking.Connectivity.NetworkInformation.GetInternetConnectionProfile() == null; } catch (Exception) { }
+            if (off == _offline || _stopped) return;
+            _offline = off;
+            if (!off) { Notice.Visibility = Visibility.Collapsed; return; }
+            ShowNotice(Rocka.Lang.L("Sem ligação à internet.") + " " + Rocka.Lang.L("Toca aqui para tentar outra vez."), () => { _offline = false; if (_started && _current != null) Engine.venetium_w10m_tab_reload(_current.Id); }, true);
         }
 
         // said, never a reason not to try: the address may be in the house's own network

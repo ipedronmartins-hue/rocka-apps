@@ -18,6 +18,8 @@ namespace Zap.Host.Models
         public string QuotedSender { get; set; }
         public string QuotedText { get; set; }
         public bool QuotedFromMe { get; set; }
+        /// <summary>The people named with @ in the text, as their group knows them.</summary>
+        public List<string> Mentions { get; set; }
         public long Created { get; set; }
         public bool Failed { get; set; }
         /// <summary>Answered from an alert or from the Cortana: "enviar" was touched there and no page is open to touch again.</summary>
@@ -313,7 +315,8 @@ namespace Zap.Host.Models
                 Id = e.Id, ChatJid = e.ChatJid, Text = e.Text, QuotedId = e.QuotedId, QuotedSender = e.QuotedSender,
                 QuotedText = e.QuotedText, QuotedFromMe = e.QuotedFromMe, Created = e.Created, Failed = e.Failed, Auto = e.Auto,
                 Typed = e.Typed, Tries = e.Tries, Since = e.Since, MediaType = e.MediaType, Mime = e.Mime, FileName = e.FileName, Caption = e.Caption, Thumb = e.Thumb,
-                Width = e.Width, Height = e.Height, Seconds = e.Seconds, Pieces = e.Pieces
+                Width = e.Width, Height = e.Height, Seconds = e.Seconds, Pieces = e.Pieces,
+                Mentions = e.Mentions == null ? null : new List<string>(e.Mentions)
             };
         }
     }

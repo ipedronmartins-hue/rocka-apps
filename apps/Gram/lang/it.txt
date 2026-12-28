@@ -501,3 +501,4 @@ Made by Rocka, not for profit.	Fatto da Rocka, senza scopo di lucro.
 close	chiudi
 message from {0}	messaggio da {0}
 Instagram did not confirm it. It may have been sent: look in the conversation before trying again.	Instagram non l'ha confermato. Potrebbe essere stato inviato: guarda nella conversazione prima di riprovare.
+typing...	sta scrivendo...

@@ -5,7 +5,7 @@
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   IgnorableNamespaces="uap mp">
 
-  <Identity Name="Rocka.Cortana" Publisher="CN=Rocka" Version="1.6.90.0" />
+  <Identity Name="Rocka.Cortana" Publisher="CN=Rocka" Version="1.6.94.0" />
   <mp:PhoneIdentity PhoneProductId="ab469b19-9932-4ae4-b0a9-87bbf8863777" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 
   <Properties>
@@ -37,6 +37,8 @@
         </uap:InitialRotationPreference>
       </uap:VisualElements>
       <Extensions>
+        <!-- the home asks for the news and the weather again without opening the app -->
+        <uap:Extension Category="windows.appService"><uap:AppService Name="rocka.atualiza" /></uap:Extension>
         <uap:Extension Category="windows.protocol"><uap:Protocol Name="rocka-aura"><uap:DisplayName>Aura</uap:DisplayName></uap:Protocol></uap:Extension>
         <!-- what other apps ask the phone's own Cortana (docs/auditoria-shell.md): the words are never read, she only opens -->
         <uap:Extension Category="windows.protocol"><uap:Protocol Name="ms-cortana"><uap:DisplayName>Aura</uap:DisplayName></uap:Protocol></uap:Extension>

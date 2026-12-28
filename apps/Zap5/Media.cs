@@ -92,6 +92,65 @@ namespace Zap
             return wav;
         }
 
+        private static readonly System.Threading.SemaphoreSlim _one = new System.Threading.SemaphoreSlim(1);   // one sticker at a time: each is a megabyte while it is opened
+
+        /// <summary>
+        /// A sticker as a PNG the phone can show: WebP, which it cannot, is opened by our own decoder and kept small. Null when it is of a kind
+        /// that has no picture inside (a drawn animation).
+        /// </summary>
+        public static async Task<StorageFile> StickerAsync(ZapClient client, ZapMessage message)
+        {
+            if ((message.Media.MimeType ?? string.Empty).IndexOf("was", StringComparison.OrdinalIgnoreCase) >= 0) return null;
+            StorageFolder folder = await FolderAsync();
+            string name = Safe(message.Id) + ".sticker.png";
+            StorageFile png = await folder.TryGetItemAsync(name) as StorageFile;
+            if (png != null && (await png.GetBasicPropertiesAsync()).Size > 0) return png;
+            await _one.WaitAsync();
+            try
+            {
+                StorageFile file = await FileAsync(client, message);
+                byte[] data = (await FileIO.ReadBufferAsync(file)).ToArray();
+                if (data.Length < 12 || data[0] != 'R' || data[8] != 'W') return file;   // a PNG or a JPEG sent as one: as it is
+                WebP picture = await Task.Run(() => WebP.Decode(data));
+                using (InMemoryRandomAccessStream stream = new InMemoryRandomAccessStream())
+                {
+                    Windows.Graphics.Imaging.BitmapEncoder encoder = await Windows.Graphics.Imaging.BitmapEncoder.CreateAsync(Windows.Graphics.Imaging.BitmapEncoder.PngEncoderId, stream);
+                    encoder.SetPixelData(Windows.Graphics.Imaging.BitmapPixelFormat.Bgra8, Windows.Graphics.Imaging.BitmapAlphaMode.Straight, (uint)picture.Width, (uint)picture.Height, 96, 96, picture.Pixels);
+                    double less = 480.0 / Math.Max(picture.Width, picture.Height);
+                    if (less < 1)
+                    {
+                        encoder.BitmapTransform.ScaledWidth = (uint)Math.Max(1, picture.Width * less);
+                        encoder.BitmapTransform.ScaledHeight = (uint)Math.Max(1, picture.Height * less);
+                        encoder.BitmapTransform.InterpolationMode = Windows.Graphics.Imaging.BitmapInterpolationMode.Fant;
+                    }
+                    await encoder.FlushAsync();
+                    byte[] small = new byte[stream.Size];
+                    stream.Seek(0);
+                    await stream.ReadAsync(small.AsBuffer(), (uint)small.Length, InputStreamOptions.None);
+                    png = await folder.CreateFileAsync(name, CreationCollisionOption.ReplaceExisting);
+                    await FileIO.WriteBytesAsync(png, small);
+                }
+                return png;
+            }
+            finally { _one.Release(); }
+        }
+
+        /// <summary>What was kept of messages that disappeared goes with them.</summary>
+        public static async void Forget(System.Collections.Generic.IList<string> ids)
+        {
+            try
+            {
+                StorageFolder folder = await FolderAsync();
+                System.Collections.Generic.HashSet<string> gone = new System.Collections.Generic.HashSet<string>(ids.Where(i => !string.IsNullOrEmpty(i)).Select(Safe));
+                foreach (StorageFile file in await folder.GetFilesAsync())
+                {
+                    int dot = file.Name.IndexOf('.');
+                    if (dot > 0 && gone.Contains(file.Name.Substring(0, dot))) await file.DeleteAsync(StorageDeleteOption.PermanentDelete);
+                }
+            }
+            catch (Exception ex) { AppCore.Log.Warn("temporarias: ficheiros por apagar", ex); }
+        }
+
         public static async Task<BitmapImage> ThumbAsync(string base64)
         {
             byte[] bytes = Convert.FromBase64String(base64);

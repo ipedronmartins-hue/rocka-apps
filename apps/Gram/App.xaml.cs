@@ -31,6 +31,8 @@ namespace Gram
             // leaving the app: the cookies as they are now, for Gram Direct
             this.EnteredBackground += async (s, e) =>
             {
+                FeedAhead.Clear();
+                ReelAhead.Want(new Post[0], false);
                 var d = e.GetDeferral();
                 try { await SharedSession.ExportAsync(); } finally { d.Complete(); }
             };
@@ -137,6 +139,7 @@ namespace Gram
             Windows.UI.ViewManagement.ApplicationView.GetForCurrentView().TryResizeView(new Windows.Foundation.Size(360, 616));
             await System.Threading.Tasks.Task.Delay(400);
 #endif
+            ReelAhead.Sweep();
             Ui.Width = Window.Current.Bounds.Width;
             try { Ui.Scale = Windows.Graphics.Display.DisplayInformation.GetForCurrentView().RawPixelsPerViewPixel; } catch (Exception) { }
             int tab;

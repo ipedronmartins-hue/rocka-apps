@@ -353,3 +353,169 @@ Made by Rocka, not for profit.	Зробив Rocka, без прибутку.
 The reply is not confirmed yet. It goes by itself once connected:	Відповідь ще не підтверджена. Вона надійде сама, щойно з'явиться зв'язок:
 I do not know if the reply went. Look in the conversation before sending it again:	Не знаю, чи відповідь надіслано. Перевір у розмові, перш ніж повторювати:
 The reply is not confirmed yet. Open Relay for it to go:	Відповідь ще не підтверджена. Відкрий Relay, щоб вона пішла:
+you	ти
+document	документ
+photo	фото
+contact	контакт
+contacts	контакти
+{0} contacts	Контактів: {0}
+location	місце
+live location	місце наживо
+tap to see it on the map	торкнись, щоб побачити на карті
+call	дзвінок
+group invitation	запрошення до групи
+new messages	нові повідомлення
+hour	година
+hours	годин
+days	днів
+typing…	пише…
+recording…	записує…
+last seen: 	був(ла): 
+group · tap to see who is in it	група · торкнись, щоб побачити учасників
+{0} members	Учасників: {0}
+only administrators write	пишуть лише адміністратори
+Messages disappear after {0}	Повідомлення зникають через {0}
+administrator	адміністратор
+WhatsApp did not answer. Check the connection and try again.	WhatsApp не відповів. Перевір з'єднання і спробуй ще раз.
+I could not see the members: 	Не вдалося побачити учасників: 
+Show that you are online and typing	Показувати, що ти онлайн і пишеш
+Only while a conversation is open. When off, you do not see when others are online or typing either.	Лише поки відкрита розмова. Якщо вимкнено, ти теж не бачиш, коли інші онлайн або пишуть.
+go to the end	до кінця
+send a message	надіслати повідомлення
+call them	зателефонувати
+save to People	зберегти в Контактах
+no number	без номера
+There is no maps app to open the location.	Немає застосунку карт, щоб відкрити місце.
+I could not open the map: 	Не вдалося відкрити карту: 
+I could not open the files: 	Не вдалося відкрити файли: 
+question	запитання
+several can be chosen	можна вибрати кілька
+option	варіант
+New poll	Нове опитування
+poll	опитування
+The question is missing.	Бракує запитання.
+At least two options are needed.	Потрібно щонайменше два варіанти.
+Some options are repeated.	Є однакові варіанти.
+write here	пиши тут
+colour	колір
+New status	Новий статус
+post	опублікувати
+add people	додати людей
+add	додати
+Choose who joins.	Вибери, хто увійде.
+Type a number	Ввести номер
+creating the group...	створюю групу...
+adding...	додаю...
+Not everyone was added	Додано не всіх
+Group created	Групу створено
+Not added, perhaps because they only accept invitations: 	Не додано, можливо, вони приймають лише запрошення: 
+You can send them the group link.	Можеш надіслати їм посилання на групу.
+It was not done	Не виконано
+create	створити
+number	номер
+new group	нова група
+group name	назва групи
+There are no contacts to show. Tap "number" to type one.	Немає контактів. Торкнись «номер», щоб ввести.
+open the conversation	відкрити розмову
+remove as administrator	забрати права адміністратора
+make administrator	зробити адміністратором
+remove from the group	вилучити з групи
+Remove from the group?	Вилучити з групи?
+{0} stops getting this group's messages, and the group will know.	{0} більше не отримуватиме повідомлень цієї групи, і група про це дізнається.
+remove	вилучити
+removing...	вилучаю...
+leaving...	виходжу...
+copy the group link	копіювати посилання на групу
+cancel the link and make a new one	скасувати посилання і створити нове
+Cancel the link?	Скасувати посилання?
+Whoever has the old link can no longer join with it.	За старим посиланням більше не можна буде увійти.
+cancel it	скасувати його
+WhatsApp did not give the link.	WhatsApp не дав посилання.
+Link copied	Посилання скопійовано
+Whoever has it can join the group. Paste it in a conversation.	Хто його має, може увійти до групи. Встав його в розмову.
+Group name	Назва групи
+Group description	Опис групи
+description	опис
+Disappearing messages	Тимчасові повідомлення
+disappearing messages	тимчасові повідомлення
+New messages disappear for everyone after:	Нові повідомлення зникають для всіх через:
+never	ніколи
+everyone	усі
+only administrators	лише адміністратори
+Who can write	Хто може писати
+who can write	хто може писати
+Who can change the group	Хто може змінювати групу
+who can change the group	хто може змінювати групу
+The name, the description and disappearing messages.	Назва, опис і тимчасові повідомлення.
+Leave the group?	Вийти з групи?
+You stop getting its messages, and the group will know. To come back, someone has to add you. The conversation stays here.	Ти більше не отримуватимеш повідомлень, і група про це дізнається. Щоб повернутися, хтось має тебе додати. Розмова залишиться тут.
+leave	вийти
+invite	запросити
+change the name	змінити назву
+change the description	змінити опис
+leave the group	вийти з групи
+seen by {0}	переглянули: {0}
+checking who can see your status...	перевіряю, хто може бачити твої статуси...
+There is no one to show the status to: this phone does not know your WhatsApp contacts yet.	Нема кому показати статус: цей телефон ще не знає твоїх контактів WhatsApp.
+Only for those you chose in WhatsApp: {0}.	Лише для вибраних у WhatsApp: {0}.
+For your contacts, except those you left out: {0}.	Для твоїх контактів, крім виключених: {0}.
+For your contacts: {0}.	Для твоїх контактів: {0}.
+It disappears after 24 hours.	Зникає через 24 години.
+The status was not posted	Статус не опубліковано
+posting... (the first time takes longer)	публікую... (перший раз довше)
+Post this photo?	Опублікувати це фото?
+Post this video?	Опублікувати це відео?
+A status can last 90 seconds at most: trim the video first in Photos.	Статус триває щонайбільше 90 секунд: спершу обріж відео у Фото.
+The video is too big, even reduced.	Відео завелике, навіть зменшене.
+Who saw it	Хто переглянув
+No one yet, as far as is known. Those with read receipts off do not show.	Поки що ніхто, наскільки відомо. Хто вимкнув звіти про прочитання, не показується.
+Delete the status?	Видалити статус?
+It disappears for everyone you showed it to.	Зникне для всіх, кому ти його показав.
+The status was not deleted	Статус не видалено
+write	написати
+blocked by you	заблоковано тобою
+sending the poll...	надсилаю опитування...
+The poll was not sent: 	Опитування не надіслано: 
+Blocked	Заблоковано
+You blocked {0}. To write to them you have to unblock them.	Ти заблокував {0}. Щоб писати, треба розблокувати.
+unblock	розблокувати
+blocking...	блокую...
+unblocking...	розблоковую...
+block	заблокувати
+Block?	Заблокувати?
+{0} can no longer call or write to you on WhatsApp, on any of your devices. They are not told.	{0} більше не зможе дзвонити й писати тобі у WhatsApp на жодному з твоїх пристроїв. Сповіщення не буде.
+see and manage the group	переглянути й керувати групою
+blocked people	заблоковані люди
+Blocked people	Заблоковані люди
+No connection to WhatsApp: I could not see the list.	Немає з'єднання з WhatsApp: не вдалося побачити список.
+You have no one blocked. Blocking is in a conversation's menu.	Ти нікого не заблокував. Блокувати можна в меню розмови.
+Unblocked: 	Розблоковано: 
+has blocked you	заблокував(ла) тебе
+only joins by invitation; send them the group link	лише за запрошенням; надішли посилання на групу
+has no WhatsApp or is no longer in the group	не має WhatsApp або вже не в групі
+left recently; send them the group link	нещодавно вийшов(ла); надішли посилання на групу
+is already in the group	уже в групі
+the group is full	група заповнена
+WhatsApp did not accept (	WhatsApp не прийняв (
+WhatsApp did not accept it	WhatsApp не прийняв це
+WhatsApp did not give the link	WhatsApp не дав посилання
+WhatsApp did not create the group	WhatsApp не створив групу
+WhatsApp did not confirm the group. See whether it is in the list before trying again.	WhatsApp не підтвердив групу. Перевір список, перш ніж спробувати ще раз.
+: no answer. Check the connection; it may have been done.	: немає відповіді. Перевір з'єднання; можливо, все зроблено.
+: you are not allowed to do this (perhaps only administrators can).	: у тебе немає дозволу (можливо, лише адміністратори).
+: it no longer exists, or you are no longer in it.	: більше не існує, або ти вже не учасник.
+: something in what you wrote is not allowed.	: щось у тексті не дозволено.
+: too many requests in a short time; wait a little.	: забагато запитів за короткий час; зачекай трохи.
+I could not confirm who you have blocked; try again.	Не вдалося перевірити, кого ти заблокував; спробуй ще раз.
+There is someone you hide your status from that I cannot identify here. Post from the main phone.	Ти приховуєш статуси від когось, кого я тут не можу визначити. Публікуй з основного телефону.
+WhatsApp did not say who can see your status; try again.	WhatsApp не повідомив, хто може бачити твої статуси; спробуй ще раз.
+I did not understand your setting for who sees your status. Post from the main phone.	Я не зрозумів твоє налаштування, хто бачить статуси. Публікуй з основного телефону.
+There is no one to show the status to.	Нема кому показати статус.
+I do not know whether it was posted	Невідомо, чи опубліковано
+Deleted, but perhaps not for everyone	Видалено, але, можливо, не для всіх
+It was posted from another device, and this one does not know to whom. Check on the main phone.	Його опубліковано з іншого пристрою, і цей не знає, для кого. Перевір на основному телефоні.
+Those who have not seen it yet no longer can.	Хто ще не бачив, більше не зможе переглянути.
+You left the group.	Ти вийшов(ла) з групи.
+WhatsApp did not confirm; it may have been sent. Check on another device before repeating.	WhatsApp не підтвердив; можливо, надіслано. Перевір на іншому пристрої, перш ніж повторювати.
+This person is blocked: unblock them to write to them.	Цю людину заблоковано: розблокуй, щоб писати.
+I could not prepare the status for anyone; try again.	Не вдалося підготувати статус ні для кого; спробуй ще раз.

@@ -103,7 +103,7 @@ namespace Unison.Socket.Messages
 
                 // A receipt about our own message names the other party in "recipient"; one
                 // about theirs names them in "from".
-                var remoteJid = !isFromMe || JidUtils.IsGroup(from) ? from : recipient;
+                var remoteJid = !isFromMe || JidUtils.IsGroup(from) || JidUtils.IsStatusBroadcast(from) ? from : recipient;
                 var fromMe = string.IsNullOrEmpty(recipient) || ((type == "retry" || type == "sender") && isFromMe);
 
                 var ids = ReadMessageIds(node);
@@ -271,7 +271,8 @@ namespace Unison.Socket.Messages
             // A request from the account rather than from one of its devices means the primary
             // asked, and the whole fan-out is suspect: rc14 sends the message to everyone again
             // instead of to a single device, which is what clears the first-message failure.
-            var toEveryone = JidUtils.GetDevice(requester) == 0;
+            // A status is the exception: nothing here knows its audience, so only who asked gets it again.
+            var toEveryone = JidUtils.GetDevice(requester) == 0 && !JidUtils.IsStatusBroadcast(remoteJid);
             var target = toEveryone ? null : new RelayParticipant { Jid = requester, Count = count };
 
             try

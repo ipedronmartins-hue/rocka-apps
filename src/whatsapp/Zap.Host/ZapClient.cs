@@ -36,7 +36,7 @@ namespace Zap.Host
         WaitingForCode
     }
 
-    public sealed class ZapClient : IDisposable
+    public sealed partial class ZapClient : IDisposable
     {
         private static readonly Task Done = Task.FromResult(true);
         private static readonly TimeSpan AuthSaveDelay = TimeSpan.FromSeconds(2);
@@ -658,6 +658,7 @@ namespace Zap.Host
             Exception last = null;
             int refusals = 0, closes = _closes;
             bool flying = false, unsure = false;   // a try with no answer may have reached the server
+            bool away = false;   // one left the phone whole and was never answered
             try
             {
             for (int attempt = 0; attempt < 4; attempt++)
@@ -709,9 +710,11 @@ namespace Zap.Host
                         continue;
                     }
                     if (live) return sent;
+                    away = true;
                     _log.Info("envio: sem resposta depois de enviar " + id + ", a religar e reenviar");
                     Task again = ReopenUnlessLeftAsync(closes);
                 }
+                catch (Unison.Socket.UseCases.Messages.RelayMessageUseCase.NobodyToReceiveException) { throw new InvalidOperationException("Não consegui preparar o estado para ninguém; tenta outra vez."); }
                 catch (OperationCanceledException) when (stop.IsCancellationRequested) { throw; }   // an upload that took too long comes as one too: that is a failed try
                 catch (Exception ex)
                 {
@@ -724,10 +727,16 @@ namespace Zap.Host
             finally { TaskCompletionSource<string> gone; _acks.TryRemove(id, out gone); }
             if (refusals >= 2 && unsure) lock (_doubts) _doubts.Add(id);
             if (refusals >= 2) throw new SendRefusedException("Nao enviada: " + last.Message);
+            if (away) throw new MaybeSentException();
             throw new InvalidOperationException("Nao enviada: " + (last != null ? last.GetBaseException().Message : "a ligacao nao respondeu"));
         }
 
         // ---- envio ----
+
+        /// <summary>It left the phone and WhatsApp never said whether it took it.</summary>
+        public sealed class MaybeSentException : InvalidOperationException { public MaybeSentException() : base("O WhatsApp não confirmou; pode ter sido enviado. Vê noutro aparelho antes de repetires.") { } }
+
+        private const string BlockedWords = "Esta pessoa está bloqueada: desbloqueia-a para lhe escreveres.";
 
         /// <summary>WhatsApp answered no: trying again by itself would only be refused again.</summary>
         public sealed class SendRefusedException : Exception { public SendRefusedException(string message) : base(message) { } }
@@ -751,12 +760,13 @@ namespace Zap.Host
         /// Writes the message down before anything is tried (it survives leaving the conversation and closing the app) and
         /// gives it the id it will always have.
         /// </summary>
-        public OutboxEntry Queue(string jid, string text, ZapMessage replyTo, bool auto = false, bool typed = false)
+        public OutboxEntry Queue(string jid, string text, ZapMessage replyTo, bool auto = false, bool typed = false, List<string> mentions = null)
         {
             OutboxEntry entry = new OutboxEntry
             {
                 Id = MessageContent.GenerateMessageId(MyJid ?? string.Empty), ChatJid = jid, Text = text,
-                Created = DateTimeOffset.UtcNow.ToUnixTimeSeconds(), Auto = auto, Typed = typed
+                Created = DateTimeOffset.UtcNow.ToUnixTimeSeconds(), Auto = auto, Typed = typed,
+                Mentions = mentions != null && mentions.Count > 0 ? mentions : null
             };
             if (replyTo != null && !string.IsNullOrEmpty(replyTo.Id))
             {
@@ -890,8 +900,11 @@ namespace Zap.Host
             try
             {
                 if (!await _outbox.BeginAsync(entry.Id).ConfigureAwait(false)) return null;   // discarded while it waited its turn
+                if (IsBlocked(entry.ChatJid)) throw new SendRefusedException(BlockedWords);   // blocked after it was written: it does not go behind the person's back
                 OutgoingContent content = entry.MediaType == null ? TextOf(entry) : await MediaOfAsync(entry, data).ConfigureAwait(false);
                 data = null;   // held by the content only
+                int life = await TimerAsync(entry.ChatJid).ConfigureAwait(false);   // the conversation's own rule goes with every message
+                content.EphemeralExpiration = life;
 
                 MessageEnvelope sent = await SendReliablyAsync(entry.ChatJid, content, entry.Id, stop, () => _outbox.Find(entry.Id) != null).ConfigureAwait(false);
                 ZapMessage message = new ZapMessage
@@ -908,6 +921,7 @@ namespace Zap.Host
                     QuotedSender = entry.QuotedSender,
                     QuotedText = entry.QuotedText
                 };
+                if (life > 0) message.Expires = message.Timestamp + life;
                 _chats.AddMessage(message, false);
                 if (kept != null) try { await kept.ConfigureAwait(false); } catch (Exception) { }   // or its last pieces would be written after they were deleted
                 await _outbox.RemoveAsync(entry.Id).ConfigureAwait(false);
@@ -933,6 +947,7 @@ namespace Zap.Host
         private static TextContent TextOf(OutboxEntry entry)
         {
             TextContent content = new TextContent(entry.Text);
+            if (entry.Mentions != null) foreach (string who in entry.Mentions) content.Mentions.Add(who);
             if (!string.IsNullOrEmpty(entry.QuotedId))
             {
                 content.Quoted = new Unison.Socket.Messages.Content.QuotedMessage
@@ -981,7 +996,7 @@ namespace Zap.Host
         {
             if (data == null || data.Length == 0) return null;
             string words = string.IsNullOrWhiteSpace(caption) || type == Unison.Socket.Media.MediaType.Audio || type == Unison.Socket.Media.MediaType.Ptt ? null : caption.Trim();
-            string label = type == Unison.Socket.Media.MediaType.Image ? "[foto]" : type == Unison.Socket.Media.MediaType.Video ? "[vídeo]" : type == Unison.Socket.Media.MediaType.Ptt || type == Unison.Socket.Media.MediaType.Audio ? "[áudio]" : "[ficheiro] " + fileName;
+            string label = type == Unison.Socket.Media.MediaType.Sticker ? "[sticker]" : type == Unison.Socket.Media.MediaType.Image ? "[foto]" : type == Unison.Socket.Media.MediaType.Video ? "[vídeo]" : type == Unison.Socket.Media.MediaType.Ptt || type == Unison.Socket.Media.MediaType.Audio ? "[áudio]" : "[ficheiro] " + fileName;
             OutboxEntry entry = new OutboxEntry
             {
                 Id = MessageContent.GenerateMessageId(MyJid ?? string.Empty), ChatJid = jid, Text = words == null ? label : label + " " + words,
@@ -1161,6 +1176,7 @@ namespace Zap.Host
             await _chats.ClearAsync().ConfigureAwait(false);
             await _outbox.ClearAsync().ConfigureAwait(false);
             await _statuses.ClearAsync().ConfigureAwait(false);
+            _blocked = null;
             _auth = AuthState.Create();
             _signal = new SignalHandler(_auth, _keyStore);
             _persistedAccount = null;
@@ -1230,14 +1246,16 @@ namespace Zap.Host
                 media.Downloader);
 
             appState.PrimaryKeyIdChanged = RememberAppStateKeyId;
-            appState.Actions.PushNameChanged = name => Done;
+            appState.Actions.PushNameChanged = name => { SetMyName(name); return Done; };
             appState.Attach(module);
 
             GroupsModule groups = new GroupsModule(session, module.GroupMetadata);
             _profilePics = new Unison.Socket.UseCases.Profile.FetchProfilePictureUrlUseCase(session.Connection);
             _privacy = new Unison.Socket.UseCases.Chats.PrivacySettingsUseCase(session.Connection);
+            _blocklist = new Unison.Socket.UseCases.Chats.BlocklistUseCase(session.Connection);
             _readReceiptsPublic = null;
             module.Receipts.AreReadReceiptsPublic = ReadReceiptsPublicAsync;
+            _presence = new Unison.Socket.UseCases.Chats.SendPresenceUseCase(session.Connection, () => _auth.Me != null ? _auth.Me.Id : null, () => _auth.Me != null ? _auth.Me.Lid : null, () => _auth.Me != null ? _auth.Me.Name : null);
             IDisposable dirtyRoute = session.Connection.Dispatcher.Register("ib,,dirty", OnDirtyNodeAsync);
             IDisposable ackRoute = session.Connection.Dispatcher.Register("ack", OnAckAsync);
             IDisposable retryRoute = session.Connection.Dispatcher.Register("receipt,type:retry", OnRetryReceiptAsync);
@@ -1266,6 +1284,11 @@ namespace Zap.Host
             {
                 _log.Error("A preparacao depois do login falhou", ex);
             }
+
+            Task looking = WatchAgainAsync();   // the conversation that is open goes on being told who is there
+            Task swept = Task.Run(() => { try { _chats.Sweep(); } catch (Exception ex) { _log.Warn("temporarias: nao limpei", ex); } });
+
+            Task blocked = ReadBlockedAsync();
 
             Task late = SendLateRepliesAsync();   // what was answered in an alert and did not get through
 
@@ -1454,6 +1477,12 @@ namespace Zap.Host
                     RenewGroupKey(members.Id, "saiu alguem do grupo");
                 }
 
+                Unison.Socket.Models.BlocklistUpdate blocks;
+                if (batch.TryGet(WaEventKind.BlocklistUpdate, out blocks)) { Task read = ReadBlockedAsync(); }   // the whole list: one event may hide another
+
+                PresenceUpdate presence;
+                if (batch.TryGet(WaEventKind.PresenceUpdate, out presence)) ApplyPresence(presence);
+
                 AuthState creds;
                 if (batch.TryGet(WaEventKind.CredsUpdate, out creds))
                 {
@@ -1486,13 +1515,23 @@ namespace Zap.Host
                     IList<GroupMetadata> groupsCreated;
                     if (batch.TryGet(WaEventKind.GroupsUpsert, out groupsCreated))
                     {
-                        foreach (GroupMetadata g in groupsCreated) if (g != null && !string.IsNullOrEmpty(g.Subject)) _chats.SetName(g.Id, g.Subject);
+                        foreach (GroupMetadata g in groupsCreated)
+                        {
+                            if (g == null) continue;
+                            if (!string.IsNullOrEmpty(g.Subject)) _chats.SetName(g.Id, g.Subject);
+                            if (g.EphemeralDuration.HasValue) _chats.SetTimer(g.Id, g.EphemeralDuration.Value);
+                        }
                     }
 
                     IList<GroupUpdate> groupsUpdated;
                     if (batch.TryGet(WaEventKind.GroupsUpdate, out groupsUpdated))
                     {
-                        foreach (GroupUpdate g in groupsUpdated) if (g != null && !string.IsNullOrEmpty(g.Subject)) _chats.SetName(g.Id, g.Subject);
+                        foreach (GroupUpdate g in groupsUpdated)
+                        {
+                            if (g == null) continue;
+                            if (!string.IsNullOrEmpty(g.Subject)) _chats.SetName(g.Id, g.Subject);
+                            if (g.EphemeralDuration.HasValue) _chats.SetTimer(g.Id, g.EphemeralDuration.Value);
+                        }
                     }
 
                     IList<string> deleted;
@@ -1614,6 +1653,7 @@ namespace Zap.Host
                 string sender = envelope.Key.FromMe ? MyJid : (envelope.Key.Participant ?? chat);
 
                 if (!string.IsNullOrEmpty(envelope.PushName) && !envelope.Key.FromMe) _chats.SetNotify(sender, envelope.PushName);
+                if (envelope.Key.FromMe) SetMyName(envelope.PushName, false);
                 if (!string.IsNullOrEmpty(envelope.Key.RemoteJidAlt) && chat != null && chat.EndsWith("@lid", StringComparison.Ordinal))
                     _chats.SetAlias(chat, envelope.Key.RemoteJidAlt);
 
@@ -1627,15 +1667,23 @@ namespace Zap.Host
                     Text = text,
                     Timestamp = envelope.MessageTimestamp > 0 ? envelope.MessageTimestamp : DateTimeOffset.UtcNow.ToUnixTimeSeconds(),
                     Status = envelope.Key.FromMe ? "enviada" : null,
-                    Media = MessageText.ExtractMedia(envelope.Message)
+                    Media = MessageText.ExtractMedia(envelope.Message),
+                    Place = MessageText.ExtractPlace(envelope.Message),
+                    People = MessageText.ExtractPeople(envelope.Message)
                 };
+                int life = MessageText.Lifetime(envelope.Message);
+                if (life > 0) message.Expires = message.Timestamp + life;
+                if (life > 0 && message.Expires <= DateTimeOffset.UtcNow.ToUnixTimeSeconds()) continue;   // its time ran out before it got here
                 ZapQuote quote = MessageText.ExtractQuote(envelope.Message);
                 if (quote != null) { message.QuotedId = quote.Id; message.QuotedSender = quote.Sender; message.QuotedText = quote.Text; }
                 AttachPoll(message, envelope);
 
                 bool notify = upsert.Reason == MessageUpsertReason.Notify;
                 message.ReadSent = !notify || message.FromMe;   // so as mensagens que chegam ao vivo geram recibo de leitura
-                if (_chats.AddMessage(message, notify) && notify && !message.FromMe)
+                bool added = _chats.AddMessage(message, notify);
+                if (added && life > 0 && notify) _chats.SetTimer(chat, life, message.Timestamp);
+                if (added && !message.FromMe) StoppedTyping(chat, sender);
+                if (added && notify && !message.FromMe)
                 {
                     Action<ZapMessage> handler = MessageReceived;
                     if (handler != null) handler(message);
@@ -1668,7 +1716,8 @@ namespace Zap.Host
                 SenderName = envelope.PushName,
                 Text = text,
                 Timestamp = envelope.MessageTimestamp > 0 ? envelope.MessageTimestamp : now,
-                Media = MessageText.ExtractMedia(envelope.Message)
+                Media = MessageText.ExtractMedia(envelope.Message),
+                Back = envelope.Message.ExtendedTextMessage != null && envelope.Message.ExtendedTextMessage.HasBackgroundArgb ? envelope.Message.ExtendedTextMessage.BackgroundArgb : 0
             }, now);
         }
 
@@ -1695,6 +1744,24 @@ namespace Zap.Host
 
             global::Proto.Message.Types.ProtocolMessage p = m.ProtocolMessage;
             if (p == null && m.EditedMessage != null && m.EditedMessage.Message != null) p = m.EditedMessage.Message.ProtocolMessage;
+            if (p != null && p.Type == global::Proto.Message.Types.ProtocolMessage.Types.Type.EphemeralSetting)
+            {
+                _chats.SetTimer(chat, (int)Math.Min(p.EphemeralExpiration, 366u * 86400), envelope.MessageTimestamp);
+                return true;
+            }
+            if (m.KeepInChatMessage != null && m.KeepInChatMessage.Key != null)
+            {
+                // "keep in chat": that one message stays after all (or no longer does: it goes when the others do)
+                bool keep = m.KeepInChatMessage.KeepType == global::Proto.KeepType.KeepForAll;
+                int life = _chats.TimerOf(chat);
+                _chats.Mutate(chat, m.KeepInChatMessage.Key.Id, x =>
+                {
+                    long was = x.Expires;
+                    x.Expires = keep || life == 0 ? 0 : x.Timestamp + life;
+                    return x.Expires != was;
+                });
+                return true;
+            }
             if (p == null || p.Key == null) return false;
 
             if (p.Type == global::Proto.Message.Types.ProtocolMessage.Types.Type.Revoke)
@@ -1885,13 +1952,15 @@ namespace Zap.Host
         }
 
         /// <summary>Troca o texto de uma mensagem de texto enviada daqui (o WhatsApp aceita-o durante 15 minutos).</summary>
-        public async Task EditTextAsync(ZapMessage target, string text)
+        public async Task EditTextAsync(ZapMessage target, string text, List<string> mentions = null)
         {
             if (target == null || string.IsNullOrEmpty(target.Id) || !target.FromMe || target.Deleted || target.Media != null || string.IsNullOrWhiteSpace(text)) return;
             MessageModule messages = RequireMessages();
             try
             {
-                await messages.Send.ExecuteAsync(target.ChatJid, new EditContent(KeyOf(target), text), null).ConfigureAwait(false);
+                EditContent edit = new EditContent(KeyOf(target), text);
+                if (mentions != null) foreach (string who in mentions) edit.Mentions.Add(who);
+                await messages.Send.ExecuteAsync(target.ChatJid, edit, null).ConfigureAwait(false);
                 _chats.Mutate(target.ChatJid, target.Id, x => SetEdited(x, text));
             }
             catch (Exception ex)
@@ -1914,7 +1983,8 @@ namespace Zap.Host
         public Task<ZapMessage> SendFileAsync(string jid, byte[] data, string fileName, string mimeType, string caption, byte[] thumbnail, int width, int height, int seconds)
         {
             string mime = string.IsNullOrEmpty(mimeType) ? "application/octet-stream" : mimeType;
-            string type = mime.StartsWith("video/", StringComparison.OrdinalIgnoreCase) ? Unison.Socket.Media.MediaType.Video
+            string type = mime == "image/webp" && string.IsNullOrEmpty(fileName) ? Unison.Socket.Media.MediaType.Sticker   // a sticker passed on
+                : mime.StartsWith("video/", StringComparison.OrdinalIgnoreCase) ? Unison.Socket.Media.MediaType.Video
                 : mime.StartsWith("audio/", StringComparison.OrdinalIgnoreCase) ? Unison.Socket.Media.MediaType.Audio
                 : Unison.Socket.Media.MediaType.Document;
             return SendMediaAsync(jid, data, type, mime, fileName, caption, thumbnail, width, height, seconds);
@@ -1944,6 +2014,11 @@ namespace Zap.Host
                     chat.Unread = (int)c.UnreadCount;
                     long ts = (long)c.ConversationTimestamp;
                     if (ts > chat.LastTimestamp) chat.LastTimestamp = ts;
+                    if (c.HasEphemeralExpiration && c.EphemeralSettingTimestamp >= chat.TimerAt)
+                    {
+                        chat.Timer = (int)Math.Min(c.EphemeralExpiration, 366u * 86400);
+                        chat.TimerAt = c.EphemeralSettingTimestamp;
+                    }
                     if (!chat.LocalPrefs)
                     {
                         chat.Archived = c.Archived;
@@ -1952,6 +2027,7 @@ namespace Zap.Host
                 });
 
                 if (jid.EndsWith("@lid", StringComparison.Ordinal) && !string.IsNullOrEmpty(c.PnJid)) _chats.SetAlias(jid, c.PnJid);
+                if (c.TcToken != null && c.TcToken.Length > 0) KeepToken(jid, c.TcToken.ToByteArray(), (long)c.TcTokenTimestamp);
             }
 
             foreach (HistoryContact contact in history.Contacts)
@@ -1973,6 +2049,10 @@ namespace Zap.Host
                 {
                     string text = MessageText.Describe(m.Message);
                     if (text == null) continue;
+                    bool kept = m.KeepInChat != null && m.KeepInChat.KeepType == global::Proto.KeepType.KeepForAll;
+                    int life = kept ? 0 : MessageText.Lifetime(m.Message);
+                    long expires = life == 0 ? 0 : (long)m.MessageTimestamp + life;
+                    if (expires > 0 && expires <= DateTimeOffset.UtcNow.ToUnixTimeSeconds()) continue;
                     // no historico o autor de uma mensagem de grupo vem em m.Participant (a chave costuma vir sem ele)
                     string sender = m.Key.FromMe ? MyJid
                         : (!string.IsNullOrEmpty(m.Key.Participant) ? m.Key.Participant
@@ -1991,6 +2071,9 @@ namespace Zap.Host
                         Status = m.Key.FromMe ? "enviada" : null,
                         ReadSent = true,
                         Media = MessageText.ExtractMedia(m.Message),
+                        Place = MessageText.ExtractPlace(m.Message),
+                        People = MessageText.ExtractPeople(m.Message),
+                        Expires = expires,
                         QuotedId = hq != null ? hq.Id : null,
                         QuotedSender = hq != null ? hq.Sender : null,
                         QuotedText = hq != null ? hq.Text : null
@@ -2004,6 +2087,11 @@ namespace Zap.Host
             if (updates == null) return;
             foreach (MessageUpdate u in updates)
             {
+                if (u != null && u.RemoteJid == StatusStore.Jid)
+                {
+                    if (u.FromMe && u.Status == ReceiptStatus.Read && !string.IsNullOrEmpty(u.Participant) && !_chats.Same(u.Participant, PollCrypto.Bare(MyJid))) _statuses.SeenBy(u.MessageId, _chats.MainJid(u.Participant));
+                    continue;
+                }
                 // so interessam as nossas mensagens e os avisos com significado de entrega
                 if (u == null || !u.FromMe || !u.Status.HasValue || string.IsNullOrEmpty(u.RemoteJid) || string.IsNullOrEmpty(u.MessageId)) continue;
 
@@ -2025,6 +2113,7 @@ namespace Zap.Host
             {
                 if (u == null || string.IsNullOrEmpty(u.Id)) continue;
                 ChatUpdate update = u;
+                if (u.TcToken != null && u.TcToken.Length > 0) KeepToken(u.Id, u.TcToken, u.TcTokenTimestamp ?? 0);
                 _chats.UpsertChat(update.Id, chat =>
                 {
                     if (!string.IsNullOrWhiteSpace(update.Name)) chat.Name = update.Name;
@@ -2033,6 +2122,7 @@ namespace Zap.Host
                         chat.LastTimestamp = update.ConversationTimestamp.Value;
                     if (update.Archived.HasValue) chat.Archived = update.Archived.Value;
                     if (update.AppliesPin) chat.Pinned = update.Pinned.HasValue;
+                    if (update.EphemeralExpiration.HasValue) chat.Timer = Math.Max(0, update.EphemeralExpiration.Value);
                 });
             }
         }

@@ -148,6 +148,7 @@ namespace Gram
         protected override void OnNavigatedTo(NavigationEventArgs e)
         {
             App.BackHandler = Back;
+            AoVivo.Arrived -= Live_Arrived; AoVivo.Arrived += Live_Arrived;   // kept while a conversation is open over it: the list is then read on the way back
             HookReturn();
             Ui.Trace("inicio aberto");
             // the page is kept between visits; after signing in again it starts over
@@ -168,7 +169,7 @@ namespace Gram
             }
             // opened from the Direct tile: straight to the conversations, without the feed being asked for first
             if (App.StartTab >= 0) { _hub.StartAt(App.StartTab, true); App.StartTab = -1; _threadsLoaded = false; }   // and they are read anew: a message has probably come
-            if (e.NavigationMode == NavigationMode.Back) { ConversationRead(); PaintPin(); }
+            if (e.NavigationMode == NavigationMode.Back) { ConversationRead(); PaintPin(); if (_hub.Panel == Chats && !_threadsLoaded) { _threadsLoaded = true; LoadThreads(true); } }
             if (e.NavigationMode == NavigationMode.Back && _stories.Count > 0) ResortStories();   // back from stories: the seen ones go grey and to the end
         }
 
@@ -387,8 +388,9 @@ namespace Gram
         {
             if (args.InRecycleQueue) return;
             Perf.FirstPost();   // the first post drawn: the time to it is the number that matters most
-            // five posts from the end: the next page is asked for, so the list never stops at the first ones
-            if (args.ItemIndex >= _feed.Count - 5 && _next != null && !_feedBusy && DateTime.UtcNow >= _feedRetryAt) LoadFeed(false);
+            FeedAhead.At(_feed, args.ItemIndex);
+            // ten posts from the end: the next page is asked for, so the list never stops at the first ones
+            if (args.ItemIndex >= _feed.Count - 10 && _next != null && !_feedBusy && DateTime.UtcNow >= _feedRetryAt) LoadFeed(false);
         }
 
         private static Post PostOf(object sender)
@@ -516,23 +518,44 @@ namespace Gram
 
         private bool _threadsBusy;
 
-        private async void LoadThreads()
+        private void LoadThreads() { LoadThreads(false); }
+
+        private bool _threadsSoon, _threadsNew;
+        private DateTime _threadsAt;
+
+        // something new in a conversation: the list is read again when it is on screen, or else the next time the person gets to it
+        private async void Live_Arrived(string thread, bool seen)
+        {
+            if (seen) return;
+            if (_hub.Panel != Chats || !(Frame != null && Frame.Content == this)) { _threadsLoaded = false; _threadsNew = true; return; }
+            if (_threadsSoon || !AoVivo.MayRead) return;
+            _threadsSoon = true;
+            await Task.Delay(Math.Max(1200, 5000 - (int)Math.Min(5000, (DateTime.UtcNow - _threadsAt).TotalMilliseconds)));   // many at once: a reading every five seconds
+            for (int i = 0; i < 20 && _threadsBusy; i++) await Task.Delay(300);
+            _threadsSoon = false;
+            if (Frame != null && Frame.Content == this && AoVivo.MayRead) LoadThreads(true);
+        }
+
+        private async void LoadThreads(bool gentle)
         {
             if (_threadsBusy) return;
             _threadsBusy = true;
+            _threadsNew = false;
+            _threadsAt = DateTime.UtcNow;
+            AoVivo.Start();   // from the first look at the messages on, and while the app is on screen
             await Try(async () =>
             {
                 List<Thread> threads = await Ig.InboxAsync();
                 _threadsAll.Clear(); _threadsAll.AddRange(threads);
                 TellOutside();
                 GramNotify.Remember(threads);                            // seen here: the 15-minute look does not tell these again
-                ApplyThreads();
+                ApplyThreads(gentle);
                 DirectTileNews();
                 if (Status.Text == Rocka.Lang.L("a atualizar...")) Say(null);
                 if (threads.Count == 0) Say("Sem conversas.");
-            });
+            }, gentle);
             _threadsBusy = false;
-            _threadsLoaded = _threadsAll.Count > 0;   // nothing came: asked again the next time the person gets here
+            _threadsLoaded = _threadsAll.Count > 0 && !_threadsNew;   // nothing came: asked again the next time the person gets here
         }
 
         private void Thread_Click(object sender, ItemClickEventArgs e) { OpenThread(e.ClickedItem as Thread); }
@@ -594,7 +617,7 @@ namespace Gram
             await Try(async () =>
             {
                 await Ig.DeleteThreadAsync(t.Id);
-                _threadsAll.Remove(t); ApplyThreads(); DirectTileNews(); TellOutside();
+                _threadsAll.RemoveAll(x => x.Id == t.Id); ApplyThreads(); DirectTileNews(); TellOutside();
                 Say("Conversa apagada.");
             });
         }
@@ -604,13 +627,20 @@ namespace Gram
         private readonly List<Thread> _threadsAll = new List<Thread>();
         private string _threadQuery = string.Empty;
 
-        private void ApplyThreads()
+        private List<Thread> _top;
+
+        private void ApplyThreads(bool gentle = false)
         {
             int tiles = _threadQuery.Length > 0 ? 0 : Math.Min(2, _threadsAll.Count);
-            DrawChatTiles(_threadsAll.Take(tiles).ToList());
-            _threads.Clear();
+            List<Thread> top = _threadsAll.Take(tiles).ToList();
+            if (!gentle || _top == null || top.Count != _top.Count || top.Where((t, i) => !t.Same(_top[i])).Any()) DrawChatTiles(top);
+            _top = top;
+            List<Thread> wanted = new List<Thread>();
             foreach (Thread t in _threadsAll.Skip(tiles))
-                if (_threadQuery.Length == 0 || (t.Title ?? string.Empty).IndexOf(_threadQuery, StringComparison.CurrentCultureIgnoreCase) >= 0) _threads.Add(t);
+                if (_threadQuery.Length == 0 || (t.Title ?? string.Empty).IndexOf(_threadQuery, StringComparison.CurrentCultureIgnoreCase) >= 0) wanted.Add(t);
+            if (gentle) { Thread.Sync(_threads, wanted); return; }   // from the live connection: only the rows that changed
+            _threads.Clear();
+            foreach (Thread t in wanted) _threads.Add(t);
         }
 
         private void ThreadSearch_TextChanged(object sender, TextChangedEventArgs e) { _threadQuery = ThreadSearch.Text.Trim(); ApplyThreads(); }

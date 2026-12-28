@@ -48,7 +48,8 @@ namespace Unison.Socket.UseCases.Chats
             var list = response != null ? response.GetChild("list") : null;
             if (list == null)
             {
-                return blocked;
+                // an empty list still comes as a list: without one the answer says nothing, and "nobody" would be a guess
+                throw new InvalidOperationException("The block list came without a list");
             }
 
             var items = list.GetChildren("item");
@@ -67,11 +68,22 @@ namespace Unison.Socket.UseCases.Chats
             return blocked;
         }
 
-        public Task UpdateAsync(string jid, bool block, TimeSpan? timeout = null)
+        /// <param name="numberJid">With a LID in <paramref name="jid"/>, the phone number behind it: WhatsApp wants both to block.</param>
+        public Task UpdateAsync(string jid, bool block, TimeSpan? timeout = null, string numberJid = null)
         {
             if (string.IsNullOrEmpty(jid))
             {
                 throw new ArgumentException("jid is required", nameof(jid));
+            }
+
+            var item = new Dictionary<string, string>
+            {
+                { "action", block ? "block" : "unblock" },
+                { "jid", jid }
+            };
+            if (!string.IsNullOrEmpty(numberJid))
+            {
+                item["pn_jid"] = numberJid;
             }
 
             var iq = new BinaryNode(
@@ -84,13 +96,7 @@ namespace Unison.Socket.UseCases.Chats
                 },
                 new List<BinaryNode>
                 {
-                    new BinaryNode(
-                        "item",
-                        new Dictionary<string, string>
-                        {
-                            { "action", block ? "block" : "unblock" },
-                            { "jid", jid }
-                        })
+                    new BinaryNode("item", item)
                 });
 
             return _connection.QueryAsync(iq, timeout);

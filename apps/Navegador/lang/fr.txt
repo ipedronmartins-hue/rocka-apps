@@ -190,3 +190,7 @@ The password does not open this backup.	Le mot de passe n'ouvre pas cette sauveg
 This was kept by a newer version of this app. Update it first.	Ceci vient d'une version plus récente de cette app. Mets-la d'abord à jour.
 The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Le relevé de la restauration précédente est abîmé, elle ne peut plus être annulée. Choisis « c'est bon » pour continuer.
 One part was put back by another version of this app. Update it and try again.	Une partie a été restaurée par une autre version de l'app. Mets-la à jour et réessaie.
+Saved. Open Reddit to finish the post.	Enregistré. Ouvre Reddit pour terminer la publication.
+The engine stopped.	Le moteur s’est arrêté.
+Tap here to close the app, then open it again.	Touche ici pour fermer l’app, puis rouvre-la.
+Tap here to try again.	Touche ici pour réessayer.

@@ -42,6 +42,9 @@ namespace Unison.Socket.Messages.Content
 
         public QuotedMessage Quoted { get; set; }
 
+        /// <summary>A status update has no member list on the server: these are the accounts that get it. Null for anything else.</summary>
+        public IList<string> Recipients { get; set; }
+
         /// <summary>Seconds until the message disappears, or zero when the chat has no timer.</summary>
         public int EphemeralExpiration { get; set; }
     }
@@ -124,6 +127,9 @@ namespace Unison.Socket.Messages.Content
         }
 
         public global::Proto.Message Message { get; set; }
+
+        /// <summary>What goes beside the message in the stanza (a poll says that it is one).</summary>
+        public IList<Unison.Baileys.Protocol.BinaryNode> Nodes { get; set; }
     }
 
     /// <summary>Deletes a message for everyone.</summary>

@@ -190,3 +190,7 @@ The password does not open this backup.	Das Passwort öffnet diese Sicherung nic
 This was kept by a newer version of this app. Update it first.	Das stammt von einer neueren Version dieser App. Aktualisiere sie zuerst.
 The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Der Eintrag der vorigen Wiederherstellung ist beschädigt und lässt sich nicht mehr rückgängig machen. Wähle „passt so“.
 One part was put back by another version of this app. Update it and try again.	Ein Teil wurde von einer anderen Version dieser App wiederhergestellt. Aktualisiere sie und versuch es noch einmal.
+Saved. Open Reddit to finish the post.	Gespeichert. Öffne Reddit, um den Beitrag fertigzustellen.
+The engine stopped.	Die Engine wurde beendet.
+Tap here to close the app, then open it again.	Tippe hier, um die App zu schließen, und öffne sie erneut.
+Tap here to try again.	Tippe hier, um es erneut zu versuchen.

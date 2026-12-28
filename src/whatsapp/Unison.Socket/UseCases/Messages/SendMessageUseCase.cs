@@ -85,7 +85,8 @@ namespace Unison.Socket.UseCases.Messages
             {
                 MessageId = messageId,
                 AdditionalAttributes = built.Attributes,
-                AdditionalNodes = built.Nodes
+                AdditionalNodes = built.Nodes,
+                StatusJidList = content.Recipients
             };
 
             await _relay.ExecuteAsync(jid, built.Content, options).ConfigureAwait(false);

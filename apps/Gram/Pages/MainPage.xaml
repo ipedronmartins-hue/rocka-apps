@@ -67,7 +67,7 @@
                                                     <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                                                     <ui:Face Size="30" PersonName="{x:Bind User.Username}" PhotoUrl="{x:Bind User.Pic}" x:Phase="1" VerticalAlignment="Center" />
                                                     <TextBlock Grid.Column="1" Text="{x:Bind User.Username}" MaxWidth="180" Foreground="White" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="15" TextTrimming="CharacterEllipsis" MaxLines="1" VerticalAlignment="Center" Margin="10,0,10,2" />
-                                                    <TextBlock Grid.Column="2" Text="{x:Bind When}" Foreground="#FFE2C6CD" FontFamily="Segoe UI" FontSize="14" VerticalAlignment="Center" Margin="0,0,0,2" />
+                                                    <TextBlock Grid.Column="2" Text="{x:Bind When}" Foreground="#FFD0D0D0" FontFamily="Segoe UI" FontSize="14" VerticalAlignment="Center" Margin="0,0,0,2" />
                                                 </Grid>
                                             </StackPanel>
                                         </Border>
@@ -136,9 +136,9 @@
                                 </StackPanel>
                             </Button>
                             <StackPanel x:Name="MeNumbers" Orientation="Horizontal" Margin="0,10,0,8" Visibility="Collapsed">
-                                <StackPanel Margin="0,0,22,0"><TextBlock x:Name="MePosts" FontFamily="Segoe UI" FontWeight="SemiLight" FontSize="24" /><TextBlock Text="publicações" FontFamily="Segoe UI" FontSize="14" Foreground="#FFE2C6CD" /></StackPanel>
-                                <StackPanel Margin="0,0,22,0"><TextBlock x:Name="MeFollowers" FontFamily="Segoe UI" FontWeight="SemiLight" FontSize="24" /><TextBlock Text="seguidores" FontFamily="Segoe UI" FontSize="14" Foreground="#FFE2C6CD" /></StackPanel>
-                                <StackPanel><TextBlock x:Name="MeFollowing" FontFamily="Segoe UI" FontWeight="SemiLight" FontSize="24" /><TextBlock Text="a seguir" FontFamily="Segoe UI" FontSize="14" Foreground="#FFE2C6CD" /></StackPanel>
+                                <StackPanel Margin="0,0,22,0"><TextBlock x:Name="MePosts" FontFamily="Segoe UI" FontWeight="SemiLight" FontSize="24" /><TextBlock Text="publicações" FontFamily="Segoe UI" FontSize="14" Foreground="{ThemeResource MutedText}" /></StackPanel>
+                                <StackPanel Margin="0,0,22,0"><TextBlock x:Name="MeFollowers" FontFamily="Segoe UI" FontWeight="SemiLight" FontSize="24" /><TextBlock Text="seguidores" FontFamily="Segoe UI" FontSize="14" Foreground="{ThemeResource MutedText}" /></StackPanel>
+                                <StackPanel><TextBlock x:Name="MeFollowing" FontFamily="Segoe UI" FontWeight="SemiLight" FontSize="24" /><TextBlock Text="a seguir" FontFamily="Segoe UI" FontSize="14" Foreground="{ThemeResource MutedText}" /></StackPanel>
                             </StackPanel>
                             <Button Style="{StaticResource HubLink}" Content="publicar" Click="Compose_Click" />
                             <Button Style="{StaticResource HubLink}" Content="procurar" Click="Search_Click" />

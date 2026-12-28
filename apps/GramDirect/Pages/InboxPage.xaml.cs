@@ -49,20 +49,41 @@ namespace Gram
             base.OnNavigatedTo(e);
             App.BackHandler = null;
             Load();   // also back from a conversation: what was read is no longer bold
+            AoVivo.Arrived -= Live_Arrived; AoVivo.Arrived += Live_Arrived;
+            AoVivo.Start();
         }
 
-        private async void Load()
+        protected override void OnNavigatedFrom(NavigationEventArgs e) { base.OnNavigatedFrom(e); AoVivo.Arrived -= Live_Arrived; }
+
+        private bool _soon, _loading;
+        private DateTime _readAt;
+
+        // something new in any conversation: the list is read again, once for all that come together
+        private async void Live_Arrived(string thread, bool seen)
         {
-            Busy.Visibility = Visibility.Visible;
+            if (seen || _soon || !AoVivo.MayRead) return;
+            _soon = true;
+            await Task.Delay(Math.Max(1200, 5000 - (int)Math.Min(5000, (DateTime.UtcNow - _readAt).TotalMilliseconds)));   // many at once: a reading every five seconds
+            for (int i = 0; i < 20 && _loading; i++) await Task.Delay(300);
+            _soon = false;
+            if (Frame != null && Frame.Content == this && AoVivo.MayRead) Load(true, thread == null || !_all.Any(t => t.Id == thread));   // the requests only for someone not in the list
+        }
+
+        private async void Load(bool quiet = false, bool requests = true)
+        {
+            if (_loading) return;
+            _loading = true;
+            _readAt = DateTime.UtcNow;
+            if (!quiet) Busy.Visibility = Visibility.Visible;
             try
             {
-                Task<List<Thread>> asking = Ig.RequestsAsync();
+                Task<List<Thread>> asking = requests ? Ig.RequestsAsync() : null;
                 List<Thread> threads = await Ig.InboxAsync();
                 _all.Clear(); _all.AddRange(threads);
-                try { List<Thread> req = await asking; _requests.Clear(); _requests.AddRange(req); }
+                try { if (asking != null) { List<Thread> req = await asking; _requests.Clear(); _requests.AddRange(req); } }
                 catch (Exception ex) { Ui.Trace("pedidos: " + ex.Message); }
                 Say(null);
-                Apply();
+                Apply(quiet);
                 Ig.Tell(threads);
                 Task tile = TileAsync(threads);
                 // the Instagram people for the Cortana (pessoas-gram.json, written only by Direct): one per one-to-one conversation
@@ -79,7 +100,7 @@ namespace Gram
                 if (ex.NeedsLogin) App.ToLogin(); else Say(Rocka.Falhas.Say(ex));
             }
             catch (Exception ex) { Say("Algo falhou: " + Friendly.Pt(Rocka.Falhas.Say(ex))); }
-            finally { Busy.Visibility = Visibility.Collapsed; }
+            finally { _loading = false; Busy.Visibility = Visibility.Collapsed; }
         }
 
         // the live tile: who wrote and the start of what, with their face, for each unread conversation; the number on its corner.
@@ -103,16 +124,19 @@ namespace Gram
             return Rocka.LiveTile.ShowAsync(unread.Take(5).Select(t => new Rocka.TileItem { Head = t.Title, Body = t.Preview, ImageUrl = t.Pic }).ToList());
         }
 
-        private void Apply()
+        // gentle: only the rows that changed are drawn (news from the live connection); otherwise all, as a row may have been changed in place
+        private void Apply(bool gentle = false)
         {
-            _threads.Clear();
+            List<Thread> wanted = new List<Thread>();
             // a search looks in every box; otherwise the chosen box only
             IEnumerable<Thread> source = _query.Length > 0 ? _all.Concat(_requests) : _tab == 2 ? (IEnumerable<Thread>)_requests : _all.Where(t => t.Folder == _tab);
             foreach (Thread t in source)
             {
                 if (_query.Length > 0 && (t.Title ?? string.Empty).IndexOf(_query, StringComparison.CurrentCultureIgnoreCase) < 0) continue;
-                _threads.Add(t);
+                wanted.Add(t);
             }
+            if (gentle) Thread.Sync(_threads, wanted);
+            else { _threads.Clear(); foreach (Thread t in wanted) _threads.Add(t); }
             int main = _all.Count(t => t.Folder == 0 && t.Unread), general = _all.Count(t => t.Folder == 1 && t.Unread);
             TabMain.Content = Rocka.Lang.L("principal") + (main > 0 ? " (" + main + ")" : string.Empty);
             TabGeneral.Content = Rocka.Lang.L("geral") + (general > 0 ? " (" + general + ")" : string.Empty);
@@ -196,7 +220,7 @@ namespace Gram
             try
             {
                 await Ig.DecidePendingAsync(t.Id, accept);
-                _requests.Remove(t);
+                _requests.RemoveAll(x => x.Id == t.Id);
                 if (accept) { t.Folder = 0; t.Unread = true; _all.Insert(0, t); }
                 Apply();
                 Say(accept ? Rocka.Lang.L("Pedido aceite: está na caixa principal.") : Rocka.Lang.L("Pedido apagado."));
@@ -231,7 +255,7 @@ namespace Gram
             try
             {
                 await Ig.DeleteThreadAsync(t.Id);
-                _threads.Remove(t); _all.Remove(t);
+                _threads.Remove(t); _all.RemoveAll(x => x.Id == t.Id);
                 Say("Conversa apagada.");
             }
             catch (Exception ex) { Say("Não apaguei: " + Friendly.Pt(Rocka.Falhas.Say(ex))); }

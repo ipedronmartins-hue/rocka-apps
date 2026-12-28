@@ -24,6 +24,8 @@ namespace Zap
         /// <summary>0 follows the phone, 1 light, 2 dark. Read once, when the app starts.</summary>
         public static int Theme { get { return Get("theme", 0); } set { Set("theme", value); } }
         public static bool EnterSends { get { return Get("enterSends", false); } set { Set("enterSends", value); } }
+        /// <summary>Others see that this person is online or writing (and only then does WhatsApp show them the others).</summary>
+        public static bool ShowOnline { get { return Get("showOnline", true); } set { Set("showOnline", value); } }
         public static int TextSize { get { return Math.Max(13, Math.Min(22, Get("textSize", 15))); } set { Set("textSize", value); } }
     }
 
@@ -59,17 +61,25 @@ namespace Zap
         public static Brush GreenDark { get { return Res("ZapGreenDarkBrush"); } }
         public static Brush Ink { get { return Res("SystemControlForegroundBaseHighBrush"); } }
         public static Brush Faint { get { return Res("SystemControlForegroundBaseMediumBrush"); } }
-        public static Brush Card { get { return Res("SystemControlBackgroundChromeMediumBrush"); } }
+        public static Brush Card { get { return Res("RkCard"); } }
 
         // bubbles: tinted green for mine, the card colour for the others; the theme decides how dark
         public static bool IsDark { get { try { return Application.Current.RequestedTheme == ApplicationTheme.Dark; } catch (Exception) { return true; } } }
         private static Brush _mineDark, _mineLight, _otherDark, _otherLight, _inkLight, _inkLightFaint, _tickBlue;
         private static Brush Solid(ref Brush slot, uint argb) { return slot ?? (slot = new SolidColorBrush(Color.FromArgb((byte)(argb >> 24), (byte)(argb >> 16), (byte)(argb >> 8), (byte)argb))); }
         public static Brush MineFill { get { return IsDark ? Solid(ref _mineDark, 0xFF005C4B) : Solid(ref _mineLight, 0xFFD9FDD3); } }
-        // what arrives: Metro's neutral grey (no WhatsApp blue tint), so only the app's green carries colour (docs/design.md)
-        public static Brush OtherFill { get { return IsDark ? Solid(ref _otherDark, 0xFF262628) : Solid(ref _otherLight, 0xFFE6E6E6); } }   // light: 1709 ChromeMedium, so it shows on a white page
+        // what arrives: the card of the home, so only the app's green carries colour
+        public static Brush OtherFill { get { return IsDark ? Solid(ref _otherDark, 0xFF262628) : Solid(ref _otherLight, 0xFFE6E6E6); } }
         public static Brush MineInk { get { return IsDark ? White : Solid(ref _inkLight, 0xFF111B21); } }
         public static Brush MineFaint { get { return IsDark ? WhiteFaint : Solid(ref _inkLightFaint, 0xFF667781); } }
+        public static Brush LinkMine { get { return IsDark ? Solid(ref _linkMineDark, 0xFF8FE3FF) : Solid(ref _linkLight, 0xFF00629B); } }
+        public static Brush LinkOther { get { return IsDark ? Solid(ref _linkDark, 0xFF53BDEB) : Solid(ref _linkLight, 0xFF00629B); } }
+        public static Brush TileMine { get { return IsDark ? Solid(ref _tileMineDark, 0xFF0A8A70) : GreenDark; } }
+        public static Brush Veil { get { return Solid(ref _veil, 0x99000000); } }
+        public static Brush Shade { get { return IsDark ? Solid(ref _shadeDark, 0x38000000) : Solid(ref _shadeLight, 0x14000000); } }
+        public static Brush WaveMine { get { return IsDark ? Solid(ref _waveMine, 0x80FFFFFF) : Solid(ref _waveLight, 0x55000000); } }
+        public static Brush WaveOther { get { return IsDark ? Solid(ref _waveOther, 0x66FFFFFF) : Solid(ref _waveLight, 0x55000000); } }
+        private static Brush _linkMineDark, _linkDark, _linkLight, _tileMineDark, _veil, _shadeDark, _shadeLight, _waveMine, _waveOther, _waveLight;
         public static Brush TickBlue { get { return Solid(ref _tickBlue, 0xFF34B7F1); } }
 
         private static Brush _clear;
@@ -98,6 +108,9 @@ namespace Zap
         private static Brush _white, _whiteFaint, _red;
         public static Brush White { get { return _white ?? (_white = new SolidColorBrush(Colors.White)); } }
         public static Brush WhiteFaint { get { return _whiteFaint ?? (_whiteFaint = new SolidColorBrush(Color.FromArgb(200, 255, 255, 255))); } }
+        /// <summary>Red words over the green of what is sent.</summary>
+        public static Brush RedMine { get { return IsDark ? Solid(ref _redMine, 0xFFFFA9A3) : Red; } }
+        private static Brush _redMine;
         public static Brush Red { get { return _red ?? (_red = new SolidColorBrush(Color.FromArgb(255, 232, 17, 35))); } }
 
         // a steady colour per person, for the names inside a group
@@ -156,6 +169,41 @@ namespace Zap
             return day.ToString(day.Year == DateTime.Today.Year ? "dddd, d 'de' MMMM" : "d 'de' MMMM 'de' yyyy", Pt);
         }
 
+        /// <summary>How long a disappearing message lives, in words.</summary>
+        public static string Span(int seconds)
+        {
+            int days = seconds / 86400, hours = seconds / 3600;
+            if (days == 1) return "24 " + Rocka.Lang.L("horas");
+            if (days > 1) return days + " " + Rocka.Lang.L("dias");
+            return Math.Max(1, hours) + " " + Rocka.Lang.L(hours > 1 ? "horas" : "hora");
+        }
+
+        public static string Length(int seconds) { return seconds <= 0 ? string.Empty : seconds / 60 + ":" + (seconds % 60).ToString("00"); }
+
+        // the engine's marks for what is not text, in the words of the app
+        private static readonly string[][] Kinds =
+        {
+            new[] { "[foto]", "foto" }, new[] { "[video]", "vídeo" }, new[] { "[vídeo]", "vídeo" }, new[] { "[mensagem de voz]", "mensagem de voz" }, new[] { "[audio]", "áudio" }, new[] { "[áudio]", "áudio" },
+            new[] { "[documento]", "documento" }, new[] { "[ficheiro]", "documento" }, new[] { "[sticker]", "autocolante" }, new[] { "[contacto]", "contacto" }, new[] { "[contactos]", "contactos" },
+            new[] { "[localizacao]", "localização" }, new[] { "[localizacao em direto]", "localização em direto" }, new[] { "[chamada]", "chamada" }, new[] { "[convite para grupo]", "convite para grupo" }
+        };
+
+        /// <summary>A message in one line, for lists, alerts and quotes: "foto: na praia", names instead of numbers.</summary>
+        public static string Brief(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return string.Empty;
+            if (text[0] == '[')
+                foreach (string[] k in Kinds)
+                    if (text.StartsWith(k[0], StringComparison.Ordinal))
+                    {
+                        string rest = text.Substring(k[0].Length).Trim();
+                        text = Rocka.Lang.L(k[1]) + (rest.Length > 0 ? ": " + rest : string.Empty);
+                        break;
+                    }
+            Zap.Host.ZapClient client = AppCore.Client;
+            return client != null && text.IndexOf('@') >= 0 ? client.Readable(text, Rocka.Lang.L("tu")) : text;
+        }
+
         public static string Size(long bytes)
         {
             if (bytes <= 0) return string.Empty;
@@ -166,21 +214,15 @@ namespace Zap
         /// <summary>Makes the list show <paramref name="built"/> touching only the rows that changed, so nothing blinks.</summary>
         public static int Sync<T>(ObservableCollection<T> target, IList<T> built) where T : class, IKeyed
         {
-            int added = 0;
-            for (int i = 0; i < built.Count; i++)
-            {
-                if (i < target.Count)
-                {
-                    if (target[i].Key != built[i].Key) target[i] = built[i];
-                }
-                else
-                {
-                    target.Add(built[i]);
-                    added++;
-                }
-            }
-            while (target.Count > built.Count) target.RemoveAt(target.Count - 1);
-            return added;
+            int had = target.Count, start = 0, end = 0;
+            while (start < had && start < built.Count && target[start].Key == built[start].Key) start++;
+            while (end < had - start && end < built.Count - start && target[had - 1 - end].Key == built[built.Count - 1 - end].Key) end++;
+            // only what lies between the parts that stayed: older messages put on top leave the rest alone
+            int old = had - start - end, fresh = built.Count - start - end, both = Math.Min(old, fresh);
+            for (int i = start; i < start + both; i++) if (target[i].Key != built[i].Key) target[i] = built[i];
+            for (int i = start + both; i < start + fresh; i++) target.Insert(i, built[i]);
+            for (int i = old; i > both; i--) target.RemoveAt(start + i - 1);
+            return Math.Max(0, built.Count - had);
         }
 
         public static async Task<bool> ConfirmAsync(string title, string text, string yes)

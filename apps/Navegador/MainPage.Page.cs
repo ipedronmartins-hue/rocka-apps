@@ -200,7 +200,7 @@ namespace Navegador
             HoldAddress.Visibility = HoldAddress.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
             if (IsWeb(link))
             {
-                HoldRow("\uE8A7", "abrir num separador novo", () => OpenTab(link, false));
+                if (!Browser.IsSite) HoldRow("\uE8A7", "abrir num separador novo", () => OpenTab(link, false));   // a site's own app has no list of tabs to find it in
                 HoldRow("\uE8AD", "abrir e ver já", () => OpenTab(link, true));
             }
             if (link.Length > 0) HoldRow("\uE71B", "copiar a ligação", () => CopyText(link, "Ligação copiada."));
@@ -211,10 +211,11 @@ namespace Navegador
                 HoldRow("\uE74E", "guardar a imagem", () => SavePicture(picture));
                 if (IsWeb(picture))
                 {
-                    HoldRow("\uEB9F", "abrir a imagem num separador", () => OpenTab(picture, false));
+                    HoldRow("\uEB9F", "abrir a imagem num separador", () => OpenTab(picture, Browser.IsSite));
                     HoldRow("\uE8C8", "copiar o endereço da imagem", () => CopyText(picture, "Endereço copiado."));
                 }
             }
+            if (Browser.IsSite) HoldRow("\uE72C", "atualizar a página", () => { if (_started && _current != null) Engine.venetium_w10m_tab_reload(_current.Id); });   // it has no bar with that button
             HoldShade.Visibility = Visibility.Visible;
         }
 

@@ -84,7 +84,7 @@ namespace Xis
         public Visibility ReplyToVisibility { get { return string.IsNullOrEmpty(ReplyTo) ? Visibility.Collapsed : Visibility.Visible; } }
         public Visibility VerifiedVisibility { get { return Verified ? Visibility.Visible : Visibility.Collapsed; } }
         public string RepostLine { get { return RepostedBy + " republicou"; } }
-        public string ReplyLine { get { return "em resposta a @" + ReplyTo; } }
+        public string ReplyLine { get { return Rocka.Lang.L("em resposta a @") + ReplyTo; } }
         public string QuoteHead { get { return "@" + QuoteHandle; } }
         public string At { get { return "@" + Handle + " · " + XApi.Ago(Time); } }
         public string RepliesText { get { return XApi.Count(Replies); } }

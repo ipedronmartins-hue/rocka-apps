@@ -71,10 +71,14 @@
     <Compile Include="..\Zap\Services\LocalFolderStorage.cs"><Link>Shared\LocalFolderStorage.cs</Link></Compile>
     <Compile Include="..\Zap\Services\LogBuffer.cs"><Link>Shared\LogBuffer.cs</Link></Compile>
     <Compile Include="..\Zap\Services\MessageWebSocketTransport.cs"><Link>Shared\MessageWebSocketTransport.cs</Link></Compile>
-    <Compile Include="..\Zap\Services\PhotoPrep.cs"><Link>Shared\PhotoPrep.cs</Link></Compile>
+    <Compile Include="PhotoPrep.cs" />
     <Compile Include="..\Zap\Services\TileService.cs"><Link>Shared\TileService.cs</Link></Compile>
     <Compile Include="Ui.cs" />
     <Compile Include="Items.cs" />
+    <Compile Include="Balao.xaml.cs"><DependentUpon>Balao.xaml</DependentUpon></Compile>
+    <Compile Include="Dialogos.cs" />
+    <Compile Include="Pages\PeoplePage.xaml.cs"><DependentUpon>Pages\PeoplePage.xaml</DependentUpon></Compile>
+    <Compile Include="Pages\GroupPage.xaml.cs"><DependentUpon>Pages\GroupPage.xaml</DependentUpon></Compile>
     <Compile Include="Notify.cs" /><Compile Include="Tile.cs" /><Compile Include="AlwaysOn.cs" />
     <Compile Include="Media.cs" /><Compile Include="VideoPrep.cs" /><Compile Include="ContactsSync.cs" /><Compile Include="ShareIn.cs" />
     <Compile Include="..\Common\Pedidos.cs"><Link>Common\Pedidos.cs</Link></Compile><Compile Include="..\Common\Resumo.cs"><Link>Common\Resumo.cs</Link></Compile><Compile Include="..\Common\Partilha.cs"><Link>Common\Partilha.cs</Link></Compile>
@@ -110,6 +114,9 @@
   </ItemGroup>
   <ItemGroup>
     <ApplicationDefinition Include="App.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></ApplicationDefinition>
+    <Page Include="Balao.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Pages\PeoplePage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Pages\GroupPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
     <Page Include="Pages\StartPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
     <Page Include="Pages\PairPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
     <Page Include="Pages\HomePage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>

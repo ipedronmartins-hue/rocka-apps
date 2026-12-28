@@ -93,7 +93,7 @@
     <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.AuthPlatform.cs"><Link>Engine\Protocol\InstagramProbeClient.AuthPlatform.cs</Link></Compile>
     <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.Caa.cs"><Link>Engine\Protocol\InstagramProbeClient.Caa.cs</Link></Compile>
     <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.Challenge.cs"><Link>Engine\Protocol\InstagramProbeClient.Challenge.cs</Link></Compile>
-    <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.Direct.cs"><Link>Engine\Protocol\InstagramProbeClient.Direct.cs</Link></Compile><Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.DirectMore.cs"><Link>Engine\Protocol\InstagramProbeClient.DirectMore.cs</Link></Compile>
+    <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.Direct.cs"><Link>Engine\Protocol\InstagramProbeClient.Direct.cs</Link></Compile><Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.AoVivo.cs"><Link>Engine\Protocol\InstagramProbeClient.AoVivo.cs</Link></Compile><Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.DirectMore.cs"><Link>Engine\Protocol\InstagramProbeClient.DirectMore.cs</Link></Compile>
     <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.Discovery.cs"><Link>Engine\Protocol\InstagramProbeClient.Discovery.cs</Link></Compile>
     <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.Explore.cs"><Link>Engine\Protocol\InstagramProbeClient.Explore.cs</Link></Compile>
     <Compile Include="..\Insta\Insta10\Protocol\InstagramProbeClient.Facebook.cs"><Link>Engine\Protocol\InstagramProbeClient.Facebook.cs</Link></Compile>
@@ -123,7 +123,7 @@
     <Compile Include="..\Common\Falhas.cs"><Link>Shared\Falhas.cs</Link></Compile>
     <Compile Include="App.xaml.cs"><DependentUpon>App.xaml</DependentUpon></Compile>
     <Compile Include="..\Gram\Core.cs"><Link>Gram\Core.cs</Link></Compile>
-    <Compile Include="..\Gram\Ig.cs"><Link>Gram\Ig.cs</Link></Compile>
+    <Compile Include="..\Gram\Ig.cs"><Link>Gram\Ig.cs</Link></Compile><Compile Include="..\Gram\Mqttot.cs"><Link>Gram\Mqttot.cs</Link></Compile><Compile Include="..\Gram\AoVivo.cs"><Link>Gram\AoVivo.cs</Link></Compile><Compile Include="..\Gram\Adiante.cs"><Link>Gram\Adiante.cs</Link></Compile>
     <Compile Include="..\Gram\IgMore.cs"><Link>Gram\IgMore.cs</Link></Compile>
     <Compile Include="..\Common\Share.cs"><Link>Common\Share.cs</Link></Compile>
     <Compile Include="..\Gram\SharedSession.cs"><Link>Gram\SharedSession.cs</Link></Compile>

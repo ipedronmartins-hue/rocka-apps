@@ -7,6 +7,7 @@ using Windows.UI.Core;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
 using Windows.UI.Xaml.Input;
+using Windows.UI.Xaml.Media;
 using Windows.UI.Xaml.Media.Imaging;
 using Windows.UI.Xaml.Navigation;
 using Zap.Host;
@@ -25,7 +26,7 @@ namespace Zap
         internal List<ZapMessage> Items;
     }
 
-    // Read only: nothing is posted from here and no receipt is sent. A picture or a film is fetched when it is looked at, as in a conversation.
+    // No receipt is sent for what is seen here. One's own go to the people that the main phone's setting allows. A picture or a film is fetched when it is looked at, as in a conversation.
     public sealed partial class StatusPage : Page
     {
         private List<StatusRow> _people = new List<StatusRow>();
@@ -98,6 +99,9 @@ namespace Zap
             Who.Text = _open.Name;
             WhenText.Text = Zap.Ui.When(m.Timestamp) + (_open.Items.Count > 1 ? "   " + (_at + 1) + " / " + _open.Items.Count : string.Empty);
             ChatButton.Visibility = m.FromMe ? Visibility.Collapsed : Visibility.Visible;
+            MineBar.Visibility = m.FromMe ? Visibility.Visible : Visibility.Collapsed;
+            if (m.FromMe) ViewsButton.Content = AppCore.Client == null ? string.Empty : string.Format(Rocka.Lang.L("visto por {0}"), AppCore.Client.Statuses.Viewers(m.Id).Count);
+            Words.Background = m.Back != 0 && m.Media == null ? new SolidColorBrush(Dialogos.ColorOf(m.Back)) : (Brush)Application.Current.Resources["BrandDeep"];
             string caption = m.Media != null ? m.Media.Caption : null;
             CaptionText.Text = caption ?? string.Empty;
             CaptionBox.Visibility = string.IsNullOrWhiteSpace(caption) ? Visibility.Collapsed : Visibility.Visible;
@@ -114,7 +118,8 @@ namespace Zap
                     if (turn != _turn) return;
                     Picture.Source = small;
                 }
-                StorageFile file = await Media.FileAsync(AppCore.Client, m);
+                StorageFile file = kind == "sticker" ? await Media.StickerAsync(AppCore.Client, m) : await Media.FileAsync(AppCore.Client, m);
+                if (file == null) { Say(Rocka.Lang.L("autocolante")); Seen(m); return; }
                 if (film) file = await Media.PlayableAsync(file);
                 if (turn != _turn) return;
                 var stream = await file.OpenReadAsync();
@@ -132,7 +137,7 @@ namespace Zap
                 }
                 Seen(m);
             }
-            catch (Exception ex) { if (turn == _turn) Say(Rocka.Lang.L("Não consegui abrir: ") + Rocka.Falhas.Say(ex)); }
+            catch (Exception ex) { if (turn == _turn) Say(Rocka.Lang.L("Não consegui abrir: ") + Dialogos.Why(ex)); }
             finally { if (turn == _turn) Busy.IsActive = false; }
         }
 
@@ -162,6 +167,157 @@ namespace Zap
             _open = next;
             _at = 0;
             ShowOne();
+        }
+
+        // ---- one's own ----
+
+        private bool _publishing;
+        private static Dialogos.Written _half;   // written and not published: not lost
+
+        private void SayAbove(string text) { Sub.Text = text ?? Rocka.Lang.L("Das últimas 24 horas. Quem os publicou não fica a saber que os viste."); }
+
+        // who will see it is asked first and shown before "publicar": nothing goes out on a guess
+        private async Task<ZapAudience> AudienceAsync(ZapClient client)
+        {
+            SayAbove(Rocka.Lang.L("a ver quem pode ver os teus estados..."));
+            ZapAudience to = await Task.Run(() => client.StatusAudienceAsync());
+            SayAbove(null);
+            if (to.People.Count == 0) throw new InvalidOperationException(Rocka.Lang.L("Não há ninguém a quem mostrar o estado: este telemóvel ainda não conhece os teus contactos do WhatsApp."));
+            return to;
+        }
+
+        private static string Note(ZapAudience to)
+        {
+            string who = to.Kind == "whitelist" ? "Só para quem escolheste no WhatsApp: {0}." : to.Kind == "blacklist" ? "Para os teus contactos, menos quem excluíste: {0}." : "Para os teus contactos: {0}.";
+            return string.Format(Rocka.Lang.L(who), to.People.Count) + " " + Rocka.Lang.L("Desaparece ao fim de 24 horas.");
+        }
+
+        // the asking, the sending and what is said of both are the same for the three kinds
+        private async void Publish(Func<ZapClient, ZapAudience, Task<bool>> make)
+        {
+            ZapClient client = AppCore.Client;
+            if (client == null || _publishing) return;
+            _publishing = true;
+            Bar.IsEnabled = false;
+            Windows.System.Display.DisplayRequest awake = null;   // with the screen off the system stops the app half way
+            try { awake = new Windows.System.Display.DisplayRequest(); awake.RequestActive(); } catch (Exception) { awake = null; }
+            string failed = null, title = "O estado não foi publicado";
+            try
+            {
+                ZapAudience to = await AudienceAsync(client);
+                if (await make(client, to)) Rebuild();
+            }
+            catch (VideoPrep.Refused no) { failed = no.Message; }
+            catch (ZapClient.MaybeSentException maybe)
+            {
+                AppCore.Log.Warn("estado: sem confirmacao", maybe);
+                title = "Não sei se foi publicado";
+                failed = Dialogos.Why(maybe);
+                _half = null;
+                Rebuild();
+            }
+            catch (Exception ex)
+            {
+                AppCore.Log.Warn("estado: nao publicado", ex);
+                failed = Dialogos.Why(ex);
+            }
+            finally
+            {
+                if (awake != null) try { awake.RequestRelease(); } catch (Exception) { }
+                _publishing = false;
+                Bar.IsEnabled = true;
+                SayAbove(null);
+            }
+            if (failed != null) await Dialogos.TellAsync(title, failed);
+        }
+
+        private const string Sending = "a publicar... (a primeira vez demora mais)";
+
+        private void Write_Click(object sender, RoutedEventArgs e)
+        {
+            Publish(async (client, to) =>
+            {
+                Dialogos.Written w = await Dialogos.WriteStatusAsync(_half, Note(to));
+                if (w == null) return false;
+                _half = w;
+                SayAbove(Rocka.Lang.L(Sending));
+                await Task.Run(() => client.PublishTextAsync(w.Text, w.Back, to));
+                _half = null;
+                return true;
+            });
+        }
+
+        private async void Photo_Click(object sender, RoutedEventArgs e)
+        {
+            StorageFile file = await PickAsync(false);
+            if (file == null) return;
+            Publish(async (client, to) =>
+            {
+                string words = await Dialogos.PreviewAsync(file, null, "Publicar esta foto?", "publicar", Note(to));
+                if (words == null) return false;
+                SayAbove(Rocka.Lang.L(Sending));
+                PhotoPrep.Ready photo = await PhotoPrep.PrepareAsync(file);
+                await Task.Run(() => client.PublishPhotoAsync(photo.Main, photo.Thumb, photo.Width, photo.Height, words, to));
+                return true;
+            });
+        }
+
+        private async void Video_Click(object sender, RoutedEventArgs e)
+        {
+            StorageFile file = await PickAsync(true);
+            if (file == null) return;
+            Publish(async (client, to) =>
+            {
+                if ((await file.Properties.GetVideoPropertiesAsync()).Duration.TotalSeconds > 91) throw new VideoPrep.Refused(Rocka.Lang.L("Um estado tem no máximo 90 segundos: corta o vídeo primeiro nas Fotos."));
+                string words = await Dialogos.PreviewAsync(file, null, "Publicar este vídeo?", "publicar", Note(to));
+                if (words == null) return false;
+                VideoPrep.Ready video = null;
+                try
+                {
+                    video = await VideoPrep.PrepareAsync(file, p => SayAbove(Rocka.Lang.L("a preparar o vídeo...") + " " + p + "%"));
+                    SayAbove(Rocka.Lang.L(Sending));
+                    if ((await video.File.GetBasicPropertiesAsync()).Size > 24 * 1024 * 1024) throw new VideoPrep.Refused(Rocka.Lang.L("O vídeo é grande demais, mesmo reduzido."));
+                    byte[] data = System.Runtime.InteropServices.WindowsRuntime.WindowsRuntimeBufferExtensions.ToArray(await FileIO.ReadBufferAsync(video.File));
+                    VideoPrep.Ready v = video;
+                    await Task.Run(() => client.PublishVideoAsync(data, v.Thumb, v.Width, v.Height, v.Seconds, words, to));
+                }
+                finally { if (video != null && video.Temporary) await VideoPrep.DropAsync(video.File); }
+                return true;
+            });
+        }
+
+        private async Task<StorageFile> PickAsync(bool video)
+        {
+            try { return await Dialogos.PickAsync(video); }
+            catch (Exception ex) { AppCore.Log.Warn("estado: escolher ficheiro", ex); await Dialogos.TellAsync("Não consegui abrir os ficheiros", Dialogos.Why(ex)); return null; }
+        }
+
+        private async void Views_Click(object sender, RoutedEventArgs e)
+        {
+            ZapClient client = AppCore.Client;
+            if (client == null || _open == null) return;
+            List<string> who = client.Statuses.Viewers(_open.Items[_at].Id).Select(j => client.Chats.DisplayName(j)).ToList();
+            await Dialogos.TellAsync("Quem viu", who.Count > 0 ? string.Join("\n", who) : Rocka.Lang.L("Ainda ninguém, que se saiba. Quem tem os recibos de leitura desligados não aparece."));
+        }
+
+        private async void Delete_Click(object sender, RoutedEventArgs e)
+        {
+            ZapClient client = AppCore.Client;
+            if (client == null || _open == null) return;
+            ZapMessage m = _open.Items[_at];
+            if (!m.FromMe || !await Zap.Ui.ConfirmAsync("Apagar o estado?", "Quem ainda não o viu deixa de o poder ver.", "apagar")) return;
+            string failed = null;
+            bool sure = true;
+            Busy.IsActive = true;
+            try { sure = await Task.Run(() => client.DeleteStatusAsync(m)); }
+            catch (Exception ex) { AppCore.Log.Warn("estado: nao apagado", ex); failed = Dialogos.Why(ex); }
+            Busy.IsActive = false;
+            if (failed != null) await Dialogos.TellAsync("O estado não foi apagado", failed);
+            else
+            {
+                if (_open != null) Back();
+                if (!sure) await Dialogos.TellAsync("Apagado, mas talvez não para todos", "Foi publicado noutro aparelho, e este não sabe a quem. Confirma no telemóvel principal.");
+            }
         }
 
         private void CloseViewer()

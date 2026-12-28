@@ -5,7 +5,7 @@
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   IgnorableNamespaces="uap mp">
 
-  <Identity Name="Rocka.Agenda" Publisher="CN=Rocka" Version="1.0.21.0" />
+  <Identity Name="Rocka.Agenda" Publisher="CN=Rocka" Version="1.0.23.0" />
   <mp:PhoneIdentity PhoneProductId="cc0bd3f4-f86e-455e-b4a7-e5904c81c185" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 
   <Properties>

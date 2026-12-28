@@ -170,8 +170,7 @@ namespace Zap
             foreach (ZapChat c in chats)
             {
                 string name = store.DisplayName(c.Jid);
-                string preview = c.LastText ?? string.Empty;
-                if (preview.Trim() == "[sticker]") preview = Rocka.Lang.L("autocolante");
+                string preview = Zap.Ui.Brief(c.LastText);
                 if (query.Length > 0 && name.IndexOf(query, StringComparison.CurrentCultureIgnoreCase) < 0 && preview.IndexOf(query, StringComparison.CurrentCultureIgnoreCase) < 0) continue;
                 string photo = AvatarCache.PathFor(c.Jid);
                 if (built.Count < 40) wanted.Add(c.Jid);
@@ -404,6 +403,9 @@ namespace Zap
             MenuFlyoutItem number = new MenuFlyoutItem { Text = "escrever um número" };
             number.Click += (s, a) => NewFromNumber();
             menu.Items.Add(number);
+            MenuFlyoutItem group = new MenuFlyoutItem { Text = "novo grupo" };
+            group.Click += (s, a) => Frame.Navigate(typeof(PeoplePage));
+            menu.Items.Add(group);
             menu.ShowAt(sender as FrameworkElement);
         }
 

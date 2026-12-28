@@ -5,7 +5,7 @@
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   IgnorableNamespaces="uap mp">
 
-  <Identity Name="Rocka.Bluesky" Publisher="CN=Rocka" Version="3.5.12.0" />
+  <Identity Name="Rocka.Bluesky" Publisher="CN=Rocka" Version="3.5.14.0" />
   <mp:PhoneIdentity PhoneProductId="d0c9c6ee-9239-46b2-b331-6be9fe33a95f" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 
   <Properties>

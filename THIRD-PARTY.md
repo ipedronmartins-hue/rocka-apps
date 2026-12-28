@@ -2,7 +2,7 @@
 
 | What | Where | Licence |
 | --- | --- | --- |
-| Venetium, the Chromium engine for Windows 10 Mobile, by Computershik73 | used by `apps/Navegador`, not included here; <https://github.com/Computershik73/venetium-w10m> | GPL-3.0; Metro, the app around it, is GPL-3.0 too (`apps/Navegador/COPYING.txt`, full text in `GPL-3.0.txt`) |
+| Venetium, the Chromium engine for Windows 10 Mobile, by Computershik73 | used by `apps/Navegador` and `apps/SiteReddit`, not included here; <https://github.com/Computershik73/venetium-w10m> | GPL-3.0; Metro and Reddit, the apps around it, are GPL-3.0 too (`apps/Navegador/COPYING.txt`, full text in `GPL-3.0.txt`) |
 | Insta10, the Instagram engine, by the Insta10 Protocol Probe contributors | `apps/Insta/Insta10` | MIT (`apps/Insta/Insta10.LICENSE`) |
 | Win2D, by Microsoft | NuGet package of Clipe | MIT |
 | ZXing.Net, by Michael Jahn, after ZXing | NuGet package of Codigos | Apache-2.0 (`APACHE-2.0.txt`) |

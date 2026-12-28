@@ -68,6 +68,8 @@ namespace Zap
             this.Resuming += OnResuming;
             TileService.Draw = Tile.Update;   // the old tile writer (shared with the old Zap) leaves the Start tile to Tile.cs
             Zap.Host.ZapClient.InFront = () => Notify.InForeground;   // photos and films that waited go only then
+            Zap.Host.ZapClient.SharePresence = () => Prefs.ShowOnline;
+            Zap.Host.Models.ChatStore.Expired = Media.Forget;   // a disappearing message takes its photo or voice note with it
             this.EnteredBackground += (s, e) => { Notify.InForeground = false; _hiddenAt = DateTime.UtcNow; };
             this.LeavingBackground += (s, e) =>
             {

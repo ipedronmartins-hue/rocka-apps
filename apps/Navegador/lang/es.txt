@@ -190,3 +190,7 @@ The password does not open this backup.	La contraseña no abre esta copia.
 This was kept by a newer version of this app. Update it first.	Esto lo guardó una versión más nueva de esta app. Actualízala primero.
 The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	El registro de la restauración anterior está dañado y ya no se puede deshacer. Elige «está bien así» para seguir.
 One part was put back by another version of this app. Update it and try again.	Una parte la restauró otra versión de esta app. Actualízala e inténtalo de nuevo.
+Saved. Open Reddit to finish the post.	Guardado. Abre Reddit para terminar la publicación.
+The engine stopped.	El motor se ha detenido.
+Tap here to close the app, then open it again.	Toca aquí para cerrar la app y ábrela otra vez.
+Tap here to try again.	Toca aquí para intentarlo otra vez.

@@ -24,6 +24,8 @@ namespace Zap.Host.Models
         private readonly SemaphoreSlim _writeGate = new SemaphoreSlim(1, 1);
         private readonly List<ZapMessage> _items = new List<ZapMessage>();
         private readonly HashSet<string> _seen = new HashSet<string>(StringComparer.Ordinal);
+        private readonly Dictionary<string, List<string>> _sent = new Dictionary<string, List<string>>(StringComparer.Ordinal);    // own ones: to whom
+        private readonly Dictionary<string, List<string>> _views = new Dictionary<string, List<string>>(StringComparer.Ordinal);   // own ones: who saw them
         private bool _loaded, _dirty;
 
         public StatusStore(IStorage storage)
@@ -39,7 +41,32 @@ namespace Zap.Host.Models
         {
             public List<ZapMessage> Items { get; set; }
             public List<string> Seen { get; set; }
+            public Dictionary<string, List<string>> Sent { get; set; }
+            public Dictionary<string, List<string>> Views { get; set; }
         }
+
+        /// <summary>To whom one of our own goes, so that taking it back reaches the same people.</summary>
+        public void SentTo(string id, IList<string> people) { lock (_gate) { _sent[id] = people.ToList(); _dirty = true; } }
+
+        /// <summary>Null: published on another device.</summary>
+        public List<string> ReachedBy(string id) { lock (_gate) { List<string> all; return _sent.TryGetValue(id, out all) ? all.ToList() : null; } }
+
+        /// <summary>That person saw one of our own.</summary>
+        public void SeenBy(string id, string person)
+        {
+            lock (_gate)
+            {
+                if (string.IsNullOrEmpty(id) || !_items.Any(m => m.Id == id && m.FromMe)) return;
+                List<string> all;
+                if (!_views.TryGetValue(id, out all)) _views[id] = all = new List<string>();
+                if (all.Contains(person)) return;
+                all.Add(person);
+                _dirty = true;
+            }
+            Tell();
+        }
+
+        public List<string> Viewers(string id) { lock (_gate) { List<string> all; return _views.TryGetValue(id, out all) ? all.ToList() : new List<string>(); } }
 
         public async Task LoadAsync()
         {
@@ -54,9 +81,13 @@ namespace Zap.Host.Models
             {
                 _loaded = true;
                 if (dto == null) return;
+                foreach (string id in (dto.Sent ?? new Dictionary<string, List<string>>()).Keys.ToList())
+                    if (dto.Items == null || !dto.Items.Any(m => m != null && m.Id == id)) dto.Sent.Remove(id);   // their day is over
                 foreach (ZapMessage m in dto.Items ?? new List<ZapMessage>())
                     if (m != null && !string.IsNullOrEmpty(m.Id) && !_items.Any(x => x.Id == m.Id)) _items.Add(m);
                 foreach (string id in dto.Seen ?? new List<string>()) if (id != null) _seen.Add(id);
+                foreach (KeyValuePair<string, List<string>> p in dto.Sent ?? new Dictionary<string, List<string>>()) if (p.Value != null && !_sent.ContainsKey(p.Key)) _sent[p.Key] = p.Value;
+                foreach (KeyValuePair<string, List<string>> p in dto.Views ?? new Dictionary<string, List<string>>()) if (p.Value != null && !_views.ContainsKey(p.Key)) _views[p.Key] = p.Value;
             }
         }
 
@@ -82,7 +113,7 @@ namespace Zap.Host.Models
             lock (_gate)
             {
                 gone = _items.RemoveAll(m => m.Id == id && m.SenderJid == senderJid);
-                if (gone > 0) _dirty = true;
+                if (gone > 0) { _sent.Remove(id); _dirty = true; }
             }
             if (gone > 0) Tell();
         }
@@ -117,6 +148,7 @@ namespace Zap.Host.Models
             _items.RemoveAll(m => m.Timestamp < now - Day);
             if (_items.Count > Most) { _items.Sort((a, b) => a.Timestamp.CompareTo(b.Timestamp)); _items.RemoveRange(0, _items.Count - Most); }
             if (_seen.Count > 0) _seen.RemoveWhere(id => !_items.Any(m => m.Id == id));
+            foreach (string id in _views.Keys.Where(k => !_items.Any(m => m.Id == k)).ToList()) _views.Remove(id);
         }
 
         private void Tell()
@@ -138,7 +170,7 @@ namespace Zap.Host.Models
                     {
                         if (!_dirty || !_loaded) return;
                         _dirty = false;
-                        dto = new Dto { Items = _items.ToList(), Seen = _seen.ToList() };
+                        dto = new Dto { Items = _items.ToList(), Seen = _seen.ToList(), Sent = _sent.ToDictionary(p => p.Key, p => p.Value.ToList()), Views = _views.ToDictionary(p => p.Key, p => p.Value.ToList()) };
                     }
                     await _storage.WriteTextAsync(FileName, JsonConvert.SerializeObject(dto)).ConfigureAwait(false);
                 }
@@ -152,7 +184,7 @@ namespace Zap.Host.Models
             await _writeGate.WaitAsync().ConfigureAwait(false);
             try
             {
-                lock (_gate) { _items.Clear(); _seen.Clear(); _dirty = false; }
+                lock (_gate) { _items.Clear(); _seen.Clear(); _sent.Clear(); _views.Clear(); _dirty = false; }
                 await _storage.WriteTextAsync(FileName, JsonConvert.SerializeObject(new Dto { Items = new List<ZapMessage>(), Seen = new List<string>() })).ConfigureAwait(false);
             }
             finally { _writeGate.Release(); }

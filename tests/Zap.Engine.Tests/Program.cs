@@ -39,6 +39,8 @@ internal static class Program
         SecretsDoNotReachTheLog();
         ALateTickAsksBeforeGivingUp().GetAwaiter().GetResult();
         ASocketThatNeverOpensIsGivenUp().GetAwaiter().GetResult();
+        Conversa.Run(Check).GetAwaiter().GetResult();
+        Grupos.Run(Check).GetAwaiter().GetResult();
         Console.WriteLine(_failed == 0 ? "ALL PASSED" : _failed + " FAILED");
         return _failed == 0 ? 0 : 1;
     }

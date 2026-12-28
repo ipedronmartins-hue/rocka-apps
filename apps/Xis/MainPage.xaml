@@ -150,7 +150,7 @@
         </Button>
 
         <ProgressBar x:Name="Busy" Grid.RowSpan="2" IsIndeterminate="True" Visibility="Collapsed" VerticalAlignment="Top" Foreground="{StaticResource Brand}" />
-        <Border x:Name="StatusBox" Grid.RowSpan="2" Visibility="Collapsed" Background="#F0173A63" Padding="14,10" VerticalAlignment="Bottom" Tapped="Status_Tapped">
+        <Border x:Name="StatusBox" Grid.RowSpan="2" Visibility="Collapsed" Background="{ThemeResource RkCard2}" Padding="14,10" VerticalAlignment="Bottom" Tapped="Status_Tapped">
             <TextBlock x:Name="Status" FontFamily="Segoe UI" FontSize="15" TextWrapping="Wrap" />
         </Border>
     </Grid>
