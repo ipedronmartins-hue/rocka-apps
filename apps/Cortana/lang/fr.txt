@@ -444,7 +444,7 @@ nothing planned	rien de prévu
 {0} unread	{0} non lus
 remove from saved	retirer des enregistrés
 . Is it installed?	. Est-elle installée ?
-Opening Clipe.	J'ouvre Clipe.
+Opening Clip.	J'ouvre Clip.
 Opening Stream on the radios.	J'ouvre Stream sur les radios.
 Opening Stream.	J'ouvre Stream.
 Opening Maps at where you are.	J'ouvre Cartes à ta position.

@@ -103,7 +103,7 @@ namespace Nuvem
                 if (_again) return;   // the account changed while it was coming
                 Empty.Visibility = Visibility.Collapsed;
                 List.ItemsSource = list;
-                if (list.Count == 0) Say(T("Ainda não há nada. Manda uma fotografia ou um ficheiro, ou partilha de outra app para a Nuvem.", "Nothing yet. Send a photo or a file, or share to Nuvem from another app."), null);
+                if (list.Count == 0) Say(T("Ainda não há nada. Manda uma fotografia ou um ficheiro, ou partilha de outra app para a Nuvem.", "Nothing yet. Send a photo or a file, or share to Cloud from another app."), null);
             }
             catch (Exception ex)
             {
@@ -204,7 +204,7 @@ namespace Nuvem
             catch (Exception ex) { Say(Rocka.Falhas.Say(ex), null); return; }
             if (files.Count == 0) { Say(T("Não veio nenhum ficheiro.", "No file came."), null); return; }
             await AccountAsync();
-            if (!_signedIn) { Say(T("Abre primeiro a Nuvem e entra com a Google. Depois volta a partilhar.", "Open Nuvem first and sign in with Google. Then share again."), null); return; }
+            if (!_signedIn) { Say(T("Abre primeiro a Nuvem e entra com a Google. Depois volta a partilhar.", "Open Cloud first and sign in with Google. Then share again."), null); return; }
             Say(T("A enviar para o teu Drive.", "Sending to your Drive."), null);
             try { op.ReportStarted(); } catch (Exception) { }   // it may take long: the system lets it finish
             if (await SendAsync(files))

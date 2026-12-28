@@ -5,11 +5,11 @@
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   IgnorableNamespaces="uap mp">
 
-  <Identity Name="Rocka.Notas" Publisher="CN=Rocka" Version="1.0.23.0" />
+  <Identity Name="Rocka.Notas" Publisher="CN=Rocka" Version="1.0.25.0" />
   <mp:PhoneIdentity PhoneProductId="54270435-4c87-43ab-ac79-802f94138c2e" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 
   <Properties>
-    <DisplayName>Notas</DisplayName>
+    <DisplayName>ms-resource:AppName</DisplayName>
     <PublisherDisplayName>Rocka</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
@@ -24,8 +24,8 @@
 
   <Applications>
     <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="Notas.App">
-      <uap:VisualElements DisplayName="Notas" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" Description="Notas e lembretes, ligados à Cortana" BackgroundColor="transparent">
-        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square71x71Logo="Assets\Square71x71Logo.png" ShortName="Notas">
+      <uap:VisualElements DisplayName="ms-resource:AppName" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" Description="Notas e lembretes, ligados à Cortana" BackgroundColor="transparent">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square71x71Logo="Assets\Square71x71Logo.png" ShortName="ms-resource:AppName">
           <uap:ShowNameOnTiles>
             <uap:ShowOn Tile="square150x150Logo" />
             <uap:ShowOn Tile="wide310x150Logo" />
@@ -42,9 +42,9 @@
         <!-- the one search, asked by the Aura (docs/pesquisa-resposta-video.md) -->
         <uap:Extension Category="windows.appService"><uap:AppService Name="rocka.procura" /></uap:Extension>
         <!-- rocka-notas:?escrever&amp;texto=…&amp;quando=… writes in the box; ?nota=<id> shows one (docs/ecossistema.md 2.3) -->
-        <uap:Extension Category="windows.protocol"><uap:Protocol Name="rocka-notas"><uap:DisplayName>Notas</uap:DisplayName></uap:Protocol></uap:Extension>
+        <uap:Extension Category="windows.protocol"><uap:Protocol Name="rocka-notas"><uap:DisplayName>ms-resource:AppName</uap:DisplayName></uap:Protocol></uap:Extension>
         <!-- what the "note" button of the action center opens (OneNote's address): ours can take its place (docs/auditoria-shell.md) -->
-        <uap:Extension Category="windows.protocol"><uap:Protocol Name="onenote-cmd"><uap:DisplayName>Notas</uap:DisplayName></uap:Protocol></uap:Extension>
+        <uap:Extension Category="windows.protocol"><uap:Protocol Name="onenote-cmd"><uap:DisplayName>ms-resource:AppName</uap:DisplayName></uap:Protocol></uap:Extension>
         <!-- the Cortana saves reminders here without opening the app; only apps of the same publisher are answered -->
         <uap:Extension Category="windows.appService"><uap:AppService Name="rocka.notas" /></uap:Extension>
         <uap:Extension Category="windows.shareTarget"><uap:ShareTarget Description="Guardar numa nota"><uap:DataFormat>Text</uap:DataFormat><uap:DataFormat>URI</uap:DataFormat></uap:ShareTarget></uap:Extension>

@@ -270,7 +270,7 @@ Not blocked:	Не заблоковано:
 requested	запит надіслано
 follow back	підписатися у відповідь
 A feed photo on the lock screen	Фото зі стрічки на екрані блокування
-With the Bloqueio app installed, the photo goes behind its cards; without it, it becomes the lock screen image.	Якщо встановлено Bloqueio, фото буде під його картками; без нього стане зображенням екрана блокування.
+With the Lock app installed, the photo goes behind its cards; without it, it becomes the lock screen image.	Якщо встановлено Блокування, фото буде під його картками; без нього стане зображенням екрана блокування.
 lock screen	екран блокування
 On: the first check is within 15 minutes.	Увімкнено: перша перевірка протягом 15 хвилин.
 Off: Instagram won't notify you of anything.	Вимкнено: Instagram ні про що не сповіщатиме.

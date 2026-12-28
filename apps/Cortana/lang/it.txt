@@ -444,7 +444,7 @@ nothing planned	niente in programma
 {0} unread	{0} da leggere
 remove from saved	togli dai salvati
 . Is it installed?	. È installata?
-Opening Clipe.	Apro Clipe.
+Opening Clip.	Apro Clip.
 Opening Stream on the radios.	Apro Stream sulle radio.
 Opening Stream.	Apro Stream.
 Opening Maps at where you are.	Apro Mappe sulla tua posizione.

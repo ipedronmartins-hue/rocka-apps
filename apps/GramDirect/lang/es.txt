@@ -280,7 +280,7 @@ Not blocked:	No bloqueado:
 requested	solicitado
 follow back	seguir también
 A feed photo on the lock screen	Una foto del feed en la pantalla de bloqueo
-With the Bloqueio app installed, the photo goes behind its cards; without it, it becomes the lock screen image.	Con la app Bloqueio instalada, la foto va detrás de sus tarjetas; sin ella, pasa a ser la imagen de bloqueo.
+With the Lock app installed, the photo goes behind its cards; without it, it becomes the lock screen image.	Con la app Bloqueo instalada, la foto va detrás de sus tarjetas; sin ella, pasa a ser la imagen de bloqueo.
 lock screen	pantalla de bloqueo
 On: the first check is within 15 minutes.	Activado: la primera comprobación será en 15 minutos.
 Off: Instagram won't notify you of anything.	Desactivado: Instagram no te avisará de nada.

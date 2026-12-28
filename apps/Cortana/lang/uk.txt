@@ -446,7 +446,7 @@ nothing planned	нічого не заплановано
 {0} unread	{0} непрочитаних
 remove from saved	прибрати зі збережених
 . Is it installed?	. Чи її встановлено?
-Opening Clipe.	Відкриваю Clipe.
+Opening Clip.	Відкриваю Кліп.
 Opening Stream on the radios.	Відкриваю Stream на радіостанціях.
 Opening Stream.	Відкриваю Stream.
 Opening Maps at where you are.	Відкриваю Карти там, де ти зараз.

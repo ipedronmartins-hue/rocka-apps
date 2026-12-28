@@ -1,0 +1,181 @@
+games	juegos
+home	inicio
+look and thanks	aspecto y agradecimientos
+version	versión
+update	actualizar
+open	abrir
+you have	los tienes
+stop	parar
+pictures	imágenes
+about	acerca de
+It did not work:	No funcionó:
+try again	intentar de nuevo
+notes and reminders	notas y recordatorios
+radio and music	radio y música
+this app	esta app
+That did not work. Try again.	No ha funcionado. Inténtalo otra vez.
+What failed	Qué falló
+The app did not open properly.	La app no se abrió bien.
+Notifications while the app is closed	Avisos con la app cerrada
+changing...	cambiando...
+Not changed:	No cambiado:
+Test notification sent. If it did not show up, this app's notifications are off in Windows settings.	Aviso de prueba enviado. Si no apareció, los avisos de esta app están desactivados en Windows.
+check now	comprobar ahora
+asking...	pidiendo...
+Theme	Tema
+The theme changes the next time you open the app.	El tema cambia la próxima vez que abras la app.
+signing out...	cerrando sesión...
+working...	trabajando...
+gathering log...	reuniendo el registro...
+the app's picture	la imagen de la app
+the app's picture (none here)	la imagen de la app (aquí no hay)
+Pick the photo below.	Elige la foto abajo.
+choose photo	elegir foto
+No account connected.	Ninguna cuenta conectada.
+I couldn't read the account:	No pude leer la cuenta:
+cancel	cancelar
+Everything is connected.	Todo está conectado.
+look: theme and background picture	aspecto: tema e imagen de fondo
+something failed on the phone	algo falló en el teléfono
+It took too long. Try again.	Tardó demasiado. Inténtalo de nuevo.
+No connection. Check the internet and try again.	Sin conexión. Comprueba internet e inténtalo de nuevo.
+The phone is out of space.	El teléfono no tiene espacio.
+The phone is out of memory. Close other apps.	El teléfono no tiene memoria. Cierra otras apps.
+The server refused the request.	El servidor rechazó la petición.
+This is no longer available.	Esto ya no está disponible.
+Too many requests. Wait a little.	Demasiadas peticiones. Espera un poco.
+The server has a problem. Try later.	El servidor tiene un problema. Inténtalo más tarde.
+The file is no longer there.	El archivo ya no está ahí.
+The phone said no. Check this app's permissions.	El teléfono dijo que no. Revisa los permisos de esta app.
+today	hoy
+yesterday	ayer
+FIRST STEPS	PRIMEROS PASOS
+{0} of {1} done · each one brings more into your phone	{0} de {1} hechos · cada uno añade algo más a tu teléfono
+the session ended: sign in again	la sesión terminó: entra otra vez
+sign in	iniciar sesión
+look	aspecto
+the phone's	el del teléfono
+dark	oscuro
+light	luz
+Background	Fondo
+no picture	sin imagen
+a photo of mine	una foto mía
+Photo set.	Foto puesta.
+Veil over the picture	Velo sobre la imagen
+medium	mediano
+strong	fuerte
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Vale para todas las apps. Algunas partes cambian al volver a abrirlas. El idioma sigue al del teléfono.
+No photo chosen.	Ninguna foto elegida.
+Could not use the photo:	No se pudo usar la foto:
+screen	pantalla
+scale	escala
+text	texto
+system:	sistema:
+your chats on this phone	tus chats en este teléfono
+WhatsApp contacts in People	Contactos de WhatsApp en Personas
+a message button on each contact card	un botón de mensaje en cada ficha de contacto
+bring them	traerlos
+WhatsApp always connected	WhatsApp siempre conectado
+messages arrive at once, even with the screen locked	los mensajes llegan al momento, aun con la pantalla bloqueada
+turn on	activar
+the feed in Gram, messages in Direct, photos in social	el inicio en Gram, los mensajes en Direct, las fotos en Social
+posts in social and mention alerts	publicaciones en social y avisos de menciones
+Google account in YouTube	cuenta de Google en YouTube
+your subscriptions and likes	tus suscripciones y me gusta
+save	guardar
+thanks	agradecimientos
+The newspapers	Los periódicos
+The Windows 10 Mobile community	La comunidad de Windows 10 Mobile
+Made by Rocka, not for profit.	Hecho por Rocka, sin ánimo de lucro.
+close	cerrar
+chat	hablar
+your day	tu día
+watch and listen	ver y escuchar
+tools	herramientas
+others	otras
+updates	actualizaciones
+search for an app	buscar una app
+app of the day	app del día
+refresh list	recargar la lista
+install	instalar
+installing	instalando
+install again	instalar otra vez
+see on GitHub	ver en GitHub
+installed	instalada
+published on	publicada el
+update all	actualizar todas
+1 update	1 actualización
+on the phone	en el teléfono
+Your apps are up to date.	Tus apps están al día.
+None of our apps are installed yet.	Aún no tienes ninguna de nuestras apps.
+No app with that name.	Ninguna app con ese nombre.
+The system asks you to confirm each one.	El sistema te pide confirmar cada una.
+waiting	en espera
+downloading	descargando
+the download stopped half way. Try again.	la descarga se quedó a medias. Inténtalo otra vez.
+the file arrived damaged. Try again.	el archivo llegó dañado. Inténtalo otra vez.
+Confirm on the system's screen. If you cancelled, touch the button again.	Confirma en la pantalla del sistema. Si cancelaste, toca otra vez el botón.
+The system did not open the installer. Try again.	El sistema no abrió el instalador. Inténtalo otra vez.
+It did not open. Open it from the app list.	No se abrió. Ábrela en la lista de apps.
+The list on GitHub could not be read:	No se pudo leer la lista en GitHub:
+This is the last list kept.	Esta es la última lista guardada.
+No apps published yet.	Aún no hay apps publicadas.
+Wait for the other app to finish.	Espera a que termine la otra app.
+your day on one page	tu día en una página
+Weather, news, your next event, reminders and what is waiting in the other apps. Ask by voice or by typing, and search your contacts, agenda, notes and chats. It is not an AI chat and needs no account.	El tiempo, las noticias, tu próxima cita, los recordatorios y lo que espera en las otras apps. Pregunta por voz o por escrito y busca en contactos, agenda, notas y chats. No es un chat de IA y no necesita cuenta.
+Notes and reminders in one list, with time and repetition. It can keep a card in the action center, to write a note from there. Open it every two weeks, so that daily reminders keep ringing.	Notas y recordatorios en una lista, con hora y repetición. Puede dejar una tarjeta en el centro de actividades para escribir desde allí. Ábrela cada dos semanas para que los recordatorios diarios sigan sonando.
+the phone's calendar	el calendario del teléfono
+Shows the phone's own calendar, with every account you added to Windows. See the next days or the month, create and change events, and open invitations.	Muestra el calendario del propio teléfono, con todas las cuentas que añadiste a Windows. Ve los próximos días o el mes, crea y cambia citas y abre invitaciones.
+weather forecast	previsión del tiempo
+The weather now, hour by hour and for the next days. From IPMA in Portugal and Open-Meteo everywhere else.	El tiempo ahora, hora a hora y en los próximos días. Del IPMA en Portugal y de Open-Meteo en el resto del mundo.
+news and matches, read in the app	noticias y partidos, leídos en la app
+News and matches of nine countries, or international, read inside the app. No account needed.	Noticias y partidos de nueve países, o internacionales, para leer dentro de la app. No necesita cuenta.
+OpenStreetMap, with routes by voice	OpenStreetMap, con rutas por voz
+OpenStreetMap maps, with spoken routes, search for places and GPX files.	Mapas de OpenStreetMap, con rutas habladas, búsqueda de lugares y archivos GPX.
+public transport of Porto, Portugal	transporte público de Oporto, Portugal
+How long until the next bus or metro in the Porto area, with the stops near you, the lines and the timetables you kept. Portugal only.	Cuánto falta para el próximo autobús o metro en la zona de Oporto, con las paradas cercanas, las líneas y los horarios guardados. Solo en Portugal.
+your day on the lock screen picture	tu día en la imagen de bloqueo
+Draws the lock screen picture with weather, agenda and messages. It needs Aura for weather and agenda, and each messaging app for its own card. The text of the messages starts hidden.	Dibuja la imagen de la pantalla de bloqueo con el tiempo, la agenda y los mensajes. Necesita Aura para el tiempo y la agenda, y cada app de mensajes para su tarjeta. El texto de los mensajes empieza oculto.
+WhatsApp, linked to your main phone	WhatsApp, vinculado a tu teléfono principal
+WhatsApp chats and groups, polls and status. You link it with the WhatsApp of your main phone, by QR or an 8-letter code. No calls and no channels. It is not an official app: use it at your own risk.	Chats y grupos de WhatsApp, encuestas y estados. Se vincula al WhatsApp de tu teléfono principal, con QR o un código de 8 letras. Sin llamadas ni canales. No es una app oficial: úsala bajo tu responsabilidad.
+Instagram: posts, stories and reels	Instagram: publicaciones, historias y reels
+Instagram with posts, stories, reels and messages. You sign in inside the app. It is not an official app: use it at your own risk.	Instagram con publicaciones, historias, reels y mensajes. Entras dentro de la app. No es una app oficial: úsala bajo tu responsabilidad.
+only the Instagram messages	solo los mensajes de Instagram
+The Instagram messages and nothing else. Install Shutter first: Ping uses its sign-in. Press and hold a chat to mute it.	Los mensajes de Instagram y nada más. Instala antes Shutter: Ping usa su sesión. Mantén pulsado un chat para silenciarlo.
+X, with posts, trends and profiles. Signing in needs a PC once: the app shows how, step by step. It is not an official app: use it at your own risk.	X, con publicaciones, tendencias y perfiles. Para entrar necesitas un PC una vez: la app lo explica paso a paso. No es una app oficial: úsala bajo tu responsabilidad.
+the full Reddit, on a dark background	Reddit completo, con fondo oscuro
+The full Reddit site as an app, on a dark background. You sign in on Reddit's own page. It carries a browser engine, so it takes more than 100 MB.	El sitio completo de Reddit como app, con fondo oscuro. Entras en la página del propio Reddit. Lleva un motor de navegador, así que ocupa más de 100 MB.
+the Bluesky network	la red Bluesky
+The Bluesky network, with alerts and a tile. You sign in on its site, through Metro, or with an app password.	La red Bluesky, con avisos y mosaico. Entras en su sitio, a través de Metro, o con una contraseña de app.
+the Mastodon network	la red Mastodon
+The Mastodon network, on any server. You sign in on the server's page, and the app never sees your password.	La red Mastodon, en cualquier servidor. Entras en la página del servidor y la app nunca ve tu contraseña.
+browser with a modern engine	navegador con motor moderno
+Web browser on Venetium's Chromium engine, which opens today's sites. Links in the other apps open in it. It takes more than 100 MB.	Navegador con el motor Chromium de Venetium, que abre los sitios de hoy. Los enlaces de las otras apps se abren aquí. Ocupa más de 100 MB.
+YouTube, without an account	YouTube, sin cuenta
+YouTube videos, no account needed. Some videos open in Metro, so install it too.	Vídeos de YouTube sin necesidad de cuenta. Algunos se abren en Metro, así que instálalo también.
+Radio, podcasts, the music on the phone and from YouTube.	Radio, podcasts, la música del teléfono y la de YouTube.
+the photos on the phone	las fotos del teléfono
+The photos on the phone, by date, album or folder, with favourites.	Las fotos del teléfono, por fecha, álbum o carpeta, con favoritas.
+photo and video editor	editor de fotos y vídeos
+Joins videos and photos, cuts, adds filters and a title, and saves for stories or in landscape.	Une vídeos y fotos, corta, pone filtros y título, y guarda para historias o en horizontal.
+pictures for the start and lock screens	imágenes para el inicio y el bloqueo
+Draws wallpapers or uses a photo of yours, and sets them on the start or lock screen.	Dibuja fondos o usa una foto tuya, y los pone en el inicio o en la pantalla de bloqueo.
+two-step codes, store cards and QR	códigos de dos pasos, tarjetas de tienda y QR
+Two-step codes, store cards, and a reader of QR and barcodes. What you keep stays on the phone.	Códigos de dos pasos, tarjetas de tienda y lector de QR y códigos de barras. Lo que guardas se queda en el teléfono.
+passwords, in the KeePass format	contraseñas, en formato KeePass
+Keeps your passwords in a vault of the KeePass format, only on the phone. If you forget the master password, nobody can open it.	Guarda tus contraseñas en una caja fuerte de formato KeePass, solo en el teléfono. Si olvidas la contraseña maestra, nadie puede abrirla.
+reads PDF and Office, and scans paper	lee PDF y Office, y escanea papel
+Reads PDF, Word, Excel, PowerPoint and text, and scans paper to PDF with the camera.	Lee PDF, Word, Excel, PowerPoint y texto, y escanea papel a PDF con la cámara.
+files over Wi-Fi	archivos por Wi-Fi
+Sends files between phone, PC and other phones on the same Wi-Fi, with LocalSend or a browser.	Pasa archivos entre el teléfono, el PC y otros teléfonos en la misma Wi-Fi, con LocalSend o un navegador.
+sends files to Google Drive	envía archivos a Google Drive
+Sends files to your Google Drive, and shows only those our apps put there. It needs a Google Cloud client of your own: the app explains how.	Envía archivos a tu Google Drive y muestra solo los que pusieron nuestras apps. Necesita un cliente de Google Cloud tuyo: la app explica cómo.
+brings the contacts of an Android phone	trae los contactos de un Android
+Brings the contacts of an Android phone into People. Export them there as a .vcf file, copy it to this phone and open it.	Trae los contactos de un Android a Contactos. Expórtalos allí a un archivo .vcf, cópialo a este teléfono y ábrelo.
+torch, compass, level and conversions	linterna, brújula, nivel y conversiones
+Torch, compass, level, units and currencies, blocked numbers and the state of the phone.	Linterna, brújula, nivel, unidades y monedas, números bloqueados y el estado del teléfono.
+Shows our apps, downloads them from GitHub, checks they arrived whole and opens the system's installer. No account needed.	Muestra nuestras apps, las descarga de GitHub, comprueba que llegaron enteras y abre el instalador del sistema. No necesita cuenta.
+racing on a road at sunset	carreras en una carretera al atardecer
+A racing game. It works without internet.	Un juego de carreras. Funciona sin internet.
+game	juego
+A game. It works without internet.	Un juego. Funciona sin internet.

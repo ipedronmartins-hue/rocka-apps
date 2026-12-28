@@ -11,7 +11,7 @@
   <mp:PhoneIdentity PhoneProductId="ac129fb3-4220-448c-a837-9f225111106f" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 
   <Properties>
-    <DisplayName>Metro</DisplayName>
+    <DisplayName>ms-resource:AppName</DisplayName>
     <PublisherDisplayName>Rocka</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
@@ -26,8 +26,8 @@
 
   <Applications>
     <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="Navegador.App">
-      <uap:VisualElements DisplayName="Metro" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" Description="Metro, um navegador leve" BackgroundColor="transparent">
-        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square71x71Logo="Assets\Square71x71Logo.png" ShortName="Metro">
+      <uap:VisualElements DisplayName="ms-resource:AppName" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" Description="Metro, um navegador leve" BackgroundColor="transparent">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square71x71Logo="Assets\Square71x71Logo.png" ShortName="ms-resource:AppName">
           <uap:ShowNameOnTiles>
             <uap:ShowOn Tile="square150x150Logo" />
             <uap:ShowOn Tile="wide310x150Logo" />
@@ -38,9 +38,9 @@
       <Extensions>
         <!-- the backup made by the Cortana (docs/futuro-plano.md); only it is answered -->
         <uap:Extension Category="windows.appService"><uap:AppService Name="rocka.copia" /></uap:Extension>
-        <uap:Extension Category="windows.protocol"><uap:Protocol Name="http"><uap:DisplayName>Metro</uap:DisplayName></uap:Protocol></uap:Extension>
-        <uap:Extension Category="windows.protocol"><uap:Protocol Name="https"><uap:DisplayName>Metro</uap:DisplayName></uap:Protocol></uap:Extension>
-        <uap:Extension Category="windows.fileTypeAssociation"><uap:FileTypeAssociation Name="pagina"><uap:DisplayName>Metro</uap:DisplayName><uap:SupportedFileTypes><uap:FileType>.html</uap:FileType><uap:FileType>.htm</uap:FileType></uap:SupportedFileTypes></uap:FileTypeAssociation></uap:Extension>
+        <uap:Extension Category="windows.protocol"><uap:Protocol Name="http"><uap:DisplayName>ms-resource:AppName</uap:DisplayName></uap:Protocol></uap:Extension>
+        <uap:Extension Category="windows.protocol"><uap:Protocol Name="https"><uap:DisplayName>ms-resource:AppName</uap:DisplayName></uap:Protocol></uap:Extension>
+        <uap:Extension Category="windows.fileTypeAssociation"><uap:FileTypeAssociation Name="pagina"><uap:DisplayName>ms-resource:AppName</uap:DisplayName><uap:SupportedFileTypes><uap:FileType>.html</uap:FileType><uap:FileType>.htm</uap:FileType></uap:SupportedFileTypes></uap:FileTypeAssociation></uap:Extension>
       </Extensions>
     </Application>
   </Applications>

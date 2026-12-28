@@ -87,7 +87,7 @@ Password:	Mot de passe :
 copy the password	copier le mot de passe
 open the Wi-Fi settings	ouvrir les réglages Wi-Fi
 Contact	Contact
-open in Contactos	ouvrir dans Contactos
+open in Contacts	ouvrir dans Contacts
 Article number	Numéro d'article
 search the web	chercher
 Text	Texte

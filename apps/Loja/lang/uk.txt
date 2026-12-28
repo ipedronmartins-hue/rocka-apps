@@ -1,0 +1,181 @@
+games	матчі
+home	головна
+look and thanks	вигляд і подяки
+version	версія
+update	оновити
+open	відкрити
+you have	є
+stop	зупинити
+pictures	зображень
+about	про застосунок
+It did not work:	Не вийшло:
+try again	спробувати ще раз
+notes and reminders	нотатки й нагадування
+radio and music	радіо та музика
+this app	цей застосунок
+That did not work. Try again.	Не вийшло. Спробуйте ще раз.
+What failed	Що не вдалося
+The app did not open properly.	Програма відкрилася неправильно.
+Notifications while the app is closed	Сповіщення, коли застосунок закрито
+changing...	змінюю...
+Not changed:	Не змінено:
+Test notification sent. If it did not show up, this app's notifications are off in Windows settings.	Пробне сповіщення надіслано. Якщо воно не з'явилося, сповіщення цього застосунку вимкнені у Windows.
+check now	перевірити зараз
+asking...	запитую...
+Theme	Тема
+The theme changes the next time you open the app.	Тема зміниться, коли ти наступного разу відкриєш застосунок.
+signing out...	виходжу...
+working...	працюю...
+gathering log...	збираю журнал...
+the app's picture	зображення застосунку
+the app's picture (none here)	зображення застосунку (тут немає)
+Pick the photo below.	Вибери фото нижче.
+choose photo	вибрати фото
+No account connected.	Жодного облікового запису не підключено.
+I couldn't read the account:	Не вдалося прочитати обліковий запис:
+cancel	скасувати
+Everything is connected.	Усе підключено.
+look: theme and background picture	вигляд: тема і тло
+something failed on the phone	щось не вийшло на телефоні
+It took too long. Try again.	Це тривало надто довго. Спробуй ще раз.
+No connection. Check the internet and try again.	Немає з'єднання. Перевір інтернет і спробуй ще раз.
+The phone is out of space.	На телефоні немає місця.
+The phone is out of memory. Close other apps.	Телефону бракує пам'яті. Закрий інші застосунки.
+The server refused the request.	Сервер відхилив запит.
+This is no longer available.	Це більше недоступно.
+Too many requests. Wait a little.	Забагато запитів. Зачекай трохи.
+The server has a problem. Try later.	На сервері проблема. Спробуй пізніше.
+The file is no longer there.	Файлу там більше немає.
+The phone said no. Check this app's permissions.	Телефон відмовив. Перевір дозволи застосунку.
+today	сьогодні
+yesterday	вчора
+FIRST STEPS	ПЕРШІ КРОКИ
+{0} of {1} done · each one brings more into your phone	{0} з {1} готово · кожен додає щось до телефона
+the session ended: sign in again	сесія завершилась: увійди знову
+sign in	увійти
+look	вигляд
+the phone's	телефону
+dark	темна
+light	світло
+Background	Тло
+no picture	без зображення
+a photo of mine	моє фото
+Photo set.	Фото встановлено.
+Veil over the picture	Затемнення зображення
+medium	середній
+strong	сильне
+It applies to every app. Some parts change when each app is opened again. The language follows the phone's.	Діє для всіх застосунків. Дещо зміниться після повторного відкриття. Мова така, як у телефоні.
+No photo chosen.	Фото не вибрано.
+Could not use the photo:	Не вдалося використати фото:
+screen	екран
+scale	масштаб
+text	текст
+system:	система:
+your chats on this phone	твої чати на цьому телефоні
+WhatsApp contacts in People	контакти WhatsApp у Людях
+a message button on each contact card	кнопка повідомлення на кожній картці контакту
+bring them	перенести
+WhatsApp always connected	WhatsApp завжди на зв'язку
+messages arrive at once, even with the screen locked	повідомлення приходять одразу, навіть із заблокованим екраном
+turn on	увімкнути
+the feed in Gram, messages in Direct, photos in social	стрічка в Gram, повідомлення в Direct, фото в Social
+posts in social and mention alerts	дописи в соцмережах і сповіщення про згадки
+Google account in YouTube	обліковий запис Google у YouTube
+your subscriptions and likes	твої підписки та вподобання
+save	зберегти
+thanks	подяки
+The newspapers	Газети
+The Windows 10 Mobile community	Спільнота Windows 10 Mobile
+Made by Rocka, not for profit.	Зробив Rocka, без прибутку.
+close	закрити
+chat	спілкування
+your day	твій день
+watch and listen	дивитися й слухати
+tools	інструменти
+others	інші
+updates	оновлення
+search for an app	знайти застосунок
+app of the day	застосунок дня
+refresh list	оновити список
+install	встановити
+installing	встановлення
+install again	встановити ще раз
+see on GitHub	переглянути на GitHub
+installed	встановлено
+published on	опубліковано
+update all	оновити всі
+1 update	1 оновлення
+on the phone	на телефоні
+Your apps are up to date.	Твої застосунки оновлені.
+None of our apps are installed yet.	Жодного нашого застосунку ще не встановлено.
+No app with that name.	Немає застосунку з такою назвою.
+The system asks you to confirm each one.	Система просить підтвердити кожне встановлення.
+waiting	очікує
+downloading	завантаження
+the download stopped half way. Try again.	завантаження перервалося. Спробуй ще раз.
+the file arrived damaged. Try again.	файл прийшов пошкодженим. Спробуй ще раз.
+Confirm on the system's screen. If you cancelled, touch the button again.	Підтверди у вікні системи. Якщо ти скасував(ла), торкнися кнопки ще раз.
+The system did not open the installer. Try again.	Система не відкрила встановлювач. Спробуй ще раз.
+It did not open. Open it from the app list.	Не відкрилося. Відкрий зі списку застосунків.
+The list on GitHub could not be read:	Не вдалося прочитати список на GitHub:
+This is the last list kept.	Це останній збережений список.
+No apps published yet.	Поки немає опублікованих застосунків.
+Wait for the other app to finish.	Зачекай, доки завершиться інший застосунок.
+your day on one page	твій день на одній сторінці
+Weather, news, your next event, reminders and what is waiting in the other apps. Ask by voice or by typing, and search your contacts, agenda, notes and chats. It is not an AI chat and needs no account.	Погода, новини, найближча подія, нагадування і те, що чекає в інших застосунках. Питай голосом або текстом і шукай у контактах, розкладі, нотатках та чатах. Це не чат зі ШІ, обліковий запис не потрібен.
+Notes and reminders in one list, with time and repetition. It can keep a card in the action center, to write a note from there. Open it every two weeks, so that daily reminders keep ringing.	Нотатки й нагадування в одному списку, з часом і повторенням. Може тримати картку в центрі дій, щоб писати звідти. Відкривай раз на два тижні, щоб щоденні нагадування дзвонили далі.
+the phone's calendar	календар телефона
+Shows the phone's own calendar, with every account you added to Windows. See the next days or the month, create and change events, and open invitations.	Показує календар самого телефона з усіма обліковими записами Windows. Дивись найближчі дні або місяць, створюй і змінюй події, відкривай запрошення.
+weather forecast	прогноз погоди
+The weather now, hour by hour and for the next days. From IPMA in Portugal and Open-Meteo everywhere else.	Погода зараз, погодинно і на найближчі дні. У Португалії дані IPMA, деінде Open-Meteo.
+news and matches, read in the app	новини й матчі, просто в застосунку
+News and matches of nine countries, or international, read inside the app. No account needed.	Новини й матчі дев'яти країн або міжнародні, просто в застосунку. Обліковий запис не потрібен.
+OpenStreetMap, with routes by voice	OpenStreetMap, маршрути з голосом
+OpenStreetMap maps, with spoken routes, search for places and GPX files.	Карти OpenStreetMap з голосовими маршрутами, пошуком місць і файлами GPX.
+public transport of Porto, Portugal	громадський транспорт Порту, Португалія
+How long until the next bus or metro in the Porto area, with the stops near you, the lines and the timetables you kept. Portugal only.	Скільки чекати наступний автобус чи метро в околицях Порту, найближчі зупинки, лінії та збережені розклади. Лише в Португалії.
+your day on the lock screen picture	твій день на екрані блокування
+Draws the lock screen picture with weather, agenda and messages. It needs Aura for weather and agenda, and each messaging app for its own card. The text of the messages starts hidden.	Малює зображення екрана блокування з погодою, розкладом і повідомленнями. Для погоди й розкладу потрібна Aura, для кожної картки повідомлень свій застосунок. Текст повідомлень спершу прихований.
+WhatsApp, linked to your main phone	WhatsApp, пов'язаний з основним телефоном
+WhatsApp chats and groups, polls and status. You link it with the WhatsApp of your main phone, by QR or an 8-letter code. No calls and no channels. It is not an official app: use it at your own risk.	Чати й групи WhatsApp, опитування та статуси. З'єднується з WhatsApp на основному телефоні через QR або код із 8 літер. Без дзвінків і каналів. Це не офіційний застосунок: користуйся на власний ризик.
+Instagram: posts, stories and reels	Instagram: дописи, історії та reels
+Instagram with posts, stories, reels and messages. You sign in inside the app. It is not an official app: use it at your own risk.	Instagram із дописами, історіями, reels і повідомленнями. Вхід просто в застосунку. Це не офіційний застосунок: користуйся на власний ризик.
+only the Instagram messages	лише повідомлення Instagram
+The Instagram messages and nothing else. Install Shutter first: Ping uses its sign-in. Press and hold a chat to mute it.	Повідомлення Instagram і більше нічого. Спершу встанови Shutter: Ping використовує його вхід. Утримуй чат, щоб вимкнути звук.
+X, with posts, trends and profiles. Signing in needs a PC once: the app shows how, step by step. It is not an official app: use it at your own risk.	X із дописами, трендами та профілями. Для входу один раз потрібен ПК: застосунок пояснює крок за кроком. Це не офіційний застосунок: користуйся на власний ризик.
+the full Reddit, on a dark background	повний Reddit на темному тлі
+The full Reddit site as an app, on a dark background. You sign in on Reddit's own page. It carries a browser engine, so it takes more than 100 MB.	Повний сайт Reddit як застосунок на темному тлі. Вхід на сторінці самого Reddit. Містить рушій браузера, тому займає понад 100 МБ.
+the Bluesky network	мережа Bluesky
+The Bluesky network, with alerts and a tile. You sign in on its site, through Metro, or with an app password.	Мережа Bluesky зі сповіщеннями та плиткою. Вхід на її сайті через Metro або з паролем застосунку.
+the Mastodon network	мережа Mastodon
+The Mastodon network, on any server. You sign in on the server's page, and the app never sees your password.	Мережа Mastodon на будь-якому сервері. Вхід на сторінці сервера, застосунок ніколи не бачить твого пароля.
+browser with a modern engine	браузер із сучасним рушієм
+Web browser on Venetium's Chromium engine, which opens today's sites. Links in the other apps open in it. It takes more than 100 MB.	Браузер на рушії Chromium від Venetium, який відкриває сучасні сайти. Посилання з інших застосунків відкриваються тут. Займає понад 100 МБ.
+YouTube, without an account	YouTube без облікового запису
+YouTube videos, no account needed. Some videos open in Metro, so install it too.	Відео YouTube без облікового запису. Деякі відкриваються в Metro, тож встанови і його.
+Radio, podcasts, the music on the phone and from YouTube.	Радіо, подкасти, музика з телефона та з YouTube.
+the photos on the phone	фото на телефоні
+The photos on the phone, by date, album or folder, with favourites.	Фото на телефоні за датою, альбомом або текою, з вибраними.
+photo and video editor	редактор фото й відео
+Joins videos and photos, cuts, adds filters and a title, and saves for stories or in landscape.	Поєднує відео й фото, обрізає, додає фільтри й назву, зберігає для історій або горизонтально.
+pictures for the start and lock screens	зображення для початкового екрана й блокування
+Draws wallpapers or uses a photo of yours, and sets them on the start or lock screen.	Малює шпалери або бере твоє фото і ставить їх на початковий екран чи екран блокування.
+two-step codes, store cards and QR	двоетапні коди, картки магазинів і QR
+Two-step codes, store cards, and a reader of QR and barcodes. What you keep stays on the phone.	Двоетапні коди, картки магазинів і зчитувач QR та штрихкодів. Збережене лишається на телефоні.
+passwords, in the KeePass format	паролі у форматі KeePass
+Keeps your passwords in a vault of the KeePass format, only on the phone. If you forget the master password, nobody can open it.	Зберігає паролі в сейфі формату KeePass, лише на телефоні. Якщо забудеш головний пароль, ніхто його не відкриє.
+reads PDF and Office, and scans paper	читає PDF та Office, сканує папір
+Reads PDF, Word, Excel, PowerPoint and text, and scans paper to PDF with the camera.	Читає PDF, Word, Excel, PowerPoint і текст, сканує папір у PDF камерою.
+files over Wi-Fi	файли через Wi-Fi
+Sends files between phone, PC and other phones on the same Wi-Fi, with LocalSend or a browser.	Передає файли між телефоном, ПК та іншими телефонами в одній мережі Wi-Fi через LocalSend або браузер.
+sends files to Google Drive	надсилає файли на Google Drive
+Sends files to your Google Drive, and shows only those our apps put there. It needs a Google Cloud client of your own: the app explains how.	Надсилає файли на твій Google Drive і показує лише ті, що додали наші застосунки. Потрібен власний клієнт Google Cloud: застосунок пояснює як.
+brings the contacts of an Android phone	переносить контакти з Android
+Brings the contacts of an Android phone into People. Export them there as a .vcf file, copy it to this phone and open it.	Переносить контакти з Android до Людей. Експортуй їх там у файл .vcf, скопіюй сюди й відкрий.
+torch, compass, level and conversions	ліхтарик, компас, рівень і конвертер
+Torch, compass, level, units and currencies, blocked numbers and the state of the phone.	Ліхтарик, компас, рівень, одиниці й валюти, заблоковані номери та стан телефона.
+Shows our apps, downloads them from GitHub, checks they arrived whole and opens the system's installer. No account needed.	Показує наші застосунки, завантажує їх із GitHub, перевіряє цілісність і відкриває встановлювач системи. Обліковий запис не потрібен.
+racing on a road at sunset	перегони дорогою на заході сонця
+A racing game. It works without internet.	Перегонова гра. Працює без інтернету.
+game	гра
+A game. It works without internet.	Гра. Працює без інтернету.

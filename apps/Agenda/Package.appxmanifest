@@ -5,11 +5,11 @@
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   IgnorableNamespaces="uap mp">
 
-  <Identity Name="Rocka.Agenda" Publisher="CN=Rocka" Version="1.0.23.0" />
+  <Identity Name="Rocka.Agenda" Publisher="CN=Rocka" Version="1.0.24.0" />
   <mp:PhoneIdentity PhoneProductId="cc0bd3f4-f86e-455e-b4a7-e5904c81c185" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 
   <Properties>
-    <DisplayName>Agenda</DisplayName>
+    <DisplayName>ms-resource:AppName</DisplayName>
     <PublisherDisplayName>Rocka</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
@@ -24,8 +24,8 @@
 
   <Applications>
     <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="Agenda.App">
-      <uap:VisualElements DisplayName="Agenda" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" Description="Agenda do telemóvel" BackgroundColor="transparent">
-        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square71x71Logo="Assets\Square71x71Logo.png" ShortName="Agenda">
+      <uap:VisualElements DisplayName="ms-resource:AppName" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" Description="Agenda do telemóvel" BackgroundColor="transparent">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square71x71Logo="Assets\Square71x71Logo.png" ShortName="ms-resource:AppName">
           <uap:ShowNameOnTiles>
             <uap:ShowOn Tile="square150x150Logo" />
             <uap:ShowOn Tile="wide310x150Logo" />
@@ -39,11 +39,11 @@
       <Extensions>
         <!-- the backup made by the Cortana (docs/futuro-plano.md); only it is answered -->
         <uap:Extension Category="windows.appService"><uap:AppService Name="rocka.copia" /></uap:Extension>
-        <uap:Extension Category="windows.protocol"><uap:Protocol Name="rocka-agenda"><uap:DisplayName>Agenda</uap:DisplayName></uap:Protocol></uap:Extension>
+        <uap:Extension Category="windows.protocol"><uap:Protocol Name="rocka-agenda"><uap:DisplayName>ms-resource:AppName</uap:DisplayName></uap:Protocol></uap:Extension>
         <!-- what the phone's own app opened: ours can take its place (docs/auditoria-shell.md) -->
-        <uap:Extension Category="windows.protocol"><uap:Protocol Name="outlookcal"><uap:DisplayName>Agenda</uap:DisplayName></uap:Protocol></uap:Extension>
+        <uap:Extension Category="windows.protocol"><uap:Protocol Name="outlookcal"><uap:DisplayName>ms-resource:AppName</uap:DisplayName></uap:Protocol></uap:Extension>
         <!-- invitations and calendars taken out of other services -->
-        <uap:Extension Category="windows.fileTypeAssociation"><uap:FileTypeAssociation Name="agenda"><uap:DisplayName>Agenda</uap:DisplayName><uap:SupportedFileTypes><uap:FileType ContentType="text/calendar">.ics</uap:FileType></uap:SupportedFileTypes></uap:FileTypeAssociation></uap:Extension>
+        <uap:Extension Category="windows.fileTypeAssociation"><uap:FileTypeAssociation Name="agenda"><uap:DisplayName>ms-resource:AppName</uap:DisplayName><uap:SupportedFileTypes><uap:FileType ContentType="text/calendar">.ics</uap:FileType></uap:SupportedFileTypes></uap:FileTypeAssociation></uap:Extension>
       </Extensions>
     </Application>
   </Applications>

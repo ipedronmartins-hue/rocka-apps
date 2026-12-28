@@ -87,7 +87,7 @@ Password:	Пароль:
 copy the password	скопіювати пароль
 open the Wi-Fi settings	відкрити налаштування Wi-Fi
 Contact	Контакт
-open in Contactos	відкрити в Contactos
+open in Contacts	відкрити в Контакти
 Article number	Номер товару
 search the web	шукати
 Text	Текст

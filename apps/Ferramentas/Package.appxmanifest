@@ -7,11 +7,11 @@
   xmlns:uap2="http://schemas.microsoft.com/appx/manifest/uap/windows10/2"
   IgnorableNamespaces="uap uap2 mp rescap">
 
-  <Identity Name="Rocka.Ferramentas" Publisher="CN=Rocka" Version="1.0.7.0" />
+  <Identity Name="Rocka.Ferramentas" Publisher="CN=Rocka" Version="1.0.8.0" />
   <mp:PhoneIdentity PhoneProductId="03c83002-8df1-474e-a5ee-83df1e75799e" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 
   <Properties>
-    <DisplayName>Ferramentas</DisplayName>
+    <DisplayName>ms-resource:AppName</DisplayName>
     <PublisherDisplayName>Rocka</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
@@ -26,8 +26,8 @@
 
   <Applications>
     <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="Ferramentas.App">
-      <uap:VisualElements DisplayName="Ferramentas" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" Description="Bateria, espaço, conversor, bússola, nível e bloqueio de chamadas" BackgroundColor="transparent">
-        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square71x71Logo="Assets\Square71x71Logo.png" ShortName="Ferramentas">
+      <uap:VisualElements DisplayName="ms-resource:AppName" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" Description="Bateria, espaço, conversor, bússola, nível e bloqueio de chamadas" BackgroundColor="transparent">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square71x71Logo="Assets\Square71x71Logo.png" ShortName="ms-resource:AppName">
           <uap:ShowNameOnTiles>
             <uap:ShowOn Tile="square150x150Logo" />
             <uap:ShowOn Tile="wide310x150Logo" />
@@ -37,7 +37,7 @@
         <uap:InitialRotationPreference><uap:Rotation Preference="portrait" /></uap:InitialRotationPreference>
       </uap:VisualElements>
       <Extensions>
-        <uap:Extension Category="windows.protocol"><uap:Protocol Name="rocka-ferramentas"><uap:DisplayName>Ferramentas</uap:DisplayName></uap:Protocol></uap:Extension>
+        <uap:Extension Category="windows.protocol"><uap:Protocol Name="rocka-ferramentas"><uap:DisplayName>ms-resource:AppName</uap:DisplayName></uap:Protocol></uap:Extension>
       </Extensions>
     </Application>
   </Applications>

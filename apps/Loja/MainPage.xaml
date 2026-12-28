@@ -3,9 +3,49 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:ui="using:Rocka.Ui"
-    Background="{ThemeResource W11Base}">
+    NavigationCacheMode="Required"
+    Background="{ThemeResource RkPage}">
+    <Page.Resources>
+        <DataTemplate x:Key="Row">
+                <Grid Padding="12,8" Background="Transparent" MinHeight="68">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <Grid Width="52" Height="52" Background="{ThemeResource RkCard2}" VerticalAlignment="Top">
+                        <Image Width="34" Height="34"><Image.Source><BitmapImage UriSource="{Binding Icon}" DecodePixelType="Logical" DecodePixelWidth="34" /></Image.Source></Image>
+                    </Grid>
+                    <StackPanel Grid.Column="1" Margin="12,0,8,0" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Name}" Style="{StaticResource RkName}" />
+                        <TextBlock Text="{Binding Description}" Style="{StaticResource RkMeta}" />
+                        <TextBlock Text="{Binding Line}" Style="{StaticResource RkMeta}" />
+                        <ProgressBar Value="{Binding Progress}" Maximum="100" Visibility="{Binding BarVisibility}" Margin="0,4,0,0" />
+                        <TextBlock Text="{Binding Note}" Visibility="{Binding NoteVisibility}" Style="{StaticResource RkMeta}" TextWrapping="Wrap" MaxLines="4" Foreground="{ThemeResource RkInk}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <Button Grid.Column="2" Content="{Binding Action}" IsEnabled="{Binding CanAct}" Style="{StaticResource RkButton}" MinWidth="84" VerticalAlignment="Center" Click="Act_Click" />
+                </Grid>
+            </DataTemplate>
+        <!-- the first page: the icon on a square of the theme, three across -->
+        <DataTemplate x:Key="Tile">
+            <StackPanel Margin="4,0,4,14" Background="Transparent">
+                <Grid Height="96" Background="{ThemeResource RkCard2}">
+                    <Image Width="56" Height="56"><Image.Source><BitmapImage UriSource="{Binding Icon}" DecodePixelType="Logical" DecodePixelWidth="56" /></Image.Source></Image>
+                    <Border Background="{StaticResource Brand}" Width="24" Height="24" HorizontalAlignment="Right" VerticalAlignment="Top" Visibility="{Binding NewVisibility}">
+                        <TextBlock Text="&#xE896;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                </Grid>
+                <TextBlock Text="{Binding Name}" Style="{StaticResource RkName}" Margin="0,6,0,0" />
+                <TextBlock Text="{Binding Line}" Style="{StaticResource RkMeta}" />
+            </StackPanel>
+        </DataTemplate>
+        <Style x:Key="PlainTile" TargetType="GridViewItem">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Top" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="MinWidth" Value="0" />
+        </Style>
+        <CollectionViewSource x:Key="Shelves" x:Name="Shelves" IsSourceGrouped="True" />
+    </Page.Resources>
     <Page.BottomAppBar>
-        <CommandBar ClosedDisplayMode="Minimal">
+        <CommandBar>
             <AppBarButton Icon="Refresh" Label="atualizar lista" Click="Refresh_Click" />
             <CommandBar.SecondaryCommands>
                 <AppBarButton Label="aspeto e agradecimentos" Click="Aspeto_Click" />
@@ -15,35 +55,76 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <ui:AppHeader AppName="Loja" />
-        <ProgressBar x:Name="Busy" Grid.Row="2" VerticalAlignment="Top" IsIndeterminate="True" Visibility="Collapsed" />
-        <ListView x:Name="List" Grid.Row="2" SelectionMode="None" IsItemClickEnabled="False" Padding="8,4,8,24">
-            <ListView.ItemContainerStyle>
-                <Style TargetType="ListViewItem">
-                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-                    <Setter Property="Padding" Value="0" />
-                    <Setter Property="Margin" Value="0,0,0,8" />
-                </Style>
-            </ListView.ItemContainerStyle>
-            <ListView.ItemTemplate>
-                <DataTemplate>
-                    <Border Style="{StaticResource W11CardBorder}" Padding="12">
-                        <StackPanel>
-                            <TextBlock Text="{Binding Name}" Style="{StaticResource W11Subtitle}" />
-                            <TextBlock Text="{Binding Description}" Style="{StaticResource W11Body}" TextWrapping="Wrap" Margin="0,2,0,0" />
-                            <TextBlock Text="{Binding Meta}" Style="{StaticResource Caption}" Margin="0,4,0,0" />
-                            <TextBlock Text="{Binding State}" Visibility="{Binding StateVisibility}" Style="{StaticResource Caption}" Foreground="{StaticResource Brand}" />
-                            <ProgressBar Value="{Binding Progress}" Maximum="100" Visibility="{Binding BarVisibility}" Margin="0,8,0,0" />
-                            <TextBlock Text="{Binding Note}" Visibility="{Binding NoteVisibility}" Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,4,0,0" />
-                            <Button Content="{Binding Action}" IsEnabled="{Binding CanAct}" Style="{StaticResource BrandButton}" HorizontalAlignment="Stretch" MinHeight="44" Margin="0,8,0,0" Click="Install_Click" />
+        <Grid Height="44">
+            <TextBlock x:Name="StoreName" Text="Loja" Style="{StaticResource RkAppName}" />
+        </Grid>
+        <Pivot x:Name="Tabs" Grid.Row="1" Margin="0,-4,0,0">
+            <PivotItem Header="início" Margin="0">
+                <GridView x:Name="Home" ItemsSource="{Binding Source={StaticResource Shelves}}" ItemTemplate="{StaticResource Tile}" ItemContainerStyle="{StaticResource PlainTile}" SelectionMode="None" IsItemClickEnabled="True" ItemClick="App_Click" SizeChanged="Home_SizeChanged" Padding="8,0,8,16">
+                    <GridView.ItemsPanel><ItemsPanelTemplate><ItemsWrapGrid Orientation="Horizontal" AreStickyGroupHeadersEnabled="False" /></ItemsPanelTemplate></GridView.ItemsPanel>
+                    <GridView.GroupStyle>
+                        <GroupStyle HidesIfEmpty="True">
+                            <GroupStyle.HeaderTemplate>
+                                <DataTemplate><TextBlock Text="{Binding Key}" Style="{StaticResource RkTitle}" /></DataTemplate>
+                            </GroupStyle.HeaderTemplate>
+                            <GroupStyle.HeaderContainerStyle>
+                                <Style TargetType="GridViewHeaderItem">
+                                    <Setter Property="Padding" Value="4,6,0,8" />
+                                    <Setter Property="MinHeight" Value="0" />
+                                    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="GridViewHeaderItem"><ContentPresenter Padding="{TemplateBinding Padding}" /></ControlTemplate></Setter.Value></Setter>
+                                </Style>
+                            </GroupStyle.HeaderContainerStyle>
+                        </GroupStyle>
+                    </GridView.GroupStyle>
+                    <GridView.Header>
+                        <StackPanel Margin="4,8,4,8">
+                            <Button x:Name="Star" Style="{StaticResource HubTile}" HorizontalAlignment="Stretch" Click="Star_Click" Visibility="Collapsed">
+                                <Grid x:Name="StarBack" Height="168">
+                                    <Image x:Name="StarIcon" Width="104" Height="104" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,16,16,0" />
+                                    <StackPanel VerticalAlignment="Bottom" Margin="14,0,14,12">
+                                        <TextBlock Text="app do dia" FontFamily="Segoe UI" FontSize="13" Foreground="White" />
+                                        <TextBlock x:Name="StarName" FontFamily="Segoe UI" FontWeight="SemiLight" FontSize="34" LineHeight="40" Foreground="White" />
+                                        <TextBlock x:Name="StarText" FontFamily="Segoe UI" FontSize="15" Foreground="White" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </Grid>
+                            </Button>
+                            <Button x:Name="NewsButton" Style="{StaticResource HubTile}" HorizontalAlignment="Stretch" Click="News_Click" Margin="0,8,0,0" Visibility="Collapsed">
+                                <Grid Background="{ThemeResource RkCard2}" MinHeight="52" Padding="14,0">
+                                    <TextBlock x:Name="NewsText" Style="{StaticResource RkName}" VerticalAlignment="Center" />
+                                    <TextBlock Text="&#xE76C;" FontFamily="Segoe MDL2 Assets" FontSize="14" Foreground="{ThemeResource RkMuted}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                </Grid>
+                            </Button>
+                            <TextBlock x:Name="Status" Style="{StaticResource RkBody}" Foreground="{ThemeResource RkMuted}" Margin="0,12,0,0" Visibility="Collapsed" />
+                            <Button x:Name="Again" Content="tentar outra vez" Style="{StaticResource RkButton}" Margin="0,12,0,0" Click="Refresh_Click" Visibility="Collapsed" />
                         </StackPanel>
-                    </Border>
-                </DataTemplate>
-            </ListView.ItemTemplate>
-        </ListView>
-        <TextBlock x:Name="Status" Grid.Row="1" Style="{StaticResource Caption}" Margin="16,12" TextWrapping="Wrap" Visibility="Collapsed" />
+                    </GridView.Header>
+                </GridView>
+            </PivotItem>
+            <PivotItem Header="apps" Margin="0">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                    <TextBox x:Name="Search" PlaceholderText="procurar uma app" InputScope="Search" Margin="12,8" TextChanged="Search_TextChanged" />
+                    <ListView x:Name="Every" Grid.Row="1" ItemTemplate="{StaticResource Row}" ItemContainerStyle="{StaticResource RkRow}" SelectionMode="None" IsItemClickEnabled="True" ItemClick="App_Click" Padding="0,0,0,16" />
+                    <TextBlock x:Name="NoneFound" Grid.Row="1" Text="Nenhuma app com esse nome." Style="{StaticResource RkBody}" Foreground="{ThemeResource RkMuted}" Margin="12" Visibility="Collapsed" />
+                </Grid>
+            </PivotItem>
+            <PivotItem Header="atualizações" Margin="0">
+                <ScrollViewer>
+                    <StackPanel Margin="0,8,0,16">
+                        <TextBlock x:Name="UpdatesText" Style="{StaticResource RkTitle}" TextWrapping="Wrap" Margin="12,0,12,8" />
+                        <StackPanel x:Name="AllPanel" Margin="12,0,12,8">
+                            <Button x:Name="AllButton" Content="atualizar todas" Style="{StaticResource BrandButton}" HorizontalAlignment="Stretch" Click="All_Click" />
+                            <TextBlock Text="O sistema pede-te para confirmar cada instalação." Style="{StaticResource RkMeta}" TextWrapping="Wrap" MaxLines="2" Margin="0,6,0,0" />
+                        </StackPanel>
+                        <ItemsControl x:Name="Updates" ItemTemplate="{StaticResource Row}" />
+                        <TextBlock x:Name="HereTitle" Text="no telemóvel" Style="{StaticResource RkTitle}" Margin="12,12,12,4" />
+                        <ItemsControl x:Name="Here" ItemTemplate="{StaticResource Row}" />
+                    </StackPanel>
+                </ScrollViewer>
+            </PivotItem>
+        </Pivot>
+        <ProgressBar x:Name="Busy" Grid.Row="1" VerticalAlignment="Top" IsIndeterminate="True" Visibility="Collapsed" />
     </Grid>
 </Page>

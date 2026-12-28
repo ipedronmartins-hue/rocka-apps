@@ -31,7 +31,7 @@ On the start screen.	Sur l'écran d'accueil.
 The phone refused the start screen's picture. Save it and choose it in Settings, Personalization.	Le téléphone a refusé l'image d'accueil. Enregistre-la et choisis-la dans Paramètres, Personnalisation.
 On the lock screen.	Sur l'écran de verrouillage.
 The phone refused the lock screen's picture.	Le téléphone a refusé l'image de verrouillage.
-But the Bloqueio app is on and will put its own cards back there. Turn it off to keep this background.	Mais l'app Bloqueio est active et y remettra ses cartes. Désactive-la pour garder ce fond.
+But the Lock app is on and will put its own cards back there. Turn it off to keep this background.	Mais l'app Verrou est active et y remettra ses cartes. Désactive-la pour garder ce fond.
 Background	Fond
 Saved in	Enregistré dans
 background	fond

@@ -28,7 +28,9 @@ namespace Loja
                 Rocka.Lang.Attach(root);
                 SystemNavigationManager.GetForCurrentView().BackRequested += (s, a) =>
                 {
-                    if (root.CanGoBack) { root.GoBack(); a.Handled = true; }
+                    AppPage page = root.Content as AppPage;
+                    if (page != null && page.CloseLarge()) { a.Handled = true; return; }
+                    if (!a.Handled && root.CanGoBack) { root.GoBack(); a.Handled = true; }
                 };
             }
             if (root.Content == null) root.Navigate(typeof(MainPage));

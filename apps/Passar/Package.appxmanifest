@@ -5,11 +5,11 @@
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   IgnorableNamespaces="uap mp">
 
-  <Identity Name="Rocka.Passar" Publisher="CN=Rocka" Version="1.0.6.0" />
+  <Identity Name="Rocka.Passar" Publisher="CN=Rocka" Version="1.0.7.0" />
   <mp:PhoneIdentity PhoneProductId="f6406347-7106-4f61-8c01-8efd8549bd1b" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 
   <Properties>
-    <DisplayName>Passar</DisplayName>
+    <DisplayName>ms-resource:AppName</DisplayName>
     <PublisherDisplayName>Rocka</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
@@ -24,8 +24,8 @@
 
   <Applications>
     <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="Passar.App">
-      <uap:VisualElements DisplayName="Passar" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" Description="Passa ficheiros entre aparelhos na mesma rede" BackgroundColor="transparent">
-        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square71x71Logo="Assets\Square71x71Logo.png" ShortName="Passar">
+      <uap:VisualElements DisplayName="ms-resource:AppName" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" Description="Passa ficheiros entre aparelhos na mesma rede" BackgroundColor="transparent">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square71x71Logo="Assets\Square71x71Logo.png" ShortName="ms-resource:AppName">
           <uap:ShowNameOnTiles>
             <uap:ShowOn Tile="square150x150Logo" />
             <uap:ShowOn Tile="wide310x150Logo" />
@@ -34,7 +34,7 @@
         <uap:SplashScreen Image="Assets\SplashScreen.png" BackgroundColor="#1B2230" />
       </uap:VisualElements>
       <Extensions>
-        <uap:Extension Category="windows.protocol"><uap:Protocol Name="rocka-passar"><uap:DisplayName>Passar</uap:DisplayName></uap:Protocol></uap:Extension>
+        <uap:Extension Category="windows.protocol"><uap:Protocol Name="rocka-passar"><uap:DisplayName>ms-resource:AppName</uap:DisplayName></uap:Protocol></uap:Extension>
         <uap:Extension Category="windows.shareTarget"><uap:ShareTarget Description="Passar para outro aparelho"><uap:SupportedFileTypes><uap:SupportsAnyFileType /></uap:SupportedFileTypes><uap:DataFormat>StorageItems</uap:DataFormat></uap:ShareTarget></uap:Extension>
       </Extensions>
     </Application>

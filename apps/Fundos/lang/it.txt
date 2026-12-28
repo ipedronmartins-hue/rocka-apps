@@ -31,7 +31,7 @@ On the start screen.	Nella schermata Start.
 The phone refused the start screen's picture. Save it and choose it in Settings, Personalization.	Il telefono ha rifiutato l'immagine di Start. Salvala e sceglila in Impostazioni, Personalizzazione.
 On the lock screen.	Nella schermata di blocco.
 The phone refused the lock screen's picture.	Il telefono ha rifiutato l'immagine di blocco.
-But the Bloqueio app is on and will put its own cards back there. Turn it off to keep this background.	Ma l'app Bloqueio è attiva e ci rimetterà le sue schede. Disattivala per tenere questo sfondo.
+But the Lock app is on and will put its own cards back there. Turn it off to keep this background.	Ma l'app Blocco è attiva e ci rimetterà le sue schede. Disattivala per tenere questo sfondo.
 Background	Sfondo
 Saved in	Salvato in
 background	sfondo

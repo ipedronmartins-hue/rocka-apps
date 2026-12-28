@@ -32,7 +32,7 @@ TOURS = {
  'Som': ['wait=6000', 'shot=1', 'panel=1', 'wait=2500', 'shot=2', 'panel=2', 'wait=2500', 'shot=3', 'panel=3', 'wait=2500', 'shot=4', 'panel=4', 'wait=2500', 'shot=5'],
  'Clipe': ['wait=6000', 'shot=1', 'panel=1', 'wait=2500', 'shot=2'],
  'Mapas': ['wait=8000', 'shot=1'],
- 'Loja': ['wait=8000', 'shot=1', 'tap=atualizar', 'tap=update', 'wait=9000', 'shot=2-fetched'],
+ 'Loja': ['wait=8000', 'shot=1-home', 'scroll=520', 'wait=900', 'shot=2-home', 'panel=1', 'wait=1500', 'shot=3-apps', 'type=Search,noticias', 'wait=600', 'shot=4-search', 'panel=2', 'wait=1500', 'shot=5-updates', 'page=Loja.AppPage,Rocka.Zap5', 'wait=1500', 'shot=6-app', 'scroll=99999', 'wait=800', 'shot=7-app', 'back', 'wait=600', 'tap=AllButton', 'wait=2500', 'shot=8-row', 'wait=6000', 'shot=9-row'],
  'Nuvem': ['wait=3500', 'shot=1-files', 'tap=aspeto', 'wait=1500', 'shot=2-look'],
  'Contactos': ['wait=3000', 'shot=1-start', 'tap=OpenButton', 'wait=5000', 'shot=2-plan', 'tap=CopyButton', 'wait=26000', 'shot=3-done', 'tap=EndButton', 'wait=1500', 'tap=KeepButton', 'wait=5000', 'shot=4-saved', 'tap=MoreButton', 'wait=1200', 'tap=RemoveButton', 'wait=20000', 'shot=5-removed'],
  'Documentos': ['wait=4000', 'shot=1-list', 'item=List,0', 'wait=3500', 'shot=2-pdf', 'back=1', 'wait=1200', 'item=List,1', 'wait=3000', 'shot=3-word', 'back=1', 'wait=1200', 'item=List,2', 'wait=2500', 'shot=4-excel', 'back=1', 'wait=1200', 'page=Documentos.DigitalizarPage', 'wait=5000', 'shot=5-corners', 'tap=RightButton', 'wait=2500', 'shot=6-look', 'tap=RightButton', 'wait=2500', 'shot=7-sheets'],

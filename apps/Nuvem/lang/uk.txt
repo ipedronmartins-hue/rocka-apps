@@ -15,12 +15,12 @@ look and thanks	вигляд і подяки
 Google account	обліковий запис Google
 The photos and files you send from the phone stay in your Google Drive. This app only sees what our apps put there.	Надіслані фото і файли лишаються у твоєму Google Drive. Застосунок бачить лише те, що поклали туди наші застосунки.
 sign in with Google	увійти через Google
-Nothing yet. Send a photo or a file, or share to Nuvem from another app.	Поки нічого. Надішли фото чи файл або поділися з Nuvem з іншого застосунку.
+Nothing yet. Send a photo or a file, or share to Cloud from another app.	Поки нічого. Надішли фото чи файл або поділися з Хмара з іншого застосунку.
 try again	спробувати ще раз
 Sent before it:	Надіслано раніше:
 A file is still on its way. Wait for it.	Файл ще в дорозі. Зачекай.
 No file came.	Жодного файлу не надійшло.
-Open Nuvem first and sign in with Google. Then share again.	Спершу відкрий Nuvem і ввійди через Google. Потім поділися ще раз.
+Open Cloud first and sign in with Google. Then share again.	Спершу відкрий Хмара і ввійди через Google. Потім поділися ще раз.
 Sending to your Drive.	Надсилаю на твій Drive.
 Sent.	Надіслано.
 Not everything was sent.	Надіслано не все.

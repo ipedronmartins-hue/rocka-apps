@@ -45,7 +45,7 @@ namespace Cortana
         {
             return new List<CopiaDe>
             {
-                new CopiaDe { Name = "cortana", Package = "Cortana", Title = "Aura" }, new CopiaDe { Name = "notas", Package = "Notas", Title = "Notas" },
+                new CopiaDe { Name = "cortana", Package = "Cortana", Title = "Aura" }, new CopiaDe { Name = "notas", Package = "Notas", Title = Rocka.Nomes.De("Notas", Profile.Lang) },
                 new CopiaDe { Name = "agenda", Package = "Agenda", Title = "Agenda" }, new CopiaDe { Name = "metro", Package = "Navegador", Title = "Metro" },
                 new CopiaDe { Name = "tubo", Package = "Tubo", Title = "Short" }, new CopiaDe { Name = "som", Package = "Som", Title = "Stream" },
                 new CopiaDe { Name = "mapas", Package = "Mapas", Title = "Mapas" }, new CopiaDe { Name = "fotos", Package = "Fotos", Title = "Fotos" },

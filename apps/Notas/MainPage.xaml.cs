@@ -60,8 +60,8 @@ namespace Notas
         {
             CardButton.IsEnabled = false; Cartao.On = !Cartao.Up; bool ok = false;
             string why = null; try { ok = await Cartao.SetAsync(); } catch (Exception x) { why = x.GetType().Name + " 0x" + x.HResult.ToString("X8"); }
-            Say(why != null ? Lingua.T("Não deu: ", "It did not work: ") + why : !ok ? Lingua.T("Liga as Notas nas apps em segundo plano.", "Turn on Notas in the background apps.")
-                : Cartao.On && Cartao.Muted ? Lingua.T("As notificações das Notas estão desligadas nas Definições.", "Notifications for Notas are off in Settings.")
+            Say(why != null ? Lingua.T("Não deu: ", "It did not work: ") + why : !ok ? Lingua.T("Liga as Notas nas apps em segundo plano.", "Turn on Notes in the background apps.")
+                : Cartao.On && Cartao.Muted ? Lingua.T("As notificações das Notas estão desligadas nas Definições.", "Notifications for Notes are off in Settings.")
                 : Cartao.On ? Lingua.T("As notas ficam no centro de ações: escreve a partir de lá.", "Notes stay in the action center: write from there.") : Lingua.T("As notas saíram do centro de ações.", "Notes are gone from the action center."), null, null);
             ShowCard(); CardButton.IsEnabled = true;
         }

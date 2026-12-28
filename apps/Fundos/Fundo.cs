@@ -78,7 +78,7 @@ namespace Fundos
             if (locked)
             {
                 bool ok = await UserProfilePersonalizationSettings.Current.TrySetLockScreenImageAsync(f); if (ok) S.Values["bloqueio"] = f.Name; say += (say.Length > 0 ? " " : "") + (ok ? T("Posto no ecrã de bloqueio.", "On the lock screen.") : T("O telemóvel recusou a imagem do ecrã de bloqueio.", "The phone refused the lock screen's picture."));
-                if (ok && await Rocka.Resumo.LockAppAliveAsync()) say += " " + T("Mas a app Bloqueio está ligada e volta a pôr lá os cartões dela. Desliga-a se quiseres ficar com este fundo.", "But the Bloqueio app is on and will put its own cards back there. Turn it off to keep this background.");
+                if (ok && await Rocka.Resumo.LockAppAliveAsync()) say += " " + T("Mas a app Bloqueio está ligada e volta a pôr lá os cartões dela. Desliga-a se quiseres ficar com este fundo.", "But the Lock app is on and will put its own cards back there. Turn it off to keep this background.");
             }
             return say;
         }

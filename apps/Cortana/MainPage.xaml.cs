@@ -767,7 +767,7 @@ namespace Cortana
                 case Intent.Radio: await OpenAppAsync("rocka-som:?radio=" + Uri.EscapeDataString(ask.Subject), L.T("A abrir o Stream nas rádios.", "Opening Stream on the radios."), "Stream"); break;
                 case Intent.Music: await OpenAppAsync("rocka-som:?musica=" + Uri.EscapeDataString(ask.Subject), L.T("A abrir o Stream.", "Opening Stream."), "Stream"); break;
                 case Intent.Video: await OpenAppAsync("rocka-tubo:?procurar=" + Uri.EscapeDataString(ask.Subject), L.T("A procurar no Tubo.", "Searching in Tubo."), "Tubo"); break;
-                case Intent.Clip: await OpenAppAsync("rocka-clipe:?" + ask.Subject, L.T("A abrir o Clipe.", "Opening Clipe."), "Clipe"); break;
+                case Intent.Clip: await OpenAppAsync("rocka-clipe:?" + ask.Subject, L.T("A abrir o Clipe.", "Opening Clip."), "Clipe"); break;
                 case Intent.WhereAmI: await OpenAppAsync("geo:0,0", L.T("A abrir os Mapas na tua posição.", "Opening Maps at where you are."), "Mapas"); break;
                 case Intent.Navigate: await OpenAppAsync("geo:0,0?q=" + Uri.EscapeDataString(ask.Subject), L.T("A abrir os Mapas: ", "Opening Maps: ") + ask.Subject + ".", "Mapas"); break;
                 case Intent.Call:

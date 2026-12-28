@@ -34,7 +34,7 @@
 
     <ScrollViewer Background="Black">
         <StackPanel Margin="20,6,20,28">
-            <TextBlock Text="BLOQUEIO" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="14" Foreground="#FF9A9AA0" />
+            <TextBlock x:Name="AppNameText" Text="BLOQUEIO" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="14" Foreground="#FF9A9AA0" />
             <TextBlock x:Name="TitleText" FontFamily="Segoe UI Light" FontSize="44" Margin="-2,0,0,14" />
 
             <!-- the panel as it is on the lock screen, inside a phone -->

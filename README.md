@@ -2,7 +2,7 @@
 
 Native UWP apps for phones that still run Windows 10 Mobile, 1703 or newer (1709, build 15254, is best). Made for daily use, on a 5-inch screen,
 with no ads and no server of ours. The apps follow the language of the phone: English, Portuguese, German, Spanish,
-French, Italian and Ukrainian (long set-up guides, the games and the camera probe stay in English or Portuguese; Loja is only in English and Portuguese). Corrections are welcome:
+French, Italian and Ukrainian (long set-up guides, the games and the camera probe stay in English or Portuguese). Corrections are welcome:
 `tools/linguas/tabela.txt` and each app's `lang` folder.
 
 **[What each app does, and when it updates](APPS.md)**, including the lock screen.

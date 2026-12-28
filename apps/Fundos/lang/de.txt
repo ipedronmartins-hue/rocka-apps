@@ -31,7 +31,7 @@ On the start screen.	Auf dem Startbildschirm.
 The phone refused the start screen's picture. Save it and choose it in Settings, Personalization.	Das Handy hat das Bild für den Startbildschirm abgelehnt. Speichere es und wähle es unter Einstellungen, Personalisierung.
 On the lock screen.	Auf dem Sperrbildschirm.
 The phone refused the lock screen's picture.	Das Handy hat das Bild für den Sperrbildschirm abgelehnt.
-But the Bloqueio app is on and will put its own cards back there. Turn it off to keep this background.	Aber die App Bloqueio ist an und setzt dort wieder ihre Karten hin. Schalte sie aus, um diesen Hintergrund zu behalten.
+But the Lock app is on and will put its own cards back there. Turn it off to keep this background.	Aber die App Sperre ist an und setzt dort wieder ihre Karten hin. Schalte sie aus, um diesen Hintergrund zu behalten.
 Background	Hintergrund
 Saved in	Gespeichert in
 background	Hintergrund

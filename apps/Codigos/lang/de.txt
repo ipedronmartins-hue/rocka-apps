@@ -87,7 +87,7 @@ Password:	Passwort:
 copy the password	Passwort kopieren
 open the Wi-Fi settings	WLAN-Einstellungen öffnen
 Contact	Kontakt
-open in Contactos	in Contactos öffnen
+open in Contacts	in Kontakte öffnen
 Article number	Artikelnummer
 search the web	im Web suchen
 Text	Text

@@ -32,6 +32,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)..\Passos.cs"><Link>Rocka.Ui\Passos.cs</Link></Compile>
     <!-- the shared folder rules come with the pieces: an app that imports this file does not link Common\Formatos.cs itself -->
     <Compile Include="$(MSBuildThisFileDirectory)..\Lingua.cs"><Link>Rocka.Ui\Lingua.cs</Link></Compile>
+    <Compile Include="$(MSBuildThisFileDirectory)..\Nomes.cs"><Link>Rocka.Ui\Nomes.cs</Link></Compile>
     <Compile Include="$(MSBuildThisFileDirectory)..\Obrigado.cs"><Link>Rocka.Ui\Obrigado.cs</Link></Compile>
     <Compile Include="$(MSBuildThisFileDirectory)..\Formatos.cs"><Link>Rocka.Ui\Formatos.cs</Link></Compile>
   </ItemGroup>

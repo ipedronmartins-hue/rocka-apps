@@ -378,7 +378,7 @@ namespace Codigos
                     if (!string.IsNullOrEmpty(pass)) add(T("copiar a palavra-passe", "copy the password"), copy(pass));
                     add(T("abrir as definições de Wi-Fi", "open the Wi-Fi settings"), async () => await Windows.System.Launcher.LaunchUriAsync(new Uri("ms-settings:network-wifi")));
                     return;
-                case Tipo.Contacto: ReadKind.Text = T("Contacto", "Contact"); add(T("abrir nos Contactos", "open in Contactos"), async () =>
+                case Tipo.Contacto: ReadKind.Text = T("Contacto", "Contact"); add(T("abrir nos Contactos", "open in Contacts"), async () =>
                     {
                         StorageFile f = await ApplicationData.Current.TemporaryFolder.CreateFileAsync("contacto.vcf", CreationCollisionOption.ReplaceExisting);
                         await FileIO.WriteTextAsync(f, l.Texto); if (!await Windows.System.Launcher.LaunchFileAsync(f)) throw new Aviso("Nenhuma app abriu o contacto.", "No app opened the contact.");

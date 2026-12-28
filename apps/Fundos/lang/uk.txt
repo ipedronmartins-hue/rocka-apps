@@ -31,7 +31,7 @@ On the start screen.	На початковому екрані.
 The phone refused the start screen's picture. Save it and choose it in Settings, Personalization.	Телефон відхилив зображення для початкового екрана. Збережи його і вибери в Налаштування, Персоналізація.
 On the lock screen.	На екрані блокування.
 The phone refused the lock screen's picture.	Телефон відхилив зображення для екрана блокування.
-But the Bloqueio app is on and will put its own cards back there. Turn it off to keep this background.	Але застосунок Bloqueio увімкнений і поверне туди свої картки. Вимкни його, щоб лишити це тло.
+But the Lock app is on and will put its own cards back there. Turn it off to keep this background.	Але застосунок Блокування увімкнений і поверне туди свої картки. Вимкни його, щоб лишити це тло.
 Background	Тло
 Saved in	Збережено в
 background	тло

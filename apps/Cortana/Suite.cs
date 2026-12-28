@@ -16,7 +16,10 @@ namespace Cortana
         private const string Family = "_dq4cmwdyh1fdt";
         private const string Search = "https://www.metrostore.my.id/search?q=";
 
-        public string Package, Name, Open, Color, Summary;
+        public string Package, Open, Color, Summary;
+        private string _name;
+        /// <summary>Written in Portuguese below, read in the language of the Aura.</summary>
+        public string Name { get { return Rocka.Nomes.De(_name, Profile.Lang); } set { _name = value; } }
         public string Pt, En, News = string.Empty;
         /// <summary>False: shown only where it is already installed, never offered.</summary>
         public bool Offered;

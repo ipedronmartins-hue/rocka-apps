@@ -104,7 +104,7 @@ namespace Notas
         {
             if (!Up) return;
             string left = Pending, line; bool fits = left.Length > 0 && Fits(left);
-            if (left.Length > 0 && !fits) line = Lingua.T("Uma nota não ficou guardada. Abre as Notas.", "A note was not saved. Open Notas.");
+            if (left.Length > 0 && !fits) line = Lingua.T("Uma nota não ficou guardada. Abre as Notas.", "A note was not saved. Open Notes.");
             else if (left.Length > 0) line = Lingua.T("Não ficou guardada. Tenta outra vez.", "It was not saved. Try again.");
             else
             {

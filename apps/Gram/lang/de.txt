@@ -270,7 +270,7 @@ Not blocked:	Nicht blockiert:
 requested	angefragt
 follow back	zurückfolgen
 A feed photo on the lock screen	Ein Feed-Foto auf dem Sperrbildschirm
-With the Bloqueio app installed, the photo goes behind its cards; without it, it becomes the lock screen image.	Mit der App Bloqueio liegt das Foto hinter ihren Karten; ohne sie wird es das Sperrbildschirmbild.
+With the Lock app installed, the photo goes behind its cards; without it, it becomes the lock screen image.	Mit der App Sperre liegt das Foto hinter ihren Karten; ohne sie wird es das Sperrbildschirmbild.
 lock screen	Sperrbildschirm
 On: the first check is within 15 minutes.	An: die erste Prüfung erfolgt innerhalb von 15 Minuten.
 Off: Instagram won't notify you of anything.	Aus: Instagram benachrichtigt dich über nichts.

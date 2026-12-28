@@ -15,12 +15,12 @@ look and thanks	aspecto y agradecimientos
 Google account	cuenta de Google
 The photos and files you send from the phone stay in your Google Drive. This app only sees what our apps put there.	Las fotos y archivos que envías quedan en tu Google Drive. Esta app solo ve lo que nuestras apps ponen allí.
 sign in with Google	entrar con Google
-Nothing yet. Send a photo or a file, or share to Nuvem from another app.	Aún nada. Envía una foto o un archivo, o comparte a Nuvem desde otra app.
+Nothing yet. Send a photo or a file, or share to Cloud from another app.	Aún nada. Envía una foto o un archivo, o comparte a Nube desde otra app.
 try again	intentar de nuevo
 Sent before it:	Enviados antes:
 A file is still on its way. Wait for it.	Aún hay un archivo en camino. Espera.
 No file came.	No llegó ningún archivo.
-Open Nuvem first and sign in with Google. Then share again.	Abre primero Nuvem y entra con Google. Luego comparte otra vez.
+Open Cloud first and sign in with Google. Then share again.	Abre primero Nube y entra con Google. Luego comparte otra vez.
 Sending to your Drive.	Enviando a tu Drive.
 Sent.	Enviado.
 Not everything was sent.	No se envió todo.

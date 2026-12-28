@@ -444,7 +444,7 @@ nothing planned	nada previsto
 {0} unread	{0} sin leer
 remove from saved	quitar de guardados
 . Is it installed?	. ¿Está instalada?
-Opening Clipe.	Abriendo Clipe.
+Opening Clip.	Abriendo Clip.
 Opening Stream on the radios.	Abriendo Stream en las radios.
 Opening Stream.	Abriendo Stream.
 Opening Maps at where you are.	Abriendo Mapas en tu posición.

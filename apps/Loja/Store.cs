@@ -28,22 +28,48 @@ namespace Loja
         public ulong Size { get; set; }
         public string Installed { get; set; }
 
-        private double _progress; private string _note = string.Empty; private bool _busy;
+        public string Published { get; set; }     // the day the package went up, already in words
+        internal Ficha Page { get; set; }
+
+        private double _progress; private string _note = string.Empty; private bool _busy, _waiting, _queued;
         public event PropertyChangedEventHandler PropertyChanged;
         private void Changed(params string[] names) { var h = PropertyChanged; if (h != null) foreach (string n in names) h(this, new PropertyChangedEventArgs(n)); }
 
-        public double Progress { get { return _progress; } set { _progress = value; Changed("Progress"); } }
+        public double Progress { get { return _progress; } set { _progress = value; Changed("Progress", "Line", "Action"); } }
         public string Note { get { return _note; } set { _note = value; Changed("Note", "NoteVisibility"); } }
-        public bool Busy { get { return _busy; } set { _busy = value; Changed("Busy", "BarVisibility", "CanAct"); } }
-        public bool CanAct { get { return !_busy; } }
+        /// <summary>Being downloaded.</summary>
+        public bool Busy { get { return _busy; } set { _busy = value; Refresh(); } }
+        /// <summary>Handed to the system's installer, which does not say when it is done: the version on the phone does.</summary>
+        public bool Waiting { get { return _waiting; } set { _waiting = value; Refresh(); } }
+        public bool Queued { get { return _queued; } set { _queued = value; Refresh(); } }
+
+        public bool Here { get { return !string.IsNullOrEmpty(Installed); } }
+        public bool Outdated { get { return Here && Versions.Newer(Version, Installed); } }
+        private bool Self { get { return Id == "Rocka.Loja"; } }
+        public bool CanAct { get { return !_busy && !_queued && !(Self && Here && !Outdated); } }
         public Visibility BarVisibility { get { return _busy ? Visibility.Visible : Visibility.Collapsed; } }
         public Visibility NoteVisibility { get { return string.IsNullOrEmpty(_note) ? Visibility.Collapsed : Visibility.Visible; } }
-        public Visibility StateVisibility { get { return string.IsNullOrEmpty(Installed) ? Visibility.Collapsed : Visibility.Visible; } }
-        public string Meta { get { return Rocka.Lang.L("versão ") + Version + (Size > 0 ? " · " + (Size / 1048576.0).ToString("0.0") + " MB" : string.Empty); } }
-        public bool Outdated { get { return !string.IsNullOrEmpty(Installed) && Versions.Newer(Version, Installed); } }
-        public string Action { get { return Rocka.Lang.L(string.IsNullOrEmpty(Installed) ? "instalar" : (Outdated ? "atualizar" : "reinstalar")); } }
-        public string State { get { return string.IsNullOrEmpty(Installed) ? string.Empty : Outdated ? Rocka.Lang.L("há versão nova; tens a ") + Installed : Rocka.Lang.L("instalada"); } }
-        public void Refresh() { Changed("Installed", "Action", "State", "StateVisibility", "Meta"); }
+        public Visibility NewVisibility { get { return Outdated ? Visibility.Visible : Visibility.Collapsed; } }
+        public Uri Icon { get { return new Uri(Page == null ? "ms-appx:///Assets/StoreLogo.png" : "ms-appx:///Assets/apps/" + Page.File + ".png"); } }
+        public string Megabytes { get { return Size > 0 ? (Size / 1048576.0).ToString(Size < 10485760 ? "0.0" : "0") + " MB" : string.Empty; } }
+        /// <summary>What the button does now.</summary>
+        public string Action
+        {
+            get
+            {
+                return _busy ? (int)_progress + "%" : Rocka.Lang.L(_queued ? "à espera" : _waiting && Outdated ? "atualizar" : !Here ? "instalar" : Outdated ? "atualizar" : Self ? "instalada" : "abrir");
+            }
+        }
+        /// <summary>The small line under the name.</summary>
+        public string Line
+        {
+            get
+            {
+                return _busy ? Rocka.Lang.L("a descarregar") : _waiting ? Rocka.Lang.L("a instalar") : _queued ? Rocka.Lang.L("à espera")
+                    : Outdated ? Installed + " \u2192 " + Version : Here ? Rocka.Lang.L("instalada") : Megabytes;
+            }
+        }
+        public void Refresh() { Changed("Installed", "Action", "Line", "CanAct", "BarVisibility", "NewVisibility", "Here", "Outdated"); }
     }
 
     internal static class Versions
@@ -81,53 +107,31 @@ namespace Loja
         private const string CopyName = "versoes.json", Ours = "CN=Rocka";
         private static readonly Regex Package_ = new Regex(@"^([A-Za-z0-9]+)_(\d+\.\d+\.\d+\.\d+)_ARM\.appx$");
 
-        // the name in the file, the identity where it is another, the name to show where it is another, and what the app is
-        private static readonly string[][] Known =
-        {
-            new[] { "Agenda", "", "", "o calendário do telemóvel" },
-            new[] { "Aura", "Cortana", "", "o teu dia: tempo, notícias, agenda, lembretes e pesquisa em todas as apps" },
-            new[] { "Bloqueio", "", "", "tempo, agenda e mensagens na imagem do ecrã de bloqueio" },
-            new[] { "Bluesky", "", "", "a rede Bluesky" },
-            new[] { "Clipe", "", "", "editor de vídeo" },
-            new[] { "Codigos", "", "Códigos", "códigos de dois passos, cartões de loja e QR" },
-            new[] { "Cofre", "", "", "palavras-passe, no formato do KeePass" },
-            new[] { "Contactos", "", "", "traz os contactos de um Android para as Pessoas" },
-            new[] { "CostaNeon", "", "Costa Neon", "jogo" },
-            new[] { "Documentos", "", "", "lê PDF e Office, e digitaliza papel para PDF" },
-            new[] { "Ferramentas", "", "", "lanterna, bússola, nível, conversões e números bloqueados" },
-            new[] { "Flock", "Xis", "", "X (Twitter)" },
-            new[] { "Fotos", "", "", "as fotografias do telemóvel" },
-            new[] { "Fundos", "", "", "imagens para o início e o bloqueio" },
-            new[] { "Loja", "", "", "esta app: instala e atualiza as outras" },
-            new[] { "Mapas", "", "", "OpenStreetMap, com percursos por voz" },
-            new[] { "Marginal", "", "", "jogo" },
-            new[] { "Mastodon", "", "", "a rede Mastodon" },
-            new[] { "Metro", "Navegador", "", "navegador, com o motor Chromium do Venetium" },
-            new[] { "Notas", "", "", "notas e lembretes" },
-            new[] { "Noticias", "", "Notícias", "notícias e jogos, para ler na app" },
-            new[] { "Nuvem", "", "", "envia ficheiros para o teu Google Drive" },
-            new[] { "Passar", "", "", "ficheiros entre o telemóvel, o PC e outros telemóveis, por Wi-Fi" },
-            new[] { "Ping", "GramDirect", "", "as mensagens do Instagram; instala primeiro o Shutter" },
-            new[] { "Pista95", "Pista", "Pista 95", "jogo" },
-            new[] { "Reddit", "", "", "o site completo do Reddit, com fundo escuro" },
-            new[] { "Relay", "Zap5", "", "WhatsApp, ligado ao teu telemóvel principal" },
-            new[] { "Short", "Tubo", "", "YouTube" },
-            new[] { "Shutter", "Gram", "", "Instagram" },
-            new[] { "Stream", "Som", "", "rádio, a música do telemóvel e a do YouTube" },
-            new[] { "Tempo", "", "", "previsão do tempo" },
-            new[] { "Transportes", "", "", "transportes públicos do Grande Porto" }
-        };
-
         // what no longer works is not offered: Reddit closed the access the app before 5 read from
         private static bool Dead(string name, string version) { return name == "Reddit" && Versions.Compare(version, "5.0.0.0") < 0; }
 
         /// <summary>Why the last list came from the copy kept on the phone; null when it came from GitHub.</summary>
         public static string OldCopy { get; private set; }
 
+        /// <summary>The list the pages show; the pages of the apps find theirs here.</summary>
+        public static List<Entry> Now = new List<Entry>();
+
+        /// <summary>The list kept from the last time, to have something on the screen at once; null when there is none.</summary>
+        public static async Task<List<Entry>> KeptAsync()
+        {
+            try
+            {
+                string old = await FileIO.ReadTextAsync(await ApplicationData.Current.LocalFolder.GetFileAsync(CopyName));
+                List<Entry> kept = await Task.Run(() => Parse(old));
+                await ReadInstalledAsync(kept);
+                return Sorted(kept);
+            }
+            catch (Exception) { return null; }
+        }
+
         public static async Task<List<Entry>> LoadAsync()
         {
             OldCopy = null; string text;
-            StorageFolder local = ApplicationData.Current.LocalFolder;
             try
             {
                 var filter = new Windows.Web.Http.Filters.HttpBaseProtocolFilter();
@@ -139,18 +143,16 @@ namespace Loja
                     text = await Rocka.Prazo.Within(client.GetStringAsync(new Uri(Releases)), 30);
                 }
                 List<Entry> fresh = await Task.Run(() => Parse(text));
-                try { await FileIO.WriteTextAsync(await local.CreateFileAsync(CopyName, CreationCollisionOption.ReplaceExisting), text); } catch (Exception) { }
+                try { await FileIO.WriteTextAsync(await ApplicationData.Current.LocalFolder.CreateFileAsync(CopyName, CreationCollisionOption.ReplaceExisting), text); } catch (Exception) { }
                 await ReadInstalledAsync(fresh);
                 return Sorted(fresh);
             }
             catch (Exception ex)
             {
-                List<Entry> kept;
-                try { string old = await FileIO.ReadTextAsync(await local.GetFileAsync(CopyName)); kept = await Task.Run(() => Parse(old)); }
-                catch (Exception) { throw new InvalidOperationException(Rocka.Lang.L("Não consegui ler a lista no GitHub: ") + Rocka.Falhas.Say(ex)); }
+                List<Entry> kept = await KeptAsync();
+                if (kept == null) throw new InvalidOperationException(Rocka.Lang.L("Não consegui ler a lista no GitHub: ") + Rocka.Falhas.Say(ex));
                 OldCopy = Rocka.Falhas.Say(ex);
-                await ReadInstalledAsync(kept);
-                return Sorted(kept);
+                return kept;
             }
         }
 
@@ -170,11 +172,12 @@ namespace Loja
                     string name = m.Groups[1].Value, version = m.Groups[2].Value;
                     Entry had;
                     if (Dead(name, version) || (best.TryGetValue(name, out had) && Versions.Compare(version, had.Version) <= 0)) continue;
-                    string[] k = Array.Find(Known, x => x[0] == name) ?? new[] { name, "", "", "" };
+                    Ficha page = Array.Find(Catalogo.All, x => x.File == name);
+                    DateTimeOffset day; string when = DateTimeOffset.TryParse(a.GetNamedString("created_at", string.Empty), System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out day) ? day.ToLocalTime().ToString("d MMMM yyyy", Rocka.Lang.Dates) : string.Empty;
                     IJsonValue digest; string sha = a.TryGetValue("digest", out digest) && digest.ValueType == JsonValueType.String ? digest.GetString() : string.Empty;
                     best[name] = new Entry
                     {
-                        Id = "Rocka." + (k[1].Length > 0 ? k[1] : name), Name = k[2].Length > 0 ? k[2] : name, Description = Rocka.Lang.L(k[3]),
+                        Page = page, Id = page == null ? "Rocka." + name : page.Id, Name = Rocka.Nomes.De(page == null ? name : page.Name, Rocka.Lingua.Pt ? "pt" : Rocka.Lingua.Code), Description = page == null ? string.Empty : Rocka.Lang.L(page.Short), Published = when,
                         Version = version, Url = url, File = file, Size = (ulong)a.GetNamedNumber("size", 0),
                         Sha = sha.StartsWith("sha256:", StringComparison.Ordinal) ? sha.Substring(7) : string.Empty
                     };
@@ -183,11 +186,9 @@ namespace Loja
             return new List<Entry>(best.Values);
         }
 
-        // first what has a new version, then what is not here yet, then the rest
         private static List<Entry> Sorted(List<Entry> list)
         {
-            Func<Entry, int> rank = e => e.Outdated ? 0 : string.IsNullOrEmpty(e.Installed) ? 1 : 2;
-            list.Sort((a, b) => rank(a) != rank(b) ? rank(a).CompareTo(rank(b)) : string.Compare(a.Name, b.Name, StringComparison.CurrentCultureIgnoreCase));
+            list.Sort((a, b) => string.Compare(a.Name, b.Name, StringComparison.CurrentCultureIgnoreCase));
             return list;
         }
 
@@ -209,7 +210,7 @@ namespace Loja
                 string v; string now = here.TryGetValue(e.Id, out v) ? v : null;
                 if (now == e.Installed) continue;
                 e.Installed = now;
-                if (!e.Outdated && !e.Busy) e.Note = string.Empty;
+                if (!e.Outdated && !e.Busy) { e.Note = string.Empty; e.Waiting = false; }
                 e.Refresh();
             }
         }
@@ -248,9 +249,9 @@ namespace Loja
         }
 
         /// <summary>Downloads the package, checks it is the one that was published, and hands it to the system's installer.</summary>
-        public static async Task InstallAsync(Entry e)
+        private static async Task<bool> FetchAsync(Entry e)
         {
-            e.Busy = true; e.Progress = 0; e.Note = Rocka.Lang.L("a descarregar...");
+            e.Busy = true; e.Progress = 0; e.Note = string.Empty;
             StorageFile file = null; bool handed = false;
             try
             {
@@ -258,7 +259,10 @@ namespace Loja
                 file = await DownloadsFolder.CreateFileAsync(e.File, CreationCollisionOption.GenerateUniqueName);
                 StorageApplicationPermissions.FutureAccessList.Add(file);
                 CryptographicHash hash = HashAlgorithmProvider.OpenAlgorithm(HashAlgorithmNames.Sha256).CreateHash();
-                using (HttpClient client = new HttpClient())
+                // no second copy in the system's own cache: some packages take more than 100 MB
+                var filter = new Windows.Web.Http.Filters.HttpBaseProtocolFilter();
+                filter.CacheControl.WriteBehavior = Windows.Web.Http.Filters.HttpCacheWriteBehavior.NoCache;
+                using (HttpClient client = new HttpClient(filter))
                 using (HttpResponseMessage response = await Rocka.Prazo.Within(client.GetAsync(new Uri(e.Url), HttpCompletionOption.ResponseHeadersRead), 30))
                 {
                     response.EnsureSuccessStatusCode();
@@ -272,7 +276,7 @@ namespace Loja
                             byte[] piece = buffer; if (read < buffer.Length) { piece = new byte[read]; Array.Copy(buffer, piece, read); }
                             hash.Append(CryptographicBuffer.CreateFromByteArray(piece));
                             done += (ulong)read;
-                            if (e.Size > 0 && (++tick % 8) == 0) { e.Progress = 100.0 * done / e.Size; e.Note = Rocka.Lang.L("a descarregar...") + " " + (done / 1048576) + " / " + (e.Size / 1048576) + " MB"; }
+                            if (e.Size > 0 && (++tick % 8) == 0) e.Progress = 100.0 * done / e.Size;
                         }
                         await output.FlushAsync();
                         if (e.Size > 0 && done != e.Size) throw new InvalidOperationException(Rocka.Lang.L("a descarga ficou a meio. Tenta outra vez."));
@@ -284,11 +288,83 @@ namespace Loja
 #if !DEBUG   // on the PC the packages are for another processor: there the file is only fetched and checked
                 handed = await Windows.System.Launcher.LaunchFileAsync(file);
 #endif
-                e.Note = Rocka.Lang.L(handed ? "Confirma a instalação no ecrã do sistema. Só fica marcada aqui quando acabar." : "O sistema não abriu o instalador. Tenta outra vez.");
+                e.Note = Rocka.Lang.L(handed ? "Confirma no ecrã do sistema. Se cancelaste, toca outra vez no botão." : "O sistema não abriu o instalador. Tenta outra vez.");
             }
             catch (Exception ex) { e.Note = Rocka.Lang.L("Não deu: ") + (ex is InvalidOperationException ? ex.Message : Rocka.Falhas.Say(ex)); }
             if (!handed && file != null) try { await file.DeleteAsync(StorageDeleteOption.PermanentDelete); } catch (Exception) { }
+            e.Waiting = handed;
             e.Busy = false;
+            return handed;
+        }
+
+        private static bool _running, _stop;
+        /// <summary>One at a time: the phone's installer takes one package at a time.</summary>
+        public static bool Running { get { return _running; } }
+        public static void Stop() { _stop = true; }
+
+        private static string VersionHere(Entry e)
+        {
+            try { foreach (Package p in new Windows.Management.Deployment.PackageManager().FindPackagesForUser(string.Empty, e.Id, Ours)) { PackageVersion v = p.Id.Version; return v.Major + "." + v.Minor + "." + v.Build + "." + v.Revision; } } catch (Exception) { }
+            return null;
+        }
+
+        /// <summary>
+        /// Downloads and installs, one after the other: the next starts when the one before is on the phone and this app is on the screen again.
+        /// Two downloads that fail in a row, or an installation nobody confirmed in three minutes, ends the row.
+        /// </summary>
+        public static async Task RunAsync(List<Entry> list)
+        {
+            if (_running) return;
+            _running = true; _stop = false; int failed = 0;
+            // this app goes last: to update it, the system closes it
+            Entry self = list.Find(x => x.Id == "Rocka.Loja");
+            if (self != null) { list.Remove(self); list.Add(self); }
+            try
+            {
+                foreach (Entry e in list) e.Queued = true;
+                for (int i = 0; i < list.Count && !_stop; i++)
+                {
+                    Entry e = list[i]; e.Queued = false;
+                    bool last = i == list.Count - 1;
+                    if (!await FetchAsync(e)) { if (last || ++failed == 2) break; continue; }   // twice in a row is the connection, not the file
+                    failed = 0;
+                    for (int t = 0; t < 90 && !_stop; t++)
+                    {
+                        await Task.Delay(2000);
+                        string v = await Task.Run(() => VersionHere(e));
+                        if (v != null && Versions.Compare(v, e.Version) >= 0) { e.Installed = v; e.Waiting = false; e.Note = string.Empty; e.Refresh(); break; }
+                    }
+                    if (e.Waiting) break;
+                    for (int t = 0; !last && t < 300 && !_stop && !Window.Current.Visible; t++) await Task.Delay(1000);
+                }
+            }
+            catch (Exception ex) { Rocka.Falhas.Write("loja", ex, "fila"); }
+            foreach (Entry e in list) e.Queued = false;
+            _running = false;
+        }
+
+        public static async Task<bool> OpenAsync(Entry e)
+        {
+            try
+            {
+                foreach (Package p in new Windows.Management.Deployment.PackageManager().FindPackagesForUser(string.Empty, e.Id, Ours))
+                {
+                    var entries = await p.GetAppListEntriesAsync();
+                    if (entries.Count > 0) return await entries[0].LaunchAsync();
+                }
+            }
+            catch (Exception ex) { Rocka.Falhas.Write("loja", ex, "abrir"); }
+            return false;
+        }
+
+        /// <summary>The button of an app, wherever it is: installs, updates or opens.</summary>
+        public static async Task ActAsync(Entry e, bool again = false)
+        {
+            if (e == null || !e.CanAct && !again) return;
+            if (e.Here && !e.Outdated && !again) { if (!await OpenAsync(e)) e.Note = Rocka.Lang.L("Não abriu. Abre-a na lista de apps."); return; }
+            foreach (Entry o in Now) if (o != e && (o.Busy || o.Queued)) { e.Note = Rocka.Lang.L("Espera que a outra app acabe."); return; }
+            if (_running) { _stop = true; for (int t = 0; t < 20 && _running; t++) await Task.Delay(200); if (_running) return; }   // it was only waiting for a confirmation
+            await RunAsync(new List<Entry> { e });
         }
     }
 }

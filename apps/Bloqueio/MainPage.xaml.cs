@@ -18,6 +18,7 @@ namespace Bloqueio
 
         private void Words()
         {
+            AppNameText.Text = Rocka.Nomes.De("Bloqueio", Rocka.Lingua.Pt ? "pt" : Rocka.Lingua.Code).ToUpperInvariant();
             TitleText.Text = T("o teu ecrã", "your screen"); PaintButton.Content = T("atualizar agora", "update now");
             CardsText.Text = T("cartões", "cards"); WeatherName.Text = T("tempo", "weather"); AgendaName.Text = T("agenda", "calendar");
             MessagesName.Text = T("mensagens", "messages"); ClubName.Text = T("o teu clube", "your club"); SetText.Text = T("definições", "settings");

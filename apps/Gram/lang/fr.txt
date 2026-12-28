@@ -270,7 +270,7 @@ Not blocked:	Non bloqué :
 requested	demandé
 follow back	suivre en retour
 A feed photo on the lock screen	Une photo du fil sur l'écran de verrouillage
-With the Bloqueio app installed, the photo goes behind its cards; without it, it becomes the lock screen image.	Avec l'app Bloqueio installée, la photo passe derrière ses cartes ; sinon, elle devient l'image de verrouillage.
+With the Lock app installed, the photo goes behind its cards; without it, it becomes the lock screen image.	Avec l'app Verrou installée, la photo passe derrière ses cartes ; sinon, elle devient l'image de verrouillage.
 lock screen	écran de verrouillage
 On: the first check is within 15 minutes.	Activé : la première vérification a lieu dans les 15 minutes.
 Off: Instagram won't notify you of anything.	Désactivé : Instagram ne te notifiera rien.
