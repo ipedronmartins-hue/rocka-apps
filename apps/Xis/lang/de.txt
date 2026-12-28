@@ -267,3 +267,84 @@ Made by Rocka, not for profit.	Von Rocka gemacht, ohne Gewinn.
 close	schließen
 {0} notifications	{0} Benachrichtigungen
 {0} messages	{0} Nachrichten
+Up to 4 photos, or a single video or GIF.	Bis zu 4 Fotos oder ein einzelnes Video oder GIF.
+add photos or video	Fotos oder Video hinzufügen
+X only takes GIFs up to 15 MB.	X nimmt nur GIFs bis 15 MB an.
+preparing the video...	Video wird vorbereitet...
+video	Video
+remove	entfernen
+more	mehr
+1 vote	1 Stimme
+{0} votes	{0} Stimmen
+poll closed	Umfrage beendet
+{0} left	noch {0}
+Delete this post?	Beitrag löschen?
+It disappears from X and can't be brought back.	Er verschwindet von X und lässt sich nicht wiederherstellen.
+Post deleted.	Beitrag gelöscht.
+mute @	stummschalten: @
+unmute @	nicht mehr stummschalten: @
+block @	blockieren: @
+unblock @	Blockierung aufheben: @
+Block @	Blockieren: @
+block	blockieren
+unblock	entsperren
+Shows in your lists again.	Erscheint wieder in deinen Listen.
+Muted: no longer shows in your lists, and won't know.	Stummgeschaltet: erscheint nicht mehr in deinen Listen und erfährt nichts davon.
+You stop following each other, and this account's posts leave your lists.	Ihr folgt euch nicht mehr, und die Beiträge dieses Kontos verschwinden aus deinen Listen.
+Account blocked.	Konto blockiert.
+Account unblocked.	Konto nicht mehr blockiert.
+This video can't be read. Try an MP4 from the camera.	Dieses Video lässt sich nicht lesen. Versuch ein MP4 der Kamera.
+This video can't be converted. Try an MP4 from the camera.	Dieses Video lässt sich nicht umwandeln. Versuch ein MP4 der Kamera.
+X only takes videos up to 2 minutes 20 seconds. Trim it first in Photos.	X nimmt nur Videos bis 2 Minuten 20 Sekunden an. Kürze es zuerst in Fotos.
+X didn't take the video.	X hat das Video nicht angenommen.
+X didn't take the GIF.	X hat das GIF nicht angenommen.
+X is processing the file...	X verarbeitet die Datei...
+X didn't confirm the post. Look on X before sending it again.	X hat den Beitrag nicht bestätigt. Schau auf X nach, bevor du ihn noch einmal sendest.
+The previous post is still being sent.	Der vorherige Beitrag wird noch gesendet.
+Post in	Posten in
+Write the poll's question.	Schreib die Frage der Umfrage.
+new list	neue Liste
+search communities	Communitys suchen
+You aren't in any community yet. Search for one above.	Du bist noch in keiner Community. Suche oben eine.
+You have no lists yet. Make one with the + below.	Du hast noch keine Listen. Leg unten mit + eine an.
+list name	Name der Liste
+only I can see it	nur ich sehe sie
+loading...	wird geladen...
+lists with @	Listen mit @
+You have no lists yet. Make one in "me", lists.	Du hast noch keine Listen. Leg eine unter „ich“, Listen an.
+account with no name	Konto ohne Namen
+First say who you are, in "me", change my @.	Sag zuerst, wer du bist: „ich“, mein @ ändern.
+X didn't confirm it.	X hat es nicht bestätigt.
+X didn't take the poll.	X hat die Umfrage nicht angenommen.
+switch to	wechseln zu
+lists	Listen
+communities	Communitys
+That account is no longer kept here. Add it again.	Dieses Konto ist hier nicht mehr gespeichert. Füge es noch einmal hinzu.
+add another account	weiteres Konto hinzufügen
+remove from this phone:	von diesem Telefon entfernen:
+Remove the account?	Konto entfernen?
+The session of {0} is deleted from this phone. Nothing changes on X.	Die Sitzung von {0} wird von diesem Telefon gelöscht. Auf X ändert sich nichts.
+The poll needs at least two answers.	Die Umfrage braucht mindestens zwei Antworten.
+Two answers are the same.	Zwei Antworten sind gleich.
+one more answer	noch eine Antwort
+create poll	Umfrage erstellen
+remove the poll	Umfrage entfernen
+answer	Antwort
+open for	offen für
+1 hour	1 Stunde
+{0} hours	{0} Stunden
+1 day	1 Tag
+{0} days	{0} Tage
+1 person	1 Person
+{0} people	{0} Personen
+private	privat
+post here	hier posten
+Leave the community?	Community verlassen?
+put in a list...	in eine Liste setzen...
+The account changed meanwhile: it was not posted.	Das Konto hat inzwischen gewechselt: Es wurde nicht gepostet.
+create	erstellen
+your accounts	deine Konten
+join the community	der Community beitreten
+leave the community	Community verlassen
+The account changed meanwhile.	Das Konto hat inzwischen gewechselt.
+The current account could not be kept, so it was not switched.	Das aktuelle Konto konnte nicht gespeichert werden, deshalb wurde nicht gewechselt.

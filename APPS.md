@@ -124,7 +124,7 @@ own; the app explains how.
 
 ## Day to day
 
-**Notas**: notes and reminders. It can keep a silent card in the action center, to write a note from there. **Agenda**: the phone's own calendar, with every account you added to Windows; it also opens invitations (.ics).
+**Notas**: notes and reminders. It can keep a silent card in the action center, to write a note from there. **Agenda**: the phone's own calendar, with every account you added to Windows; it also opens invitations (.ics). It can bring your Google calendars and Google Tasks too, to see, add and change; this needs a Google Cloud client of your own, as Nuvem and Short do, and internet to change anything.
 
 **Tempo**: weather, from IPMA in Portugal and Open-Meteo everywhere. **Mapas**: OpenStreetMap, with routes by voice and GPX.
 

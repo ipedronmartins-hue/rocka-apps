@@ -23,16 +23,17 @@ namespace Xis
         protected override async void OnNavigatedTo(NavigationEventArgs e)
         {
             TweetView.Say = s => Status.Text = s ?? string.Empty;
+            XApi.Changed -= PersonChanged; XApi.Changed += PersonChanged;
             string handle = (e.Parameter as string ?? string.Empty).TrimStart('@');
             if (handle.Length == 0) { Status.Text = Rocka.Lang.L("Publicação não encontrada."); return; }
-            if (e.NavigationMode == NavigationMode.Back && _p != null && string.Equals(_p.Handle, handle, StringComparison.OrdinalIgnoreCase)) return;   // as it was left
+            if (e.NavigationMode == NavigationMode.Back && _p != null && string.Equals(_p.Handle, handle, StringComparison.OrdinalIgnoreCase)) { PersonChanged(); return; }   // as it was left
             _asked = handle;
             int visit = ++_visit;
             // nothing of the person seen before stays under this one's name
             _p = null; _feed = null;
             List.ItemsSource = null; Banner.Source = null; Face.PhotoUrl = null;
             NameText.Text = CountsText.Text = string.Empty;
-            BioText.Visibility = WhereText.Visibility = VerifiedMark.Visibility = FollowsYou.Visibility = FollowButton.Visibility = Visibility.Collapsed;
+            BioText.Visibility = WhereText.Visibility = VerifiedMark.Visibility = FollowsYou.Visibility = FollowButton.Visibility = PersonButton.Visibility = Visibility.Collapsed;
             HandleText.Text = "@" + handle;
             Face.PersonName = handle;
             Busy.Visibility = Visibility.Visible;
@@ -71,6 +72,7 @@ namespace Xis
             if (!string.IsNullOrEmpty(p.BannerUrl) && Uri.TryCreate(p.BannerUrl, UriKind.Absolute, out u)) Banner.Source = new BitmapImage(u) { DecodePixelWidth = 480, DecodePixelType = DecodePixelType.Logical };
             _following = p.FollowedByMe;
             FollowButton.Visibility = p.Id == XApi.MyId || string.Equals(p.Handle, XApi.MyHandle, StringComparison.OrdinalIgnoreCase) ? Visibility.Collapsed : Visibility.Visible;
+            PersonButton.Visibility = FollowButton.Visibility;
             ShowFollow();
             TabPosts.Content = Rocka.Lang.L("publicações");
             TabReplies.Content = Rocka.Lang.L("respostas");
@@ -86,12 +88,31 @@ namespace Xis
 
         private async void SiteLink_Click(object sender, RoutedEventArgs e) { await Rocka.Links.OpenAsync(new Uri("https://x.com/" + Handle), false); }
 
-        private void ShowFollow() { FollowButton.Content = _following ? Rocka.Lang.L("a seguir") : Rocka.Lang.L("seguir"); }
+        protected override void OnNavigatedFrom(NavigationEventArgs e) { XApi.Changed -= PersonChanged; }
+
+        // silenced or blocked, here or in one of their posts. A block also ends the following, on both sides
+        private void PersonChanged()
+        {
+            if (_p == null) return;
+            if (XApi.IsBlocked(_p.Handle)) { _following = false; FollowsYou.Visibility = Visibility.Collapsed; }
+            ShowFollow();
+        }
+
+        private void Person_Click(object sender, RoutedEventArgs e)
+        {
+            if (_p == null) return;
+            MenuFlyout menu = new MenuFlyout();
+            TweetView.AddPerson(menu, _p.Id, _p.Handle);
+            try { menu.ShowAt(sender as FrameworkElement); } catch (Exception) { }
+        }
+
+        private void ShowFollow() { FollowButton.Content = _p != null && XApi.IsBlocked(_p.Handle) ? Rocka.Lang.L("desbloquear") : _following ? Rocka.Lang.L("a seguir") : Rocka.Lang.L("seguir"); }
 
         private async void Follow_Click(object sender, RoutedEventArgs e)
         {
             Profile p = _p;
             if (p == null) return;
+            if (XApi.IsBlocked(p.Handle)) { FollowButton.IsEnabled = false; await TweetView.BlockAsync(p.Id, p.Handle, false); FollowButton.IsEnabled = true; return; }
             bool on = !_following;
             _following = on;   // at once; put back if X says no
             ShowFollow();
@@ -124,7 +145,7 @@ namespace Xis
             Status.Text = string.Empty;
             SiteLink.Visibility = Visibility.Collapsed;
             string id = _p.Id;
-            Feed feed = new Feed(null, c => XApi.UserTimelineAsync(id, tab, c));
+            Feed feed = new Feed(null, c => XApi.UserTimelineAsync(id, tab, c)) { Theirs = true };
             _feed = feed;
             feed.Busy = b => { if (_feed == feed) Busy.Visibility = b ? Visibility.Visible : Visibility.Collapsed; };
             feed.Failed = ex => { if (_feed != feed) return; XException x = ex as XException; if (x != null && x.NeedsLogin) App.ToLogin(); else if (x != null) Refused(x); else Status.Text = Rocka.Falhas.Say(ex); };

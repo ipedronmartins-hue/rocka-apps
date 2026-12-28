@@ -23,8 +23,11 @@ namespace Agenda
             OnLaunched(null);
             ProtocolActivatedEventArgs p = args as ProtocolActivatedEventArgs;
             MainPage main = (Window.Current.Content as Frame)?.Content as MainPage;
+            // back from Google's page, in Metro
+            if (main != null && Rocka.EntrarGoogle.Voltou(args, () => { var go = main.GoOnAsync(); })) return;
             if (p == null || main == null) return;
             var q = Query(p.Uri);
+            if (q.ContainsKey("google")) { main.ShowGoogle(); return; }   // rocka-agenda:?google: the page of Google's calendars
             if (!q.ContainsKey("novo")) return;
             string title; q.TryGetValue("titulo", out title);
             string when; long secs;

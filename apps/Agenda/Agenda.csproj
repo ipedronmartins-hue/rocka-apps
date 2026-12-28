@@ -71,6 +71,10 @@
     <Compile Include="MainPage.xaml.cs"><DependentUpon>MainPage.xaml</DependentUpon></Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Cal.cs" />
+    <Compile Include="GoogleApi.cs" />
+    <Compile Include="GoogleCal.cs" />
+    <Compile Include="Tarefas.cs" />
+    <Compile Include="MainPage.Google.cs"><DependentUpon>MainPage.xaml</DependentUpon></Compile>
     <Compile Include="Ics.cs" />
     <Compile Include="TimeBox.cs" />
     <Compile Include="..\Common\LiveTile.cs"><Link>Common\LiveTile.cs</Link></Compile>
@@ -122,4 +126,5 @@
   <Import Project="..\Common\Copia.targets" />
   <Import Project="$(MSBuildExtensionsPath)\Microsoft\WindowsXaml\v$(VisualStudioVersion)\Microsoft.Windows.UI.Xaml.CSharp.targets" />
   <Import Project="..\Common\Ui\Rocka.Ui.targets" />
+  <Import Project="..\Common\Google.targets" />
 </Project>

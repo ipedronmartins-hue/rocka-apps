@@ -257,3 +257,16 @@ close	cerrar
 {0} year ago	hace {0} año
 {0} years ago	hace {0} años
 channel you follow	canal que sigues
+Fewer boxes were ticked than before, so the sign-in you had was kept. Sign in again and leave everything ticked. If you do want to remove permissions, sign out first.	Quedó menos marcado que antes, así que mantuve la sesión que tenías. Entra otra vez y deja todo marcado. Si quieres quitar permisos, cierra sesión primero.
+not allowed yet	falta autorizar
+One sign-in for all our Google apps.	Una sola entrada para todas nuestras apps de Google.
+only what our apps put there	solo lo que nuestras apps pusieron allí
+Calendar	Agenda
+Tasks	Tareas
+Contacts	Contactos
+Photos	Fotos
+sign out in all the apps	cerrar sesión en todas las apps
+sign in again	entrar otra vez
+Sign out in all?	¿Cerrar sesión en todas?
+Gmail, Short, Stream and Cloud are left without the Google account. Nothing is deleted at Google.	Gmail, Short, Stream y Nube quedan sin la cuenta de Google. En Google no se borra nada.
+The file you gave before is only for YouTube and part of Drive. The rest needs one of the type "Desktop app", which then works for everything.	El archivo que diste solo sirve para YouTube y parte de Drive. Para el resto hace falta uno del tipo "Desktop app", que sirve para todo.

@@ -126,3 +126,37 @@ The newspapers	I giornali
 The Windows 10 Mobile community	La comunità di Windows 10 Mobile
 Made by Rocka, not for profit.	Fatto da Rocka, senza scopo di lucro.
 close	chiudi
+folder	cartella
+someone else's	di qualcun altro
+This document is too large for Google to give as a PDF. Open it on the site.	Questo documento è troppo grande perché Google lo dia in PDF. Aprilo sul sito.
+Whoever shared this does not let you do that.	Chi ha condiviso questo non te lo permette.
+show more	mostra altro
+search	cerca
+search the Drive	cerca nel Drive
+my Drive	il mio Drive
+recent	recenti
+shared	condivisi
+see the whole Drive	vedi tutto il Drive
+Nothing found with those words.	Nessun risultato con queste parole.
+Nobody has shared anything with you.	Nessuno ha condiviso nulla con te.
+This folder is empty.	Questa cartella è vuota.
+The photos and files you send from the phone stay in your Google Drive, and here you see the folders you have there.	Le foto e i file che invii dal telefono restano nel tuo Google Drive, e qui vedi le cartelle che hai lì.
+Whoever shared this folder does not let you put anything here.	Chi ha condiviso questa cartella non ti lascia mettere nulla qui.
+open as PDF	apri in PDF
+save on the phone as PDF	salva in PDF sul telefono
+open on the site	apri sul sito
+The folder and everything in it go to your Google Drive's bin, where they stay for 30 days.	La cartella e tutto il contenuto vanno nel cestino del tuo Google Drive, dove restano 30 giorni.
+Fewer boxes were ticked than before, so the sign-in you had was kept. Sign in again and leave everything ticked. If you do want to remove permissions, sign out first.	Erano spuntate meno caselle di prima, quindi è rimasto l'accesso che avevi. Accedi di nuovo e lascia tutto spuntato. Se vuoi togliere autorizzazioni, esci prima.
+not allowed yet	non ancora autorizzato
+One sign-in for all our Google apps.	Un solo accesso per tutte le nostre app Google.
+only what our apps put there	solo ciò che vi hanno messo le nostre app
+Calendar	Agenda
+Tasks	Attività
+Contacts	Contatti
+Photos	Foto
+sign out in all the apps	esci da tutte le app
+sign in again	accedi di nuovo
+Sign out in all?	Uscire da tutte?
+Gmail, Short, Stream and Cloud are left without the Google account. Nothing is deleted at Google.	Gmail, Short, Stream e Nuvola restano senza l'account Google. Su Google non si cancella nulla.
+The file you gave before is only for YouTube and part of Drive. The rest needs one of the type "Desktop app", which then works for everything.	Il file dato vale solo per YouTube e parte di Drive. Per il resto ne serve uno di tipo "Desktop app", che vale per tutto.
+The Google account changed meanwhile. Choose again what to send.	L'account Google è cambiato nel frattempo. Scegli di nuovo cosa inviare.

@@ -17,16 +17,21 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
         <StackPanel x:Name="Head" Margin="14,4,14,4" Visibility="Collapsed">
             <TextBlock x:Name="HeadText" FontFamily="Segoe UI" FontWeight="Light" FontSize="38" LineHeight="44" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
             <TextBlock x:Name="HeadLine" FontFamily="Segoe UI" FontSize="15" Foreground="{ThemeResource HubSoft}" TextTrimming="CharacterEllipsis" />
+            <StackPanel x:Name="CommunityRow" Orientation="Horizontal" Margin="0,8,0,4" Visibility="Collapsed">
+                <Button x:Name="PostButton" Content="publicar aqui" Style="{StaticResource BrandButton}" Margin="0,0,8,0" Click="Post_Click" />
+                <Button x:Name="JoinButton" Click="Join_Click" />
+            </StackPanel>
         </StackPanel>
         <TextBox x:Name="Box" PlaceholderText="procurar no X (ou from:pessoa)" InputScope="Search" IsSpellCheckEnabled="False" Margin="12,8,12,8" KeyDown="Box_KeyDown" />
-        <ListView x:Name="List" Grid.Row="1" SelectionMode="None" ItemTemplate="{StaticResource PostTemplate}" ItemContainerStyle="{StaticResource Row}" ContainerContentChanging="List_Changing" />
-        <ProgressBar x:Name="Busy" Grid.RowSpan="2" IsIndeterminate="True" Visibility="Collapsed" VerticalAlignment="Top" Foreground="{StaticResource Brand}" />
-        <TextBlock x:Name="Status" Grid.Row="1" Style="{StaticResource Caption}" FontSize="15" Margin="16" VerticalAlignment="Top" TextWrapping="Wrap" IsHitTestVisible="False" />
-        <Button x:Name="SiteLink" Grid.Row="1" Style="{StaticResource HubLink}" Content="ver no site do X" Visibility="Collapsed" VerticalAlignment="Top" Margin="16,52,16,0" Click="SiteLink_Click" />
+        <ListView x:Name="List" Grid.Row="2" SelectionMode="None" ItemTemplate="{StaticResource PostTemplate}" ItemContainerStyle="{StaticResource Row}" ContainerContentChanging="List_Changing" />
+        <ProgressBar x:Name="Busy" Grid.RowSpan="3" IsIndeterminate="True" Visibility="Collapsed" VerticalAlignment="Top" Foreground="{StaticResource Brand}" />
+        <TextBlock x:Name="Status" Grid.Row="1" Style="{StaticResource Caption}" FontSize="15" Margin="16,4,16,8" Visibility="Collapsed" VerticalAlignment="Top" TextWrapping="Wrap" IsHitTestVisible="False" />
+        <Button x:Name="SiteLink" Grid.Row="2" Style="{StaticResource HubLink}" Content="ver no site do X" Visibility="Collapsed" VerticalAlignment="Top" Margin="16,0" Click="SiteLink_Click" />
     </Grid>
 </Page>

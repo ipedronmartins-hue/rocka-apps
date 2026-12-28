@@ -126,3 +126,37 @@ The newspapers	Les journaux
 The Windows 10 Mobile community	La communauté Windows 10 Mobile
 Made by Rocka, not for profit.	Fait par Rocka, sans but lucratif.
 close	fermer
+folder	dossier
+someone else's	à quelqu'un d'autre
+This document is too large for Google to give as a PDF. Open it on the site.	Ce document est trop grand pour que Google le donne en PDF. Ouvre-le sur le site.
+Whoever shared this does not let you do that.	La personne qui a partagé ceci ne te le permet pas.
+show more	afficher plus
+search	rechercher
+search the Drive	chercher dans le Drive
+my Drive	mon Drive
+recent	récents
+shared	partagés
+see the whole Drive	voir tout le Drive
+Nothing found with those words.	Rien trouvé avec ces mots.
+Nobody has shared anything with you.	Personne n'a rien partagé avec toi.
+This folder is empty.	Ce dossier est vide.
+The photos and files you send from the phone stay in your Google Drive, and here you see the folders you have there.	Les photos et fichiers envoyés du téléphone restent dans ton Google Drive, et tu vois ici tes dossiers.
+Whoever shared this folder does not let you put anything here.	La personne qui a partagé ce dossier ne te laisse rien y mettre.
+open as PDF	ouvrir en PDF
+save on the phone as PDF	enregistrer en PDF sur le téléphone
+open on the site	ouvrir sur le site
+The folder and everything in it go to your Google Drive's bin, where they stay for 30 days.	Le dossier et tout son contenu vont dans la corbeille de ton Google Drive, où ils restent 30 jours.
+Fewer boxes were ticked than before, so the sign-in you had was kept. Sign in again and leave everything ticked. If you do want to remove permissions, sign out first.	Moins de cases étaient cochées qu'avant, la connexion existante a donc été gardée. Reconnecte-toi et laisse tout coché. Pour retirer des autorisations, déconnecte-toi d'abord.
+not allowed yet	pas encore autorisé
+One sign-in for all our Google apps.	Une seule connexion pour toutes nos apps Google.
+only what our apps put there	seulement ce que nos apps y ont mis
+Calendar	Agenda
+Tasks	Tâches
+Contacts	Contacts
+Photos	Photos
+sign out in all the apps	se déconnecter de toutes les apps
+sign in again	se reconnecter
+Sign out in all?	Se déconnecter partout ?
+Gmail, Short, Stream and Cloud are left without the Google account. Nothing is deleted at Google.	Gmail, Short, Stream et Cloud restent sans le compte Google. Rien n'est supprimé chez Google.
+The file you gave before is only for YouTube and part of Drive. The rest needs one of the type "Desktop app", which then works for everything.	Le fichier donné ne sert que pour YouTube et une partie de Drive. Le reste demande un fichier de type "Desktop app", valable pour tout.
+The Google account changed meanwhile. Choose again what to send.	Le compte Google a changé entre-temps. Choisis à nouveau quoi envoyer.

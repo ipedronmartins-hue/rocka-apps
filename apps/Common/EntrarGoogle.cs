@@ -16,7 +16,7 @@ namespace Rocka
     {
         private static bool _open;   // one window of this at a time: the system allows only one
 
-        /// <summary>Signs in; or, when the account is there already, offers to sign out. True when there is an account at the end.</summary>
+        /// <summary>Signs in; or, when the account is there already, shows it. True when there is an account at the end.</summary>
         public static async Task<bool> AbrirAsync(string scope = null)
         {
             if (_open) return false;
@@ -24,9 +24,10 @@ namespace Rocka
             try
             {
                 await ContaGoogle.ReadAsync();
-                if (ContaGoogle.SignedIn && (scope == null || ContaGoogle.Can(scope))) return await LeaveAsync();
-                // a client of the TV kind cannot ask for the mail: it takes one of the other kind, that signs in for every app
-                if ((!ContaGoogle.HasClient || (scope == ContaGoogle.Mail && !ContaGoogle.ByPage)) && !await AskClientAsync(scope == ContaGoogle.Mail)) return false;
+                if (ContaGoogle.SignedIn && (scope == null || ContaGoogle.Can(scope))) return await AccountAsync(scope);
+                // a client of the TV kind can only ask for YouTube and Drive's own files: the rest takes one of the other kind, that signs in for every app
+                bool page = ContaGoogle.OnlyByPage(scope);
+                if ((!ContaGoogle.HasClient || (page && !ContaGoogle.ByPage)) && !await AskClientAsync(page)) return false;
                 return ContaGoogle.ByPage ? await PageAsync(scope) : await SignInAsync(scope);
             }
             catch (Exception ex) { await SayAsync(Falhas.Say(ex)); return false; }
@@ -106,19 +107,54 @@ namespace Rocka
             return new TextBlock { Text = text, FontSize = size, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, below) };
         }
 
-        private static async Task<bool> LeaveAsync()
+        private static TextBlock Allowed(string name, bool yes, string less = null)
         {
-            ContentDialog leave = new ContentDialog
+            TextBlock t = Line(string.Empty, 15, 4);
+            t.Inlines.Add(new Windows.UI.Xaml.Documents.Run { Text = yes || less != null ? "\uE73E" : "\uE711", FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 13 });
+            t.Inlines.Add(new Windows.UI.Xaml.Documents.Run { Text = "  " + name + (yes ? string.Empty : ": " + (less ?? Lingua.T("falta autorizar", "not allowed yet"))) });
+            if (!yes && less == null) t.Opacity = 0.6;
+            return t;
+        }
+
+        /// <summary>Whose account it is, what it allows our apps, and the way in again or out. True when the account is there at the end.</summary>
+        private static async Task<bool> AccountAsync(string scope)
+        {
+            bool leave = false;
+            StackPanel p = new StackPanel();
+            if (ContaGoogle.Email.Length > 0) p.Children.Add(new TextBlock { Text = ContaGoogle.Email, FontSize = 18, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8) });
+            p.Children.Add(Line(Lingua.T("Uma entrada para todas as nossas apps Google.", "One sign-in for all our Google apps."), 13, 10));
+            p.Children.Add(Allowed("Gmail", ContaGoogle.Can(ContaGoogle.Mail)));
+            p.Children.Add(Allowed("YouTube", ContaGoogle.Can(ContaGoogle.YouTube)));
+            p.Children.Add(Allowed("Drive", ContaGoogle.Can(ContaGoogle.DriveAll), ContaGoogle.Can(ContaGoogle.Drive) ? Lingua.T("só o que as nossas apps lá puseram", "only what our apps put there") : null));
+            p.Children.Add(Allowed(Lingua.T("Calendário", "Calendar"), ContaGoogle.Can(ContaGoogle.Calendar)));
+            p.Children.Add(Allowed(Lingua.T("Tarefas", "Tasks"), ContaGoogle.Can(ContaGoogle.Tasks)));
+            p.Children.Add(Allowed(Lingua.T("Contactos", "Contacts"), ContaGoogle.Can(ContaGoogle.Contacts)));
+            p.Children.Add(Allowed(Lingua.T("Fotos", "Photos"), ContaGoogle.Can(ContaGoogle.PhotosSend) && ContaGoogle.Can(ContaGoogle.PhotosSent) && ContaGoogle.Can(ContaGoogle.PhotosPick)));
+            Button go = new Button { Content = Lingua.T("sair em todas as apps", "sign out in all the apps"), HorizontalAlignment = HorizontalAlignment.Stretch, MinHeight = 44, Margin = new Thickness(0, 12, 0, 0) };
+            p.Children.Add(go);
+            ContentDialog box = new ContentDialog
             {
-                Title = Lingua.T("Conta Google", "Google account"),
-                Content = Line(Lingua.T("Já entraste, em todas as nossas apps. Se saíres aqui, sais de todas.", "You are signed in, in all our apps. Signing out here signs out of all of them.")),
-                PrimaryButtonText = Lingua.T("sair", "sign out"),
-                SecondaryButtonText = Lingua.T("ficar", "stay")
+                Title = Lingua.T("Conta Google", "Google account"), Content = new ScrollViewer { Content = p, MaxHeight = 420 },
+                PrimaryButtonText = Lingua.T("entrar outra vez", "sign in again"), SecondaryButtonText = Lingua.T("fechar", "close")
             };
-            if (await leave.ShowAsync() != ContentDialogResult.Primary) return true;
-            await ContaGoogle.SignOutAsync();
-            await Passos.MarkAsync("tubo", "tubo.google", false);
-            return false;
+            go.Click += (s, a) => { leave = true; box.Hide(); };
+            ContentDialogResult said = await box.ShowAsync();
+            if (leave)
+            {
+                ContentDialog sure = new ContentDialog
+                {
+                    Title = Lingua.T("Sair em todas?", "Sign out in all?"),
+                    Content = Line(Lingua.T("O Gmail, o Short, o Stream e a Nuvem ficam sem a conta Google. No teu Google nada é apagado.", "Gmail, Short, Stream and Cloud are left without the Google account. Nothing is deleted at Google.")),
+                    PrimaryButtonText = Lingua.T("sair", "sign out"), SecondaryButtonText = Lingua.T("ficar", "stay")
+                };
+                if (await sure.ShowAsync() != ContentDialogResult.Primary) return true;
+                await ContaGoogle.SignOutAsync();
+                await Passos.MarkAsync("tubo", "tubo.google", false);
+                return false;
+            }
+            if (said != ContentDialogResult.Primary) return true;
+            if (ContaGoogle.ByPage || await AskClientAsync(true)) await PageAsync(scope);
+            return scope == null ? ContaGoogle.SignedIn : ContaGoogle.Can(scope);   // one refused leaves the one there was
         }
 
         // Google gives accounts only to an app it knows: the person's own project, made once on the PC
@@ -126,7 +162,7 @@ namespace Rocka
         {
             string[] client = null;
             StackPanel p = new StackPanel();
-            if (newKind && ContaGoogle.HasClient) p.Children.Add(Line(Lingua.T("O ficheiro que já deste só serve para o YouTube e o Drive. Para o correio é preciso um do tipo \"Desktop app\", que passa a servir para tudo.", "The file you gave before is only for YouTube and Drive. Mail needs one of the type \"Desktop app\", which then works for everything."), 15, 10));
+            if (newKind && ContaGoogle.HasClient) p.Children.Add(Line(Lingua.T("O ficheiro que já deste só serve para o YouTube e parte do Drive. Para o resto é preciso um do tipo \"Desktop app\", que passa a servir para tudo.", "The file you gave before is only for YouTube and part of Drive. The rest needs one of the type \"Desktop app\", which then works for everything."), 15, 10));
             p.Children.Add(Line(Lingua.T("Só desta vez, a Google pede o teu próprio cliente. Se já tens o ficheiro .json, abre-o aqui.", "Just this once, Google asks for your own client. If you have the .json file, open it here."), 15, 10));
             Button file = new Button { Content = Lingua.T("abrir o ficheiro da Google (.json)", "open Google's file (.json)"), HorizontalAlignment = HorizontalAlignment.Stretch, MinHeight = 44, Margin = new Thickness(0, 0, 0, 14) };
             ContentDialog ask = new ContentDialog
@@ -156,7 +192,7 @@ namespace Rocka
             p.Children.Add(Line(Lingua.T("Para o ter, no PC, em console.cloud.google.com:", "To get it, on a PC, at console.cloud.google.com:"), 13, 6));
             string[] guide =
             {
-                Lingua.T("1. APIs e serviços > Biblioteca: ativa \"Gmail API\", \"YouTube Data API v3\" e \"Google Drive API\".", "1. APIs & services > Library: enable \"Gmail API\", \"YouTube Data API v3\" and \"Google Drive API\"."),
+                Lingua.T("1. APIs e serviços > Biblioteca: ativa \"Gmail API\", \"YouTube Data API v3\", \"Google Drive API\", \"Google Calendar API\", \"Google Tasks API\", \"People API\", \"Photos Library API\" e \"Google Photos Picker API\".", "1. APIs & services > Library: enable \"Gmail API\", \"YouTube Data API v3\", \"Google Drive API\", \"Google Calendar API\", \"Google Tasks API\", \"People API\", \"Photos Library API\" and \"Google Photos Picker API\"."),
                 Lingua.T("2. Google Auth Platform > Audience: \"External\", e junta o teu email em \"Test users\". Ou toca em \"Publish app\": assim a entrada não acaba ao fim de 7 dias.", "2. Google Auth Platform > Audience: \"External\", and add your email to \"Test users\". Or touch \"Publish app\": then the sign-in does not end after 7 days."),
                 Lingua.T("3. Google Auth Platform > Clients > Create client, do tipo \"Desktop app\". No fim, \"Download JSON\".", "3. Google Auth Platform > Clients > Create client, of the type \"Desktop app\". At the end, \"Download JSON\".")
             };

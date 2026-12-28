@@ -174,3 +174,98 @@ The password does not open this backup.	Пароль не відкриває ц�
 This was kept by a newer version of this app. Update it first.	Це зберегла новіша версія застосунку. Спершу онови його.
 The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Запис попереднього відновлення пошкоджений, скасувати його вже не можна. Вибери «усе гаразд», щоб продовжити.
 One part was put back by another version of this app. Update it and try again.	Одну частину відновила інша версія застосунку. Онови його і спробуй ще раз.
+sign in with Google	увійти через Google
+Google account	обліковий запис Google
+The Google sign-in ended. Sign in again.	Сеанс Google завершився. Увійди ще раз.
+Google asks for a pause. Try again in a few minutes.	Google просить паузу. Спробуй за кілька хвилин.
+Google refused the request (	Google відхилив запит (
+updated at	оновлено о
+remove	прибрати
+Google does not know this client. Check that it is the right file and that the client is of the type "Desktop app". Touch sign in again to choose it again.	Google не знає цього клієнта. Перевір, чи це правильний файл і чи клієнт типу «Desktop app». Торкнись входу ще раз, щоб вибрати його знову.
+Google refused. Most likely your project is in "Testing" and your email is not on its list. In Google Auth Platform > Audience, add it to "Test users" or publish the app. Then try again.	Google відмовив. Мабуть, твій проєкт у стані «Testing», а твоєї пошти немає в списку. У Google Auth Platform > Audience додай її до «Test users» або опублікуй застосунок. Потім спробуй ще раз.
+The code expired or was used already. Touch sign in again for a new one.	Код застарів або вже використаний. Торкнись входу ще раз, щоб отримати новий.
+This client only takes the organisation's accounts. In Google Auth Platform > Audience, choose "External".	Цей клієнт приймає лише облікові записи організації. У Google Auth Platform > Audience вибери «External».
+An administrator's rule on this Google account blocks the app.	Правило адміністратора цього облікового запису Google блокує застосунок.
+Google answered:	Google відповів:
+Google answered something unexpected (	Google дав несподівану відповідь (
+Google accepted, but did not give a lasting sign-in. Try again.	Google погодився, але не дав тривалого входу. Спробуй ще раз.
+Fewer boxes were ticked than before, so the sign-in you had was kept. Sign in again and leave everything ticked. If you do want to remove permissions, sign out first.	Позначено менше, ніж раніше, тому залишився попередній вхід. Увійди ще раз і залиш усе позначеним. Щоб прибрати дозволи, спершу вийди.
+To sign in with your email and password you need our browser, Metro (5.2.2 or newer). Install it and touch sign in again.	Щоб увійти з поштою і паролем, потрібен наш браузер Metro (5.2.2 або новіший). Встанови його і торкнись входу ще раз.
+Sign in on Google's page, open in Metro, with your email and password, and leave everything ticked. At the end you come back here by yourself.	Увійди на сторінці Google, відкритій у Metro, з поштою і паролем, і залиш усе позначеним. Наприкінці ти сам повернешся сюди.
+If Google says it has not verified the app, that is because it is your own project: touch Advanced and go on. If Metro stops at a page that does not open, you need Metro 5.2.2 or newer.	Якщо Google каже, що не перевірив застосунок, це тому, що проєкт твій власний: торкнись «Додатково» і продовжуй. Якщо Metro зупиняється на сторінці, що не відкривається, потрібен Metro 5.2.2 або новіший.
+Sign in with Google	Увійти через Google
+The sign-in did not finish. Try again.	Вхід не завершено. Спробуй ще раз.
+You are in, but without the permission this app needs. Sign in again and leave everything ticked on Google's page.	Ти ввійшов, але без потрібного дозволу. Увійди знову і залиш усе позначеним на сторінці Google.
+not allowed yet	ще не дозволено
+One sign-in for all our Google apps.	Один вхід для всіх наших застосунків Google.
+only what our apps put there	лише те, що додали наші застосунки
+Calendar	Календар
+Tasks	Завдання
+Contacts	Контакти
+Photos	Фото
+sign out in all the apps	вийти в усіх застосунках
+sign in again	увійти ще раз
+Sign out in all?	Вийти в усіх?
+Gmail, Short, Stream and Cloud are left without the Google account. Nothing is deleted at Google.	Gmail, Short, Stream і Хмара залишаться без облікового запису Google. У Google нічого не видаляється.
+sign out	вийти
+stay	залишитися
+The file you gave before is only for YouTube and part of Drive. The rest needs one of the type "Desktop app", which then works for everything.	Попередній файл підходить лише для YouTube і частини Drive. Для решти потрібен файл типу "Desktop app", який підійде для всього.
+Just this once, Google asks for your own client. If you have the .json file, open it here.	Лише цього разу Google просить твій власний клієнт. Якщо маєш файл .json, відкрий його тут.
+open Google's file (.json)	відкрити файл Google (.json)
+Google client	клієнт Google
+next	далі
+that is not the client's. Choose another	це не файл клієнта. Вибери інший
+read: touch next	прочитано: торкнись «далі»
+To get it, on a PC, at console.cloud.google.com:	Щоб отримати його, на ПК, на console.cloud.google.com:
+Scan it with another phone's camera and accept there.	Скануй камерою іншого телефона і підтверди там.
+waiting for you to accept	очікую на підтвердження
+sign in on this phone	увійти на цьому телефоні
+The code is copied: paste it on the page, accept and come back.	Код скопійовано: встав його на сторінці, підтверди і повернись.
+The code expired. Touch sign in again.	Код застарів. Торкнись входу ще раз.
+tasks	завдання
+show done	показати виконані
+connect Google Calendar	підключити Google Календар
+remove from this phone	прибрати з цього телефону
+has a day	має день
+list	список
+This changed at Google meanwhile. Their version is here now: look at it and try again.	Тим часом це змінилося в Google. Їхня версія вже тут: переглянь її і спробуй ще раз.
+This is no longer at Google.	Цього вже немає в Google.
+Still to enable in your project, at console.cloud.google.com > APIs & services > Library: the	Ще треба ввімкнути у твоєму проєкті, на console.cloud.google.com > APIs & services > Library:
+The permission is missing. Sign in with Google again and leave everything ticked.	Бракує дозволу. Увійди через Google ще раз і залиш усе позначеним.
+Google does not let you change this.	Google не дозволяє тобі це змінити.
+You are not signed in to Google.	Ти не ввійшов у Google.
+The Google account changed halfway. Refresh again.	Обліковий запис Google змінився посередині. Онови ще раз.
+updating from Google…	оновлення з Google…
+One calendar did not come:	Один календар не надійшов:
+Google did not answer:	Google не відповів:
+They come from a month ago to six months ahead, and show in the phone's Calendar too. They update when you open this app.	Вони охоплюють від місяця тому до шести місяців уперед і видно їх також у Календарі телефону. Оновлюються, коли відкриваєш цей застосунок.
+Bring your Google calendars to the phone. You can see them, and make and change events here.	Перенеси свої календарі Google на телефон. Тут можна їх бачити, створювати й змінювати події.
+view only	лише перегляд
+Touch refresh to apply.	Торкнись «оновити», щоб застосувати.
+Google is on the phone already	Google вже є на телефоні
+One of the accounts in Windows already brings a Google calendar. If you connect here too, the events show twice. To use this one, turn off the calendar of that account in accounts and calendars.	Один з облікових записів Windows уже має календар Google. Якщо підключити й тут, події показуватимуться двічі. Щоб користуватися цим, вимкни календар того запису в облікових записах і календарях.
+connect here too	підключити й тут
+Remove the Google calendars?	Прибрати календарі Google?
+They leave only this phone. Everything stays at Google.	Вони зникнуть лише з цього телефону. У Google усе залишиться.
+Your Google Tasks lists, to see, tick and add to.	Твої списки Google Tasks: переглядати, позначати й доповнювати.
+The tasks did not come:	Завдання не надійшли:
+Nothing to do. Touch + to add a task.	Немає справ. Торкнись +, щоб додати завдання.
+hide done	сховати виконані
+Not ticked	Не позначено
+new task	нове завдання
+task	завдання
+Delete this task?	Видалити це завдання?
+Google did not answer in time. It may have been saved: look at the list before trying again.	Google не відповів вчасно. Можливо, збережено: переглянь список, перш ніж повторювати.
+This changes only this day of the series.	Це змінює лише цей день серії.
+The guests are not told.	Гостей не буде сповіщено.
+sending to Google…	надсилання до Google…
+It leaves Google too.	Зникне також із Google.
+only this day	лише цей день
+the whole series	уся серія
+mark as not done	позначити невиконаним
+mark as done	позначити виконаним
+late	прострочено
+The connection failed halfway: Google may have it or not.	З'єднання обірвалося посередині: Google міг це отримати, а міг і ні.
+Google's answer came damaged. Try again.	Відповідь Google прийшла пошкодженою. Спробуй ще раз.
+The notes have formatting: change them on Google's site.	Нотатки мають форматування: змінюй їх на сайті Google.
+It is saved at Google. Here you only see events from a month ago to six months ahead: this one shows when its time comes.	Збережено в Google. Тут видно лише події від місяця тому до шести місяців уперед: ця з'явиться, коли настане час.

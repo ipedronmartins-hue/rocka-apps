@@ -5,7 +5,7 @@
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   IgnorableNamespaces="uap mp">
 
-  <Identity Name="Rocka.Nuvem" Publisher="CN=Rocka" Version="1.0.10.0" />
+  <Identity Name="Rocka.Nuvem" Publisher="CN=Rocka" Version="1.0.11.0" />
   <mp:PhoneIdentity PhoneProductId="94ecfa03-ca8d-40b9-99f2-95935b35006c" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 
   <Properties>

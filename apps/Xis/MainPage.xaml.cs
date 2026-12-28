@@ -65,7 +65,7 @@ namespace Xis
                 if (tab is int && (int)tab == 1) _hub.StartAt(Following, true);
                 HookReturn();
             }
-            else if (e.NavigationMode == NavigationMode.New) StartOver();   // signed in again, maybe with another account: nothing of the last one stays
+            else if (e.NavigationMode == NavigationMode.New) { StartOver(); _hub.StartAt(ForYou, true); }   // signed in again, maybe with another account: nothing of the last one stays
             if (App.StartPanel >= 0) { if (App.StartPanel == Alerts) _alertsAt = DateTime.MinValue; _hub.StartAt(App.StartPanel, false); App.StartPanel = -1; }
             ShowBell();
         }
@@ -89,7 +89,6 @@ namespace Xis
             MeFace.Source = null;
             MeNumbers.Visibility = Visibility.Collapsed;
             _meLoaded = false;
-            _hub.StartAt(ForYou, true);
         }
 
         /// <summary>A toast touched while the page is in sight.</summary>
@@ -337,6 +336,46 @@ namespace Xis
         }
 
         private void Saved_Click(object sender, RoutedEventArgs e) { Frame.Navigate(typeof(SearchPage), SearchPage.Saved); }
+        private void Lists_Click(object sender, RoutedEventArgs e) { Frame.Navigate(typeof(GroupsPage), GroupsPage.Lists); }
+        private void Communities_Click(object sender, RoutedEventArgs e) { Frame.Navigate(typeof(GroupsPage), GroupsPage.Communities); }
+
+        // the other accounts kept here, one more, or one less
+        private void Accounts_Click(object sender, RoutedEventArgs e)
+        {
+            MenuFlyout menu = new MenuFlyout();
+            List<OtherAccount> others = XApi.OtherAccounts();
+            foreach (OtherAccount o in others)
+            {
+                OtherAccount to = o;
+                MenuFlyoutItem item = new MenuFlyoutItem { Text = Rocka.Lang.L("mudar para ") + to.Label };
+                item.Click += (s, a) => { if (!CanChange()) return; try { XApi.SwitchTo(to); } catch (Exception ex) { Say(Rocka.Falhas.Say(ex)); return; } StartOver(); _hub.Show(ForYou, true); ShowBell(); };
+                menu.Items.Add(item);
+            }
+            MenuFlyoutItem add = new MenuFlyoutItem { Text = Rocka.Lang.L("juntar outra conta") };
+            add.Click += (s, a) => { if (CanChange()) Frame.Navigate(typeof(LoginPage), LoginPage.Add); };
+            menu.Items.Add(add);
+            if (others.Count > 0)
+            {
+                menu.Items.Add(new MenuFlyoutSeparator());
+                foreach (OtherAccount o in others)
+                {
+                    OtherAccount gone = o;
+                    MenuFlyoutItem item = new MenuFlyoutItem { Text = Rocka.Lang.L("tirar deste telemóvel: ") + gone.Label };
+                    item.Click += async (s, a) => { if (await TweetView.AskAsync(Rocka.Lang.L("Tirar a conta?"), string.Format(Rocka.Lang.L("A sessão de {0} é apagada deste telemóvel. No X nada muda."), gone.Label), Rocka.Lang.L("tirar"))) XApi.Forget(gone); };
+                    menu.Items.Add(item);
+                }
+            }
+            try { menu.ShowAt(sender as FrameworkElement); } catch (Exception) { }
+        }
+
+        // a post still on its way would end in the other account's name
+        private bool CanChange()
+        {
+            if (!Compose.Busy) return true;
+            Say(Rocka.Lang.L("Ainda está a sair a publicação anterior."));
+            return false;
+        }
+
         private void Search_Click(object sender, RoutedEventArgs e) { Frame.Navigate(typeof(SearchPage)); }
         private void Settings_Click(object sender, RoutedEventArgs e) { Frame.Navigate(typeof(SettingsPage)); }   // alerts, diagnostics, the account
         private void Steps_Click(object sender, RoutedEventArgs e) { Rocka.Ui.PassosView.ShowSheet(); }   // the ecosystem's steps, as in every app
@@ -363,115 +402,5 @@ namespace Xis
         }
 
         private void Status_Tapped(object sender, TappedRoutedEventArgs e) { Say(null); }
-    }
-
-    // a new post, a reply or a quote, in a small window over the page; a photo can go with it
-    internal static class Compose
-    {
-        public static async Task<bool> ShowAsync(Tweet replyTo, Action<string> say, string text = null, Tweet quote = null, StorageFile photo = null)
-        {
-            string note = null;
-            while (true)
-            {
-                TextBox box = new TextBox { Text = text ?? string.Empty, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, MaxLength = 280, MinHeight = 100, MaxHeight = 200, PlaceholderText = Rocka.Lang.L(replyTo != null ? "Responder a @" : quote != null ? "O que dizes disto?" : "O que está a acontecer?") + (replyTo != null ? replyTo.Handle : string.Empty), InputScope = Scope() };
-                TextBlock left = new TextBlock { Text = (280 - box.Text.Length).ToString(), FontSize = 13, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center };
-                box.TextChanged += (s, a) => left.Text = (280 - box.Text.Length).ToString();
-
-                Image picture = new Image { MaxHeight = 150, Stretch = Stretch.Uniform, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 8, 0, 0), Visibility = Visibility.Collapsed };
-                Button add = new Button();
-                Func<Task> draw = async () =>
-                {
-                    add.Content = Rocka.Lang.L(photo == null ? "juntar fotografia" : "tirar a fotografia");
-                    picture.Visibility = photo == null ? Visibility.Collapsed : Visibility.Visible;
-                    if (photo == null) { picture.Source = null; return; }
-                    try
-                    {
-                        using (var thumb = await photo.GetThumbnailAsync(Windows.Storage.FileProperties.ThumbnailMode.PicturesView, 400))
-                        {
-                            BitmapImage shown = new BitmapImage();
-                            await shown.SetSourceAsync(thumb);
-                            picture.Source = shown;
-                        }
-                    }
-                    catch (Exception) { }   // no small picture to show: the photo still goes
-                };
-                add.Click += async (s, a) =>
-                {
-                    if (photo != null) photo = null;
-                    else
-                    {
-                        FileOpenPicker picker = new FileOpenPicker { ViewMode = PickerViewMode.Thumbnail, SuggestedStartLocation = PickerLocationId.PicturesLibrary };
-                        foreach (string kind in new[] { ".jpg", ".jpeg", ".png", ".bmp" }) picker.FileTypeFilter.Add(kind);
-                        try { photo = await picker.PickSingleFileAsync(); } catch (Exception) { }
-                    }
-                    await draw();
-                };
-                await draw();
-
-                Grid foot = new Grid { Margin = new Thickness(0, 8, 0, 0) };
-                foot.Children.Add(add);
-                foot.Children.Add(left);
-                StackPanel panel = new StackPanel();
-                if (note != null) panel.Children.Add(new TextBlock { Text = note, FontSize = 14, TextWrapping = TextWrapping.Wrap, Foreground = (Brush)Application.Current.Resources["RkError"], Margin = new Thickness(0, 0, 0, 8) });
-                panel.Children.Add(box);
-                if (quote != null)
-                    panel.Children.Add(new TextBlock { Text = "@" + quote.Handle + ": " + quote.Text, FontSize = 13, TextWrapping = TextWrapping.Wrap, MaxLines = 3, TextTrimming = TextTrimming.CharacterEllipsis, Foreground = (Brush)Application.Current.Resources["RkMuted"], Margin = new Thickness(0, 8, 0, 0) });
-                panel.Children.Add(picture);
-                panel.Children.Add(foot);
-                ContentDialog d = new ContentDialog
-                {
-                    Title = Rocka.Lang.L(replyTo != null ? "Responder" : quote != null ? "Citar" : "Publicar"), Content = panel,
-                    PrimaryButtonText = Rocka.Lang.L(replyTo == null ? "publicar" : "responder"), SecondaryButtonText = Rocka.Lang.L("cancelar")
-                };
-                if (await d.ShowAsync() != ContentDialogResult.Primary) return false;
-                text = box.Text;
-                if (text.Trim().Length == 0 && photo == null) return false;
-                try
-                {
-                    say(Rocka.Lang.L("a enviar..."));
-                    await XApi.PostAsync(text.Trim(), replyTo == null ? null : replyTo.Id, quote, photo == null ? null : await JpegAsync(photo));
-                    say(Rocka.Lang.L(replyTo == null ? "Publicado." : "Resposta enviada."));
-                    return true;
-                }
-                catch (XException ex) { say(string.Empty); if (ex.NeedsLogin) { App.ToLogin(); return false; } note = Rocka.Lang.L("Não seguiu: ") + ex.Message; }
-                catch (Exception ex) { say(string.Empty); note = Rocka.Lang.L("Não seguiu: ") + Rocka.Falhas.Say(ex); }
-                // it did not go: the window opens again with the same words and photo, and why
-            }
-        }
-
-        // turned the right way up, at most 2048 on the long side: what X shows, and a photo of the camera does not take minutes to go.
-        // A new file is written, so where it was taken and with what phone do not go with it.
-        private static async Task<Windows.Storage.Streams.IBuffer> JpegAsync(StorageFile file)
-        {
-            using (var input = await file.OpenReadAsync())
-            {
-                BitmapDecoder from = await BitmapDecoder.CreateAsync(input);
-                double scale = Math.Min(1.0, 2048.0 / Math.Max(from.PixelWidth, from.PixelHeight));
-                BitmapTransform to = new BitmapTransform { ScaledWidth = (uint)Math.Max(1, Math.Round(from.PixelWidth * scale)), ScaledHeight = (uint)Math.Max(1, Math.Round(from.PixelHeight * scale)), InterpolationMode = BitmapInterpolationMode.Fant };
-                SoftwareBitmap read;
-                try { read = await from.GetSoftwareBitmapAsync(BitmapPixelFormat.Bgra8, BitmapAlphaMode.Premultiplied, to, ExifOrientationMode.RespectExifOrientation, ColorManagementMode.ColorManageToSRgb); }
-                // a picture whose colour profile cannot be applied (a screenshot, a PNG from an app): read as it is
-                catch (Exception) { read = await from.GetSoftwareBitmapAsync(BitmapPixelFormat.Bgra8, BitmapAlphaMode.Premultiplied, to, ExifOrientationMode.RespectExifOrientation, ColorManagementMode.DoNotColorManage); }
-                using (SoftwareBitmap pixels = read)
-                using (var output = new Windows.Storage.Streams.InMemoryRandomAccessStream())
-                {
-                    BitmapPropertySet quality = new BitmapPropertySet();
-                    quality.Add("ImageQuality", new BitmapTypedValue(0.88, Windows.Foundation.PropertyType.Single));
-                    BitmapEncoder enc = await BitmapEncoder.CreateAsync(BitmapEncoder.JpegEncoderId, output, quality);
-                    enc.SetSoftwareBitmap(pixels);
-                    await enc.FlushAsync();
-                    output.Seek(0);
-                    Windows.Storage.Streams.Buffer bytes = new Windows.Storage.Streams.Buffer((uint)output.Size);
-                    return await output.ReadAsync(bytes, (uint)output.Size, Windows.Storage.Streams.InputStreamOptions.None);
-                }
-            }
-        }
-
-        private static InputScope Scope()
-        {
-            InputScope s = new InputScope();
-            s.Names.Add(new InputScopeName { NameValue = InputScopeNameValue.Chat });
-            return s;
-        }
     }
 }

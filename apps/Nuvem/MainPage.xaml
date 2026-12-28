@@ -4,10 +4,26 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:ui="using:Rocka.Ui"
     Background="{ThemeResource W11Base}">
+    <Page.Resources>
+        <Style x:Key="Lugar" TargetType="Button">
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="FontWeight" Value="SemiLight" />
+            <Setter Property="Foreground" Value="{ThemeResource RkMuted}" />
+            <Setter Property="MinHeight" Value="44" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid Background="Transparent" Padding="0,0,18,0"><ContentPresenter VerticalAlignment="Center" /></Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
     <Page.BottomAppBar>
         <CommandBar x:Name="Bar">
             <AppBarButton x:Name="PhotoButton" Click="Photo_Click"><AppBarButton.Icon><FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xEB9F;" /></AppBarButton.Icon></AppBarButton>
             <AppBarButton x:Name="FileButton" Icon="Upload" Click="File_Click" />
+            <AppBarButton x:Name="FindButton" Icon="Find" Click="Find_Click" />
             <AppBarButton x:Name="AgainButton" Icon="Refresh" Click="Again_Click" />
             <CommandBar.SecondaryCommands>
                 <AppBarButton x:Name="AccountButton" Click="Account_Click" />
@@ -19,9 +35,21 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
         <ui:AppHeader AppName="Nuvem" />
+        <!-- where in the Drive: the three places, or the name of the folder that is open -->
+        <StackPanel Grid.Row="2" Margin="12,0">
+            <TextBox x:Name="FindBox" Visibility="Collapsed" InputScope="Search" Margin="0,4,0,8" KeyDown="FindBox_KeyDown" />
+            <StackPanel x:Name="Places" Orientation="Horizontal" Visibility="Collapsed">
+                <Button x:Name="MineButton" Style="{StaticResource Lugar}" Click="Mine_Click" />
+                <Button x:Name="RecentButton" Style="{StaticResource Lugar}" Click="Recent_Click" />
+                <Button x:Name="SharedButton" Style="{StaticResource Lugar}" Click="Shared_Click" />
+            </StackPanel>
+            <TextBlock x:Name="PlaceText" Visibility="Collapsed" FontSize="22" FontWeight="SemiLight" MaxLines="1" TextTrimming="CharacterEllipsis" Foreground="{ThemeResource RkInk}" Margin="0,4,0,8" />
+            <Button x:Name="AllButton" Visibility="Collapsed" HorizontalAlignment="Stretch" MinHeight="44" Margin="0,4,0,8" Click="All_Click" />
+        </StackPanel>
         <!-- what goes up or comes down -->
         <Grid x:Name="MovePanel" Grid.Row="1" Visibility="Collapsed" Padding="12,8" Background="{ThemeResource RkCard}">
             <Grid.ColumnDefinitions>
@@ -34,11 +62,11 @@
             </StackPanel>
             <Button x:Name="StopButton" Grid.Column="1" Style="{StaticResource RkAction}" Content="&#xE711;" Click="Stop_Click" />
         </Grid>
-        <ProgressBar x:Name="Busy" Grid.Row="2" VerticalAlignment="Top" IsIndeterminate="True" Visibility="Collapsed" />
-        <ListView x:Name="List" Grid.Row="2" SelectionMode="None" IsItemClickEnabled="True" ItemClick="List_ItemClick" ItemContainerStyle="{StaticResource RkRow}" Padding="0,4,0,24">
+        <ProgressBar x:Name="Busy" Grid.Row="3" VerticalAlignment="Top" IsIndeterminate="True" Visibility="Collapsed" />
+        <ListView x:Name="List" Grid.Row="3" SelectionMode="None" IsItemClickEnabled="True" ItemClick="List_ItemClick" ItemContainerStyle="{StaticResource RkRow}" Padding="0,4,0,24">
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <Grid Padding="12,8" MinHeight="60" Background="Transparent">
+                    <Grid Padding="12,8" MinHeight="60" Background="Transparent" Holding="Row_Holding" RightTapped="Row_RightTapped">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="44" />
                             <ColumnDefinition Width="*" />
@@ -54,6 +82,6 @@
                 </DataTemplate>
             </ListView.ItemTemplate>
         </ListView>
-        <ui:EmptyState x:Name="Empty" Grid.Row="2" Visibility="Collapsed" Glyph="&#xE753;" ActionClick="Empty_ActionClick" />
+        <ui:EmptyState x:Name="Empty" Grid.Row="3" Visibility="Collapsed" Glyph="&#xE753;" ActionClick="Empty_ActionClick" />
     </Grid>
 </Page>

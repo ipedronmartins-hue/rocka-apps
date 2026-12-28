@@ -233,7 +233,8 @@ namespace Navegador
                 if (!_firstFrame && Engine.venetium_w10m_presented_frames() > 0)
                 {
                     _firstFrame = true;
-                    if (!Browser.IsSite) { SetUpMedia(); WatchDownloads(); SaveUnsaved(); }   // once the page is there: nothing of it slows the start
+                    if (!Browser.IsSite) SetUpMedia();
+                    if (!Browser.IsSite || SiteConfig.Name == "Galeria") { WatchDownloads(); SaveUnsaved(); }   // once the page is there: nothing of it slows the start
                     Log.Write("navegador: primeira imagem, a apresentar " + Engine.venetium_w10m_presenting());
                 }
                 if (_slow && _firstFrame && Splash.Visibility != Visibility.Visible) { _slow = false; SayWhySlow(); }
@@ -653,7 +654,9 @@ namespace Navegador
                 if (mode == 0)
                 {
                     FileOpenPicker p = new FileOpenPicker { SuggestedStartLocation = PickerLocationId.PicturesLibrary };
-                    p.FileTypeFilter.Add("*");
+                    // the Galeria's are photographs and films: asked for by kind, the phone shows its albums and not a list of files
+                    if (SiteConfig.Name == "Galeria") { p.ViewMode = PickerViewMode.Thumbnail; foreach (string t in new[] { ".jpg", ".jpeg", ".png", ".gif", ".bmp", ".tif", ".tiff", ".webp", ".heic", ".dng", ".mp4", ".m4v", ".mov", ".avi", ".wmv", ".3gp", ".mkv" }) p.FileTypeFilter.Add(t); }
+                    else p.FileTypeFilter.Add("*");
                     IEnumerable<StorageFile> files = multiple ? (IEnumerable<StorageFile>)await p.PickMultipleFilesAsync() : new[] { await p.PickSingleFileAsync() };
                     foreach (StorageFile f in files.Where(x => x != null))
                     {
@@ -676,7 +679,11 @@ namespace Navegador
             try
             {
                 StorageFile source = await StorageFile.GetFileFromPathAsync(path);
-                StorageFile dest = await DownloadsFolder.CreateFileAsync(source.Name, CreationCollisionOption.GenerateUniqueName);
+                // a photograph of the Galeria goes where the phone's own photographs are, for every app to see; its .zip and the rest stay in Transferências
+                bool picture = SiteConfig.Name == "Galeria" && (source.ContentType.StartsWith("image/", StringComparison.Ordinal) || source.ContentType.StartsWith("video/", StringComparison.Ordinal)
+                    || ".heic .heif .webp .dng .mkv .mov .mp4".Split(' ').Contains(source.FileType.ToLowerInvariant()));   // kinds the phone has no name for
+                StorageFile dest = picture ? await KnownFolders.SavedPictures.CreateFileAsync(source.Name, CreationCollisionOption.GenerateUniqueName)
+                    : await DownloadsFolder.CreateFileAsync(source.Name, CreationCollisionOption.GenerateUniqueName);
                 half = dest;
                 await source.CopyAndReplaceAsync(dest);
                 half = null;

@@ -16,6 +16,7 @@
 
         <ScrollViewer x:Name="PastePanel" Grid.Row="1">
             <StackPanel Margin="16,8,16,24">
+                <StackPanel x:Name="KeptPanel" Margin="0,0,0,12" Visibility="Collapsed" />
                 <Border Background="{ThemeResource RkCard}" Padding="12,10">
                     <StackPanel>
                         <TextBlock Style="{StaticResource W11BodyStrong}" Text="Precisas de: um PC e uns 3 minutos" />

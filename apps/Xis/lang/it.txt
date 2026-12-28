@@ -266,3 +266,84 @@ Made by Rocka, not for profit.	Fatto da Rocka, senza scopo di lucro.
 close	chiudi
 {0} notifications	{0} notifiche
 {0} messages	{0} messaggi
+Up to 4 photos, or a single video or GIF.	Fino a 4 foto, oppure un solo video o GIF.
+add photos or video	aggiungi foto o video
+X only takes GIFs up to 15 MB.	X accetta solo GIF fino a 15 MB.
+preparing the video...	preparo il video...
+video	video
+remove	rimuovi
+more	altro
+1 vote	1 voto
+{0} votes	{0} voti
+poll closed	sondaggio chiuso
+{0} left	mancano {0}
+Delete this post?	Eliminare il post?
+It disappears from X and can't be brought back.	Sparisce da X e non si può recuperare.
+Post deleted.	Post eliminato.
+mute @	silenzia @
+unmute @	non silenziare più @
+block @	blocca @
+unblock @	sblocca @
+Block @	Bloccare @
+block	blocca
+unblock	sblocca
+Shows in your lists again.	Torna a comparire nelle tue liste.
+Muted: no longer shows in your lists, and won't know.	Silenziato: non compare più nelle tue liste e non lo saprà.
+You stop following each other, and this account's posts leave your lists.	Smettete di seguirvi, e i post di questo account escono dalle tue liste.
+Account blocked.	Account bloccato.
+Account unblocked.	Account sbloccato.
+This video can't be read. Try an MP4 from the camera.	Questo video non si può leggere. Prova un MP4 della fotocamera.
+This video can't be converted. Try an MP4 from the camera.	Questo video non si può convertire. Prova un MP4 della fotocamera.
+X only takes videos up to 2 minutes 20 seconds. Trim it first in Photos.	X accetta solo video fino a 2 minuti e 20 secondi. Taglialo prima in Foto.
+X didn't take the video.	X non ha accettato il video.
+X didn't take the GIF.	X non ha accettato il GIF.
+X is processing the file...	X sta elaborando il file...
+X didn't confirm the post. Look on X before sending it again.	X non ha confermato il post. Controlla su X prima di ripetere.
+The previous post is still being sent.	Il post precedente è ancora in fase di invio.
+Post in	Pubblica in
+Write the poll's question.	Scrivi la domanda del sondaggio.
+new list	nuova lista
+search communities	cerca community
+You aren't in any community yet. Search for one above.	Non sei ancora in nessuna community. Cercane una sopra.
+You have no lists yet. Make one with the + below.	Non hai ancora liste. Creane una con il + in basso.
+list name	nome della lista
+only I can see it	la vedo solo io
+loading...	caricamento...
+lists with @	liste con @
+You have no lists yet. Make one in "me", lists.	Non hai ancora liste. Creane una in "io", liste.
+account with no name	account senza nome
+First say who you are, in "me", change my @.	Di' prima chi sei, in "io", cambia il mio @.
+X didn't confirm it.	X non ha confermato.
+X didn't take the poll.	X non ha accettato il sondaggio.
+switch to	passa a
+lists	liste
+communities	community
+That account is no longer kept here. Add it again.	Quell'account non è più salvato. Aggiungilo di nuovo.
+add another account	aggiungi un altro account
+remove from this phone:	togli da questo telefono:
+Remove the account?	Togliere l'account?
+The session of {0} is deleted from this phone. Nothing changes on X.	La sessione di {0} viene cancellata da questo telefono. Su X non cambia nulla.
+The poll needs at least two answers.	Il sondaggio ha bisogno di almeno due risposte.
+Two answers are the same.	Ci sono due risposte uguali.
+one more answer	un'altra risposta
+create poll	crea sondaggio
+remove the poll	togli il sondaggio
+answer	risposta
+open for	aperto per
+1 hour	1 ora
+{0} hours	{0} ore
+1 day	1 giorno
+{0} days	{0} giorni
+1 person	1 persona
+{0} people	{0} persone
+private	privata
+post here	pubblica qui
+Leave the community?	Lasciare la community?
+put in a list...	metti in una lista...
+The account changed meanwhile: it was not posted.	L'account è cambiato nel frattempo: non è stato pubblicato.
+create	crea
+your accounts	i tuoi account
+join the community	entra nella community
+leave the community	lascia la community
+The account changed meanwhile.	L'account è cambiato nel frattempo.
+The current account could not be kept, so it was not switched.	Non è stato possibile salvare l'account attuale, quindi non è stato cambiato.

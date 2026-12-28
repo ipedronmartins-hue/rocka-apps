@@ -267,3 +267,84 @@ Made by Rocka, not for profit.	Зробив Rocka, без прибутку.
 close	закрити
 {0} notifications	Сповіщень: {0}
 {0} messages	Повідомлень: {0}
+Up to 4 photos, or a single video or GIF.	До 4 фото або лише одне відео чи GIF.
+add photos or video	додати фото або відео
+X only takes GIFs up to 15 MB.	X приймає лише GIF до 15 МБ.
+preparing the video...	готую відео...
+video	відео
+remove	прибрати
+more	більше
+1 vote	1 голос
+{0} votes	голосів: {0}
+poll closed	опитування завершено
+{0} left	залишилося {0}
+Delete this post?	Видалити допис?
+It disappears from X and can't be brought back.	Він зникне з X, і відновити його не вийде.
+Post deleted.	Допис видалено.
+mute @	приховати @
+unmute @	більше не приховувати @
+block @	заблокувати @
+unblock @	розблокувати @
+Block @	Заблокувати @
+block	заблокувати
+unblock	розблокувати
+Shows in your lists again.	Знову з'являтиметься у твоїх стрічках.
+Muted: no longer shows in your lists, and won't know.	Приховано: більше не з'являтиметься у твоїх стрічках і не знатиме про це.
+You stop following each other, and this account's posts leave your lists.	Ви більше не стежите одне за одним, а дописи цього облікового запису зникнуть з твоїх стрічок.
+Account blocked.	Обліковий запис заблоковано.
+Account unblocked.	Обліковий запис розблоковано.
+This video can't be read. Try an MP4 from the camera.	Відео не читається. Спробуй MP4 з камери.
+This video can't be converted. Try an MP4 from the camera.	Відео не перетворюється. Спробуй MP4 з камери.
+X only takes videos up to 2 minutes 20 seconds. Trim it first in Photos.	X приймає лише відео до 2 хвилин 20 секунд. Спершу обріж його у «Фотографіях».
+X didn't take the video.	X не прийняв відео.
+X didn't take the GIF.	X не прийняв GIF.
+X is processing the file...	X обробляє файл...
+X didn't confirm the post. Look on X before sending it again.	X не підтвердив допис. Перевір в X, перш ніж надсилати ще раз.
+The previous post is still being sent.	Попередній допис ще надсилається.
+Post in	Допис у
+Write the poll's question.	Напиши запитання опитування.
+new list	новий список
+search communities	шукати спільноти
+You aren't in any community yet. Search for one above.	Ти ще не в жодній спільноті. Знайди якусь угорі.
+You have no lists yet. Make one with the + below.	У тебе ще немає списків. Створи його кнопкою + унизу.
+list name	назва списку
+only I can see it	бачу лише я
+loading...	завантаження...
+lists with @	списки з @
+You have no lists yet. Make one in "me", lists.	У тебе ще немає списків. Створи його в «я», списки.
+account with no name	обліковий запис без імені
+First say who you are, in "me", change my @.	Спершу скажи, хто ти: «я», змінити мій @.
+X didn't confirm it.	X не підтвердив.
+X didn't take the poll.	X не прийняв опитування.
+switch to	перейти до
+lists	списки
+communities	спільноти
+That account is no longer kept here. Add it again.	Цей обліковий запис більше не збережено. Додай його знову.
+add another account	додати ще один запис
+remove from this phone:	прибрати з телефона:
+Remove the account?	Прибрати обліковий запис?
+The session of {0} is deleted from this phone. Nothing changes on X.	Сеанс {0} буде видалено з телефона. В X нічого не зміниться.
+The poll needs at least two answers.	Опитуванню потрібно щонайменше дві відповіді.
+Two answers are the same.	Дві відповіді однакові.
+one more answer	ще одна відповідь
+create poll	створити опитування
+remove the poll	прибрати опитування
+answer	відповідь
+open for	відкрите протягом
+1 hour	1 година
+{0} hours	{0} год
+1 day	1 день
+{0} days	{0} дн.
+1 person	1 особа
+{0} people	{0} осіб
+private	приватний
+post here	дописати тут
+Leave the community?	Вийти зі спільноти?
+put in a list...	додати до списку...
+The account changed meanwhile: it was not posted.	Обліковий запис змінився: допис не опубліковано.
+create	створити
+your accounts	твої облікові записи
+join the community	приєднатися до спільноти
+leave the community	вийти зі спільноти
+The account changed meanwhile.	Обліковий запис тим часом змінився.
+The current account could not be kept, so it was not switched.	Не вдалося зберегти поточний обліковий запис, тому його не змінено.

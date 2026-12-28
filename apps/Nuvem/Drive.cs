@@ -12,25 +12,44 @@ using Windows.Web.Http.Headers;
 
 namespace Nuvem
 {
-    /// <summary>One file in the Drive, as the list shows it.</summary>
+    /// <summary>One file or folder in the Drive, as the list shows it.</summary>
     public sealed class Ficheiro
     {
-        public string Id, Type;
+        /// <summary>Id is the thing itself; Target what it opens (another file, when it is a shortcut).</summary>
+        public string Id, Target, Type, Link = string.Empty, Next;
+        /// <summary>What Google says this person may do with it.</summary>
+        public bool CanBin = true, CanAdd = true, Mine = true;
         public long Size;
         public DateTimeOffset When;
         public string Name { get; set; }
+
+        private const string Google = "application/vnd.google-apps.";
+        public bool Folder { get { return Type == Google + "folder"; } }
+        /// <summary>The last row, that brings the next ones.</summary>
+        public bool More { get { return Next != null; } }
+        /// <summary>Made in Google's own editors: it has no bytes of its own.</summary>
+        public bool Online { get { return !Folder && Type != null && Type.StartsWith(Google, StringComparison.Ordinal); } }
+        /// <summary>Of those, the ones Google hands over as a PDF.</summary>
+        public bool AsPdf { get { return Type == Google + "document" || Type == Google + "spreadsheet" || Type == Google + "presentation" || Type == Google + "drawing"; } }
+        public string FileName { get { return AsPdf ? Name + ".pdf" : Name; } }
 
         public string Glyph
         {
             get
             {
+                if (More) return "\uE70D";
+                if (Folder) return "\uE8B7";
+                if (Type == Google + "spreadsheet") return "\uE8A9";
+                if (Type == Google + "presentation") return "\uE786";
                 string t = Type ?? string.Empty;
                 return t.StartsWith("image/", StringComparison.Ordinal) ? "\uEB9F" : t.StartsWith("video/", StringComparison.Ordinal) ? "\uE714"
                     : t.StartsWith("audio/", StringComparison.Ordinal) ? "\uE8D6" : t == "application/pdf" ? "\uEA90" : "\uE8A5";
             }
         }
 
-        public string Meta { get { return SizeOf(Size) + " · " + When.ToLocalTime().ToString("d MMM yyyy, HH:mm", Rocka.Lingua.Culture); } }
+        public string Meta { get { return More ? string.Empty : (Folder ? Rocka.Lingua.T("pasta", "folder") : Online ? Kind : SizeOf(Size)) + (Mine ? string.Empty : " · " + Rocka.Lingua.T("de outra pessoa", "someone else's")) + " · " + When.ToLocalTime().ToString("d MMM yyyy, HH:mm", Rocka.Lingua.Culture); } }
+
+        private string Kind { get { return Type == Google + "document" ? "Docs" : Type == Google + "spreadsheet" ? "Sheets" : Type == Google + "presentation" ? "Slides" : "Google"; } }
 
         public static string SizeOf(long n)
         {
@@ -38,9 +57,21 @@ namespace Nuvem
         }
     }
 
+    public enum Onde { Recentes, Pasta, Partilhados, Procura }
+
+    /// <summary>Where in the Drive the list is; what came stays with it, so going back is at once.</summary>
+    internal sealed class Lugar
+    {
+        public Onde Kind;
+        public string Id, Name, Words;
+        public bool CanAdd = true;
+        public List<Ficheiro> List;
+        public double At;   // how far down it was
+    }
+
     /// <summary>
-    /// The person's Google Drive, through its official API (v3) and the account all our apps share. The permission is "drive.file": the app
-    /// sees and changes only the files our own apps put there, never the rest of the Drive. They go in a folder named "Lumia".
+    /// The person's Google Drive, through its official API (v3) and the account all our apps share: the whole of it with the permission "drive";
+    /// with the one from before, "drive.file", only what our own apps put there. What other apps share here goes in a folder named "Lumia".
     /// </summary>
     internal static class Drive
     {
@@ -49,7 +80,6 @@ namespace Nuvem
         // a piece taken is answered with 308, which here means "go on", not "go elsewhere"
         private static readonly HttpClient Http = new HttpClient(new HttpBaseProtocolFilter { AllowAutoRedirect = false });
         private static readonly HttpClient Get = new HttpClient();   // reading may be sent elsewhere for the bytes
-        private static string _folder;
 
         private static string T(string pt, string en) { return Rocka.Lingua.T(pt, en); }
 
@@ -75,6 +105,8 @@ namespace Nuvem
             if (body.Contains("accessnotconfigured") || body.Contains("has not been used") || body.Contains("service_disabled"))
                 return new InvalidOperationException(T("Falta ativar a \"Google Drive API\" no teu projeto, em console.cloud.google.com > APIs e serviços > Biblioteca.", "The \"Google Drive API\" is not enabled in your project, at console.cloud.google.com > APIs & services > Library."));
             if (body.Contains("storagequotaexceeded")) return new InvalidOperationException(T("O teu Drive está cheio.", "Your Drive is full."));
+            if (body.Contains("exportsizelimitexceeded")) return new InvalidOperationException(T("Este documento é grande demais para a Google o dar em PDF. Abre-o no site.", "This document is too large for Google to give as a PDF. Open it on the site."));
+            if (body.Contains("insufficientfilepermissions") || body.Contains("cannotdownload") || body.Contains("insufficientparentpermissions")) return new InvalidOperationException(T("Quem partilhou isto não te deixa fazer essa mudança.", "Whoever shared this does not let you do that."));
             if (body.Contains("insufficient")) return new InvalidOperationException(T("Falta a permissão do Drive. Entra outra vez com a Google e deixa-a marcada.", "The Drive permission is missing. Sign in with Google again and leave it ticked."));
             if (r.StatusCode == HttpStatusCode.NotFound) return new InvalidOperationException(T("Este ficheiro já não está no Drive.", "This file is no longer in the Drive."));
             return new InvalidOperationException(T("A Google recusou o pedido (", "Google refused the request (") + (int)r.StatusCode + ").");
@@ -97,50 +129,80 @@ namespace Nuvem
 
         private static string S(JsonObject o, string k) { return o.ContainsKey(k) && o[k].ValueType == JsonValueType.String ? o[k].GetString() : string.Empty; }
 
-        /// <summary>What our apps keep there, newest first (300 at most).</summary>
-        public static async Task<List<Ficheiro>> ListAsync()
+        private const string Fields = "id,name,mimeType,size,modifiedTime,ownedByMe,webViewLink,shortcutDetails(targetId,targetMimeType),capabilities(canTrash,canAddChildren)";
+        private static string Quoted(string s) { return "'" + s.Replace("\\", "\\\\").Replace("'", "\\'") + "'"; }
+
+        /// <summary>One screenful (100) of a place; the last row brings the next ones. With only our own files allowed, they all come in one list.</summary>
+        public static async Task<List<Ficheiro>> ListAsync(Lugar place, bool all, string page)
         {
+            string q = "trashed = false", order = "folder,name_natural";
+            if (place.Kind == Onde.Procura) { q += " and fullText contains " + Quoted(place.Words); order = null; }   // Google orders these by itself, and refuses another order
+            else if (!all) { q += " and mimeType != '" + FolderType + "'"; order = "modifiedTime desc"; }
+            else if (place.Kind == Onde.Pasta) q += " and " + Quoted(place.Id) + " in parents";
+            else if (place.Kind == Onde.Partilhados) { q += " and sharedWithMe = true"; order = "sharedWithMeTime desc"; }
+            else { q += " and mimeType != '" + FolderType + "'"; order = "modifiedTime desc"; }
+            JsonObject root = await JsonAsync(HttpMethod.Get, "files?spaces=drive&supportsAllDrives=true&includeItemsFromAllDrives=true&pageSize=100&q=" + Uri.EscapeDataString(q) + (order == null ? string.Empty : "&orderBy=" + Uri.EscapeDataString(order))
+                + "&fields=" + Uri.EscapeDataString("nextPageToken,files(" + Fields + ")") + (string.IsNullOrEmpty(page) ? string.Empty : "&pageToken=" + Uri.EscapeDataString(page)));
             List<Ficheiro> list = new List<Ficheiro>();
-            string page = string.Empty;
-            for (int i = 0; i < 3; i++)
-            {
-                JsonObject root = await JsonAsync(HttpMethod.Get, "files?spaces=drive&pageSize=100&orderBy=" + Uri.EscapeDataString("modifiedTime desc")
-                    + "&q=" + Uri.EscapeDataString("trashed = false and mimeType != '" + FolderType + "'") + "&fields=" + Uri.EscapeDataString("nextPageToken,files(id,name,mimeType,size,modifiedTime)")
-                    + (page.Length > 0 ? "&pageToken=" + Uri.EscapeDataString(page) : string.Empty));
-                foreach (IJsonValue v in root.GetNamedArray("files", new JsonArray()))
-                {
-                    if (v.ValueType != JsonValueType.Object) continue;
-                    JsonObject o = v.GetObject();
-                    long size;
-                    DateTimeOffset when;
-                    long.TryParse(S(o, "size"), out size);
-                    DateTimeOffset.TryParse(S(o, "modifiedTime"), System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.AssumeUniversal, out when);
-                    list.Add(new Ficheiro { Id = S(o, "id"), Name = S(o, "name"), Type = S(o, "mimeType"), Size = size, When = when });
-                }
-                page = S(root, "nextPageToken");
-                if (page.Length == 0) break;
-            }
+            foreach (IJsonValue v in root.GetNamedArray("files", new JsonArray())) if (v.ValueType == JsonValueType.Object) list.Add(Read(v.GetObject()));
+            string next = S(root, "nextPageToken");
+            if (next.Length > 0) list.Add(new Ficheiro { Name = T("mostrar mais", "show more"), Next = next });
             return list;
         }
 
-        // the folder our files go in; asked for by name, as the person may have thrown the old one away
+        private static bool B(JsonObject o, string k, bool other) { return o != null && o.ContainsKey(k) && o[k].ValueType == JsonValueType.Boolean ? o[k].GetBoolean() : other; }
+        private static JsonObject O(JsonObject o, string k) { return o.ContainsKey(k) && o[k].ValueType == JsonValueType.Object ? o[k].GetObject() : null; }
+
+        private static Ficheiro Read(JsonObject o)
+        {
+            long size;
+            DateTimeOffset when;
+            long.TryParse(S(o, "size"), out size);
+            DateTimeOffset.TryParse(S(o, "modifiedTime"), System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.AssumeUniversal, out when);
+            JsonObject to = O(o, "shortcutDetails"), may = O(o, "capabilities");
+            Ficheiro f = new Ficheiro { Id = S(o, "id"), Target = S(o, "id"), Name = S(o, "name"), Type = S(o, "mimeType"), Link = S(o, "webViewLink"), Size = size, When = when, Mine = B(o, "ownedByMe", true), CanBin = B(may, "canTrash", true), CanAdd = B(may, "canAddChildren", true) };
+            if (to != null && S(to, "targetId").Length > 0) { f.Target = S(to, "targetId"); f.Type = S(to, "targetMimeType"); f.Link = string.Empty; f.CanAdd = true; }   // the shortcut's size and page are its own, not the file's
+            return f;
+        }
+
+        // the folder for what other apps share here: the one used before while it is there, else one of the person's own with that name. Never one somebody
+        // else shared under the same name. It is asked each time, as the person may have thrown it away
         private static async Task<string> FolderAsync()
         {
-            if (_folder != null) return _folder;
-            JsonObject root = await JsonAsync(HttpMethod.Get, "files?spaces=drive&pageSize=1&fields=" + Uri.EscapeDataString("files(id)") + "&q=" + Uri.EscapeDataString("trashed = false and mimeType = '" + FolderType + "' and name = '" + FolderName + "'"));
+            var kept = ApplicationData.Current.LocalSettings.Values;
+            string key = "pasta-lumia", who = Rocka.ContaGoogle.Which, was = kept.ContainsKey(key) ? kept[key] as string : null;
+            if (was != null && was.StartsWith(who + "|", StringComparison.Ordinal))
+            {
+                string id = was.Substring(who.Length + 1);
+                using (HttpResponseMessage r = await SendAsync(Get, () => new HttpRequestMessage(HttpMethod.Get, new Uri(Root + "files/" + Uri.EscapeDataString(id) + "?fields=trashed"))))
+                {
+                    if (r.StatusCode != HttpStatusCode.NotFound)
+                    {
+                        if (!r.IsSuccessStatusCode) throw await WhyAsync(r);
+                        JsonObject o;
+                        if (JsonObject.TryParse(await r.Content.ReadAsStringAsync(), out o) && !B(o, "trashed", false)) return id;
+                    }
+                }
+            }
+            JsonObject root = await JsonAsync(HttpMethod.Get, "files?spaces=drive&pageSize=1&orderBy=createdTime&fields=" + Uri.EscapeDataString("files(id)") + "&q=" + Uri.EscapeDataString("trashed = false and 'me' in owners and mimeType = '" + FolderType + "' and name = '" + FolderName + "'"));
             JsonArray found = root.GetNamedArray("files", new JsonArray());
-            if (found.Count > 0) return _folder = S(found.GetObjectAt(0), "id");
-            JsonObject o = new JsonObject();
-            o["name"] = JsonValue.CreateStringValue(FolderName);
-            o["mimeType"] = JsonValue.CreateStringValue(FolderType);
-            return _folder = S(await JsonAsync(HttpMethod.Post, "files?fields=id", o), "id");
+            string got;
+            if (found.Count > 0) got = S(found.GetObjectAt(0), "id");
+            else
+            {
+                JsonObject o = new JsonObject();
+                o["name"] = JsonValue.CreateStringValue(FolderName);
+                o["mimeType"] = JsonValue.CreateStringValue(FolderType);
+                got = S(await JsonAsync(HttpMethod.Post, "files?fields=id", o), "id");
+            }
+            kept[key] = who + "|" + got;
+            return got;
         }
 
         /// <summary>Sends a file in pieces: a line that falls goes on from the last piece Google has, not from the start.</summary>
-        public static async Task SendAsync(StorageFile file, IProgress<double> progress, CancellationToken stop)
+        public static async Task SendAsync(StorageFile file, string folder, IProgress<double> progress, CancellationToken stop)
         {
-            _folder = null;
-            string folder = await FolderAsync();
+            if (folder == null) folder = await FolderAsync();
             using (IRandomAccessStreamWithContentType source = await file.OpenReadAsync())
             {
                 ulong size = source.Size;
@@ -153,7 +215,7 @@ namespace Nuvem
                 Uri place;
                 using (HttpResponseMessage r = await SendAsync(Http, () =>
                 {
-                    HttpRequestMessage m = new HttpRequestMessage(HttpMethod.Post, new Uri("https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id"));
+                    HttpRequestMessage m = new HttpRequestMessage(HttpMethod.Post, new Uri("https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&supportsAllDrives=true&fields=id"));
                     m.Headers["X-Upload-Content-Type"] = type;
                     m.Headers["X-Upload-Content-Length"] = size.ToString();
                     m.Content = new HttpStringContent(meta.Stringify(), UnicodeEncoding.Utf8, "application/json");
@@ -225,7 +287,7 @@ namespace Nuvem
         /// <summary>Brings a file to the app's own temporary folder, whole or not at all.</summary>
         public static async Task<StorageFile> BringAsync(Ficheiro f, IProgress<double> progress, CancellationToken stop)
         {
-            string name = f.Name;
+            string name = f.FileName;
             foreach (char c in Path.GetInvalidFileNameChars()) name = name.Replace(c, '_');
             name = name.Trim().TrimEnd('.');
             if (name.Length == 0) name = "ficheiro";
@@ -235,7 +297,7 @@ namespace Nuvem
             bool whole = false;
             try
             {
-                using (HttpResponseMessage r = await SendAsync(Get, () => new HttpRequestMessage(HttpMethod.Get, new Uri(Root + "files/" + Uri.EscapeDataString(f.Id) + "?alt=media")), HttpCompletionOption.ResponseHeadersRead, stop))
+                using (HttpResponseMessage r = await SendAsync(Get, () => new HttpRequestMessage(HttpMethod.Get, new Uri(Root + "files/" + Uri.EscapeDataString(f.Target) + (f.AsPdf ? "/export?mimeType=application%2Fpdf" : "?alt=media&supportsAllDrives=true"))), HttpCompletionOption.ResponseHeadersRead, stop))
                 {
                     if (!r.IsSuccessStatusCode) throw await WhyAsync(r);
                     long done = 0;
@@ -252,11 +314,11 @@ namespace Nuvem
                             if (n == 0) break;
                             await into.WriteAsync(some, 0, n);
                             done += n;
-                            if (f.Size > 0) progress?.Report((double)done / f.Size);
+                            if (f.Size > 0 && !f.AsPdf) progress?.Report((double)done / f.Size);
                         }
                         await into.FlushAsync();
                     }
-                    if (f.Size > 0 && done != f.Size) throw new InvalidOperationException(T("O ficheiro não veio inteiro. Tenta outra vez.", "The file did not come whole. Try again."));
+                    if (f.Size > 0 && !f.AsPdf && done != f.Size) throw new InvalidOperationException(T("O ficheiro não veio inteiro. Tenta outra vez.", "The file did not come whole. Try again."));
                 }
                 whole = true;
                 return to;
@@ -280,7 +342,7 @@ namespace Nuvem
         {
             JsonObject o = new JsonObject();
             o["trashed"] = JsonValue.CreateBooleanValue(true);
-            return JsonAsync(HttpMethod.Patch, "files/" + Uri.EscapeDataString(f.Id) + "?fields=id", o);
+            return JsonAsync(HttpMethod.Patch, "files/" + Uri.EscapeDataString(f.Id) + "?supportsAllDrives=true&fields=id", o);
         }
     }
 }

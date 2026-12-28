@@ -194,3 +194,23 @@ Saved. Open Reddit to finish the post.	Gespeichert. Öffne Reddit, um den Beitra
 The engine stopped.	Die Engine wurde beendet.
 Tap here to close the app, then open it again.	Tippe hier, um die App zu schließen, und öffne sie erneut.
 Tap here to try again.	Tippe hier, um es erneut zu versuchen.
+The file is empty.	Die Datei ist leer.
+Google did not confirm the upload.	Google hat den Upload nicht bestätigt.
+Google did not accept this file.	Google hat diese Datei nicht angenommen.
+The Google sign-in ended. Sign in again in the Cloud app.	Die Google-Anmeldung ist abgelaufen. Melde dich in der Cloud-App neu an.
+The Google account changed halfway. Share again.	Das Google-Konto hat sich zwischendurch geändert. Teile noch einmal.
+The "Photos Library API" is not enabled in your project, at console.cloud.google.com > APIs & services > Library.	Die "Photos Library API" ist in deinem Projekt nicht aktiviert: console.cloud.google.com > APIs & services > Library.
+The Google Photos permission is missing. In the Cloud app, sign in with Google again and leave everything ticked.	Die Google-Fotos-Berechtigung fehlt. Melde dich in der Cloud-App erneut bei Google an und lass alles angehakt.
+Your Google account's storage is full.	Der Speicher deines Google-Kontos ist voll.
+Google asks for a pause. Try again in a few minutes.	Google bittet um eine Pause. Versuche es in ein paar Minuten erneut.
+Google refused the request	Google hat die Anfrage abgelehnt
+send	senden
+No photo or video came with it.	Es kam kein Foto und kein Video mit.
+First sign in with Google in the Cloud app and leave everything ticked. Then share again.	Melde dich zuerst in der Cloud-App bei Google an und lass alles angehakt. Dann teile noch einmal.
+files	Dateien
+To the account	An das Konto
+Sending	Wird gesendet
+Keep this window open until it is done.	Lass dieses Fenster offen, bis es fertig ist.
+The connection stood still.	Die Verbindung stand still.
+It is in Google Photos now.	Jetzt in Google Fotos.
+Sent	Gesendet

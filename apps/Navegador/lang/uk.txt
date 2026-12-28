@@ -194,3 +194,23 @@ Saved. Open Reddit to finish the post.	Збережено. Відкрий Reddit
 The engine stopped.	Рушій зупинився.
 Tap here to close the app, then open it again.	Торкнись тут, щоб закрити програму, і відкрий її знову.
 Tap here to try again.	Торкнись тут, щоб спробувати ще раз.
+The file is empty.	Файл порожній.
+Google did not confirm the upload.	Google не підтвердив надсилання.
+Google did not accept this file.	Google не прийняв цей файл.
+The Google sign-in ended. Sign in again in the Cloud app.	Вхід у Google завершився. Увійди знову в застосунку хмари.
+The Google account changed halfway. Share again.	Обліковий запис Google змінився. Поділися ще раз.
+The "Photos Library API" is not enabled in your project, at console.cloud.google.com > APIs & services > Library.	"Photos Library API" не ввімкнено у твоєму проєкті: console.cloud.google.com > APIs & services > Library.
+The Google Photos permission is missing. In the Cloud app, sign in with Google again and leave everything ticked.	Бракує дозволу Google Фото. У застосунку хмари увійди в Google ще раз і залиш усе позначеним.
+Your Google account's storage is full.	Сховище твого облікового запису Google заповнене.
+Google asks for a pause. Try again in a few minutes.	Google просить паузу. Спробуй за кілька хвилин.
+Google refused the request	Google відхилив запит
+send	надіслати
+No photo or video came with it.	Не надійшло жодного фото чи відео.
+First sign in with Google in the Cloud app and leave everything ticked. Then share again.	Спершу увійди в Google у застосунку хмари й залиш усе позначеним. Потім поділися ще раз.
+files	файли
+To the account	До облікового запису
+Sending	Надсилання
+Keep this window open until it is done.	Не закривай це вікно до завершення.
+The connection stood still.	З'єднання зупинилося.
+It is in Google Photos now.	Уже в Google Фото.
+Sent	Надіслано

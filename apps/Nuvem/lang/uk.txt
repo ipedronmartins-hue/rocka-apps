@@ -126,3 +126,37 @@ The newspapers	Газети
 The Windows 10 Mobile community	Спільнота Windows 10 Mobile
 Made by Rocka, not for profit.	Зробив Rocka, без прибутку.
 close	закрити
+folder	папка
+someone else's	чужий
+This document is too large for Google to give as a PDF. Open it on the site.	Цей документ завеликий, щоб Google віддав його як PDF. Відкрий його на сайті.
+Whoever shared this does not let you do that.	Той, хто цим поділився, не дозволяє це зробити.
+show more	показати більше
+search	пошук
+search the Drive	шукати на Drive
+my Drive	мій Drive
+recent	нещодавні
+shared	спільні
+see the whole Drive	показати весь Drive
+Nothing found with those words.	За цими словами нічого не знайдено.
+Nobody has shared anything with you.	З тобою ніхто нічим не поділився.
+This folder is empty.	Ця папка порожня.
+The photos and files you send from the phone stay in your Google Drive, and here you see the folders you have there.	Фото й файли, надіслані з телефона, залишаються на твоєму Google Drive, а тут видно твої папки.
+Whoever shared this folder does not let you put anything here.	Той, хто поділився цією папкою, не дозволяє нічого сюди додавати.
+open as PDF	відкрити як PDF
+save on the phone as PDF	зберегти на телефон як PDF
+open on the site	відкрити на сайті
+The folder and everything in it go to your Google Drive's bin, where they stay for 30 days.	Папка з усім умістом піде в кошик твого Google Drive і пробуде там 30 днів.
+Fewer boxes were ticked than before, so the sign-in you had was kept. Sign in again and leave everything ticked. If you do want to remove permissions, sign out first.	Позначено менше, ніж раніше, тому залишився попередній вхід. Увійди ще раз і залиш усе позначеним. Щоб прибрати дозволи, спершу вийди.
+not allowed yet	ще не дозволено
+One sign-in for all our Google apps.	Один вхід для всіх наших застосунків Google.
+only what our apps put there	лише те, що додали наші застосунки
+Calendar	Календар
+Tasks	Завдання
+Contacts	Контакти
+Photos	Фото
+sign out in all the apps	вийти в усіх застосунках
+sign in again	увійти ще раз
+Sign out in all?	Вийти в усіх?
+Gmail, Short, Stream and Cloud are left without the Google account. Nothing is deleted at Google.	Gmail, Short, Stream і Хмара залишаться без облікового запису Google. У Google нічого не видаляється.
+The file you gave before is only for YouTube and part of Drive. The rest needs one of the type "Desktop app", which then works for everything.	Попередній файл підходить лише для YouTube і частини Drive. Для решти потрібен файл типу "Desktop app", який підійде для всього.
+The Google account changed meanwhile. Choose again what to send.	Обліковий запис Google тим часом змінився. Вибери ще раз, що надіслати.

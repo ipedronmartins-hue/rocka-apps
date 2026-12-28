@@ -69,7 +69,7 @@
     <Compile Include="MinhaCopia.cs" />
     <Compile Include="App.xaml.cs"><DependentUpon>App.xaml</DependentUpon></Compile>
     <Compile Include="MainPage.xaml.cs"><DependentUpon>MainPage.xaml</DependentUpon></Compile>
-    <Compile Include="XApi.cs" /><Compile Include="Feed.cs" /><Compile Include="XNotify.cs" />
+    <Compile Include="XApi.cs" /><Compile Include="Feed.cs" /><Compile Include="Poll.cs" /><Compile Include="Compose.cs" /><Compile Include="Grupos.cs" /><Compile Include="PollEditor.cs" /><Compile Include="GroupsPage.xaml.cs"><DependentUpon>GroupsPage.xaml</DependentUpon></Compile><Compile Include="VideoPrep.cs" /><Compile Include="XNotify.cs" />
     <Compile Include="..\Common\Share.cs"><Link>Common\Share.cs</Link></Compile>
     <Compile Include="..\Common\LiveTile.cs"><Link>Common\LiveTile.cs</Link></Compile><Compile Include="Notif.cs" /><Compile Include="..\Common\Links.cs"><Link>Common\Links.cs</Link></Compile><Compile Include="TweetView.xaml.cs"><DependentUpon>TweetView.xaml</DependentUpon></Compile><Compile Include="ProfilePage.xaml.cs"><DependentUpon>ProfilePage.xaml</DependentUpon></Compile><Compile Include="MediaPage.xaml.cs"><DependentUpon>MediaPage.xaml</DependentUpon></Compile><Compile Include="TweetPage.xaml.cs"><DependentUpon>TweetPage.xaml</DependentUpon></Compile><Compile Include="SearchPage.xaml.cs"><DependentUpon>SearchPage.xaml</DependentUpon></Compile><Compile Include="SettingsPage.xaml.cs"><DependentUpon>SettingsPage.xaml</DependentUpon></Compile><Compile Include="LoginPage.xaml.cs"><DependentUpon>LoginPage.xaml</DependentUpon></Compile>
     <Compile Include="..\Common\Pedidos.cs"><Link>Common\Pedidos.cs</Link></Compile><Compile Include="..\Common\Resumo.cs"><Link>Common\Resumo.cs</Link></Compile><Compile Include="..\Common\Partilha.cs"><Link>Common\Partilha.cs</Link></Compile>
@@ -105,6 +105,7 @@
     <Page Include="MediaPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
     <Page Include="TweetPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
     <Page Include="SearchPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page><Page Include="SettingsPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="GroupsPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
     <Page Include="LoginPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
     <Page Include="MainPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
   </ItemGroup>

@@ -5,7 +5,7 @@
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   IgnorableNamespaces="uap mp">
 
-  <Identity Name="Rocka.Xis" Publisher="CN=Rocka" Version="1.0.75.0" />
+  <Identity Name="Rocka.Xis" Publisher="CN=Rocka" Version="1.0.78.0" />
   <mp:PhoneIdentity PhoneProductId="a7c1b75b-71a2-454d-9220-719387aec0f8" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 
   <Properties>
@@ -39,7 +39,7 @@
         <uap:Extension Category="windows.appService"><uap:AppService Name="rocka.copia" /></uap:Extension>
         <uap:Extension Category="windows.appService"><uap:AppService Name="rocka.x" /></uap:Extension>
         <uap:Extension Category="windows.protocol"><uap:Protocol Name="rocka-x"><uap:DisplayName>X</uap:DisplayName></uap:Protocol></uap:Extension>
-        <uap:Extension Category="windows.shareTarget"><uap:ShareTarget Description="Publicar no X"><uap:SupportedFileTypes><uap:FileType>.jpg</uap:FileType><uap:FileType>.jpeg</uap:FileType><uap:FileType>.png</uap:FileType></uap:SupportedFileTypes><uap:DataFormat>Text</uap:DataFormat><uap:DataFormat>URI</uap:DataFormat></uap:ShareTarget></uap:Extension>
+        <uap:Extension Category="windows.shareTarget"><uap:ShareTarget Description="Publicar no X"><uap:SupportedFileTypes><uap:FileType>.jpg</uap:FileType><uap:FileType>.jpeg</uap:FileType><uap:FileType>.png</uap:FileType><uap:FileType>.gif</uap:FileType><uap:FileType>.mp4</uap:FileType></uap:SupportedFileTypes><uap:DataFormat>Text</uap:DataFormat><uap:DataFormat>URI</uap:DataFormat></uap:ShareTarget></uap:Extension>
       </Extensions>
     </Application>
   </Applications>

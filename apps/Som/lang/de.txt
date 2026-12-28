@@ -192,3 +192,16 @@ The password does not open this backup.	Das Passwort öffnet diese Sicherung nic
 This was kept by a newer version of this app. Update it first.	Das stammt von einer neueren Version dieser App. Aktualisiere sie zuerst.
 The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Der Eintrag der vorigen Wiederherstellung ist beschädigt und lässt sich nicht mehr rückgängig machen. Wähle „passt so“.
 One part was put back by another version of this app. Update it and try again.	Ein Teil wurde von einer anderen Version dieser App wiederhergestellt. Aktualisiere sie und versuch es noch einmal.
+Fewer boxes were ticked than before, so the sign-in you had was kept. Sign in again and leave everything ticked. If you do want to remove permissions, sign out first.	Es war weniger angekreuzt als zuvor, daher blieb deine bisherige Anmeldung. Melde dich noch einmal an und lass alles angekreuzt. Willst du Rechte entfernen, melde dich zuerst ab.
+not allowed yet	noch nicht erlaubt
+One sign-in for all our Google apps.	Eine Anmeldung für alle unsere Google-Apps.
+only what our apps put there	nur was unsere Apps dort abgelegt haben
+Calendar	Kalender
+Tasks	Aufgaben
+Contacts	Kontakte
+Photos	Fotos
+sign out in all the apps	in allen Apps abmelden
+sign in again	erneut anmelden
+Sign out in all?	Überall abmelden?
+Gmail, Short, Stream and Cloud are left without the Google account. Nothing is deleted at Google.	Gmail, Short, Stream und Cloud sind dann ohne Google-Konto. Bei Google wird nichts gelöscht.
+The file you gave before is only for YouTube and part of Drive. The rest needs one of the type "Desktop app", which then works for everything.	Die bisherige Datei gilt nur für YouTube und einen Teil von Drive. Für den Rest braucht es eine vom Typ "Desktop app", die dann für alles gilt.

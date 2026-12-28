@@ -52,12 +52,13 @@ namespace Agenda
             }
             for (int r = 0; r < 6; r++) Month.RowDefinitions.Add(new RowDefinition { Height = new GridLength(44) });
             SystemNavigationManager.GetForCurrentView().BackRequested += (s, a) => { if (Back()) a.Handled = true; };
-            Window.Current.VisibilityChanged += (s, a) => { if (a.Visible) Reload(); };
+            Window.Current.VisibilityChanged += (s, a) => { if (a.Visible) { Reload(); var go = SyncAsync(false); } };
         }
 
         protected override void OnNavigatedTo(NavigationEventArgs e)
         {
             Reload();
+            var go = SyncAsync(false);
         }
 
         private bool Back()
@@ -69,8 +70,11 @@ namespace Agenda
                 Import.Visibility = Visibility.Collapsed; _brought = null; ImRows.Children.Clear();
                 Bar.Visibility = Editor.Visibility == Visibility.Visible || Details.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible; return true;
             }
+            if (_sending) return true;   // on its way to Google: closed half way, nobody would know how it ended
+            if (TaskBox.Visibility == Visibility.Visible) { if (!TkSave.IsEnabled) return true; TaskBox.Visibility = Visibility.Collapsed; Bar.Visibility = Visibility.Visible; return true; }
             if (Editor.Visibility == Visibility.Visible) { Editor.Visibility = Visibility.Collapsed; Bar.Visibility = Visibility.Visible; return true; }
             if (Details.Visibility == Visibility.Visible) { Details.Visibility = Visibility.Collapsed; Bar.Visibility = Visibility.Visible; return true; }
+            if (Google.Visibility == Visibility.Visible) { Google.Visibility = Visibility.Collapsed; Bar.Visibility = Visibility.Visible; return true; }
             return false;
         }
 
@@ -211,8 +215,6 @@ namespace Agenda
         private async void PrevMonth_Click(object sender, RoutedEventArgs e) { _month = _month.AddMonths(-1); await LoadMonthAsync(); }
         private async void NextMonth_Click(object sender, RoutedEventArgs e) { _month = _month.AddMonths(1); await LoadMonthAsync(); }
 
-        private void Tabs_SelectionChanged(object sender, SelectionChangedEventArgs e) { }
-
         private async void Today_Click(object sender, RoutedEventArgs e)
         {
             _picked = DateTime.Today;
@@ -221,7 +223,11 @@ namespace Agenda
             if (Tabs.SelectedIndex == 0 && List.Items.Count > 0) List.ScrollIntoView(List.Items[0]);
         }
 
-        private void Refresh_Click(object sender, RoutedEventArgs e) { Reload(); }
+        private async void Refresh_Click(object sender, RoutedEventArgs e)
+        {
+            if (Tabs.SelectedIndex == 2) { await LoadTasksAsync(true); return; }
+            if (GoogleCal.On) await SyncAsync(true); else Reload();
+        }
 
         private async void OpenSystem_Click(object sender, RoutedEventArgs e)
         {
@@ -250,9 +256,10 @@ namespace Agenda
             DetGo.Visibility = DetPlace.Visibility;
             DetCal.Text = ev.CalName ?? string.Empty;
             DetNotes.Text = ev.Notes ?? string.Empty;
-            DetEdit.Visibility = ev.Mine ? Visibility.Visible : Visibility.Collapsed;
-            DetDelete.Visibility = ev.Mine ? Visibility.Visible : Visibility.Collapsed;
-            DetSystem.Visibility = ev.Mine ? Visibility.Collapsed : Visibility.Visible;
+            bool google = ev.Google != null;
+            DetEdit.Visibility = ev.Mine || (google && ev.Google.Edit) ? Visibility.Visible : Visibility.Collapsed;
+            DetDelete.Visibility = ev.Mine || (google && ev.GoogleWrite) ? Visibility.Visible : Visibility.Collapsed;
+            DetSystem.Visibility = ev.Mine || google ? Visibility.Collapsed : Visibility.Visible;
             Details.Visibility = Visibility.Visible;
             Bar.Visibility = Visibility.Collapsed;
         }
@@ -275,7 +282,9 @@ namespace Agenda
 
         private async void DetDelete_Click(object sender, RoutedEventArgs e)
         {
-            if (_shown == null || !_shown.Mine) return;
+            if (_shown == null || _sending) return;
+            if (_shown.Google != null) { await DeleteGoogleAsync(_shown); return; }
+            if (!_shown.Mine) return;
             ContentDialog d = new ContentDialog
             {
                 Title = Rocka.Lang.L("Apagar este evento?"),
@@ -294,11 +303,13 @@ namespace Agenda
 
         private void New_Click(object sender, RoutedEventArgs e)
         {
-            _editing = null; Plain();
+            if (Tabs.SelectedIndex == 2 && sender != null) { OpenTask(null); return; }
+            _editing = null; _google = null; Plain();
             EdHead.Text = Rocka.Lang.L("novo evento");
             EdTitle.Text = string.Empty;
             EdPlace.Text = string.Empty;
             EdNotes.Text = string.Empty;
+            EdNotes.IsReadOnly = false;
             DateTime day = Tabs.SelectedIndex == 1 ? _picked : DateTime.Today;
             EdDay.Date = new DateTimeOffset(day);
             DateTime n0 = DateTime.Now;
@@ -310,10 +321,12 @@ namespace Agenda
             EdReminder.SelectedIndex = 2;
             EdRepeat.SelectedIndex = 0;
             EdWhere.SelectedIndex = 0;
-            EdWhere.IsEnabled = true;
+            EdWhere.IsEnabled = true; EdWhere.Visibility = Visibility.Visible;
             EdStatus.Text = string.Empty;
             Editor.Visibility = Visibility.Visible;
+            EdRepeat.IsEnabled = true;
             Bar.Visibility = Visibility.Collapsed;
+            var places = PlacesAsync();
             EdTitle.Focus(FocusState.Programmatic);
         }
 
@@ -332,14 +345,17 @@ namespace Agenda
 
         private async void DetEdit_Click(object sender, RoutedEventArgs e)
         {
-            if (_shown == null || !_shown.Mine) return;
-            Appointment a = await Cal.GetMineAsync(_shown.Id);
+            Ev ev = _shown;
+            if (ev == null || !(ev.Mine || (ev.Google != null && ev.Google.Edit))) return;
+            Appointment a;
+            try { a = await Cal.GetAsync(ev); } catch (Exception ex) { await new Windows.UI.Popups.MessageDialog(Rocka.Falhas.Say(ex)).ShowAsync(); return; }
             if (a == null) return;
-            _editing = _shown.Id; Plain(); _before = a;
+            _editing = ev.Id; _google = ev.Google == null ? null : ev; Plain(); _before = a;
             EdHead.Text = Rocka.Lang.L("editar evento");
             EdTitle.Text = a.Subject ?? string.Empty;
             EdPlace.Text = a.Location ?? string.Empty;
             EdNotes.Text = a.Details ?? string.Empty;
+            EdNotes.IsReadOnly = _google != null && _google.Google.Rich;
             EdDay.Date = new DateTimeOffset(a.StartTime.LocalDateTime.Date);
             EdStart.Time = a.StartTime.LocalDateTime.TimeOfDay;
             EdEnd.Time = (a.StartTime + a.Duration).LocalDateTime.TimeOfDay;
@@ -357,6 +373,12 @@ int kind = Kind(a.Recurrence, a.StartTime.LocalDateTime);
             EdWhere.SelectedIndex = 0;
             EdWhere.IsEnabled = false;
             EdStatus.Text = string.Empty;
+            // Google gives each day by itself: how a series repeats is changed on its site
+            EdRepeat.IsEnabled = _google == null;
+            EdWhere.Visibility = _google == null ? Visibility.Visible : Visibility.Collapsed;
+            if (_google != null && _google.Repeats) EdStatus.Text = T("Muda só este dia da série.", "This changes only this day of the series.");
+            if (_google != null && _google.Google.Guests) EdStatus.Text += (EdStatus.Text.Length > 0 ? " " : string.Empty) + T("Os convidados não são avisados.", "The guests are not told.");
+            if (EdNotes.IsReadOnly) EdStatus.Text += (EdStatus.Text.Length > 0 ? " " : string.Empty) + T("As notas têm formatação: mudam-se no site da Google.", "The notes have formatting: change them on Google's site.");
             Details.Visibility = Visibility.Collapsed;
             Editor.Visibility = Visibility.Visible;
         }
@@ -491,12 +513,14 @@ int kind = Kind(a.Recurrence, a.StartTime.LocalDateTime);
 
         private async void EdSave_Click(object sender, RoutedEventArgs e)
         {
+            if (_sending) return;
             if (EdTitle.Text.Trim().Length == 0) { EdStatus.Text = Rocka.Lang.L("Escreve o que é."); return; }
             try
             {
                 if (EdRepeat.SelectedIndex >= RepeatNames.Length && !Follow(_before.Recurrence, EdDay.Date.Date)) { EdStatus.Text = Rocka.Lang.L("Mudaste o dia: escolhe como repete."); return; }
                 Appointment a = Build();
-                if (EdWhere.SelectedIndex == 1 && _editing == null)
+                if (_google != null || (_editing == null && Place != null)) { if (!await SendGoogleAsync(a)) return; }
+                else if (_editing == null && EdWhere.SelectedIndex > 0)
                 {
                     // the system's screen: the owner picks the account and confirms there
                     FrameworkElement at = (FrameworkElement)sender;
@@ -505,7 +529,7 @@ int kind = Kind(a.Recurrence, a.StartTime.LocalDateTime);
                     string id = await AppointmentManager.ShowAddAppointmentAsync(a, r);
                     if (string.IsNullOrEmpty(id)) { EdStatus.Text = Rocka.Lang.L("Não foi guardado."); return; }
                 }
-                else await Cal.SaveAsync(_editing, a);
+                else { await Cal.SaveAsync(_editing, a); if (_editing == null && _places.Count > 0) Windows.Storage.ApplicationData.Current.LocalSettings.Values["onde"] = "aqui"; }
             }
             catch (Exception ex) { EdStatus.Text = Rocka.Lang.L("Não guardei: ") + Rocka.Falhas.Say(ex); return; }
             Editor.Visibility = Visibility.Collapsed;
@@ -513,6 +537,67 @@ int kind = Kind(a.Recurrence, a.StartTime.LocalDateTime);
             _picked = EdDay.Date.Date;
             _month = new DateTime(_picked.Year, _picked.Month, 1);
             Reload();
+        }
+
+        // ---- to Google: at once, and only then here ----
+
+        private Ev _google;      // the one of Google's being changed
+        private bool _sending;
+
+        private async Task<bool> SendGoogleAsync(Appointment a)
+        {
+            _sending = true;
+            Busy.Visibility = Visibility.Visible;
+            EdStatus.Text = T("a enviar para a Google…", "sending to Google…");
+            bool stale = false;
+            try
+            {
+                if (_google != null) await GoogleCal.ChangeAsync(_google, _before, a);
+                else
+                {
+                    GCal place = Place;
+                    await GoogleCal.CreateAsync(place.Id, _newId, a);
+                    Windows.Storage.ApplicationData.Current.LocalSettings.Values["onde"] = place.Id;
+                }
+            }
+            catch (Exception ex)
+            {
+                stale = _google != null && (ex is MudouLa || ex is JaNaoHa);
+                // it may be there: saved again in the same calendar it is the same event, in another it would be a second one
+                if (ex is NaoSeSabe && _google == null) EdWhere.IsEnabled = false;
+                EdStatus.Text = Rocka.Lang.L("Não guardei: ") + Rocka.Falhas.Say(ex);
+                if (!stale) return false;
+            }
+            finally { _sending = false; Busy.Visibility = Visibility.Collapsed; }
+            if (stale)
+            {
+                // what was written here would go over a version nobody saw: the page closes and shows Google's
+                await new Windows.UI.Popups.MessageDialog(EdStatus.Text).ShowAsync();
+                Back();
+                await SyncAsync(true);
+                return false;
+            }
+            if (!GoogleCal.Within(a.StartTime)) await new Windows.UI.Popups.MessageDialog(T("Ficou guardado na Google. Aqui só se veem os eventos de um mês atrás até daqui a seis meses: este aparece quando lá chegar.", "It is saved at Google. Here you only see events from a month ago to six months ahead: this one shows when its time comes.")).ShowAsync();
+            var go = SyncAsync(true);
+            return true;
+        }
+
+        private async Task DeleteGoogleAsync(Ev ev)
+        {
+            string guests = ev.Google.Guests ? " " + T("Os convidados não são avisados.", "The guests are not told.") : string.Empty;
+            ContentDialog d = new ContentDialog { Title = Rocka.Lang.L("Apagar este evento?"), Content = new TextBlock { Text = ev.Title + "\n" + T("Sai também da Google.", "It leaves Google too.") + guests, TextWrapping = TextWrapping.Wrap }, PrimaryButtonText = ev.Repeats ? T("só este dia", "only this day") : Rocka.Lang.L("apagar"), CloseButtonText = Rocka.Lang.L("cancelar") };
+            if (ev.Repeats) d.SecondaryButtonText = T("a série toda", "the whole series");
+            ContentDialogResult r = await d.ShowAsync();
+            if (r == ContentDialogResult.None) return;
+            _sending = true;
+            Busy.Visibility = Visibility.Visible;
+            string wrong = null;
+            try { await GoogleCal.DeleteAsync(ev, r == ContentDialogResult.Secondary); }
+            catch (Exception ex) { wrong = Rocka.Falhas.Say(ex); }
+            finally { _sending = false; Busy.Visibility = Visibility.Collapsed; }
+            if (wrong != null) await new Windows.UI.Popups.MessageDialog(wrong, Rocka.Lang.L("Não apaguei")).ShowAsync();
+            Back();
+            await SyncAsync(true);
         }
 
         // ---- an .ics file: an invitation, or a whole calendar ----

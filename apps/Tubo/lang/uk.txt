@@ -257,3 +257,16 @@ close	закрити
 {0} year ago	{0} р. тому
 {0} years ago	{0} р. тому
 channel you follow	канал, на який ти підписаний
+Fewer boxes were ticked than before, so the sign-in you had was kept. Sign in again and leave everything ticked. If you do want to remove permissions, sign out first.	Позначено менше, ніж раніше, тому залишився попередній вхід. Увійди ще раз і залиш усе позначеним. Щоб прибрати дозволи, спершу вийди.
+not allowed yet	ще не дозволено
+One sign-in for all our Google apps.	Один вхід для всіх наших застосунків Google.
+only what our apps put there	лише те, що додали наші застосунки
+Calendar	Календар
+Tasks	Завдання
+Contacts	Контакти
+Photos	Фото
+sign out in all the apps	вийти в усіх застосунках
+sign in again	увійти ще раз
+Sign out in all?	Вийти в усіх?
+Gmail, Short, Stream and Cloud are left without the Google account. Nothing is deleted at Google.	Gmail, Short, Stream і Хмара залишаться без облікового запису Google. У Google нічого не видаляється.
+The file you gave before is only for YouTube and part of Drive. The rest needs one of the type "Desktop app", which then works for everything.	Попередній файл підходить лише для YouTube і частини Drive. Для решти потрібен файл типу "Desktop app", який підійде для всього.

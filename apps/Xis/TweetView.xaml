@@ -50,6 +50,8 @@
                 </Border>
             </Grid>
 
+            <StackPanel x:Name="PollBox" Visibility="Collapsed" Margin="0,10,0,0" />
+
             <!-- the numbers whole up to "999 mil": no side padding inside the columns -->
             <Grid Margin="0,2,-10,0">
                 <Grid.ColumnDefinitions>

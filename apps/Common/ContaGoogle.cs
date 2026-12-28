@@ -22,7 +22,14 @@ namespace Rocka
     /// </summary>
     internal static class ContaGoogle
     {
-        public const string YouTube = "https://www.googleapis.com/auth/youtube", Drive = "https://www.googleapis.com/auth/drive.file", Mail = "https://mail.google.com/";
+        public const string YouTube = "https://www.googleapis.com/auth/youtube", Drive = "https://www.googleapis.com/auth/drive.file", Mail = "https://mail.google.com/",
+            DriveAll = "https://www.googleapis.com/auth/drive", Calendar = "https://www.googleapis.com/auth/calendar", Tasks = "https://www.googleapis.com/auth/tasks", Contacts = "https://www.googleapis.com/auth/contacts.readonly",
+            PhotosSend = "https://www.googleapis.com/auth/photoslibrary.appendonly", PhotosSent = "https://www.googleapis.com/auth/photoslibrary.readonly.appcreateddata", PhotosPick = "https://www.googleapis.com/auth/photospicker.mediaitems.readonly";
+        // Google does not let an installed app add permissions bit by bit, so its page is asked for the whole suite at once (docs/google-suite-plano.md).
+        // "Drive" goes with "DriveAll": the versions of our apps from before only know that name
+        private static readonly string[] Suite = { Mail, YouTube, Drive, DriveAll, Calendar, Tasks, Contacts, PhotosSend, PhotosSent, PhotosPick };
+        /// <summary>What only a sign-in on Google's page gives; the TV way knows YouTube and Drive's own files.</summary>
+        public static bool OnlyByPage(string scope) { return scope != null && scope != YouTube && scope != Drive; }
         /// <summary>Where Google sends the browser back to; Metro knows it (MainPage.TabState) and opens the app named in it.</summary>
         public const string Return = "http://127.0.0.1:53682/";
         private const string FileName = "google.partilha.bin", OldVault = "RockaTubo";
@@ -49,9 +56,13 @@ namespace Rocka
         /// <summary>The address of the account; empty when it came in the TV way.</summary>
         public static string Email { get { return SignedIn ? Of("email") : string.Empty; } }
         public static bool SignedIn { get { return HasClient && Of("refresh").Length > 0; } }
-        public static bool Can(string scope) { return SignedIn && (" " + Of("scope") + " ").Contains(" " + scope + " "); }
+        public static bool Can(string scope) { return SignedIn && (Has(Of("scope"), scope) || (scope == Drive && Has(Of("scope"), DriveAll))); }
+        private static bool Has(string all, string scope) { return (" " + all + " ").Contains(" " + scope + " "); }
 
-        /// <summary>Changes with every sign-in, empty when out: how an app knows that what it keeps belongs to another account.</summary>
+        /// <summary>The person, by the number Google gives them: the same however many times they sign in, unlike <see cref="Which"/> in older versions. Empty when out.</summary>
+        public static string Person { get { return !SignedIn ? string.Empty : Of("sub").Length > 0 && Of("subwhich") == Of("which") ? Of("sub") : Of("email").Length > 0 ? Of("email") : Which; } }
+
+        /// <summary>Another for each account (the same person coming back finds the same), empty when out: how an app knows that what it keeps belongs to another account.</summary>
         public static string Which { get { return !SignedIn ? string.Empty : Of("which").Length > 0 ? Of("which") : "1"; } }
 
         private static StorageFolder Folder() { return ApplicationData.Current.GetPublisherCacheFolder("resumos"); }
@@ -227,7 +238,7 @@ namespace Rocka
             ApplicationData.Current.LocalSettings.Values["google-volta"] = state + "|" + proof + "|" + DateTimeOffset.UtcNow.ToUnixTimeSeconds() + "|" + app;
             // everything at once, so no other app has to ask again
             return "https://accounts.google.com/o/oauth2/v2/auth?response_type=code&access_type=offline&prompt=consent&client_id=" + Uri.EscapeDataString(PageId) + "&redirect_uri=" + Uri.EscapeDataString(Return + app)
-                + "&scope=" + Uri.EscapeDataString("openid email " + Mail + " " + YouTube + " " + Drive) + "&state=" + state + "&code_challenge_method=S256&code_challenge=" + Web64(hash);
+                + "&scope=" + Uri.EscapeDataString("openid email " + string.Join(" ", Suite)) + "&state=" + state + "&code_challenge_method=S256&code_challenge=" + Web64(hash);
         }
 
         public static void PageForget() { ApplicationData.Current.LocalSettings.Values.Remove("google-volta"); }
@@ -255,21 +266,32 @@ namespace Rocka
             error = o.GetNamedString("error", string.Empty);
             if (BadClient(error)) await ForgetClientAsync(id);
             if (error.Length > 0) { LastError = Explain(error, o.GetNamedString("error_description", string.Empty)); return false; }
-            string refresh = o.GetNamedString("refresh_token", string.Empty), scope = o.GetNamedString("scope", string.Empty), email = Address(o.GetNamedString("id_token", string.Empty));
+            string refresh = o.GetNamedString("refresh_token", string.Empty), scope = o.GetNamedString("scope", string.Empty), email = Card(o.GetNamedString("id_token", string.Empty), "email"), sub = Card(o.GetNamedString("id_token", string.Empty), "sub");
             if (refresh.Length == 0 || email.Length == 0) { LastError = Lingua.T("A Google aceitou, mas não deu uma entrada que dure. Tenta outra vez.", "Google accepted, but did not give a lasting sign-in. Try again."); return false; }
-            await ChangeAsync(k => { k["id"] = JsonValue.CreateStringValue(id); k["secret"] = JsonValue.CreateStringValue(secret); k["page"] = JsonValue.CreateStringValue("1"); k.Remove("id2"); k.Remove("secret2"); k["refresh"] = JsonValue.CreateStringValue(refresh); k["scope"] = JsonValue.CreateStringValue(scope); k["email"] = JsonValue.CreateStringValue(email); k["which"] = JsonValue.CreateStringValue(Guid.NewGuid().ToString("N")); });
+            await ReadAsync();   // what is there now: another app may have signed in meanwhile
+            // the number only counts with the "which" it was written with: an older version of our apps changes that one and leaves the number behind
+            bool known = Of("sub").Length > 0 && Of("subwhich") == Of("which");
+            bool same = known ? Of("sub") == sub : string.Equals(Of("email"), email, StringComparison.OrdinalIgnoreCase);
+            // something left unticked this time would take from our other apps what they had
+            if (SignedIn) foreach (string had in Suite) if (Has(Of("scope"), had) && !Has(scope, had) && !(had == Drive && Has(scope, DriveAll)))
+            {
+                LastError = Lingua.T("Desta vez ficou menos marcado do que antes, por isso mantive a entrada que já tinhas. Entra outra vez e deixa tudo marcado. Se queres mesmo tirar permissões, sai primeiro da conta.", "Fewer boxes were ticked than before, so the sign-in you had was kept. Sign in again and leave everything ticked. If you do want to remove permissions, sign out first.");
+                return false;
+            }
+            string which = same && Of("which").Length > 0 ? Of("which") : Guid.NewGuid().ToString("N");   // the same person: what the apps keep is still theirs
+            await ChangeAsync(k => { k["sub"] = JsonValue.CreateStringValue(sub); k["subwhich"] = JsonValue.CreateStringValue(which); k["id"] = JsonValue.CreateStringValue(id); k["secret"] = JsonValue.CreateStringValue(secret); k["page"] = JsonValue.CreateStringValue("1"); k.Remove("id2"); k.Remove("secret2"); k["refresh"] = JsonValue.CreateStringValue(refresh); k["scope"] = JsonValue.CreateStringValue(scope); k["email"] = JsonValue.CreateStringValue(email); k["which"] = JsonValue.CreateStringValue(which); });
             Fresh(o);
             return true;
         }
 
-        // the address inside the card Google sends with the token, straight from its server
-        private static string Address(string card)
+        // the address, or the account's own number, inside the card Google sends with the token, straight from its server
+        private static string Card(string card, string what)
         {
             try
             {
                 string b = card.Split('.')[1].Replace('-', '+').Replace('_', '/');
                 byte[] raw = Convert.FromBase64String(b.PadRight((b.Length + 3) / 4 * 4, '='));
-                return JsonObject.Parse(System.Text.Encoding.UTF8.GetString(raw, 0, raw.Length)).GetNamedString("email", string.Empty);
+                return JsonObject.Parse(System.Text.Encoding.UTF8.GetString(raw, 0, raw.Length)).GetNamedString(what, string.Empty);
             }
             catch (Exception) { return string.Empty; }
         }
@@ -325,7 +347,7 @@ namespace Rocka
                 if (error.Length > 0) { LastError = Explain(error, o.GetNamedString("error_description", string.Empty)); return false; }
                 string refresh = o.GetNamedString("refresh_token", string.Empty), scope = o.GetNamedString("scope", string.Empty);
                 if (refresh.Length == 0) { LastError = Lingua.T("A Google aceitou, mas não deu uma entrada que dure. Tenta outra vez.", "Google accepted, but did not give a lasting sign-in. Try again."); return false; }
-                await ChangeAsync(k => { k["refresh"] = JsonValue.CreateStringValue(refresh); k["scope"] = JsonValue.CreateStringValue(scope); k["which"] = JsonValue.CreateStringValue(Guid.NewGuid().ToString("N")); });
+                await ChangeAsync(k => { k["refresh"] = JsonValue.CreateStringValue(refresh); k["scope"] = JsonValue.CreateStringValue(scope); k.Remove("sub"); k["which"] = JsonValue.CreateStringValue(Guid.NewGuid().ToString("N")); });
                 Fresh(o);
                 return true;
             }

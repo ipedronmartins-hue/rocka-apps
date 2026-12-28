@@ -204,7 +204,7 @@ namespace Navegador
             if (want.Length > 0) Log.Write("lingua dos sites: " + want + ", " + SpeakTo(module, want));
             _run = GetProcAddress(module, "venetium_w10m_run");
             if (_run == IntPtr.Zero) return "o motor não tem venetium_w10m_run";
-            venetium_w10m_set_logger(Pin<LogFn>(line => { string s = Str(line); if (s.IndexOf("127.0.0.1:53682", StringComparison.Ordinal) >= 0 || s.IndexOf("accounts.google.com", StringComparison.Ordinal) >= 0) return; Log.Write(s); if (OnLine != null && s.StartsWith("download: ", StringComparison.Ordinal)) OnLine(s); }));
+            venetium_w10m_set_logger(Pin<LogFn>(line => { string s = Str(line); if (s.IndexOf("127.0.0.1:53682", StringComparison.Ordinal) >= 0 || s.IndexOf("accounts.google.com", StringComparison.Ordinal) >= 0) return; if (SiteConfig.Name != "Galeria" || s.StartsWith("download: ", StringComparison.Ordinal) || s.IndexOf("http", StringComparison.OrdinalIgnoreCase) < 0) Log.Write(s.StartsWith("download: ", StringComparison.Ordinal) && s.IndexOf(" -> ", StringComparison.Ordinal) > 0 ? "download: " + s.Substring(s.LastIndexOf(" -> ", StringComparison.Ordinal) + 4) : s); if (OnLine != null && s.StartsWith("download: ", StringComparison.Ordinal)) OnLine(s); }));
 
             IntPtr[] sink =
             {

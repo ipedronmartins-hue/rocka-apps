@@ -257,3 +257,16 @@ close	fermer
 {0} year ago	il y a {0} an
 {0} years ago	il y a {0} ans
 channel you follow	chaîne que tu suis
+Fewer boxes were ticked than before, so the sign-in you had was kept. Sign in again and leave everything ticked. If you do want to remove permissions, sign out first.	Moins de cases étaient cochées qu'avant, la connexion existante a donc été gardée. Reconnecte-toi et laisse tout coché. Pour retirer des autorisations, déconnecte-toi d'abord.
+not allowed yet	pas encore autorisé
+One sign-in for all our Google apps.	Une seule connexion pour toutes nos apps Google.
+only what our apps put there	seulement ce que nos apps y ont mis
+Calendar	Agenda
+Tasks	Tâches
+Contacts	Contacts
+Photos	Photos
+sign out in all the apps	se déconnecter de toutes les apps
+sign in again	se reconnecter
+Sign out in all?	Se déconnecter partout ?
+Gmail, Short, Stream and Cloud are left without the Google account. Nothing is deleted at Google.	Gmail, Short, Stream et Cloud restent sans le compte Google. Rien n'est supprimé chez Google.
+The file you gave before is only for YouTube and part of Drive. The rest needs one of the type "Desktop app", which then works for everything.	Le fichier donné ne sert que pour YouTube et une partie de Drive. Le reste demande un fichier de type "Desktop app", valable pour tout.

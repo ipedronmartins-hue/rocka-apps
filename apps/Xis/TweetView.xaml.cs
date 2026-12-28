@@ -21,8 +21,8 @@ namespace Xis
         public TweetView()
         {
             this.InitializeComponent();
-            DataContextChanged += (s, e) => { DrawText(); BuildGallery(); };
-            Loaded += (s, e) => DrawText();   // back from its own page, where a long post was opened out
+            DataContextChanged += (s, e) => { DrawText(); BuildGallery(); BuildPoll(); };
+            Loaded += (s, e) => { DrawText(); BuildPoll(); };   // back from its own page, where a long post was opened out
         }
 
         private DateTime _linkAt = DateTime.MinValue;
@@ -92,6 +92,65 @@ namespace Xis
                 cell.DoubleTapped += (s, e) => { e.Handled = true; };
                 Gallery.Children.Add(cell);
             }
+        }
+
+        // ---- a poll: its answers to touch, or, once voted or over, how many chose each ----
+
+        private void BuildPoll()
+        {
+            PollBox.Children.Clear();
+            Tweet t = Post;
+            Poll p = t == null ? null : t.Poll;
+            PollBox.Visibility = p == null ? Visibility.Collapsed : Visibility.Visible;
+            if (p == null) return;
+            bool open = p.Mine == 0 && !p.Over && !XApi.IsMine(t);   // one's own shows the votes, as on X
+            long most = 0;
+            foreach (Poll.Choice c in p.Choices) most = Math.Max(most, c.Votes);
+            for (int i = 0; i < p.Choices.Count; i++)
+            {
+                int choice = i + 1;
+                Poll.Choice c = p.Choices[i];
+                TextBlock label = new TextBlock { Text = c.Label, FontFamily = new FontFamily("Segoe UI"), FontSize = 15, TextWrapping = TextWrapping.Wrap };
+                if (open)
+                {
+                    Button b = new Button { Content = label, Style = (Style)Application.Current.Resources["W11Button"], HorizontalAlignment = HorizontalAlignment.Stretch, MinHeight = 40, BorderBrush = (Brush)Application.Current.Resources["Brand"], BorderThickness = new Thickness(1), Margin = new Thickness(0, 0, 0, 6), IsEnabled = !p.Voting };
+                    Windows.UI.Xaml.Automation.AutomationProperties.SetName(b, c.Label);
+                    b.Click += async (s, e) => await VoteAsync(t, choice);
+                    PollBox.Children.Add(b);
+                    continue;
+                }
+                int part = p.Percent(c);
+                Grid row = new Grid { Margin = new Thickness(0, 0, 0, 6), MinHeight = 34 };
+                row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(part, GridUnitType.Star) });
+                row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(100 - part, GridUnitType.Star) });
+                bool ahead = c.Votes == most && most > 0;
+                row.Children.Add(new Border { Background = (Brush)Application.Current.Resources[ahead ? "Brand" : "Muted"], Opacity = ahead ? 0.4 : 0.25, MinWidth = 4 });
+                if (ahead) label.FontWeight = Windows.UI.Text.FontWeights.SemiBold;
+                if (choice == p.Mine) label.Inlines.Add(new Run { Text = "  \uE73E", FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 13 });
+                Grid words = new Grid { Padding = new Thickness(10, 6, 10, 7) };
+                words.ColumnDefinitions.Add(new ColumnDefinition());
+                words.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+                words.Children.Add(label);
+                TextBlock number = new TextBlock { Text = part + "%", FontFamily = new FontFamily("Segoe UI"), FontSize = 15, FontWeight = label.FontWeight, Margin = new Thickness(10, 0, 0, 0) };
+                Grid.SetColumn(number, 1);
+                words.Children.Add(number);
+                Grid.SetColumnSpan(words, 2);
+                row.Children.Add(words);
+                PollBox.Children.Add(row);
+            }
+            PollBox.Children.Add(new TextBlock { Text = p.Foot, FontFamily = new FontFamily("Segoe UI"), FontSize = 14, Foreground = (Brush)Application.Current.Resources["Muted"], TextWrapping = TextWrapping.Wrap });
+        }
+
+        private async Task VoteAsync(Tweet t, int choice)
+        {
+            Poll p = t.Poll;
+            if (p == null || p.Voting) return;
+            p.Voting = true;
+            BuildPoll();
+            try { await XApi.VoteAsync(t, choice); }
+            catch (Exception ex) { Failed(ex); }
+            p.Voting = false;
+            if (Post == t) BuildPoll();   // the row may show another post by now
         }
 
         private static Border PlayGlyph()
@@ -226,7 +285,62 @@ namespace Xis
             MenuFlyoutItem who = new MenuFlyoutItem { Text = Rocka.Lang.L("perfil de @") + t.Handle };
             who.Click += (s, a) => Root.Navigate(typeof(ProfilePage), t.Handle);
             menu.Items.Add(who);
+            menu.Items.Add(new MenuFlyoutSeparator());
+            if (XApi.IsMine(t))
+            {
+                MenuFlyoutItem drop = new MenuFlyoutItem { Text = Rocka.Lang.L("apagar") };
+                drop.Click += async (s, a) => await DeleteAsync(t);
+                menu.Items.Add(drop);
+            }
+            else AddPerson(menu, t.AuthorId, t.Handle);
             try { menu.ShowAt(sender as FrameworkElement); } catch (Exception) { }
+        }
+
+        private static async Task DeleteAsync(Tweet t)
+        {
+            try
+            {
+                if (!await AskAsync(Rocka.Lang.L("Apagar a publicação?"), Rocka.Lang.L("Desaparece do X e não se pode recuperar."), Rocka.Lang.L("apagar"))) return;
+                await XApi.DeleteAsync(t);
+                Say(Rocka.Lang.L("Publicação apagada."));
+            }
+            catch (Exception ex) { Failed(ex); }
+        }
+
+        /// <summary>Silence and block, or their opposites, for one person: in a post's menu and in their page's.</summary>
+        internal static void AddPerson(MenuFlyout menu, string id, string handle)
+        {
+            bool muted = XApi.IsMuted(handle), blocked = XApi.IsBlocked(handle);
+            MenuFlyoutItem lists = new MenuFlyoutItem { Text = Rocka.Lang.L("pôr numa lista...") };
+            lists.Click += async (s, a) => await GroupsPage.ShowPersonAsync(id, handle);
+            menu.Items.Add(lists);
+            MenuFlyoutItem mute = new MenuFlyoutItem { Text = Rocka.Lang.L(muted ? "deixar de silenciar @" : "silenciar @") + handle };
+            mute.Click += async (s, a) =>
+            {
+                try { await XApi.MuteAsync(id, handle, !muted); Say(Rocka.Lang.L(muted ? "Volta a aparecer nas tuas listas." : "Silenciado: deixa de aparecer nas tuas listas, e não fica a saber.")); }
+                catch (Exception ex) { Failed(ex); }
+            };
+            menu.Items.Add(mute);
+            MenuFlyoutItem block = new MenuFlyoutItem { Text = Rocka.Lang.L(blocked ? "desbloquear @" : "bloquear @") + handle };
+            block.Click += async (s, a) => await BlockAsync(id, handle, !blocked);
+            menu.Items.Add(block);
+        }
+
+        internal static async Task BlockAsync(string id, string handle, bool on)
+        {
+            try
+            {
+                if (on && !await AskAsync(Rocka.Lang.L("Bloquear @") + handle + "?", Rocka.Lang.L("Deixam de se seguir um ao outro, e as publicações desta conta saem das tuas listas."), Rocka.Lang.L("bloquear"))) return;
+                await XApi.BlockAsync(id, handle, on);
+                Say(Rocka.Lang.L(on ? "Conta bloqueada." : "Conta desbloqueada."));
+            }
+            catch (Exception ex) { Failed(ex); }
+        }
+
+        internal static async Task<bool> AskAsync(string title, string what, string yes)
+        {
+            ContentDialog d = new ContentDialog { Title = title, Content = new TextBlock { Text = what, TextWrapping = TextWrapping.Wrap }, PrimaryButtonText = yes, SecondaryButtonText = Rocka.Lang.L("cancelar") };
+            return await d.ShowAsync() == ContentDialogResult.Primary;
         }
 
         // one touch on the picture opens the post (a video plays there); two touches like it, with the heart, as in the app

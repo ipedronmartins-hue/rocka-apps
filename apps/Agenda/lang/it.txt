@@ -173,3 +173,98 @@ The password does not open this backup.	La password non apre questo backup.
 This was kept by a newer version of this app. Update it first.	Questo è stato salvato da una versione più nuova dell'app. Prima aggiornala.
 The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Il registro del ripristino precedente è danneggiato e non si può più annullare. Scegli "va bene così" per continuare.
 One part was put back by another version of this app. Update it and try again.	Una parte è stata ripristinata da un'altra versione dell'app. Aggiornala e riprova.
+sign in with Google	accedi con Google
+Google account	account Google
+The Google sign-in ended. Sign in again.	L'accesso Google è scaduto. Accedi di nuovo.
+Google asks for a pause. Try again in a few minutes.	Google chiede una pausa. Riprova tra qualche minuto.
+Google refused the request (	Google ha rifiutato la richiesta (
+updated at	aggiornato alle
+remove	rimuovi
+Google does not know this client. Check that it is the right file and that the client is of the type "Desktop app". Touch sign in again to choose it again.	Google non conosce questo client. Controlla che sia il file giusto e che il client sia di tipo "Desktop app". Tocca di nuovo accedi per sceglierlo.
+Google refused. Most likely your project is in "Testing" and your email is not on its list. In Google Auth Platform > Audience, add it to "Test users" or publish the app. Then try again.	Google ha rifiutato. Probabilmente il progetto è in "Testing" e la tua email non è nella lista. In Google Auth Platform > Pubblico aggiungila a "Test users" o pubblica l'app. Poi riprova.
+The code expired or was used already. Touch sign in again for a new one.	Il codice è scaduto o già usato. Tocca di nuovo accedi per averne un altro.
+This client only takes the organisation's accounts. In Google Auth Platform > Audience, choose "External".	Questo client accetta solo account dell'organizzazione. In Google Auth Platform > Pubblico scegli "Esterno".
+An administrator's rule on this Google account blocks the app.	Una regola dell'amministratore di questo account Google blocca l'app.
+Google answered:	Google ha risposto:
+Google answered something unexpected (	Google ha risposto qualcosa di inatteso (
+Google accepted, but did not give a lasting sign-in. Try again.	Google ha accettato, ma senza un accesso duraturo. Riprova.
+Fewer boxes were ticked than before, so the sign-in you had was kept. Sign in again and leave everything ticked. If you do want to remove permissions, sign out first.	Erano spuntate meno caselle di prima, quindi è rimasto l'accesso che avevi. Accedi di nuovo e lascia tutto spuntato. Se vuoi togliere autorizzazioni, esci prima.
+To sign in with your email and password you need our browser, Metro (5.2.2 or newer). Install it and touch sign in again.	Per accedere con email e password serve il nostro browser, Metro (5.2.2 o successivo). Installalo e tocca di nuovo accedi.
+Sign in on Google's page, open in Metro, with your email and password, and leave everything ticked. At the end you come back here by yourself.	Accedi alla pagina di Google, aperta in Metro, con email e password, e lascia tutto spuntato. Alla fine torni qui da solo.
+If Google says it has not verified the app, that is because it is your own project: touch Advanced and go on. If Metro stops at a page that does not open, you need Metro 5.2.2 or newer.	Se Google dice di non aver verificato l'app, è perché è un tuo progetto: tocca Avanzate e continua. Se Metro si ferma su una pagina che non si apre, serve Metro 5.2.2 o successivo.
+Sign in with Google	Accedi con Google
+The sign-in did not finish. Try again.	L'accesso non è finito. Riprova.
+You are in, but without the permission this app needs. Sign in again and leave everything ticked on Google's page.	Sei dentro, ma senza il permesso che serve all'app. Accedi di nuovo e lascia tutto spuntato nella pagina di Google.
+not allowed yet	non ancora autorizzato
+One sign-in for all our Google apps.	Un solo accesso per tutte le nostre app Google.
+only what our apps put there	solo ciò che vi hanno messo le nostre app
+Calendar	Agenda
+Tasks	Attività
+Contacts	Contatti
+Photos	Foto
+sign out in all the apps	esci da tutte le app
+sign in again	accedi di nuovo
+Sign out in all?	Uscire da tutte?
+Gmail, Short, Stream and Cloud are left without the Google account. Nothing is deleted at Google.	Gmail, Short, Stream e Nuvola restano senza l'account Google. Su Google non si cancella nulla.
+sign out	esci
+stay	resta
+The file you gave before is only for YouTube and part of Drive. The rest needs one of the type "Desktop app", which then works for everything.	Il file dato vale solo per YouTube e parte di Drive. Per il resto ne serve uno di tipo "Desktop app", che vale per tutto.
+Just this once, Google asks for your own client. If you have the .json file, open it here.	Solo questa volta Google chiede un tuo client. Se hai il file .json, aprilo qui.
+open Google's file (.json)	apri il file di Google (.json)
+Google client	client Google
+next	avanti
+that is not the client's. Choose another	non è quello del client. Scegline un altro
+read: touch next	letto: tocca avanti
+To get it, on a PC, at console.cloud.google.com:	Per averlo, su un PC, su console.cloud.google.com:
+Scan it with another phone's camera and accept there.	Inquadralo con la fotocamera di un altro telefono e accetta lì.
+waiting for you to accept	in attesa che tu accetti
+sign in on this phone	accedi su questo telefono
+The code is copied: paste it on the page, accept and come back.	Il codice è copiato: incollalo nella pagina, accetta e torna.
+The code expired. Touch sign in again.	Il codice è scaduto. Tocca di nuovo accedi.
+tasks	attività
+show done	mostra completate
+connect Google Calendar	collega Google Calendar
+remove from this phone	togli da questo telefono
+has a day	ha un giorno
+list	elenco
+This changed at Google meanwhile. Their version is here now: look at it and try again.	Nel frattempo è cambiato su Google. Ora qui c'è la loro versione: guardala e riprova.
+This is no longer at Google.	Questo non è più su Google.
+Still to enable in your project, at console.cloud.google.com > APIs & services > Library: the	Da attivare nel tuo progetto, su console.cloud.google.com > API e servizi > Libreria:
+The permission is missing. Sign in with Google again and leave everything ticked.	Manca il permesso. Accedi di nuovo con Google e lascia tutto selezionato.
+Google does not let you change this.	Google non ti lascia cambiare questo.
+You are not signed in to Google.	Non hai effettuato l'accesso a Google.
+The Google account changed halfway. Refresh again.	L'account Google è cambiato a metà. Aggiorna di nuovo.
+updating from Google…	aggiornamento da Google…
+One calendar did not come:	Un calendario non è arrivato:
+Google did not answer:	Google non ha risposto:
+They come from a month ago to six months ahead, and show in the phone's Calendar too. They update when you open this app.	Vanno da un mese fa a sei mesi avanti e si vedono anche nel Calendario del telefono. Si aggiornano quando apri questa app.
+Bring your Google calendars to the phone. You can see them, and make and change events here.	Porta i tuoi calendari Google sul telefono. Qui puoi vederli, e creare e modificare eventi.
+view only	solo lettura
+Touch refresh to apply.	Tocca aggiorna per applicare.
+Google is on the phone already	Google è già sul telefono
+One of the accounts in Windows already brings a Google calendar. If you connect here too, the events show twice. To use this one, turn off the calendar of that account in accounts and calendars.	Uno degli account di Windows porta già un calendario Google. Se colleghi anche qui, gli eventi compaiono due volte. Per usare questo, disattiva il calendario di quell'account in account e calendari.
+connect here too	collega anche qui
+Remove the Google calendars?	Togliere i calendari Google?
+They leave only this phone. Everything stays at Google.	Escono solo da questo telefono. Su Google resta tutto.
+Your Google Tasks lists, to see, tick and add to.	Le tue liste di Google Tasks, da vedere, spuntare e ampliare.
+The tasks did not come:	Le attività non sono arrivate:
+Nothing to do. Touch + to add a task.	Niente da fare. Tocca + per aggiungere un'attività.
+hide done	nascondi completate
+Not ticked	Non spuntata
+new task	nuova attività
+task	attività
+Delete this task?	Eliminare questa attività?
+Google did not answer in time. It may have been saved: look at the list before trying again.	Google non ha risposto in tempo. Forse è stato salvato: guarda l'elenco prima di riprovare.
+This changes only this day of the series.	Cambia solo questo giorno della serie.
+The guests are not told.	Gli invitati non vengono avvisati.
+sending to Google…	invio a Google…
+It leaves Google too.	Esce anche da Google.
+only this day	solo questo giorno
+the whole series	tutta la serie
+mark as not done	segna come da fare
+mark as done	segna come completata
+late	in ritardo
+The connection failed halfway: Google may have it or not.	La connessione è caduta a metà: Google potrebbe averlo o no.
+Google's answer came damaged. Try again.	La risposta di Google è arrivata danneggiata. Riprova.
+The notes have formatting: change them on Google's site.	Le note hanno una formattazione: modificale sul sito di Google.
+It is saved at Google. Here you only see events from a month ago to six months ahead: this one shows when its time comes.	È salvato su Google. Qui vedi solo eventi da un mese fa a sei mesi avanti: questo comparirà a suo tempo.

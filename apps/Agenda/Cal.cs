@@ -26,6 +26,11 @@ namespace Agenda
         public bool Repeats;
         public DateTimeOffset Instance;   // the start of this occurrence, for a series
 
+        // one of a Google calendar this app brings (GoogleCal.cs)
+        internal GEv Google;
+        internal string GoogleCalendar;
+        internal bool GoogleWrite;
+
         // a day's header in the list
         public string DayTitle { get; set; }
         public bool IsDay { get { return DayTitle != null; } }
@@ -93,9 +98,35 @@ namespace Agenda
             if (_mine != null) return _mine;
             // the backup asks with the app closed: nobody opened the calendar before
             if (_own == null && (!await OpenAsync() || _own == null)) throw new InvalidOperationException(Rocka.Falhas.T("O telemóvel não deu acesso ao calendário.", "The phone gave no access to the calendar."));
-            IReadOnlyList<AppointmentCalendar> list = await _own.FindAppointmentCalendarsAsync();
-            _mine = list.FirstOrDefault() ?? await _own.CreateAppointmentCalendarAsync("Agenda");
+            // Google's calendars live beside it (GoogleCal.cs): it is written down which one is "only on this phone", and none of theirs ever takes its place
+            var kept = Windows.Storage.ApplicationData.Current.LocalSettings.Values;
+            List<AppointmentCalendar> list = (await _own.FindAppointmentCalendarsAsync(FindAppointmentCalendarsOptions.IncludeHidden)).Where(c => !GoogleCal.IsGoogle(c)).ToList();
+            string known = kept["cal-meu"] as string;
+            _mine = list.FirstOrDefault(c => c.LocalId == known) ?? list.FirstOrDefault() ?? await _own.CreateAppointmentCalendarAsync("Agenda");
+            kept["cal-meu"] = _mine.LocalId;
             return _mine;
+        }
+
+        internal static async Task<string> LocalIdAsync() { return (await MineAsync()).LocalId; }
+
+        internal static async Task<AppointmentStore> StoreAsync()
+        {
+            if (!await OpenAsync() || _own == null) throw new InvalidOperationException(Rocka.Falhas.T("O telemóvel não deu acesso ao calendário.", "The phone gave no access to the calendar."));
+            return _own;
+        }
+
+        /// <summary>The calendars the phone's own accounts bring: not this app's.</summary>
+        internal static async Task<List<AppointmentCalendar>> OfThePhoneAsync()
+        {
+            HashSet<string> ours = new HashSet<string>((await (await StoreAsync()).FindAppointmentCalendarsAsync(FindAppointmentCalendarsOptions.IncludeHidden)).Select(c => c.LocalId));
+            return (await _all.FindAppointmentCalendarsAsync()).Where(c => !ours.Contains(c.LocalId)).ToList();
+        }
+
+        internal static async Task<Appointment> GetAsync(Ev e)
+        {
+            if (e.Google == null) return await GetMineAsync(e.Id);
+            AppointmentCalendar c = await (await StoreAsync()).GetAppointmentCalendarAsync(e.CalendarId);
+            return c == null ? null : await c.GetAppointmentAsync(e.Id);
         }
 
 #if DEBUG
@@ -130,7 +161,7 @@ namespace Agenda
             Dictionary<string, AppointmentCalendar> cals = new Dictionary<string, AppointmentCalendar>();
             foreach (AppointmentCalendar c in await _all.FindAppointmentCalendarsAsync()) cals[c.LocalId] = c;
             AppointmentCalendar mine = await MineAsync();
-            FindAppointmentsOptions o = new FindAppointmentsOptions { MaxCount = 500 };
+            FindAppointmentsOptions o = new FindAppointmentsOptions { MaxCount = 1500 };
             foreach (string p in new[] { AppointmentProperties.Subject, AppointmentProperties.Location, AppointmentProperties.StartTime, AppointmentProperties.Duration,
                 AppointmentProperties.AllDay, AppointmentProperties.Details, AppointmentProperties.Reminder, AppointmentProperties.Recurrence, AppointmentProperties.OriginalStartTime })
                 o.FetchProperties.Add(p);
@@ -159,6 +190,7 @@ namespace Agenda
                     CalColor = c != null ? c.DisplayColor : Colors.Gray
                 });
             }
+            await GoogleCal.MarkAsync(result);
             return result.OrderBy(e => e.AllDay ? 0 : 1).ThenBy(e => e.Start).OrderBy(e => e.Day).ToList();
 #endif
         }

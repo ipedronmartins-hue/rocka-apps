@@ -8,13 +8,13 @@ using Windows.UI.Xaml.Navigation;
 namespace Xis
 {
     // A search, newest first. Opened with "from:handle" when a person's picture is touched: their own posts; with a Trend, what
-    // is being said about it, the most liked first; with Saved, the owner's saved posts.
+    // is being said about it, the most liked first; with Saved, the owner's saved posts; with a Group, a list's or a community's posts.
     public sealed partial class SearchPage : Page
     {
         private Feed _feed;
         private object _shows;   // what this page was opened with: the Back button finds it as it was left
 
-        public SearchPage() { this.InitializeComponent(); NavigationCacheMode = NavigationCacheMode.Enabled; }
+        public SearchPage() { this.InitializeComponent(); NavigationCacheMode = NavigationCacheMode.Enabled; Rocka.Lang.SetSkip(HeadText, true); Status.RegisterPropertyChangedCallback(TextBlock.TextProperty, (d, p) => Status.Visibility = Status.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed); }
 
         protected override void OnNavigatedTo(NavigationEventArgs e)
         {
@@ -27,16 +27,67 @@ namespace Xis
             Status.Text = Box.Text = string.Empty;
             SiteLink.Visibility = Visibility.Collapsed;
             Trend trend = e.Parameter as Trend;
+            _group = e.Parameter as Group;
             string q = e.Parameter as string;
-            Box.Visibility = trend == null && q != Saved ? Visibility.Visible : Visibility.Collapsed;
-            Head.Visibility = trend != null || q == Saved ? Visibility.Visible : Visibility.Collapsed;
-            HeadText.Text = trend != null ? trend.Name : Rocka.Lang.L("guardados");
-            HeadLine.Text = trend != null ? trend.Line ?? string.Empty : string.Empty;
+            Box.Visibility = trend == null && _group == null && q != Saved ? Visibility.Visible : Visibility.Collapsed;
+            Head.Visibility = trend != null || _group != null || q == Saved ? Visibility.Visible : Visibility.Collapsed;
+            HeadText.Text = trend != null ? trend.Name : _group != null ? _group.Name : Rocka.Lang.L("guardados");
+            HeadLine.Text = trend != null ? trend.Line ?? string.Empty : _group != null ? _group.Line : string.Empty;
             HeadLine.Visibility = HeadLine.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
-            if (trend != null) Run(c => XApi.SearchAsync(trend.Query, c, true), "Nada encontrado.", SiteOf(trend.Query));
+            ShowCommunity();
+            if (_group != null) { Group g = _group; Run(c => XApi.GroupPostsAsync(g, c), "Nada para mostrar.", "https://x.com/i/" + (g.Community ? "communities/" : "lists/") + g.Id); if (g.Community) AskCommunity(g); }
+            else if (trend != null) Run(c => XApi.SearchAsync(trend.Query, c, true), "Nada encontrado.", SiteOf(trend.Query));
             else if (q == Saved) Run(XApi.BookmarksAsync, "Ainda não guardaste nada.", "https://x.com/i/bookmarks");
             else if (!string.IsNullOrEmpty(q)) { Box.Text = q; Run(c => XApi.SearchAsync(q, c), "Nada encontrado.", SiteOf(q)); }
             else Box.Focus(FocusState.Programmatic);
+        }
+
+        private Group _group;
+
+        // in it: post there, or leave. Not in it: join (X takes posts only from those who are in)
+        private void ShowCommunity()
+        {
+            CommunityRow.Visibility = _group != null && _group.Community && _group.Member != null ? Visibility.Visible : Visibility.Collapsed;
+            if (CommunityRow.Visibility == Visibility.Collapsed) return;
+            PostButton.Visibility = _group.Member == true ? Visibility.Visible : Visibility.Collapsed;
+            JoinButton.Content = Rocka.Lang.L(_group.Member == true ? "sair da comunidade" : "entrar na comunidade");
+            JoinButton.IsEnabled = true;
+        }
+
+        private async void AskCommunity(Group g)
+        {
+            try { await XApi.AskCommunityAsync(g); } catch (Exception) { return; }   // the posts are there all the same
+            if (_group != g) return;
+            HeadLine.Text = g.Line;
+            ShowCommunity();
+        }
+
+        private async void Post_Click(object sender, RoutedEventArgs e)
+        {
+            Group g = _group;
+            Feed feed = _feed;
+            if (g != null && await Compose.ShowAsync(null, s => { if (_group == g) Status.Text = s ?? string.Empty; }, null, null, null, g) && feed != null) await feed.RefreshAsync(false);
+        }
+
+        private async void Join_Click(object sender, RoutedEventArgs e)
+        {
+            Group g = _group;
+            if (g == null) return;
+            bool on = g.Member != true;
+            JoinButton.IsEnabled = false;
+            try
+            {
+                if (!on && !await TweetView.AskAsync(Rocka.Lang.L("Sair da comunidade?"), g.Name, Rocka.Lang.L("sair da comunidade"))) return;
+                await XApi.JoinAsync(g, on);
+                if (_group == g) Status.Text = string.Empty;
+            }
+            catch (Exception ex)
+            {
+                XException x = ex as XException;
+                if (x != null && x.NeedsLogin) { App.ToLogin(); return; }
+                if (_group == g) Status.Text = Rocka.Falhas.Say(ex);
+            }
+            finally { if (_group == g) ShowCommunity(); }
         }
 
         private void Box_KeyDown(object sender, KeyRoutedEventArgs e)

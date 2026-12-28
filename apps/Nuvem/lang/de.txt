@@ -126,3 +126,37 @@ The newspapers	Die Zeitungen
 The Windows 10 Mobile community	Die Windows-10-Mobile-Community
 Made by Rocka, not for profit.	Von Rocka gemacht, ohne Gewinn.
 close	schließen
+folder	Ordner
+someone else's	von jemand anderem
+This document is too large for Google to give as a PDF. Open it on the site.	Dieses Dokument ist zu groß, um es als PDF zu holen. Öffne es auf der Website.
+Whoever shared this does not let you do that.	Wer das geteilt hat, erlaubt dir das nicht.
+show more	mehr anzeigen
+search	suchen
+search the Drive	Drive durchsuchen
+my Drive	mein Drive
+recent	Zuletzt
+shared	geteilt
+see the whole Drive	das ganze Drive sehen
+Nothing found with those words.	Mit diesen Wörtern nichts gefunden.
+Nobody has shared anything with you.	Niemand hat etwas mit dir geteilt.
+This folder is empty.	Dieser Ordner ist leer.
+The photos and files you send from the phone stay in your Google Drive, and here you see the folders you have there.	Fotos und Dateien, die du vom Handy sendest, bleiben in deinem Google Drive, und hier siehst du deine Ordner dort.
+Whoever shared this folder does not let you put anything here.	Wer diesen Ordner geteilt hat, lässt dich hier nichts ablegen.
+open as PDF	als PDF öffnen
+save on the phone as PDF	als PDF auf dem Handy speichern
+open on the site	auf der Seite öffnen
+The folder and everything in it go to your Google Drive's bin, where they stay for 30 days.	Der Ordner und alles darin kommen in den Papierkorb deines Google Drive und bleiben dort 30 Tage.
+Fewer boxes were ticked than before, so the sign-in you had was kept. Sign in again and leave everything ticked. If you do want to remove permissions, sign out first.	Es war weniger angekreuzt als zuvor, daher blieb deine bisherige Anmeldung. Melde dich noch einmal an und lass alles angekreuzt. Willst du Rechte entfernen, melde dich zuerst ab.
+not allowed yet	noch nicht erlaubt
+One sign-in for all our Google apps.	Eine Anmeldung für alle unsere Google-Apps.
+only what our apps put there	nur was unsere Apps dort abgelegt haben
+Calendar	Kalender
+Tasks	Aufgaben
+Contacts	Kontakte
+Photos	Fotos
+sign out in all the apps	in allen Apps abmelden
+sign in again	erneut anmelden
+Sign out in all?	Überall abmelden?
+Gmail, Short, Stream and Cloud are left without the Google account. Nothing is deleted at Google.	Gmail, Short, Stream und Cloud sind dann ohne Google-Konto. Bei Google wird nichts gelöscht.
+The file you gave before is only for YouTube and part of Drive. The rest needs one of the type "Desktop app", which then works for everything.	Die bisherige Datei gilt nur für YouTube und einen Teil von Drive. Für den Rest braucht es eine vom Typ "Desktop app", die dann für alles gilt.
+The Google account changed meanwhile. Choose again what to send.	Das Google-Konto hat inzwischen gewechselt. Wähle noch einmal, was du senden willst.

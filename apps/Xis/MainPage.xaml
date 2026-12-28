@@ -132,6 +132,9 @@
                         <Button Style="{StaticResource HubLink}" Content="o meu perfil" Click="Me_Click" />
                         <Button Style="{StaticResource HubLink}" Content="procurar" Click="Search_Click" />
                         <Button Style="{StaticResource HubLink}" Content="guardados" Click="Saved_Click" />
+                        <Button Style="{StaticResource HubLink}" Content="listas" Click="Lists_Click" />
+                        <Button Style="{StaticResource HubLink}" Content="comunidades" Click="Communities_Click" />
+                        <Button Style="{StaticResource HubLink}" Content="contas" Click="Accounts_Click" />
                         <Button Style="{StaticResource HubLink}" Content="mudar o meu @" Click="ChangeHandle_Click" />
                         <Button Style="{StaticResource HubLink}" Content="definições" Click="Settings_Click" />
                         <Button Style="{StaticResource HubLink}" Content="primeiros passos" Click="Steps_Click" />

@@ -52,11 +52,11 @@ namespace Xis
                     if (!text.Contains(link)) text = (text.Length > 0 ? text + " " : string.Empty) + link;
                 }
                 if (text.Length > 280) text = text.Substring(0, 280);
-                Windows.Storage.StorageFile photo = null;
+                var files = new System.Collections.Generic.List<Windows.Storage.StorageFile>();
                 if (op.Data.Contains(Windows.ApplicationModel.DataTransfer.StandardDataFormats.StorageItems))
-                    foreach (var item in await op.Data.GetStorageItemsAsync()) if (photo == null) photo = item as Windows.Storage.StorageFile;
+                    foreach (var item in await op.Data.GetStorageItemsAsync()) if (item is Windows.Storage.StorageFile) files.Add((Windows.Storage.StorageFile)item);
                 op.ReportStarted();
-                bool sent = await Compose.ShowAsync(null, m => say.Text = m ?? string.Empty, text, null, photo);
+                bool sent = await Compose.ShowAsync(null, m => say.Text = m ?? string.Empty, text, null, files);
                 if (!sent && say.Text.Length > 0) return;   // X said no: the reason stays in sight, nothing was posted
                 say.Text = sent ? "Publicado no X." : string.Empty;
                 op.ReportCompleted();

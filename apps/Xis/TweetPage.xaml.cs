@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Linq;
 using System.Threading.Tasks;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
@@ -30,6 +31,7 @@ namespace Xis
             string id = given != null ? given.Id : (args != null ? args.Id : e.Parameter as string);
             if (string.IsNullOrEmpty(id)) { Status.Text = "Publicação não encontrada."; return; }
             ShowsId = id;
+            XApi.Changed -= Sift; XApi.Changed += Sift;
             _items.Clear();
             if (given != null) { _post = given; given.FirstReply = false; given.Expand(); _items.Add(given); PlayVideo(given); }
             await LoadAsync(given);
@@ -86,9 +88,27 @@ namespace Xis
 
         private void Add(Tweet t, bool reply)
         {
-            if (!_ids.Add(t.Id)) return;
+            if (XApi.Hidden(t) || !_ids.Add(t.Id)) return;
             if (reply && _replies++ == 0) t.FirstReply = true;
             _items.Add(t);
+        }
+
+        // a post taken down leaves this page too (with it, when it is the one shown); so do the answers of someone silenced or blocked
+        private void Sift()
+        {
+            if (_gone) return;
+            if (XApi.IsDeleted(ShowsId)) { if (Frame.CanGoBack) Frame.GoBack(); else Frame.Navigate(typeof(MainPage)); return; }
+            for (int i = _items.Count - 1; i >= 0; i--)
+            {
+                Tweet t = _items[i];
+                if (t.Id == ShowsId || !XApi.Hidden(t)) continue;
+                bool reply = _items.Take(i).Any(x => x.Id == ShowsId);
+                _items.RemoveAt(i);
+                if (!reply) continue;
+                _replies = Math.Max(0, _replies - 1);
+                if (t.FirstReply && i < _items.Count) { Tweet next = _items[i]; next.FirstReply = true; _items.RemoveAt(i); _items.Insert(i, next); }   // the heading goes to the next one
+            }
+            if (!_loading) Tell(null);
         }
 
         private async Task NextAsync()
@@ -136,6 +156,8 @@ namespace Xis
             if (fresh.Liked != shown.Liked) { shown.SetLiked(fresh.Liked); shown.Likes = fresh.Likes; }
             if (fresh.Reposted != shown.Reposted) { shown.SetReposted(fresh.Reposted); shown.Reposts = fresh.Reposts; }
             if (fresh.VideoUrl != null) shown.VideoUrl = fresh.VideoUrl;
+            if (fresh.Poll != null && !(shown.Poll != null && (shown.Poll.Voting || shown.Poll.Mine > 0 && fresh.Poll.Mine == 0))) shown.Poll = fresh.Poll;   // a vote made while this was asked stays
+            if (!string.IsNullOrEmpty(fresh.AuthorId)) shown.AuthorId = fresh.AuthorId;
             return shown;
         }
 
@@ -150,6 +172,7 @@ namespace Xis
         protected override void OnNavigatedFrom(NavigationEventArgs e)
         {
             _gone = true;
+            XApi.Changed -= Sift;
             Video.Stop();
             Video.Source = null;   // the video and its memory go with the page
         }

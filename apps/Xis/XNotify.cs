@@ -59,6 +59,7 @@ namespace Xis
         {
             if (!XApi.SignedIn) return "sem sessão";
             XApi.Restore();
+            int session = XApi.Session;
             int[] now = await XApi.BadgeAsync();
             var values = ApplicationData.Current.LocalSettings.Values;
             int lastN = values["seenN"] is int ? (int)values["seenN"] : 0, lastD = values["seenD"] is int ? (int)values["seenD"] : 0;
@@ -70,6 +71,7 @@ namespace Xis
                 try
                 {
                     System.Collections.Generic.List<Notif> list = await XApi.NotificationsAsync();
+                    if (session != XApi.Session) return "a conta mudou";
                     _lastTexts = list.Take(3).Select(x => x.Text).ToList();
                     for (int i = 0; i < Math.Min(fresh, list.Count); i++)
                     {
@@ -81,6 +83,7 @@ namespace Xis
                     }
                 }
                 catch (Exception) { }
+                if (session != XApi.Session) return "a conta mudou";   // told of one account, an answer would go in the other's name
                 if (!told) Toast("notif", now[0] == 1 ? "1 notificação nova" : now[0] + Rocka.Lang.L(" notificações novas"), null, null, "notifications");
             }
             if (now[1] > lastD || showAlways && now[1] > 0) Toast("dm", now[1] == 1 ? "1 mensagem por ler" : now[1] + Rocka.Lang.L(" mensagens por ler"), null, null, "messages");
@@ -94,6 +97,9 @@ namespace Xis
             Badge(now[0] + now[1]);
             return now[0] + " notificações, " + now[1] + " mensagens";
         }
+
+        /// <summary>Another account comes in: what was told of the last one goes.</summary>
+        public static void Forget() { _lastTexts = new System.Collections.Generic.List<string>(); MarkSeen(); }
 
         /// <summary>Seen in the app: the next look toasts only what comes after.</summary>
         public static void MarkSeen()

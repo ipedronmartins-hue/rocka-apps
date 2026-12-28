@@ -11,7 +11,27 @@ namespace Xis
     // the two cookies, in a text file put on the phone (read, kept in the vault, and the file deleted) or typed. No password is involved.
     public sealed partial class LoginPage : Page
     {
+        /// <summary>Parameter that keeps the account in use and signs in another one besides it.</summary>
+        public const string Add = "add";
+        private bool _adding;
+
         public LoginPage() { this.InitializeComponent(); }
+
+        // the session in use ended or was closed: the other accounts kept here are one touch away
+        protected override void OnNavigatedTo(Windows.UI.Xaml.Navigation.NavigationEventArgs e)
+        {
+            _adding = (e.Parameter as string) == Add;
+            KeptPanel.Children.Clear();
+            if (!_adding)
+                foreach (OtherAccount a in XApi.OtherAccounts())
+                {
+                    OtherAccount to = a;
+                    Button b = new Button { Content = Rocka.Lang.L("mudar para ") + to.Label, HorizontalAlignment = HorizontalAlignment.Stretch, Margin = new Thickness(0, 0, 0, 8) };
+                    b.Click += (s, x) => { try { XApi.SwitchTo(to); } catch (Exception ex) { Hint.Text = Rocka.Falhas.Say(ex); return; } Enter(); };
+                    KeptPanel.Children.Add(b);
+                }
+            KeptPanel.Visibility = KeptPanel.Children.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        }
 
         // the steps as plain text, so they can be sent to the PC (mail, OneDrive, notes...); shown only when the user taps the button
         private void ShareSteps_Click(object sender, RoutedEventArgs e)
@@ -43,8 +63,9 @@ namespace Xis
                     Hint.Text = "Não encontrei auth_token e ct0 nesse ficheiro. Cada um numa linha: auth_token=... e ct0=...";
                     return;
                 }
+                Keep(auth, ct0);
+                Enter();   // at once: nothing of the last account has time to come back
                 try { await file.DeleteAsync(StorageDeleteOption.PermanentDelete); } catch (Exception) { }   // the session does not stay lying around
-                Finish(auth, ct0);
             }
             catch (Exception ex) { Hint.Text = "Não consegui ler o ficheiro: " + Rocka.Falhas.Say(ex); }
         }
@@ -63,13 +84,18 @@ namespace Xis
         {
             string auth = AuthBox.Text.Trim().Trim('"'), ct0 = Ct0Box.Text.Trim().Trim('"');
             if (auth.Length < 20 || ct0.Length < 20) { Hint.Text = "Os dois valores são longos (dezenas de letras e números). Confirma que copiaste os certos."; return; }
-            Finish(auth, ct0);
+            try { Keep(auth, ct0); } catch (Exception ex) { Hint.Text = Rocka.Falhas.Say(ex); return; }
+            Enter();
         }
 
-        private void Finish(string auth, string ct0)
+        private void Keep(string auth, string ct0)
         {
-            XApi.SaveSession(auth, ct0);
+            XApi.AddSession(auth, ct0, _adding);
             XApi.Log("sessão guardada");
+        }
+
+        private void Enter()
+        {
             Frame.Navigate(typeof(MainPage));
             Frame.BackStack.Clear();
         }

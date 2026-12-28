@@ -7,9 +7,11 @@
     <Page.BottomAppBar>
         <CommandBar x:Name="Bar">
             <AppBarButton Icon="Add" Label="novo" Click="New_Click" />
-            <AppBarButton Icon="GoToToday" Label="hoje" Click="Today_Click" />
+            <AppBarButton x:Name="TodayButton" Icon="GoToToday" Label="hoje" Click="Today_Click" />
             <AppBarButton Icon="Refresh" Label="atualizar" Click="Refresh_Click" />
+            <AppBarButton x:Name="DoneButton" Icon="Accept" Label="ver feitas" Visibility="Collapsed" Click="Done_Click" />
             <CommandBar.SecondaryCommands>
+                <AppBarButton Label="Google Calendar" Click="Google_Click" />
                 <AppBarButton Label="abrir o Calendário do telemóvel" Click="OpenSystem_Click" />
                 <AppBarButton Label="contas e calendários" Click="Accounts_Click" />
                 <AppBarButton Label="aspeto" Click="Aspeto_Click" />
@@ -84,6 +86,37 @@
                     </ListView>
                 </Grid>
             </PivotItem>
+            <PivotItem Header="tarefas">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                    <ComboBox x:Name="TLists" HorizontalAlignment="Stretch" Visibility="Collapsed" DisplayMemberPath="Name" SelectionChanged="TLists_SelectionChanged" AutomationProperties.Name="lista" />
+                    <ListView x:Name="Tasks" Grid.Row="1" Margin="0,8,0,0" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Task_Click">
+                        <ListView.ItemContainerStyle>
+                            <Style TargetType="ListViewItem">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                <Setter Property="Padding" Value="0" />
+                                <Setter Property="MinHeight" Value="48" />
+                            </Style>
+                        </ListView.ItemContainerStyle>
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="{Binding Inset}" Background="Transparent">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="48" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                    <Button Content="{Binding Tick}" FontFamily="Segoe MDL2 Assets" FontSize="20" Width="48" Height="48" Padding="0" Background="Transparent" BorderThickness="0" Foreground="{StaticResource Brand}" Click="Tick_Click" AutomationProperties.Name="{Binding TickName}" />
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Opacity="{Binding Ink}" Margin="4,6,0,6">
+                                        <TextBlock Text="{Binding Shown}" TextDecorations="{Binding Strike}" FontFamily="Segoe UI" FontSize="17" TextWrapping="Wrap" MaxLines="3" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding Below}" Visibility="{Binding BelowVisibility}" Style="{StaticResource Caption}" TextTrimming="CharacterEllipsis" MaxLines="1" />
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                    <StackPanel Grid.Row="1" VerticalAlignment="Top">
+                        <TextBlock x:Name="TStatus" Visibility="Collapsed" Style="{StaticResource Caption}" FontSize="15" TextWrapping="Wrap" Margin="0,12" />
+                        <Button x:Name="TSign" Visibility="Collapsed" Style="{StaticResource BrandButton}" Content="entrar com a Google" HorizontalAlignment="Stretch" MinHeight="44" Click="TSign_Click" />
+                    </StackPanel>
+                </Grid>
+            </PivotItem>
         </Pivot>
 
         <!-- one event -->
@@ -126,6 +159,41 @@
                     <TextBlock x:Name="EdStatus" Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,0,0,8" />
                     <Button Style="{StaticResource BrandButton}" Content="guardar" HorizontalAlignment="Stretch" MinHeight="44" Margin="0,0,0,8" Click="EdSave_Click" />
                     <Button Style="{StaticResource W11Button}" Content="cancelar" HorizontalAlignment="Stretch" MinHeight="44" Click="EdCancel_Click" />
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- the person's Google calendars -->
+        <Grid x:Name="Google" Visibility="Collapsed" Background="{ThemeResource RkSolid}">
+            <ScrollViewer VerticalScrollBarVisibility="Hidden">
+                <StackPanel Padding="16,24,16,16">
+                    <TextBlock Text="Google Calendar" FontFamily="Segoe UI" FontWeight="SemiLight" FontSize="24" />
+                    <TextBlock x:Name="GWho" Style="{StaticResource Caption}" Margin="0,4,0,0" TextTrimming="CharacterEllipsis" />
+                    <TextBlock x:Name="GText" FontFamily="Segoe UI" FontSize="15" TextWrapping="Wrap" Margin="0,12,0,8" />
+                    <StackPanel x:Name="GRows" />
+                    <TextBlock x:Name="GStatus" Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,8,0,16" />
+                    <Button x:Name="GStart" Style="{StaticResource BrandButton}" Content="ligar ao Google Calendar" HorizontalAlignment="Stretch" MinHeight="44" Margin="0,0,0,8" Click="GStart_Click" />
+                    <Button x:Name="GNow" Visibility="Collapsed" Style="{StaticResource BrandButton}" Content="atualizar" HorizontalAlignment="Stretch" MinHeight="44" Margin="0,0,0,8" Click="GNow_Click" />
+                    <Button Style="{StaticResource W11Button}" Content="conta Google" HorizontalAlignment="Stretch" MinHeight="44" Margin="0,0,0,8" Click="GAccount_Click" />
+                    <Button x:Name="GStop" Visibility="Collapsed" Style="{StaticResource W11Button}" Content="tirar deste telemóvel" HorizontalAlignment="Stretch" MinHeight="44" Margin="0,0,0,8" Click="GStop_Click" />
+                    <Button Style="{StaticResource W11Button}" Content="fechar" HorizontalAlignment="Stretch" MinHeight="44" Click="GClose_Click" />
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- one task, new or changed -->
+        <Grid x:Name="TaskBox" Visibility="Collapsed" Background="{ThemeResource RkSolid}">
+            <ScrollViewer VerticalScrollBarVisibility="Hidden">
+                <StackPanel Padding="16,24,16,16">
+                    <TextBlock x:Name="TkHead" FontFamily="Segoe UI" FontWeight="SemiLight" FontSize="24" Margin="0,0,0,12" />
+                    <TextBox x:Name="TkTitle" Header="o quê" PlaceholderText="título" MaxLength="1024" Margin="0,0,0,12" />
+                    <CheckBox x:Name="TkHasDay" Content="tem dia marcado" Checked="TkHasDay_Changed" Unchecked="TkHasDay_Changed" />
+                    <DatePicker x:Name="TkDay" Visibility="Collapsed" HorizontalAlignment="Stretch" Margin="0,4,0,0" AutomationProperties.Name="dia" />
+                    <TextBox x:Name="TkNotes" Header="notas" AcceptsReturn="True" TextWrapping="Wrap" MaxLength="8000" MinHeight="80" Margin="0,12,0,12" />
+                    <TextBlock x:Name="TkStatus" Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,0,0,8" />
+                    <Button x:Name="TkSave" Style="{StaticResource BrandButton}" Content="guardar" HorizontalAlignment="Stretch" MinHeight="44" Margin="0,0,0,8" Click="TkSave_Click" />
+                    <Button x:Name="TkDelete" Style="{StaticResource W11Button}" Content="apagar" HorizontalAlignment="Stretch" MinHeight="44" Margin="0,0,0,8" Click="TkDelete_Click" />
+                    <Button Style="{StaticResource W11Button}" Content="cancelar" HorizontalAlignment="Stretch" MinHeight="44" Click="TkCancel_Click" />
                 </StackPanel>
             </ScrollViewer>
         </Grid>

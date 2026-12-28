@@ -28,7 +28,10 @@
                         <Border BorderBrush="{ThemeResource W11Base}" BorderThickness="3" CornerRadius="40">
                             <ui:Face x:Name="Face" Size="72" />
                         </Border>
-                        <Button x:Name="FollowButton" Grid.Column="2" Style="{StaticResource W11Button}" MinWidth="110" VerticalAlignment="Bottom" Visibility="Collapsed" Click="Follow_Click" />
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Bottom">
+                            <Button x:Name="FollowButton" Style="{StaticResource W11Button}" MinWidth="110" Visibility="Collapsed" Click="Follow_Click" />
+                            <Button x:Name="PersonButton" Style="{StaticResource IconButton}" Content="&#xE712;" AutomationProperties.Name="mais" Visibility="Collapsed" Click="Person_Click" />
+                        </StackPanel>
                     </Grid>
                     <StackPanel Margin="16,8,16,0">
                         <StackPanel Orientation="Horizontal">

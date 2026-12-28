@@ -24,6 +24,8 @@ namespace Xis
         public bool OnlySite;
         /// <summary>The line fell after a post was sent: it may be up. Never told as "not sent", or it would be written twice.</summary>
         public bool Unsure;
+        /// <summary>The line failed, and X said nothing: worth trying again as it is.</summary>
+        public bool Offline;
         internal static XException Site() { return new XException(Rocka.Lang.L("O X só deixa fazer isto no site dele.")) { OnlySite = true }; }
         public XException(string message, bool needsLogin = false) : base(message) { NeedsLogin = needsLogin; }
     }
@@ -55,6 +57,9 @@ namespace Xis
         public string QuoteHandle { get; set; }
         public string QuoteId { get; set; }
         public string QuotePhotoUrl { get; set; }
+        /// <summary>X's number for the author (empty in lists kept by older versions).</summary>
+        public string AuthorId { get; set; }
+        public Poll Poll { get; set; }
         /// <summary>All the pictures and videos (up to 4); the first is also PhotoUrl / VideoUrl.</summary>
         public List<MediaItem> Media = new List<MediaItem>();
         public ImageSource QuotePhoto { get { return Img(QuotePhotoUrl, 240); } }
@@ -83,7 +88,7 @@ namespace Xis
         public Visibility QuoteVisibility { get { return string.IsNullOrEmpty(QuoteText) ? Visibility.Collapsed : Visibility.Visible; } }
         public Visibility ReplyToVisibility { get { return string.IsNullOrEmpty(ReplyTo) ? Visibility.Collapsed : Visibility.Visible; } }
         public Visibility VerifiedVisibility { get { return Verified ? Visibility.Visible : Visibility.Collapsed; } }
-        public string RepostLine { get { return RepostedBy + " republicou"; } }
+        public string RepostLine { get { return RepostedBy + Rocka.Lang.L(" republicou"); } }
         public string ReplyLine { get { return Rocka.Lang.L("em resposta a @") + ReplyTo; } }
         public string QuoteHead { get { return "@" + QuoteHandle; } }
         public string At { get { return "@" + Handle + " · " + XApi.Ago(Time); } }
@@ -186,6 +191,18 @@ namespace Xis
         public bool Verified, FollowedByMe, FollowsMe;
     }
 
+    /// <summary>A picture, a GIF or a video on its way to X.</summary>
+    public sealed class Upload
+    {
+        public Windows.Storage.Streams.IBuffer Bytes;   // a photo, made ready in memory
+        public StorageFile File;                        // a GIF or a video, read piece by piece
+        public string Mime, Category;
+        public bool Temporary;                          // the file is our own copy
+        public string Sent;                             // all its bytes are there, X has not finished with it: a second try goes on from here
+        public bool Closed;                             // X was told that was all
+        public string Id;                               // set once it is up: a second try does not send it again
+    }
+
     public sealed class TweetPage<T>
     {
         public List<T> Items = new List<T>();
@@ -194,7 +211,7 @@ namespace Xis
 
     // X's own web API, with the owner's own session (the cookies of a sign-in made in the app's sign-in page). The password is never seen
     // or kept here: only the two session cookies, in the phone's vault. Nothing secret is ever written to the log.
-    internal static class XApi
+    internal static partial class XApi
     {
         // the public key of X's own web client, the same for everyone who opens x.com
         private const string Bearer = "AAAAAAAAAAAAAAAAAAAAANRILgAAAAAAnNwIzUejRCOuH5E6I8xnZz4puTs%3D1Zv7ttfk8LF81IUq16cHjhLTvJu4FA33AGWWjCpTnA";
@@ -235,11 +252,19 @@ namespace Xis
                     Id = i == 0 && focal != null ? focal : seed + i, Text = texts[i % 5], Name = who[i % 5], Handle = who[i % 5].Split(' ')[0].ToLowerInvariant(), Time = DateTimeOffset.UtcNow.AddMinutes(-7 * (i + 1)),
                     Likes = i == 0 ? 103000 : 412 * (i + 1), Reposts = i == 0 ? 2900 : 38, Replies = i == 0 ? 211 : 12, Views = i == 0 ? 378000 : 41200, Verified = i == 1, RepostedBy = i == 2 ? "Ana" : null, QuoteText = i == 4 ? "A frase de outra pessoa." : null, QuoteHandle = "outra", QuoteId = "q"
                 };
+                if (i == 2) t.Poll = FakePoll(1);
+                if (i == 0 && seed == "seguir") { t.Poll = FakePoll(0); p.Items.Add(t); continue; }
                 if (i % 3 == 0) { t.PhotoUrl = FakePicture(i / 3); t.PhotoRatio = 0.62; t.Media.Add(new MediaItem { Url = FakePicture(i / 3), Ratio = 0.62 }); }
                 if (i == 1) for (int k = 0; k < 3; k++) t.Media.Add(new MediaItem { Url = FakeImage, Ratio = 1 });
                 p.Items.Add(t);
             }
             return p;
+        }
+        private static Poll FakePoll(int mine)
+        {
+            Poll p = ToPoll(JsonObject.Parse("{\"rest_id\":\"card://1\",\"legacy\":{\"name\":\"poll3choice_text_only\",\"url\":\"card://1\",\"binding_values\":[" + string.Join(",", new[] { "choice1_label:Dormir até tarde", "choice1_count:612", "choice2_label:Ir ver o mar, mesmo a chover", "choice2_count:389", "choice3_label:Nada disto", "choice3_count:103",
+                "end_datetime_utc:" + DateTimeOffset.UtcNow.AddHours(5.5).ToString("yyyy-MM-ddTHH:mm:ssZ"), "selected_choice:" + mine }.Select(v => "{\"key\":\"" + v.Split(':')[0] + "\",\"value\":{\"type\":\"STRING\",\"string_value\":\"" + v.Substring(v.IndexOf(':') + 1) + "\"}}")) + "]}}"));
+            return UnpackPoll(JsonObject.Parse(PackPoll(p).Stringify()));   // through the kept list's own form too
         }
         // the shape X answers with: first the post alone with "more replies" behind a cursor, then the replies in their modules
         private static JsonObject FakeDetail(string id, string cursor)
@@ -297,7 +322,7 @@ namespace Xis
         /// <summary>The cookies of a sign-in (from the page or typed): kept in the vault and handed to the connection.</summary>
         public static void SaveSession(string authToken, string ct0)
         {
-            ApplicationData.Current.LocalSettings.Values.Remove("myHandle");   // maybe another account
+            Leave();   // maybe another account
             _noScripts = _trendsMoved = false;   // and X may give this one the site it did not give the last
             _lastDiscover = DateTime.MinValue;
             foreach (string f in new[] { "following-v2.json", "foryou-v2.json" })   // and the timelines kept were the last one's
@@ -332,15 +357,27 @@ namespace Xis
             return null;
         }
 
-        public static void SignOut()
+        // another account may come next: nothing of this one stays in memory, on Start, in the action centre (an answer given from there
+        // would go in the next one's name) or in the connection
+        private static void Leave()
         {
-            ApplicationData.Current.LocalSettings.Values.Remove("myHandle");   // another account may come next
-            // nothing of this account stays on Start
+            _session++;
+            ApplicationData.Current.LocalSettings.Values.Remove("myHandle");
+            Muted.Clear(); Blocked.Clear(); Deleted.Clear();
             System.Threading.Tasks.Task clearTile = Rocka.LiveTile.ShowAsync(new List<Rocka.TileItem>());
             try { Windows.UI.Notifications.BadgeUpdateManager.CreateBadgeUpdaterForApplication().Clear(); } catch (Exception) { }
+            XNotify.Forget();
+            ApplicationData.Current.LocalSettings.Values.Remove("seenN");
+            ApplicationData.Current.LocalSettings.Values.Remove("seenD");
+            System.Threading.Tasks.Task shared = Rocka.Formatos.ForgetAsync("x");   // what the lock, Social and the Cortana show of it
+            foreach (HttpCookie c in Filter.CookieManager.GetCookies(Site).ToList()) Filter.CookieManager.DeleteCookie(c);
+        }
+
+        public static void SignOut()
+        {
+            Compose.DropDraft(); Leave();
             PasswordVault vault = new PasswordVault();
             foreach (string n in new[] { "auth_token", "ct0" }) { try { vault.Remove(vault.Retrieve(Vault, n)); } catch (Exception) { } }
-            foreach (HttpCookie c in Filter.CookieManager.GetCookies(Site).ToList()) Filter.CookieManager.DeleteCookie(c);
             System.Threading.Tasks.Task step = Rocka.Passos.MarkAsync("x", "x.entrar", false);
         }
 
@@ -375,9 +412,36 @@ namespace Xis
             { "SearchTimeline", "vLHjqbDv7TPFMBkIIO1nOA" }, { "TweetDetail", "dQDdKtt882nl-Km98FJGSQ" },
             { "FavoriteTweet", "lI07N6Otwv1PhnEgXILM7A" }, { "UnfavoriteTweet", "ZYKSe-w7KEslx3JhSIk5LA" },
             { "CreateRetweet", "mbRO74GrOvSfRcJnlMapnQ" }, { "DeleteRetweet", "ZyZigVsNiFO6v1dEks1eWg" },
-            { "CreateTweet", "l4hk8uVGvR-a8kzQ4nOhPA" }, { "ViewerBadgeCounts", "I7FbT7Bfw_If9nT5q6PUQQ" },
-            { "GenericTimelineById", "UToImY30uYcerTaw8gu21w" }
+            { "CreateTweet", "l4hk8uVGvR-a8kzQ4nOhPA" }, { "DeleteTweet", "nxpZCY2K-I6QoFHAHeojFQ" }, { "ViewerBadgeCounts", "I7FbT7Bfw_If9nT5q6PUQQ" },
+            { "GenericTimelineById", "UToImY30uYcerTaw8gu21w" },
+            // from two public lists of X's operations, as of 23 Dec 2026 (fa0311/TwitterInternalAPIDocument and fa0311/twitter-openapi)
+            { "ListsManagementPageTimeline", "-FupKF05Ug3TnndpCupGbQ" }, { "ListLatestTweetsTimeline", "7yT614JXCjkdG42WhigQ6A" }, { "ListOwnerships", "eV0Od3Yr3hqw0WOGw9PnqA" },
+            { "ListAddMember", "-Kf1YVC1rNKkPvPFk7YXZw" }, { "ListRemoveMember", "_2o1-wSMWGFSi5HUscn1Hw" }, { "CreateList", "zdGzorOEOslDL4XEbe2INw" },
+            { "CommunitiesMembershipsTimeline", "_C_LBOOkiibB3ruX40FrCw" }, { "CommunitiesMainPageTimeline", "bOf38Oa42nBd_U24yJNd2w" }, { "CommunitiesSearchQuery", "HKgnJbw10TZW41Na4ToaSw" },
+            { "CommunityQuery", "-ElI1vg3dYbttVMhBhGdLw" }, { "CommunityTweetsTimeline", "vg996pAgb55qJhjvxOu18g" }, { "JoinCommunity", "3jItWhb1PKC9lute3hWWXA" }, { "LeaveCommunity", "0qehtlwzUschfhKTAv0lKQ" },
+            { "UserByScreenName", "AMIBMjtxEEATh4z8V9GtRg" }, { "UserTweets", "mN2hRhHZqFTDnh7vOo1O7A" }, { "UserTweetsAndReplies", "JttRpZ1SFc67ffAiIdivOw" }, { "UserMedia", "o3AFZstutfMe1EMu7T_Rqg" },
+            { "Bookmarks", "-o3LMml9J5Q8INq3-2dxlw" }, { "CreateBookmark", "aoDbu3RHznuiSkQ9aNM67Q" }, { "DeleteBookmark", "Wlmlj2-xzyS1GN3a6cj-mQ" }, { "NotificationsTimeline", "zKYZSMsrh_LCHnDFT0R8zw" }
         };
+
+        // the ids the same operations also go by: X serves more than one for a while. Tried, in turn, when it says it does not know ours
+        private static readonly Dictionary<string, string[]> Spares = new Dictionary<string, string[]>
+        {
+            { "DeleteTweet", new[] { "VaenaVgh5q5ih7kvyVjgtg" } }, { "ListsManagementPageTimeline", new[] { "63hg1vX6Dhom1I4fAMqWyQ", "47170qwZCt5aFo9cBwFoNA" } },
+            { "ListLatestTweetsTimeline", new[] { "nw_39EewhGYUhqzNkxURYw", "HjsWc-nwwHKYwHenbHm-tw" } }, { "ListOwnerships", new[] { "8D-dnHD-K-cvlTwACRgdGw" } },
+            { "CommunitiesMembershipsTimeline", new[] { "QXo-eKTsvhpCyFotNz2u6g" } }, { "CommunitiesMainPageTimeline", new[] { "4-4iuIdaLPpmxKnA3mr2LA" } }, { "CommunitiesSearchQuery", new[] { "daVUkhfHn7-Z8llpYVKJSw" } },
+            { "CommunityQuery", new[] { "lUBKrilodgg9Nikaw3cIiA" } }, { "CommunityTweetsTimeline", new[] { "JhsGXFV-T74ynIxE1c15gg", "mhwSsmub4JZgHcs0dtsjrw" } },
+            { "JoinCommunity", new[] { "xZQLbDwbI585YTG0QIpokw" } }, { "LeaveCommunity", new[] { "OoS6Kd4-noNLXPZYHtygeA" } },
+            { "UserTweets", new[] { "7_KBXBpG0zBPRN6UCIV0-w" } }, { "UserTweetsAndReplies", new[] { "bnsYxFljT6y98rFwiGr3fw" } }, { "UserMedia", new[] { "QWOimofaocjeRda7Tm5pNA" } },
+            { "Bookmarks", new[] { "fjf5b5Lu82lYMSBRhppK2g" } }, { "NotificationsTimeline", new[] { "XANkUc-HLIcCl8q85rGC2A" } }
+        };
+
+        private static string SpareAfter(string op, string id)
+        {
+            string[] others;
+            if (!Spares.TryGetValue(op, out others)) return null;
+            int at = Array.IndexOf(others, id) + 1;   // the first one, after any id that is not among them
+            return at < others.Length ? others[at] : null;
+        }
 
         private static string IdOf(string op)
         {
@@ -502,14 +566,16 @@ namespace Xis
 
         public static int RateLeft = 99;
 
-        private static async Task<JsonObject> GraphAsync(string op, JsonObject variables, bool post, bool features = true, int attempt = 0)
+        private static async Task<JsonObject> GraphAsync(string op, JsonObject variables, bool post, bool features = true, int attempt = 0, string tryId = null, int session = 0)
         {
+            if (session == 0) session = _session;
             if (!SignedIn) throw new XException("Entra na tua conta.", true);
             Restore();
-            string id = IdOf(op);
+            string id = tryId ?? IdOf(op);
             if (id == null) { await DiscoverAsync(); id = IdOf(op); }
             if (id == null) { Log(op + ": sem id"); throw XException.Site(); }
 
+            Same(session);   // the search for the id takes its time
             string path = "https://x.com/i/api/graphql/" + id + "/" + op;
             HttpRequestMessage r;
             if (post)
@@ -538,11 +604,12 @@ namespace Xis
             catch (Exception ex)
             {
                 Log(op + ": sem ligação " + ex.HResult.ToString("X"));
-                if (op == "CreateTweet" && !Rocka.Falhas.NeverLeft(ex)) throw new XException(Rocka.Lang.L("Não sei se foi: a ligação falhou a meio. Vê no X antes de repetir.")) { Unsure = true };
+                if (Once(op) && !Rocka.Falhas.NeverLeft(ex)) throw Doubt();
                 throw new XException("Sem ligação ao X.");
             }
             finally { r.Dispose(); }
 
+            Same(session);
             string left;
             if (res.Headers.TryGetValue("x-rate-limit-remaining", out left)) int.TryParse(left, out RateLeft);
             int code = (int)res.StatusCode;
@@ -550,26 +617,47 @@ namespace Xis
 
             if (code == 401 || (code == 403 && (text.Contains("\"code\":32") || text.Contains("\"code\":89") || text.Contains("\"code\":353"))))
             {
-                if (code == 403 && text.Contains("\"code\":353") && attempt == 0) return await GraphAsync(op, variables, post, features, attempt + 1);   // a renewed ct0: once more
+                if (code == 403 && text.Contains("\"code\":353") && attempt == 0) return await GraphAsync(op, variables, post, features, attempt + 1, tryId, session);   // a renewed ct0: once more
                 if (SignedIn) Rocka.Passos.Session("x", "x.entrar", false);
                 throw new XException("A sessão do X terminou. Entra outra vez.", true);
             }
-            if (code == 400 && LearnFeatures(text) && attempt < 2) return await GraphAsync(op, variables, post, features, attempt + 1);
+            if (code == 400 && LearnFeatures(text) && attempt < 2) return await GraphAsync(op, variables, post, features, attempt + 1, tryId, session);
             if (code == 404 || text.Contains("GRAPHQL_VALIDATION_FAILED"))
             {
                 // the operation has another id now, or X answers this one only to its own site. The id we have is never dropped:
                 // with the site written anew (Dec 2026) there may be none to put in its place
-                if (attempt == 0) { await DiscoverAsync(); if (IdOf(op) != id) return await GraphAsync(op, variables, post, features, attempt + 1); }
+                if (tryId == null && attempt == 0) { await DiscoverAsync(); if (IdOf(op) != id) return await GraphAsync(op, variables, post, features, attempt + 1, null, session); }
+                string spare = SpareAfter(op, id);
+                if (spare != null) return await GraphAsync(op, variables, post, features, 0, spare, session);
                 throw XException.Site();
             }
             if (code == 403 && text.Trim().Length < 4) throw XException.Site();   // refused with no reason given
             if (code == 429) throw new XException("O X pediu uma pausa (demasiados pedidos). Tenta daqui a uns minutos.");
             JsonObject root;
-            if (!JsonObject.TryParse(text, out root)) throw new XException("O X respondeu algo inesperado (" + code + ").");
+            if (Once(op) && code >= 500) throw Doubt();
+            if (!JsonObject.TryParse(text, out root)) throw Once(op) && res.IsSuccessStatusCode ? Doubt() : new XException("O X respondeu algo inesperado (" + code + ").");
             if (!res.IsSuccessStatusCode && !root.ContainsKey("data")) throw new XException("O X recusou (" + code + "): " + FirstError(root));
+            if (tryId != null) KnownIds[op] = id;   // this one works: asked first from now on
             if (SignedIn) Rocka.Passos.Session("x", "x.entrar", true);   // not the late answer of an account just signed out
             return root;
         }
+
+        // what would be there twice if asked again after a doubt
+        private static bool Once(string op) { return op == "CreateTweet" || op == "CreateList"; }
+
+        public static int Session { get { return _session; } }
+
+        // Asked in one account's name and the account changed meanwhile: nothing more is done with it. A late answer may also have put its
+        // own cookies over the new account's, so those are set again
+        private static void Same(int session)
+        {
+            if (session == _session) return;
+            foreach (HttpCookie c in Filter.CookieManager.GetCookies(Site).ToList()) Filter.CookieManager.DeleteCookie(c);
+            Restore();
+            throw new XException(Rocka.Lang.L("A conta mudou entretanto."));
+        }
+
+        private static XException Doubt() { return new XException(Rocka.Lang.L("Não sei se foi: a ligação falhou a meio. Vê no X antes de repetir.")) { Unsure = true }; }
 
         // Each request goes as the app's own: X's site also signs its requests, and what asks for that signature is left to the site (XException.OnlySite)
         private static void AddHeaders(HttpRequestMessage r)
@@ -713,6 +801,8 @@ namespace Xis
             string name, handle; bool verified;
             t.AvatarUrl = UserOf(r, out name, out handle, out verified);
             t.Name = name; t.Handle = handle; t.Verified = verified;
+            t.AuthorId = Str(Path(r, "core", "user_results", "result"), "rest_id");
+            t.Poll = ToPoll(Obj(r, "card"));
 
             string text = Str(Path(r, "note_tweet", "note_tweet_results", "result"), "text");   // a long post
             if (text.Length == 0) text = Str(legacy, "full_text");
@@ -757,6 +847,42 @@ namespace Xis
                 if (q != null) { t.QuoteText = q.Text.Length > 0 ? q.Text : "…"; t.QuoteHandle = q.Handle; t.QuoteId = q.Id; t.QuotePhotoUrl = q.PhotoUrl; }
             }
             return t.Id.Length > 0 ? t : null;
+        }
+
+        // a poll comes as the post's card: "poll2choice_text_only", its answers and votes among the card's values
+        private static Poll ToPoll(JsonObject card)
+        {
+            JsonObject c = Obj(card, "legacy") ?? card;
+            string name = Str(c, "name");
+            if (!Regex.IsMatch(name, "^poll[2-4]choice")) return null;
+            Poll p = new Poll { CardName = name, CardUri = Str(c, "url") };
+            if (p.CardUri.Length == 0) p.CardUri = Str(card, "rest_id");
+            Dictionary<string, JsonObject> values = CardValues(c);
+            Func<string, string> s = k => { JsonObject v; return values.TryGetValue(k, out v) ? Str(v, "string_value") : string.Empty; };
+            for (int i = 1; i <= 4; i++)
+            {
+                string label = s("choice" + i + "_label");
+                if (label.Length == 0) break;
+                long n; long.TryParse(s("choice" + i + "_count"), out n);
+                p.Choices.Add(new Poll.Choice { Label = System.Net.WebUtility.HtmlDecode(label), Votes = n });
+            }
+            int mine; if (int.TryParse(s("selected_choice"), out mine) && mine <= p.Choices.Count) p.Mine = Math.Max(0, mine);
+            JsonObject final;
+            p.Final = values.TryGetValue("counts_are_final", out final) && Bool(final, "boolean_value");
+            DateTimeOffset ends;
+            if (DateTimeOffset.TryParse(s("end_datetime_utc"), CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out ends)) p.Ends = ends;
+            return p.Choices.Count >= 2 ? p : null;
+        }
+
+        // a list of { key, value } in a timeline, an object by key in the answer to a vote
+        private static Dictionary<string, JsonObject> CardValues(JsonObject c)
+        {
+            Dictionary<string, JsonObject> values = new Dictionary<string, JsonObject>();
+            JsonArray list = Arr(c, "binding_values");
+            if (list != null) foreach (IJsonValue v in list) { JsonObject o = v.ValueType == JsonValueType.Object ? v.GetObject() : null; JsonObject one = Obj(o, "value"); if (one != null) values[Str(o, "key")] = one; }
+            JsonObject byKey = Obj(c, "binding_values");
+            if (byKey != null) foreach (KeyValuePair<string, IJsonValue> kv in byKey) if (kv.Value.ValueType == JsonValueType.Object) values[kv.Key] = kv.Value.GetObject();
+            return values;
         }
 
         // the author: X moved these fields in 2025 (core / avatar), older answers keep them in legacy
@@ -913,6 +1039,7 @@ namespace Xis
         {
             if (!SignedIn) throw new XException("Entra na tua conta.", true);
             Restore();
+            int session = _session;
             using (HttpRequestMessage r = new HttpRequestMessage(HttpMethod.Get, new Uri("https://x.com" + path + query)))
             {
                 AddHeaders(r);
@@ -923,6 +1050,7 @@ namespace Xis
                         res = await Http.SendRequestAsync(r).AsTask(limit.Token);
                 }
                 catch (Exception) { throw new XException("Sem ligação ao X."); }
+                Same(session);
                 int code = (int)res.StatusCode;
                 Log(what + ": " + code);
                 JsonObject root;   // a 401 here says nothing of the session: only the main queries decide that it ended
@@ -977,39 +1105,122 @@ namespace Xis
             if (Arr(r, "errors") != null && !HasErrorCode(r, 327)) throw new XException(FirstError(r));   // 327: already reposted
         }
 
-        /// <summary>A new post, or a reply when replyTo is given. quote: the post it cites; photo: a JPEG that goes with it.</summary>
-        public static async Task PostAsync(string text, string replyTo, Tweet quote = null, Windows.Storage.Streams.IBuffer photo = null)
+        /// <summary>A new post, or a reply when replyTo is given. quote: the post it cites; files: up to four photos, or one video or GIF.</summary>
+        public static async Task PostAsync(string text, string replyTo, Tweet quote = null, IList<Upload> files = null, Action<string> say = null, Group community = null, string poll = null, int session = 0)
         {
+            if (session == 0) session = _session;
+            Same(session);   // never in another's name
             JsonArray pictures = new JsonArray();
-            if (photo != null) pictures.Add(Vars("media_id", await UploadPhotoAsync(photo), "tagged_users", new JsonArray()));
+            if (files != null)
+                foreach (Upload f in files)
+                {
+                    if (f.Id == null) f.Id = await UploadAsync(f, files.Count, files.IndexOf(f), say ?? (s => { }));
+                    pictures.Add(Vars("media_id", f.Id, "tagged_users", new JsonArray()));
+                }
+            if (say != null) say(Rocka.Lang.L("a enviar..."));
             JsonObject media = Vars("media_entities", pictures, "possibly_sensitive", false);
-            JsonObject v = Vars("tweet_text", text, "dark_request", false, "media", media, "semantic_annotation_ids", new JsonArray());
+            JsonObject v = Vars("tweet_text", text.Replace("\r\n", "\n").Replace('\r', '\n'), "dark_request", false, "media", media, "semantic_annotation_ids", new JsonArray());
             if (replyTo != null) v["reply"] = Vars("in_reply_to_tweet_id", replyTo, "exclude_reply_user_ids", new JsonArray());
             if (quote != null) v["attachment_url"] = JsonValue.CreateStringValue("https://x.com/" + quote.Handle + "/status/" + quote.Id);
-            JsonObject r = await GraphAsync("CreateTweet", v, true);
-            if (Arr(r, "errors") != null && Path(r, "data", "create_tweet") == null) throw new XException(FirstError(r));
+            if (poll != null) v["card_uri"] = JsonValue.CreateStringValue(poll);
+            if (community != null) { v["semantic_annotation_ids"] = new JsonArray { Vars("entity_id", community.Id, "group_id", "8", "domain_id", "31") }; v["broadcast"] = JsonValue.CreateBooleanValue(false); }
+            JsonObject r = await GraphAsync("CreateTweet", v, true, true, 0, null, session);
+            JsonObject made = Path(r, "data", "create_tweet", "tweet_results", "result");
+            if (Str(made, "rest_id").Length > 0 || Str(Obj(made, "tweet"), "rest_id").Length > 0) return;
+            if (Arr(r, "errors") != null) throw new XException(FirstError(r));
+            throw new XException(Rocka.Lang.L("O X não confirmou a publicação. Vê no X antes de repetir.")) { Unsure = true };   // answered, with no post in it
         }
 
-        // a photo goes up in three steps (its size, its bytes, done) and comes back as a number the post then carries
-        private static async Task<string> UploadPhotoAsync(Windows.Storage.Streams.IBuffer jpeg)
+        // A file goes up in steps (its size, its bytes in pieces, done) and comes back as a number the post then carries.
+        // After a video or a GIF, X still takes a while to make it its own: the post waits for that.
+        private const uint PieceSize = 2 * 1024 * 1024;
+
+        private static async Task<string> UploadAsync(Upload u, int count, int index, Action<string> say)
         {
             const string Where = "https://upload.x.com/i/media/upload.json?command=";
-            JsonObject r = await UploadStepAsync(Where + "INIT&total_bytes=" + jpeg.Length + "&media_type=image%2Fjpeg&media_category=tweet_image", null, 30);
-            string id = Str(r, "media_id_string");
-            if (id.Length == 0) throw new XException(Rocka.Lang.L("O X não aceitou a fotografia."));
-            HttpMultipartFormDataContent form = new HttpMultipartFormDataContent();
-            form.Add(new HttpBufferContent(jpeg), "media", "blob");
-            await UploadStepAsync(Where + "APPEND&media_id=" + id + "&segment_index=0", form, 120);   // the bytes: a slow phone network has its time
-            await UploadStepAsync(Where + "FINALIZE&media_id=" + id, null, 30);
-            return id;
+            bool video = u.Category == "tweet_video";
+            string refused = Rocka.Lang.L(video ? "O X não aceitou o vídeo." : u.File != null ? "O X não aceitou o GIF." : "O X não aceitou a fotografia.");
+            string doing = Rocka.Lang.L("a enviar...") + (count > 1 ? " " + (index + 1) + "/" + count : string.Empty);
+            say(doing);
+            if (u.Sent == null) await SendBytesAsync(u, Where, refused, doing, say);
+            string id = u.Sent;
+            try
+            {
+                JsonObject r;
+                if (u.Closed) r = await StatusAsync(Where, id, refused);
+                else { r = await UploadStepAsync(HttpMethod.Post, Where + "FINALIZE&media_id=" + id, null, 60, refused); u.Closed = true; }
+                DateTime until = DateTime.UtcNow.AddMinutes(6);
+                for (JsonObject work = Obj(r, "processing_info"); work != null; work = Obj(r, "processing_info"))
+                {
+                    string state = Str(work, "state");
+                    if (state == "succeeded") break;
+                    if (state == "failed") { string why = Str(Obj(work, "error"), "message"); throw new XException(refused + (why.Length > 0 ? " (" + why + ")" : string.Empty)); }
+                    if (DateTime.UtcNow > until) throw new XException(refused);
+                    say(Rocka.Lang.L("o X está a tratar do ficheiro..."));
+                    await Task.Delay(TimeSpan.FromSeconds(Math.Max(1, Math.Min(15, Num(work, "check_after_secs")))));
+                    r = await StatusAsync(Where, id, refused);
+                }
+                return id;
+            }
+            catch (XException ex) { if (!ex.Offline) { u.Sent = null; u.Closed = false; } throw; }   // refused: a second try sends it anew
         }
 
-        private static async Task<JsonObject> UploadStepAsync(string url, IHttpContent content, int seconds)
+        // asked again a few times when the line fails: the file is already there
+        private static async Task<JsonObject> StatusAsync(string where, string id, string refused)
+        {
+            for (int attempt = 0; ; attempt++)
+            {
+                try { return await UploadStepAsync(HttpMethod.Get, where + "STATUS&media_id=" + id, null, 30, refused); }
+                catch (XException ex) { if (!ex.Offline || attempt >= 5) throw; }
+                await Task.Delay(3000);
+            }
+        }
+
+        private static async Task SendBytesAsync(Upload u, string Where, string refused, string doing, Action<string> say)
+        {
+            ulong size = u.File == null ? u.Bytes.Length : (await u.File.GetBasicPropertiesAsync()).Size;
+            JsonObject r = await UploadStepAsync(HttpMethod.Post, Where + "INIT&total_bytes=" + size + "&media_type=" + Uri.EscapeDataString(u.Mime) + "&media_category=" + u.Category, null, 30, refused);
+            string id = Str(r, "media_id_string");
+            if (id.Length == 0) throw new XException(refused);
+            if (u.File == null) await PieceAsync(Where, id, 0, u.Bytes, refused);
+            else
+                using (Windows.Storage.Streams.IRandomAccessStream from = await u.File.OpenReadAsync())
+                {
+                    int n = 0;
+                    for (ulong at = 0; at < size; n++)
+                    {
+                        // read anew each time: a video is never whole in memory
+                        Windows.Storage.Streams.IBuffer piece = await from.ReadAsync(new Windows.Storage.Streams.Buffer(PieceSize), PieceSize, Windows.Storage.Streams.InputStreamOptions.None);
+                        if (piece.Length == 0) throw new XException(refused);
+                        await PieceAsync(Where, id, n, piece, refused);
+                        at += piece.Length;
+                        say(doing + " " + (int)(100 * at / size) + "%");
+                    }
+                }
+            u.Sent = id;
+        }
+
+        // one piece, tried again once: over a phone's network a single fault must not lose the whole video
+        private static async Task PieceAsync(string where, string id, int n, Windows.Storage.Streams.IBuffer bytes, string refused)
+        {
+            for (int attempt = 0; ; attempt++)
+            {
+                HttpMultipartFormDataContent form = new HttpMultipartFormDataContent();
+                form.Add(new HttpBufferContent(bytes), "media", "blob");
+                try { await UploadStepAsync(HttpMethod.Post, where + "APPEND&media_id=" + id + "&segment_index=" + n, form, 120, refused); return; }   // a slow phone network has its time
+                catch (XException ex) { if (ex.NeedsLogin || attempt > 0) throw; }
+                await Task.Delay(1500);
+            }
+        }
+
+        private static async Task<JsonObject> UploadStepAsync(HttpMethod how, string url, IHttpContent content, int seconds, string refused)
         {
             if (!SignedIn) throw new XException("Entra na tua conta.", true);
             Restore();
-            using (HttpRequestMessage r = new HttpRequestMessage(HttpMethod.Post, new Uri(url)) { Content = content })
+            int session = _session;
+            using (HttpRequestMessage r = new HttpRequestMessage(how, new Uri(url)))
             {
+                if (content != null) r.Content = content;
                 AddHeaders(r);
                 HttpResponseMessage res;
                 try
@@ -1017,13 +1228,124 @@ namespace Xis
                     using (System.Threading.CancellationTokenSource limit = new System.Threading.CancellationTokenSource(TimeSpan.FromSeconds(seconds)))
                         res = await Http.SendRequestAsync(r).AsTask(limit.Token);
                 }
-                catch (Exception) { throw new XException("Sem ligação ao X."); }
+                catch (Exception) { throw new XException("Sem ligação ao X.") { Offline = true }; }
+                Same(session);
                 int code = (int)res.StatusCode;
-                Log("fotografia: " + code);
+                Log("ficheiro: " + code);
                 JsonObject root;
                 if (!JsonObject.TryParse(await Utf8Async(res), out root)) root = new JsonObject();   // the bytes are answered with nothing at all
-                if (!res.IsSuccessStatusCode) throw new XException(Rocka.Lang.L("O X não aceitou a fotografia.") + " (" + code + ")");
+                if (!res.IsSuccessStatusCode) throw new XException(refused + " (" + code + ")");
                 return root;
+            }
+        }
+
+        // ---- one's own post taken down, and a vote ----
+
+        /// <summary>Posts taken down here: X's lists may still bring them for a while.</summary>
+        private static readonly HashSet<string> Deleted = new HashSet<string>();
+        public static bool IsDeleted(string id) { return id != null && Deleted.Contains(id); }
+
+        public static bool IsMine(Tweet t)
+        {
+            if (t == null) return false;
+#if DEBUG
+            if (Fake) return t.Handle == "joana";
+#endif
+            if (!string.IsNullOrEmpty(t.AuthorId) && t.AuthorId == MyId) return true;   // X does not always say whose session it is: the name then
+            return MyHandle.Length > 0 && string.Equals(t.Handle, MyHandle, StringComparison.OrdinalIgnoreCase);
+        }
+
+        public static async Task DeleteAsync(Tweet t)
+        {
+#if DEBUG
+            if (!Fake)
+#endif
+            {
+                JsonObject r = await GraphAsync("DeleteTweet", Vars("tweet_id", t.Id, "dark_request", false), true, false);
+                if (Arr(r, "errors") != null && !HasErrorCode(r, 144)) throw new XException(FirstError(r));   // 144: already gone
+            }
+            Deleted.Add(t.Id);
+            TellChanged();
+        }
+
+        /// <summary>One vote, which X does not let change. The post's poll then has the votes.</summary>
+        public static async Task VoteAsync(Tweet t, int choice)
+        {
+            Poll p = t.Poll;
+#if DEBUG
+            if (Fake) { p.Choices[choice - 1].Votes++; p.Mine = choice; return; }
+#endif
+            JsonObject r = await FormAsync("https://caps.x.com/v2/capi/passthrough/1", new Dictionary<string, string>
+            {
+                { "twitter:string:card_uri", p.CardUri }, { "twitter:long:original_tweet_id", t.Id }, { "twitter:string:response_card_name", p.CardName },
+                { "twitter:string:cards_platform", "Web-12" }, { "twitter:string:selected_choice", choice.ToString(CultureInfo.InvariantCulture) }
+            }, "votar");
+            if (Arr(r, "errors") != null) throw new XException(FirstError(r));
+            Dictionary<string, JsonObject> values = CardValues(Obj(r, "card"));
+            bool fresh = false;
+            for (int i = 0; i < p.Choices.Count; i++)
+            {
+                JsonObject v; long n;
+                if (values.TryGetValue("choice" + (i + 1) + "_count", out v) && long.TryParse(Str(v, "string_value"), out n)) { p.Choices[i].Votes = n; fresh = true; }
+            }
+            if (!fresh) p.Choices[choice - 1].Votes++;   // X took it and did not tell the new numbers
+            p.Mine = choice;
+        }
+
+        // ---- people silenced and blocked ----
+
+        // what is known of each since the app opened (a profile seen, or something done here); X keeps the rest out of the lists itself
+        private static readonly Dictionary<string, bool> Muted = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase), Blocked = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
+        public static bool IsMuted(string handle) { bool on; return handle != null && Muted.TryGetValue(handle, out on) && on; }
+        public static bool IsBlocked(string handle) { bool on; return handle != null && Blocked.TryGetValue(handle, out on) && on; }
+
+        /// <summary>A post went, or a person was silenced or blocked (or no longer): what is on screen looks again.</summary>
+        public static event Action Changed;
+        private static void TellChanged() { Feed.Sift(); Action h = Changed; if (h != null) h(); }
+
+        /// <summary>True for a post no list shows. In a person's own page only what was taken down stays out.</summary>
+        public static bool Hidden(Tweet t, bool theirPage = false) { return IsDeleted(t.Id) || !theirPage && (IsMuted(t.Handle) || IsBlocked(t.Handle)); }
+
+        public static Task MuteAsync(string id, string handle, bool on) { return PersonAsync("mutes/users/", id, handle, on, Muted, on ? "silenciar" : "deixar de silenciar"); }
+        public static Task BlockAsync(string id, string handle, bool on) { return PersonAsync("blocks/", id, handle, on, Blocked, on ? "bloquear" : "desbloquear"); }
+
+        private static async Task PersonAsync(string what, string id, string handle, bool on, Dictionary<string, bool> known, string log)
+        {
+#if DEBUG
+            if (!Fake)
+#endif
+            await FormAsync("https://x.com/i/api/1.1/" + what + (on ? "create" : "destroy") + ".json",
+                new Dictionary<string, string> { { string.IsNullOrEmpty(id) ? "screen_name" : "user_id", string.IsNullOrEmpty(id) ? handle : id }, { "skip_status", "true" } }, log);
+            known[handle] = on;
+            TellChanged();
+        }
+
+        // a form sent as X's site does (follow, silence, block, vote)
+        private static async Task<JsonObject> FormAsync(string url, Dictionary<string, string> fields, string what)
+        {
+            if (!SignedIn) throw new XException("Entra na tua conta.", true);
+            Restore();
+            int session = _session;
+            using (HttpRequestMessage r = new HttpRequestMessage(HttpMethod.Post, new Uri(url)))
+            {
+                AddHeaders(r);
+                r.Content = new HttpFormUrlEncodedContent(fields);
+                HttpResponseMessage res;
+                string text;
+                try
+                {
+                    using (System.Threading.CancellationTokenSource limit = new System.Threading.CancellationTokenSource(TimeSpan.FromSeconds(30)))
+                        res = await Http.SendRequestAsync(r).AsTask(limit.Token);
+                    text = await Utf8Async(res);
+                }
+                catch (Exception ex) { Log(what + ": sem ligação " + ex.HResult.ToString("X")); throw new XException("Sem ligação ao X."); }
+                Same(session);
+                int code = (int)res.StatusCode;
+                Log(what + ": " + code + (res.IsSuccessStatusCode ? string.Empty : " " + Scrub(text.Length > 220 ? text.Substring(0, 220) : text)));
+                if (code == 401) throw new XException("A sessão do X terminou. Entra outra vez.", true);
+                if (!res.IsSuccessStatusCode) throw new XException("O X recusou (" + code + ").");
+                JsonObject root;
+                return JsonObject.TryParse(text, out root) ? root : new JsonObject();
             }
         }
 
@@ -1074,6 +1396,8 @@ namespace Xis
             p.Verified = Bool(u, "is_blue_verified") || Bool(legacy, "verified");
             p.FollowedByMe = Bool(rel, "following") || Bool(legacy, "following");
             p.FollowsMe = Bool(rel, "followed_by") || Bool(legacy, "followed_by");
+            Muted[p.Handle] = Bool(rel, "muting") || Bool(legacy, "muting");
+            Blocked[p.Handle] = Bool(rel, "blocking") || Bool(legacy, "blocking");
             return p;
         }
 
@@ -1110,22 +1434,8 @@ namespace Xis
         /// <summary>Follow or stop following: X's own REST form, as its site does.</summary>
         public static async Task FollowAsync(string userId, bool on)
         {
-            string path = "/i/api/1.1/friendships/" + (on ? "create" : "destroy") + ".json";
-            using (HttpRequestMessage r = new HttpRequestMessage(HttpMethod.Post, new Uri("https://x.com" + path)))
-            {
-                AddHeaders(r);
-                r.Content = new HttpFormUrlEncodedContent(new Dictionary<string, string> { { "user_id", userId }, { "include_profile_interstitial_type", "1" }, { "skip_status", "true" } });
-                HttpResponseMessage res;
-                try
-                {
-                    using (System.Threading.CancellationTokenSource limit = new System.Threading.CancellationTokenSource(TimeSpan.FromSeconds(30)))
-                        res = await Http.SendRequestAsync(r).AsTask(limit.Token);
-                }
-                catch (Exception ex) { Log("seguir: sem ligação " + ex.HResult.ToString("X")); throw new XException("Sem ligação ao X."); }
-                Log((on ? "seguir: " : "deixar de seguir: ") + (int)res.StatusCode);
-                if ((int)res.StatusCode == 401) throw new XException("A sessão do X terminou. Entra outra vez.", true);
-                if (!res.IsSuccessStatusCode) throw new XException("O X recusou (" + (int)res.StatusCode + ").");
-            }
+            await FormAsync("https://x.com/i/api/1.1/friendships/" + (on ? "create" : "destroy") + ".json",
+                new Dictionary<string, string> { { "user_id", userId }, { "include_profile_interstitial_type", "1" }, { "skip_status", "true" } }, on ? "seguir" : "deixar de seguir");
         }
 
         // ---- notifications: who did what ----
@@ -1289,12 +1599,13 @@ namespace Xis
 
         public static async Task KeepAsync(string name, IList<Tweet> list)
         {
+            int session = _session;
             try
             {
                 JsonArray a = new JsonArray();
                 foreach (Tweet t in list.Take(40))
                 {
-                    JsonObject o = Vars("id", t.Id, "x", t.Text, "n", t.Name, "h", t.Handle, "a", t.AvatarUrl, "p", t.PhotoUrl, "v", t.VideoUrl, "rb", t.RepostedBy, "qt", t.QuoteText, "qh", t.QuoteHandle, "qi", t.QuoteId, "qp", t.QuotePhotoUrl, "m", PackMedia(t.Media), "rt", t.ReplyTo,
+                    JsonObject o = Vars("id", t.Id, "x", t.Text, "n", t.Name, "h", t.Handle, "a", t.AvatarUrl, "p", t.PhotoUrl, "v", t.VideoUrl, "rb", t.RepostedBy, "qt", t.QuoteText, "qh", t.QuoteHandle, "qi", t.QuoteId, "qp", t.QuotePhotoUrl, "m", PackMedia(t.Media), "rt", t.ReplyTo, "ai", t.AuthorId, "po", PackPoll(t.Poll),
                         "li", t.Liked, "re", t.Reposted, "bm", t.Bookmarked, "ve", t.Verified);
                     o["pr"] = JsonValue.CreateNumberValue(t.PhotoRatio);
                     o["vw"] = JsonValue.CreateNumberValue(t.Views); o["c"] = JsonValue.CreateNumberValue(t.Replies); o["r"] = JsonValue.CreateNumberValue(t.Reposts); o["l"] = JsonValue.CreateNumberValue(t.Likes);
@@ -1305,9 +1616,30 @@ namespace Xis
                 StorageFolder folder = ApplicationData.Current.LocalFolder;
                 StorageFile tmp = await folder.CreateFileAsync(name + ".tmp", CreationCollisionOption.ReplaceExisting);
                 await FileIO.WriteTextAsync(tmp, a.Stringify());
+                if (session != _session) { await tmp.DeleteAsync(); return; }   // another account's by now
                 await tmp.RenameAsync(name + ".json", NameCollisionOption.ReplaceExisting);
             }
             catch (Exception) { }
+        }
+
+        private static JsonObject PackPoll(Poll p)
+        {
+            if (p == null) return null;
+            JsonArray labels = new JsonArray(), votes = new JsonArray();
+            foreach (Poll.Choice c in p.Choices) { labels.Add(JsonValue.CreateStringValue(c.Label)); votes.Add(JsonValue.CreateNumberValue(c.Votes)); }
+            JsonObject o = Vars("u", p.CardUri, "n", p.CardName, "l", labels, "v", votes, "m", p.Mine, "f", p.Final);
+            if (p.Ends.Year > 2000) o["e"] = JsonValue.CreateNumberValue(p.Ends.ToUnixTimeSeconds());
+            return o;
+        }
+
+        private static Poll UnpackPoll(JsonObject o)
+        {
+            JsonArray labels = Arr(o, "l"), votes = Arr(o, "v");
+            if (labels == null || votes == null || labels.Count != votes.Count) return null;
+            Poll p = new Poll { CardUri = Str(o, "u"), CardName = Str(o, "n"), Mine = (int)Num(o, "m"), Final = Bool(o, "f") };
+            if (Num(o, "e") > 0) p.Ends = DateTimeOffset.FromUnixTimeSeconds(Num(o, "e"));
+            for (int i = 0; i < labels.Count; i++) p.Choices.Add(new Poll.Choice { Label = labels[i].GetString(), Votes = (long)votes[i].GetNumber() });
+            return p;
         }
 
         // url TAB ratio TAB video, one per line (addresses never hold tabs or new lines)
@@ -1349,7 +1681,7 @@ namespace Xis
                         Id = Str(o, "id"), Text = Str(o, "x"), Name = Str(o, "n"), Handle = Str(o, "h"), AvatarUrl = s("a"), PhotoUrl = s("p"), VideoUrl = s("v"), RepostedBy = s("rb"),
                         QuoteText = s("qt"), QuoteHandle = s("qh"), ReplyTo = s("rt"), Liked = Bool(o, "li"), Reposted = Bool(o, "re"), Verified = Bool(o, "ve"),
                         PhotoRatio = o.GetNamedNumber("pr", 0), Views = Num(o, "vw"), Replies = Num(o, "c"), Reposts = Num(o, "r"), Likes = Num(o, "l"), Time = DateTimeOffset.FromUnixTimeSeconds(Num(o, "t")),
-                        QuoteId = s("qi"), QuotePhotoUrl = s("qp"), Bookmarked = Bool(o, "bm")
+                        QuoteId = s("qi"), QuotePhotoUrl = s("qp"), Bookmarked = Bool(o, "bm"), AuthorId = s("ai"), Poll = UnpackPoll(Obj(o, "po"))
                     });
                     kept.Media = UnpackMedia(Str(o, "m"));
                     if (kept.Media.Count == 0 && kept.PhotoUrl != null) kept.Media.Add(new MediaItem { Url = kept.PhotoUrl, Ratio = kept.PhotoRatio, Video = kept.VideoUrl });
