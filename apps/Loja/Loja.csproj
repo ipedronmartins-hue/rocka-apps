@@ -64,6 +64,7 @@
     <IlcTargetPlatformSdkLibPath>$(MSBuildThisFileDirectory)..\..\libfix</IlcTargetPlatformSdkLibPath>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="..\Common\Lang.cs"><Link>Common\Lang.cs</Link></Compile>
     <Compile Include="..\Common\Links.cs"><Link>Common\Links.cs</Link></Compile>
     <Compile Include="..\Common\Falhas.cs"><Link>Shared\Falhas.cs</Link></Compile>
     <Compile Include="App.xaml.cs"><DependentUpon>App.xaml</DependentUpon></Compile>
@@ -85,6 +86,9 @@
     <Content Include="Assets\SplashScreen.scale-400.png" />
     <Content Include="Assets\StoreLogo.png" />
     <Content Include="Assets\SplashGlyph.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="en.txt" />
   </ItemGroup>
   <ItemGroup>
     <AppxManifest Include="Package.appxmanifest"><SubType>Designer</SubType></AppxManifest>

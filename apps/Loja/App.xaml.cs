@@ -25,6 +25,7 @@ namespace Loja
                 root = new Frame();
                 Window.Current.Content = root;
                 Rocka.Ui.Aparencia.Ligar(root);
+                Rocka.Lang.Attach(root);
                 SystemNavigationManager.GetForCurrentView().BackRequested += (s, a) =>
                 {
                     if (root.CanGoBack) { root.GoBack(); a.Handled = true; }

@@ -7,7 +7,6 @@
     <Page.BottomAppBar>
         <CommandBar ClosedDisplayMode="Minimal">
             <AppBarButton Icon="Refresh" Label="atualizar lista" Click="Refresh_Click" />
-            <AppBarButton Icon="Link" Label="endereço do catálogo" Click="Address_Click" />
             <CommandBar.SecondaryCommands>
                 <AppBarButton Label="aspeto e agradecimentos" Click="Aspeto_Click" />
             </CommandBar.SecondaryCommands>
@@ -36,7 +35,7 @@
                             <TextBlock Text="{Binding Name}" Style="{StaticResource W11Subtitle}" />
                             <TextBlock Text="{Binding Description}" Style="{StaticResource W11Body}" TextWrapping="Wrap" Margin="0,2,0,0" />
                             <TextBlock Text="{Binding Meta}" Style="{StaticResource Caption}" Margin="0,4,0,0" />
-                            <TextBlock Text="{Binding State}" Style="{StaticResource Caption}" Foreground="{StaticResource Brand}" />
+                            <TextBlock Text="{Binding State}" Visibility="{Binding StateVisibility}" Style="{StaticResource Caption}" Foreground="{StaticResource Brand}" />
                             <ProgressBar Value="{Binding Progress}" Maximum="100" Visibility="{Binding BarVisibility}" Margin="0,8,0,0" />
                             <TextBlock Text="{Binding Note}" Visibility="{Binding NoteVisibility}" Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,4,0,0" />
                             <Button Content="{Binding Action}" IsEnabled="{Binding CanAct}" Style="{StaticResource BrandButton}" HorizontalAlignment="Stretch" MinHeight="44" Margin="0,8,0,0" Click="Install_Click" />

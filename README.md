@@ -2,7 +2,7 @@
 
 Native UWP apps for phones that still run Windows 10 Mobile, 1703 or newer (1709, build 15254, is best). Made for daily use, on a 5-inch screen,
 with no ads and no server of ours. The apps follow the language of the phone: English, Portuguese, German, Spanish,
-French, Italian and Ukrainian (long set-up guides, the games and the camera probe stay in English or Portuguese; Loja is only in Portuguese). Corrections are welcome:
+French, Italian and Ukrainian (long set-up guides, the games and the camera probe stay in English or Portuguese; Loja is only in English and Portuguese). Corrections are welcome:
 `tools/linguas/tabela.txt` and each app's `lang` folder.
 
 **[What each app does, and when it updates](APPS.md)**, including the lock screen.
@@ -32,7 +32,7 @@ French, Italian and Ukrainian (long set-up guides, the games and the camera prob
 | Fundos | `apps/Fundos` | wallpapers for the start and lock screens |
 | Bloqueio | `apps/Bloqueio` | draws weather, agenda and messages on the lock screen picture |
 | Transportes | `apps/Transportes` | public transport of the Porto area, Portugal |
-| Loja | `apps/Loja` | installs and updates apps from a private catalogue of your own; there is no public one, so it is not in the releases |
+| Loja | `apps/Loja` | installs and updates all these apps from the releases of this repository, without an account |
 | Pista 95, Costa Neon, Marginal | `apps/Pista`, `apps/Costa`, `apps/Marginal` | games |
 | Camera probe | `apps/Camara` | a small test of what a phone's camera really gives |
 | Relay | `apps/Zap5`, `apps/Zap`, `src/whatsapp` | WhatsApp; **not for commercial use**, see the licence of its engine |

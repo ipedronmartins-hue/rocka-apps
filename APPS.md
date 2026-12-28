@@ -32,7 +32,8 @@ There is no server of ours, so nothing is pushed to the phone. Each app looks by
   permission to stay awake.
 - **Notas**: open it at least every two weeks, so that reminders that repeat every day keep ringing.
 
-Installing a new version of an app is always by hand: download it from the releases and install it **over** the old one.
+**Loja** shows which apps have a new version, downloads them and opens the installer; you confirm on the system's screen. It looks only when you open it.
+Without Loja, download the package from the releases and install it **over** the old one.
 
 ## The lock screen (Bloqueio)
 
@@ -132,6 +133,9 @@ own; the app explains how.
 **Contactos**: brings the contacts of an Android phone into People. Export them on Android as a .vcf file, copy it to the phone and open it.
 
 ## Tools
+
+**Loja**: all these apps in one list, with what is installed and what has a new version. It reads the releases of this repository, checks each download, and
+needs no account.
 
 **Passar**: sends files between phone, PC and other phones on the same Wi-Fi, with LocalSend or a browser.
 
