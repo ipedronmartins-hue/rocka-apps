@@ -859,6 +859,7 @@ namespace Navegador
 
         private void Menu_Click(object sender, RoutedEventArgs e)
         {
+            if (MenuShade.Visibility == Visibility.Visible) { MenuShade.Visibility = Visibility.Collapsed; return; }   // the same three dots close it
             SizeText.Text = Rocka.Lang.L("tamanho do texto: ") + Rocka.Lang.L(Browser.ScaleNames[Browser.ScaleIndex]);
             DesktopText.Text = _desktop ? "ver site móvel" : "ver site de computador";
             FavoriteText.Text = _current != null && !_current.IsBlank && Library.IsFavorite(_current.Url) ? "tirar dos favoritos" : "adicionar aos favoritos";
