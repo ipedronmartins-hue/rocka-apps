@@ -214,3 +214,38 @@ Keep this window open until it is done.	Не закривай це вікно д
 The connection stood still.	З'єднання зупинилося.
 It is in Google Photos now.	Уже в Google Фото.
 Sent	Надіслано
+new folder	нова папка
+There is already a folder with that name.	Папка з такою назвою вже є.
+save favourites to a file	зберегти обране у файл
+bring in favourites from a file	взяти обране з файлу
+rename	перейменувати
+Delete the folder?	Видалити папку?
+The favourites in it go back to the main list.	Обране з неї повернеться до головного списку.
+move up	вгору
+move down	вниз
+put in folder	до папки
+out of the folders	поза папками
+Favourites saved in	Обране збережено в
+The favourites were not saved:	Обране не збережено:
+This file has no favourites.	У цьому файлі немає обраного.
+New favourites:	Нове обране:
+This file was not read:	Цей файл не прочитано:
+This folder is empty. On a favourite, tap the three dots and choose "put in folder".	Ця папка порожня. Торкнись трьох крапок біля обраного й вибери «до папки».
+save in:	зберегти в:
+Download cancelled.	Завантаження скасовано.
+Downloads	Завантаження
+This folder does not work. Choose another.	Ця папка не підходить. Вибери іншу.
+This video comes in pieces, not as a file, and cannot be saved.	Це відео надходить частинами, а не файлом, і зберегти його не можна.
+No video found on this page. Start playing it and try again.	На цій сторінці відео не знайдено. Запусти його й спробуй ще раз.
+Which video do you want to save?	Яке відео зберегти?
+The site did not allow saving this video.	Сайт не дозволив зберегти це відео.
+The video was not saved:	Відео не збережено:
+download this file?	завантажити цей файл?
+download	завантажити
+more	більше
+downloads folder	папка завантажень
+if you choose the Downloads folder, files go inside it, in "Metro Browser Downloads"	якщо вибрати папку Завантаження, файли будуть усередині, у «Metro Browser Downloads»
+ask before downloading	питати перед завантаженням
+do not reload tabs	не перезавантажувати вкладки
+tabs stay as you left them. With many open the app may close for lack of memory. Takes effect the next time you open the app	вкладки лишаються такими, як були. Якщо їх багато, застосунок може закритися через брак пам'яті. Діє з наступного запуску
+save the page's video	зберегти відео зі сторінки

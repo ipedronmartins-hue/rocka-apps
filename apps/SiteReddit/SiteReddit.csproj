@@ -69,6 +69,8 @@
     <Compile Include="..\Navegador\MainPage.xaml.cs"><Link>MainPage.xaml.cs</Link><DependentUpon>MainPage.xaml</DependentUpon></Compile>
     <Compile Include="..\Navegador\MainPage.Phone.cs"><Link>MainPage.Phone.cs</Link></Compile>
     <Compile Include="..\Navegador\MainPage.Page.cs"><Link>MainPage.Page.cs</Link></Compile>
+    <Compile Include="..\Navegador\MainPage.Files.cs"><Link>MainPage.Files.cs</Link></Compile>
+    <Compile Include="..\Navegador\Bookmarks.cs"><Link>Bookmarks.cs</Link></Compile>
     <Compile Include="..\Navegador\Paper.cs"><Link>Paper.cs</Link></Compile>
     <!-- the shared code of the Metro speaks to the backup; here no manifest offers it, so it stays quiet -->
     <Compile Include="..\Navegador\MinhaCopia.cs"><Link>MinhaCopia.cs</Link></Compile>
@@ -98,6 +100,7 @@
     <Content Include="..\Navegador\lang\de.txt"><Link>lang\de.txt</Link></Content>
     <Content Include="..\Navegador\lang\it.txt"><Link>lang\it.txt</Link></Content>
     <Content Include="..\Navegador\lang\uk.txt"><Link>lang\uk.txt</Link></Content>
+    <Content Include="..\Navegador\lang\tr.txt"><Link>lang\tr.txt</Link></Content>
     <Content Include="..\Navegador\locales\*.pak"><Link>locales\%(Filename)%(Extension)</Link></Content>
     <Content Include="Assets\Square150x150Logo.scale-200.png" />
     <Content Include="Assets\Square44x44Logo.scale-200.png" />

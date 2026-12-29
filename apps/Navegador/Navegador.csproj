@@ -72,6 +72,8 @@
     <Compile Include="MainPage.xaml.cs"><DependentUpon>MainPage.xaml</DependentUpon></Compile>
     <Compile Include="MainPage.Phone.cs" />
     <Compile Include="MainPage.Page.cs" />
+    <Compile Include="MainPage.Files.cs" />
+    <Compile Include="Bookmarks.cs" />
     <Compile Include="Paper.cs" />
     <Compile Include="Reader.cs" />
     <Compile Include="..\Common\Letras.cs"><Link>Common\Letras.cs</Link></Compile>
@@ -90,12 +92,13 @@
     <PRIResource Include="Strings\fr\Resources.resw" />
     <PRIResource Include="Strings\it\Resources.resw" />
     <PRIResource Include="Strings\uk\Resources.resw" />
+    <PRIResource Include="Strings\tr\Resources.resw" />
   </ItemGroup>
   <ItemGroup>
     <AppxManifest Include="Package.appxmanifest"><SubType>Designer</SubType></AppxManifest>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="en.txt" /><Content Include="lang\es.txt" /><Content Include="lang\fr.txt" /><Content Include="lang\de.txt" /><Content Include="lang\it.txt" /><Content Include="lang\uk.txt" />
+    <Content Include="en.txt" /><Content Include="lang\es.txt" /><Content Include="lang\fr.txt" /><Content Include="lang\de.txt" /><Content Include="lang\it.txt" /><Content Include="lang\uk.txt" /><Content Include="lang\tr.txt" />
     <Content Include="..\..\engine\venetium\**\*"><Link>%(RecursiveDir)%(Filename)%(Extension)</Link></Content>
     <Content Include="COPYING.txt" />
     <Content Include="page.js" />

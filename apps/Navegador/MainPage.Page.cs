@@ -142,6 +142,12 @@ namespace Navegador
             return o != null && o.TryGetValue(name, out v) && v.ValueType == JsonValueType.Number ? (int)v.GetNumber() : 0;
         }
 
+        private static double Real(JsonObject o, string name)
+        {
+            IJsonValue v;
+            return o.TryGetValue(name, out v) && v.ValueType == JsonValueType.Number ? v.GetNumber() : 0;
+        }
+
         // ---- a finger held ----
 
         private DispatcherTimer _hold;
@@ -211,7 +217,7 @@ namespace Navegador
                 HoldRow("\uE74E", "guardar a imagem", () => SavePicture(picture));
                 if (IsWeb(picture))
                 {
-                    HoldRow("\uEB9F", "abrir a imagem num separador", () => OpenTab(picture, Browser.IsSite));
+                    HoldRow("\uE8B9", "abrir a imagem num separador", () => OpenTab(picture, Browser.IsSite));
                     HoldRow("\uE8C8", "copiar o endereço da imagem", () => CopyText(picture, "Endereço copiado."));
                 }
             }
@@ -311,6 +317,7 @@ namespace Navegador
         {
             if (url.StartsWith("blob:", StringComparison.OrdinalIgnoreCase))
             {
+                _askedByPerson = DateTime.UtcNow;
                 Order(_current, Make("save", "u", url, "name", "imagem"));   // only the page can reach it: it goes to Transferências
                 return;
             }
@@ -465,6 +472,22 @@ namespace Navegador
 
         private bool _printing;
 
+        // a run says only what is different from the text it is in
+        private static Piece Read(JsonObject o, Piece of)
+        {
+            Func<string, bool, bool> flag = (k, or) => o.ContainsKey(k) ? Number(o, k) > 0 : or;
+            Piece p = new Piece
+            {
+                Kind = Text(o, "k"), Text = Text(o, "t"), Size = o.ContainsKey("s") ? Real(o, "s") : of == null ? 0 : of.Size, Wide = Real(o, "w"),
+                Bold = flag("b", of != null && of.Bold), Italic = flag("i", of != null && of.Italic), Under = flag("u", of != null && of.Under), GoesOn = flag("n", false),
+                Ink = o.ContainsKey("c") ? Text(o, "c") : of == null ? string.Empty : of.Ink, Behind = Text(o, "g"), Side = Text(o, "a"), Mark = Text(o, "m")
+            };
+            IJsonValue v;
+            if (o.TryGetValue("d", out v) && v.ValueType == JsonValueType.Array) p.Cells = v.GetArray().Where(x => x.ValueType == JsonValueType.String).Select(x => x.GetString()).ToList();
+            if (of == null && o.TryGetValue("r", out v) && v.ValueType == JsonValueType.Array) p.Runs = v.GetArray().Where(x => x.ValueType == JsonValueType.Object).Select(x => Read(x.GetObject(), p)).ToList();
+            return p;
+        }
+
         private async void Pdf_Click(object sender, RoutedEventArgs e)
         {
             MenuShade.Visibility = Visibility.Collapsed;
@@ -476,17 +499,17 @@ namespace Navegador
             {
                 ShowNotice(Rocka.Lang.L("A preparar o PDF..."));
                 string page = _current.Url;
-                JsonObject o = await AskAsync(Make("pieces"), 15000);
+                JsonObject o = await AskAsync(Make("pieces"), 20000);
                 List<Piece> all = new List<Piece>();
                 IJsonValue list;
                 if (o != null && o.TryGetValue("p", out list) && list.ValueType == JsonValueType.Array)
                     foreach (IJsonValue v in list.GetArray())
-                        if (v.ValueType == JsonValueType.Object) all.Add(new Piece { Kind = Text(v.GetObject(), "k"), Text = Text(v.GetObject(), "t") });
+                        if (v.ValueType == JsonValueType.Object) all.Add(Read(v.GetObject(), null));
                 if (o == null) { ShowNotice(Rocka.Lang.L("A página não respondeu. Espera que acabe de carregar e tenta outra vez.")); return; }
                 if (all.Count == 0) { ShowNotice(Rocka.Lang.L("Esta página não tem texto para guardar.")); return; }
                 string title = Text(o, "title");
                 if (title.Length == 0) title = Browser.Host(page);
-                Paper paper = new Paper(PrintHost, u => GetPictureAsync(u, page, 10));
+                Paper paper = new Paper(PrintHost, u => GetPictureAsync(u, page, 10), Text(o, "g"));
                 byte[] pdf = await paper.MakeAsync(title, page, all, n => ShowNotice(Rocka.Lang.L("A preparar o PDF...") + " " + n));
                 Directory.CreateDirectory(Staging);
                 string name = FileName(title);

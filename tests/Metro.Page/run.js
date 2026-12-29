@@ -9,6 +9,7 @@ const html=`<!doctype html><meta name=viewport content="width=device-width"><tit
 <a id=a href="/outra?x=1"><span>Uma  notícia</span></a><br><a href="/foto"><img id=i src="/i.png" width=120 height=80></a>
 <div id=bg style="width:200px;height:90px;background:url(/fundo.jpg)"></div><video id=v src="/v.mp4"></video>
 <table><tr><td>Pão</td><td>1,20</td></tr></table><ul><li>item um</li></ul><input id=n value="abc"><p style="display:none">palavras escondidas</p>
+<div id=cor style="background:#102030;color:#fff;text-align:center;font-size:20px">claro <b style="color:#ff0000">e <i>forte</i></b></div><ol><li>primeiro</li><li>segundo</li></ol><video id=mse></video><script type="application/ld+json">{"contentUrl":"https:\\/\\/ex.pt\\/n.mp4?a=1"}</script>
 <div id=host></div><div style="height:3000px"></div><p id=fim>palavras no fim</p>`;
 const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==','base64');
 const srv=http.createServer((q,r)=>{ if(q.url==='/'){r.setHeader('Content-Type','text/html; charset=utf-8');r.setHeader('Content-Security-Policy',"default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; require-trusted-types-for 'script'");r.end(html);} else {r.setHeader('Content-Type','image/png');r.end(png);} }).listen(0,'127.0.0.1');
@@ -26,7 +27,7 @@ let bad=0;const ok=(n,c,x)=>{console.log((c?'ok   ':'FAIL ')+n+(c?'':'  '+JSON.s
   cdp('Page.navigate',{url:'javascript:'+encodeURIComponent(head)+arg+encodeURIComponent(tail)});setTimeout(()=>r(null),3000);});
  const js=async x=>(await cdp('Runtime.evaluate',{expression:x,returnByValue:true})).result.value;
  await cdp('Page.enable');await cdp('Page.navigate',{url:'http://127.0.0.1:'+srv.address().port+'/'});await sleep(1500);
- await js("document.getElementById('host').attachShadow({mode:'open'}).appendChild(Object.assign(document.createElement('a'),{href:'https://ex.pt/s',textContent:'sombra'}));1");
+ await js("document.getElementById('host').attachShadow({mode:'open'}).appendChild(Object.assign(document.createElement('a'),{href:'https://ex.pt/s',textContent:'sombra'}));document.getElementById('host').shadowRoot.appendChild(document.createElement('slot'));document.getElementById('host').appendChild(Object.assign(document.createElement('span'),{textContent:'encaixado'}));1");
  const at=async s=>js("(()=>{const e="+s+";e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();return {x:(r.left+Math.min(12,r.width/2))*devicePixelRatio,y:(r.top+Math.min(9,r.height/2))*devicePixelRatio}})()");
  const hit=async s=>ask({c:'hit',...await at(s)});
  console.log('window '+await js("innerHeight+', link at '+document.getElementById('host').getBoundingClientRect().top+', field at '+document.getElementById('n').getBoundingClientRect().top"));
@@ -51,6 +52,10 @@ let bad=0;const ok=(n,c,x)=>{console.log((c?'ok   ':'FAIL ')+n+(c?'':'  '+JSON.s
  await js("var m=document.createElement('video');document.getElementById('host').shadowRoot.appendChild(m);Object.defineProperty(m,'paused',{get:()=>!!window.paused});m.pause=()=>{window.paused=1};m.play=()=>{window.paused=0};1");await ask({c:'pause'});ok('pause, in a shadow root',await js("window.paused")===1);await ask({c:'play'});ok('play again',await js("window.paused")===0);
  r=await ask({c:'pieces'});const k=r&&r.p.map(x=>x.k+':'+x.t);
  ok('pieces',r&&r.title==='Teste'&&k.includes('h:Olá mundo')&&k.includes('p:Pão 1,20')&&k.includes('li:item um')&&k.some(x=>/^img:.*i\.png/.test(x))&&!k.some(x=>/escondidas|fixo/.test(x))&&k.some(x=>/^p:A primeira.*Palavras juntas também\.$/.test(x)),r);
+ const one=x=>r&&r.p.find(y=>y.t.includes(x));
+ let c=one('claro');ok('colours, size, side and runs',c&&c.g==='102030'&&c.c==='ffffff'&&c.s===20&&c.a==='c'&&c.r.length===3&&c.r[1].c==='ff0000'&&c.r[1].b===1&&c.r[2].i===1&&c.t==='claro e forte'&&c.r.map(x=>x.t).join('')===c.t,c);
+ ok('page colour, link underlined, cells, list marks',r.g==='ffffff'&&one('notícia').u===1&&one('Pão').d.length===2&&one('item um').m==='•'&&one('segundo').m==='2.'&&one('Olá').b===1&&r.p.filter(y=>y.t.includes('encaixado')).length===1,r.p);
+ r=await ask({c:'videos'});ok('videos: the file, the one the page names, not those in pieces',r&&r.v.length===2&&/v\.mp4$/.test(r.v[0])&&r.v[1]==='https://ex.pt/n.mp4?a=1'&&r.n>=2,r);
  await js("document.getElementById('fim').textContent='ç'.repeat(30000);1");r=await ask({c:'pieces'});ok('a long answer arrives whole',r&&r.p.some(x=>x.t.length===30000),r&&r.p.length);
  console.log(bad?bad+' FAILED':'ALL PASSED');ws.close();edge.kill();srv.close();await sleep(800);try{fs.rmSync(dir,{recursive:true,force:true});}catch(e){}process.exit(bad?1:0);
 })().catch(e=>{console.log(e);edge.kill();process.exit(1);});

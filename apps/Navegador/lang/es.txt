@@ -214,3 +214,38 @@ Keep this window open until it is done.	Deja esta ventana abierta hasta que term
 The connection stood still.	La conexión se quedó parada.
 It is in Google Photos now.	Ya está en Google Fotos.
 Sent	Enviados
+new folder	carpeta nueva
+There is already a folder with that name.	Ya hay una carpeta con ese nombre.
+save favourites to a file	guardar los favoritos en un archivo
+bring in favourites from a file	traer favoritos de un archivo
+rename	cambiar el nombre
+Delete the folder?	¿Borrar la carpeta?
+The favourites in it go back to the main list.	Los favoritos que hay dentro vuelven a la lista principal.
+move up	mover arriba
+move down	mover abajo
+put in folder	poner en la carpeta
+out of the folders	fuera de las carpetas
+Favourites saved in	Favoritos guardados en
+The favourites were not saved:	Los favoritos no se guardaron:
+This file has no favourites.	Este archivo no tiene favoritos.
+New favourites:	Favoritos nuevos:
+This file was not read:	Este archivo no se leyó:
+This folder is empty. On a favourite, tap the three dots and choose "put in folder".	Esta carpeta está vacía. En un favorito, toca los tres puntos y elige «poner en la carpeta».
+save in:	guardar en:
+Download cancelled.	Descarga cancelada.
+Downloads	Descargas
+This folder does not work. Choose another.	Esta carpeta no sirve. Elige otra.
+This video comes in pieces, not as a file, and cannot be saved.	Este vídeo llega en trozos, no como archivo, y no se puede guardar.
+No video found on this page. Start playing it and try again.	No hay ningún vídeo en esta página. Ponlo en marcha e inténtalo otra vez.
+Which video do you want to save?	¿Qué vídeo quieres guardar?
+The site did not allow saving this video.	El sitio no dejó guardar este vídeo.
+The video was not saved:	El vídeo no se guardó:
+download this file?	¿descargar este archivo?
+download	descargar
+more	más
+downloads folder	carpeta de descargas
+if you choose the Downloads folder, files go inside it, in "Metro Browser Downloads"	si eliges la carpeta Descargas, los archivos quedan dentro, en «Metro Browser Downloads»
+ask before downloading	preguntar antes de descargar
+do not reload tabs	no recargar las pestañas
+tabs stay as you left them. With many open the app may close for lack of memory. Takes effect the next time you open the app	las pestañas quedan como las dejaste. Con muchas abiertas la app puede cerrarse por falta de memoria. Se activa al abrir la app de nuevo
+save the page's video	guardar el vídeo de la página

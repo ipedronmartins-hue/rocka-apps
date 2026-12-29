@@ -226,16 +226,21 @@
                     <TextBlock x:Name="ListCount" FontFamily="Segoe UI" FontSize="13" Foreground="{ThemeResource MutedText}" />
                 </StackPanel>
                 <Button x:Name="ListClear" Grid.Column="1" Content="limpar tudo" Style="{StaticResource CardButton}" Padding="12,0" FontFamily="Segoe UI" FontSize="15" Foreground="{ThemeResource Brand}" VerticalAlignment="Center" Click="ListClear_Click" />
+                <Button x:Name="ListMore" Grid.Column="1" Visibility="Collapsed" Content="&#xE712;" Style="{StaticResource BarButton}" VerticalAlignment="Center" Click="ListMore_Click" ToolTipService.ToolTip="mais" />
             </Grid>
             <!-- what is coming in now -->
             <ItemsControl x:Name="GoingList" Grid.Row="1" Visibility="Collapsed">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <StackPanel Margin="16,6,16,10">
+                        <Grid Margin="16,6,0,10">
+                          <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                          <Button Grid.Column="1" Content="&#xE711;" Style="{StaticResource BarButton}" Foreground="{ThemeResource MutedText}" Click="GoingStop_Click" ToolTipService.ToolTip="cancelar" />
+                          <StackPanel VerticalAlignment="Center">
                             <TextBlock Text="{Binding Name}" FontFamily="Segoe UI" FontSize="16" Foreground="{ThemeResource Ink}" TextTrimming="CharacterEllipsis" MaxLines="1" />
                             <ProgressBar Value="{Binding Percent}" Maximum="100" IsIndeterminate="{Binding Unknown}" Foreground="{ThemeResource Brand}" Margin="0,6" />
                             <TextBlock Text="{Binding Detail}" FontFamily="Segoe UI" FontSize="13" Foreground="{ThemeResource MutedText}" />
-                        </StackPanel>
+                          </StackPanel>
+                        </Grid>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
@@ -250,13 +255,13 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <Border Width="36" Height="36" Background="{Binding Fill}" VerticalAlignment="Center">
-                                <TextBlock Text="{Binding Letter}" FontFamily="Segoe UI Semibold" FontSize="16" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding Letter}" FontFamily="{Binding LetterFont}" FontSize="16" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Border>
                             <StackPanel Grid.Column="1" Margin="12,0,4,0" VerticalAlignment="Center">
                                 <TextBlock Text="{Binding Shown}" FontFamily="Segoe UI" FontSize="16" Foreground="{ThemeResource Ink}" TextTrimming="CharacterEllipsis" MaxLines="1" />
                                 <TextBlock Text="{Binding Sub}" FontFamily="Segoe UI" FontSize="13" Foreground="{ThemeResource MutedText}" TextTrimming="CharacterEllipsis" MaxLines="1" />
                             </StackPanel>
-                            <Button Grid.Column="2" Content="&#xE711;" Style="{StaticResource BarButton}" Foreground="{ThemeResource MutedText}" Click="ListRemove_Click" ToolTipService.ToolTip="apagar" />
+                            <Button Grid.Column="2" Content="{Binding Glyph}" Style="{StaticResource BarButton}" Foreground="{ThemeResource MutedText}" Click="ListRemove_Click" />
                         </Grid>
                     </DataTemplate>
                 </ListView.ItemTemplate>
@@ -276,11 +281,17 @@
                     <StackPanel x:Name="BrowserOnly">
                         <TextBlock Text="aspeto" Style="{StaticResource SectionLabel}" />
                         <ComboBox x:Name="ThemeBox" HorizontalAlignment="Stretch" Margin="0,4,0,16" SelectionChanged="ThemeBox_SelectionChanged" />
+                        <TextBlock Text="pasta das transferências" Style="{StaticResource SectionLabel}" />
+                        <Button x:Name="FolderButton" Style="{StaticResource CardButton}" Padding="0,8" FontFamily="Segoe UI" FontSize="16" Foreground="{ThemeResource Brand}" Click="PickFolder_Click" />
+                        <TextBlock Text="se escolheres a pasta Transferências, os ficheiros ficam lá dentro em «Metro Browser Downloads»" TextWrapping="Wrap" FontFamily="Segoe UI" FontSize="13" Foreground="{ThemeResource MutedText}" Margin="0,0,0,12" />
+                        <ToggleSwitch OnContent="" OffContent="" x:Name="AskSwitch" Header="perguntar antes de transferir" Foreground="{ThemeResource Ink}" Toggled="AskSwitch_Toggled" />
+                        <ToggleSwitch OnContent="" OffContent="" x:Name="KeepSwitch" Header="não recarregar os separadores" Foreground="{ThemeResource Ink}" Toggled="KeepSwitch_Toggled" />
+                        <TextBlock Text="os separadores ficam como os deixaste. Com muitos abertos a app pode fechar por falta de memória. Fica ativo quando abrires a app de novo" TextWrapping="Wrap" FontFamily="Segoe UI" FontSize="13" Foreground="{ThemeResource MutedText}" Margin="0,-4,0,12" />
                     </StackPanel>
-                    <ToggleSwitch x:Name="AdBlockSwitch" Header="bloquear anúncios" Foreground="{ThemeResource Ink}" Toggled="AdBlockSwitch_Toggled" />
+                    <ToggleSwitch OnContent="" OffContent="" x:Name="AdBlockSwitch" Header="bloquear anúncios" Foreground="{ThemeResource Ink}" Toggled="AdBlockSwitch_Toggled" />
                     <TextBlock Text="fica ativo quando abrires a app de novo" FontFamily="Segoe UI" FontSize="13" Foreground="{ThemeResource MutedText}" Margin="0,-4,0,12" />
-                    <ToggleSwitch x:Name="OpenLastSwitch" Header="abrir no último site" Foreground="{ThemeResource Ink}" Toggled="OpenLastSwitch_Toggled" />
-                    <ToggleSwitch x:Name="DesktopSwitch" Header="ver sempre o site de computador" Foreground="{ThemeResource Ink}" Toggled="DesktopSwitch_Toggled" />
+                    <ToggleSwitch OnContent="" OffContent="" x:Name="OpenLastSwitch" Header="abrir no último site" Foreground="{ThemeResource Ink}" Toggled="OpenLastSwitch_Toggled" />
+                    <ToggleSwitch OnContent="" OffContent="" x:Name="DesktopSwitch" Header="ver sempre o site de computador" Foreground="{ThemeResource Ink}" Toggled="DesktopSwitch_Toggled" />
                     <TextBlock Text="limpar" Style="{StaticResource SectionLabel}" Margin="0,16,0,4" />
                     <Button Content="escolher o que apagar" Style="{StaticResource CardButton}" Padding="0,10" FontFamily="Segoe UI" FontSize="16" Foreground="{ThemeResource Ink}" Click="Clear_Click" />
                     <TextBlock Text="histórico, transferências, ficheiros guardados ou contas dos sites, cada um por si" TextWrapping="Wrap" FontFamily="Segoe UI" FontSize="13" Foreground="{ThemeResource MutedText}" />
@@ -326,10 +337,13 @@
                             <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource MenuGlyph}" Text="&#xE721;" /><TextBlock Style="{StaticResource MenuText}" Text="procurar na página" /></StackPanel>
                         </Button>
                         <Button Style="{StaticResource MenuButton}" Click="Pdf_Click">
-                            <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource MenuGlyph}" Text="&#xEA90;" /><TextBlock Style="{StaticResource MenuText}" Text="guardar em PDF" /></StackPanel>
+                            <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource MenuGlyph}" Text="&#xE8A5;" /><TextBlock Style="{StaticResource MenuText}" Text="guardar em PDF" /></StackPanel>
                         </Button>
                         <Button Style="{StaticResource MenuButton}" Click="Read_Click">
-                            <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource MenuGlyph}" Text="&#xE736;" /><TextBlock Style="{StaticResource MenuText}" Text="modo de leitura" /></StackPanel>
+                            <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource MenuGlyph}" Text="&#xE8F1;" /><TextBlock Style="{StaticResource MenuText}" Text="modo de leitura" /></StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource MenuButton}" Click="Video_Click">
+                            <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource MenuGlyph}" Text="&#xE714;" /><TextBlock Style="{StaticResource MenuText}" Text="guardar o vídeo da página" /></StackPanel>
                         </Button>
                         <Button Style="{StaticResource MenuButton}" Click="Size_Click">
                             <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource MenuGlyph}" Text="&#xE8E9;" /><TextBlock x:Name="SizeText" Style="{StaticResource MenuText}" /></StackPanel>
@@ -373,12 +387,28 @@
             </Border>
         </Grid>
 
+        <!-- a file a page wants to leave on the phone: nothing is kept before the answer -->
+        <Border x:Name="AskBar" Visibility="Collapsed" VerticalAlignment="Bottom" Background="{ThemeResource Surface}" BorderBrush="{ThemeResource Hairline}" BorderThickness="0,1,0,0">
+            <StackPanel Padding="16,12,16,12">
+                <TextBlock Text="transferir este ficheiro?" FontFamily="Segoe UI Semibold" FontSize="16" Foreground="{ThemeResource Ink}" />
+                <TextBlock x:Name="AskName" Margin="0,4,0,0" FontFamily="Segoe UI" FontSize="15" Foreground="{ThemeResource Ink}" TextWrapping="Wrap" MaxLines="3" TextTrimming="CharacterEllipsis" />
+                <TextBlock x:Name="AskDetail" Margin="0,2,0,0" FontFamily="Segoe UI" FontSize="13" Foreground="{ThemeResource MutedText}" TextTrimming="CharacterEllipsis" MaxLines="1" />
+                <Button x:Name="AskFolder" Style="{StaticResource CardButton}" Padding="0,8" FontFamily="Segoe UI" FontSize="14" Foreground="{ThemeResource Brand}" Click="PickFolder_Click" />
+                <Grid Margin="0,6,0,0">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="8" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                    <Button Content="transferir" HorizontalAlignment="Stretch" MinHeight="44" FontFamily="Segoe UI" FontSize="15" Foreground="White" Background="{ThemeResource Brand}" Click="AskYes_Click" />
+                    <Button Grid.Column="2" Content="cancelar" HorizontalAlignment="Stretch" MinHeight="44" FontFamily="Segoe UI" FontSize="15" Foreground="{ThemeResource Ink}" Background="{ThemeResource Raised}" Click="AskNo_Click" />
+                </Grid>
+            </StackPanel>
+        </Border>
+
         <!-- bottom bar, within reach of the thumb -->
-        <Grid x:Name="GoingBar" Grid.Row="1" Visibility="Collapsed" Background="{ThemeResource Bar}" Padding="12,6" Tapped="Going_Tapped">
-            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+        <Grid x:Name="GoingBar" Grid.Row="1" Visibility="Collapsed" Background="{ThemeResource Bar}" Padding="12,2,0,2" Tapped="Going_Tapped">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
             <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
-            <TextBlock x:Name="GoingName" FontFamily="Segoe UI" FontSize="13" Foreground="{ThemeResource Ink}" TextTrimming="CharacterEllipsis" MaxLines="1" />
-            <TextBlock x:Name="GoingDetail" Grid.Column="1" Margin="10,0,0,0" FontFamily="Segoe UI" FontSize="13" Foreground="{ThemeResource MutedText}" />
+            <Button Grid.Column="2" Grid.RowSpan="2" Content="&#xE711;" Style="{StaticResource BarButton}" Click="GoingBarStop_Click" Tapped="GoingBarStop_Tapped" ToolTipService.ToolTip="cancelar" />
+            <TextBlock x:Name="GoingName" VerticalAlignment="Bottom" FontFamily="Segoe UI" FontSize="13" Foreground="{ThemeResource Ink}" TextTrimming="CharacterEllipsis" MaxLines="1" />
+            <TextBlock x:Name="GoingDetail" VerticalAlignment="Bottom" Grid.Column="1" Margin="10,0,0,0" FontFamily="Segoe UI" FontSize="13" Foreground="{ThemeResource MutedText}" />
             <ProgressBar x:Name="GoingProgress" Grid.Row="1" Grid.ColumnSpan="2" Maximum="100" Margin="0,5,0,0" Foreground="{ThemeResource Brand}" />
         </Grid>
         <Border x:Name="Bar" Grid.Row="2" Background="{ThemeResource Bar}" BorderBrush="{ThemeResource Hairline}" BorderThickness="0,1,0,0">

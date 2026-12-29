@@ -214,3 +214,38 @@ Keep this window open until it is done.	Lascia aperta questa finestra fino alla 
 The connection stood still.	La connessione si è bloccata.
 It is in Google Photos now.	È su Google Foto.
 Sent	Inviati
+new folder	nuova cartella
+There is already a folder with that name.	C'è già una cartella con questo nome.
+save favourites to a file	salva i preferiti in un file
+bring in favourites from a file	importa preferiti da un file
+rename	rinomina
+Delete the folder?	Eliminare la cartella?
+The favourites in it go back to the main list.	I preferiti che contiene tornano nell'elenco principale.
+move up	sposta su
+move down	sposta giù
+put in folder	metti nella cartella
+out of the folders	fuori dalle cartelle
+Favourites saved in	Preferiti salvati in
+The favourites were not saved:	I preferiti non sono stati salvati:
+This file has no favourites.	Questo file non contiene preferiti.
+New favourites:	Nuovi preferiti:
+This file was not read:	Questo file non è stato letto:
+This folder is empty. On a favourite, tap the three dots and choose "put in folder".	Questa cartella è vuota. Su un preferito tocca i tre puntini e scegli «metti nella cartella».
+save in:	salva in:
+Download cancelled.	Download annullato.
+Downloads	Download
+This folder does not work. Choose another.	Questa cartella non va bene. Scegline un'altra.
+This video comes in pieces, not as a file, and cannot be saved.	Questo video arriva a pezzi, non come file, e non si può salvare.
+No video found on this page. Start playing it and try again.	Nessun video trovato in questa pagina. Avvialo e riprova.
+Which video do you want to save?	Quale video vuoi salvare?
+The site did not allow saving this video.	Il sito non ha permesso di salvare questo video.
+The video was not saved:	Il video non è stato salvato:
+download this file?	scaricare questo file?
+download	scarica
+more	altro
+downloads folder	cartella dei download
+if you choose the Downloads folder, files go inside it, in "Metro Browser Downloads"	se scegli la cartella Download, i file vanno al suo interno, in «Metro Browser Downloads»
+ask before downloading	chiedi prima di scaricare
+do not reload tabs	non ricaricare le schede
+tabs stay as you left them. With many open the app may close for lack of memory. Takes effect the next time you open the app	le schede restano come le hai lasciate. Con molte aperte l'app può chiudersi per mancanza di memoria. Attivo alla prossima apertura dell'app
+save the page's video	salva il video della pagina

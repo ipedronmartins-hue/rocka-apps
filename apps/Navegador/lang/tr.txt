@@ -1,0 +1,235 @@
+min read	dk okuma
+New tab	Yeni sekme
+new tab	yeni sekme
+loading...	yükleniyor...
+home	ana sayfa
+hello	merhaba
+search or enter address	ara veya adres yaz
+shortcuts	kısayollar
+No shortcuts yet. Open a site and choose "add to shortcuts" from the menu.	Henüz kısayol yok. Bir site aç ve menüden "kısayollara ekle"yi seç.
+press and hold a shortcut to remove it	kaldırmak için kısayola basılı tut
+recent	son ziyaretler
+clear	temizle
+tabs	sekmeler
+new	yeni
+forward	ileri
+refresh page	sayfayı yenile
+add to shortcuts	kısayollara ekle
+pin to Start	Başlangıç'a sabitle
+reading mode	okuma modu
+view desktop site	masaüstü sitesini göster
+view mobile site	mobil siteyi göster
+share	paylaş
+copy diagnostic log	tanılama günlüğünü kopyala
+search or address	ara veya adres
+The engine didn't load.	Motor yüklenmedi.
+The engine didn't start.	Motor başlamadı.
+Downloading	İndiriliyor:
+1 open	1 açık
+open	açık
+good morning	günaydın
+good afternoon	iyi günler
+good evening	iyi akşamlar
+The download wasn't saved:	İndirilen dosya kaydedilmedi:
+Remove	Kaldır
+text size:	metin boyutu:
+Text size	Metin boyutu
+: close and reopen the app to apply.	: uygulamak için uygulamayı kapatıp yeniden aç.
+Open a page first.	Önce bir sayfa aç.
+preparing reading view...	okuma görünümü hazırlanıyor...
+No article found on this page. Close it to see the normal page.	Bu sayfada makale bulunamadı. Normal sayfayı görmek için kapat.
+Couldn't load the article (	Makale yüklenemedi (
+Log copied to Pictures\Navegador logs	Günlük Resimler\Navegador logs klasörüne kopyalandı
+favourites	sık kullanılanlar
+history	geçmiş
+downloads	indirilenler
+add to favourites	sık kullanılanlara ekle
+remove from favourites	sık kullanılanlardan kaldır
+Added to favourites.	Sık kullanılanlara eklendi.
+Removed from favourites.	Sık kullanılanlardan kaldırıldı.
+copy address	adresi kopyala
+paste and go	yapıştır ve git
+settings	ayarlar
+clear all	tümünü temizle
+search	ara
+delete	sil
+cancel	iptal
+1 item	1 öğe
+items	öğe
+Nothing found.	Hiçbir şey bulunamadı.
+No favourites. Tap the star in the bar to save the open page.	Sık kullanılan yok. Açık sayfayı kaydetmek için çubuktaki yıldıza dokun.
+History is empty.	Geçmiş boş.
+Nothing downloaded yet.	Henüz bir şey indirilmedi.
+today	bugün
+yesterday	dün
+No app opens this file.	Bu dosyayı açan bir uygulama yok.
+The file no longer exists.	Dosya artık yok.
+open in a new tab	yeni sekmede aç
+Delete everything?	Hepsi silinsin mi?
+The files stay in the Downloads folder; only the list is cleared.	Dosyalar İndirilenler klasöründe kalır; yalnızca liste temizlenir.
+This can't be undone.	Bu geri alınamaz.
+Address copied.	Adres kopyalandı.
+Nothing copied.	Kopyalanmış bir şey yok.
+search engine	arama motoru
+block ads	reklamları engelle
+applies the next time you open the app	uygulamayı bir sonraki açışında geçerli olur
+open on the last site	son siteyle aç
+always view desktop sites	her zaman masaüstü sitelerini göster
+delete history and recents	geçmişi ve son ziyaretleri sil
+clear the downloads list	indirilenler listesini temizle
+delete cookies and site data	çerezleri ve site verilerini sil
+signs you out of every site; done the next time you open the app	tüm sitelerdeki oturumlarını kapatır; uygulamayı bir sonraki açışında yapılır
+· Venetium engine (Chromium), GPL-3.0	· Venetium motoru (Chromium), GPL-3.0
+Delete history?	Geçmiş silinsin mi?
+History and recent pages will be gone. This can't be undone.	Geçmiş ve son sayfalar silinecek. Bu geri alınamaz.
+History deleted.	Geçmiş silindi.
+Downloads list cleared. The files stay in the Downloads folder.	İndirilenler listesi temizlendi. Dosyalar İndirilenler klasöründe kalır.
+Delete cookies and site data?	Çerezler ve site verileri silinsin mi?
+You'll be signed out of every site. Done when you close and reopen the app.	Tüm sitelerdeki oturumların kapanacak. Uygulamayı kapatıp yeniden açtığında yapılır.
+Close and reopen the app to delete site data.	Site verilerini silmek için uygulamayı kapatıp yeniden aç.
+Downloaded:	İndirildi:
+· tap to open	· açmak için dokun
+favourite	sık kullanılan
+Takes effect when you open the app again.	Uygulamayı yeniden açtığında geçerli olur.
+same as the other apps	diğer uygulamalarla aynı
+dark	koyu
+light	açık renk
+appearance	görünüm
+stop	durdur
+The engine stopped. Close Metro in the recent apps and open it again.	Motor durdu. Metro'yu son uygulamalardan kapatıp yeniden aç.
+That did not work. Try again.	Olmadı. Yeniden dene.
+What failed	Ne başarısız oldu
+The app did not open properly.	Uygulama düzgün açılmadı.
+Page	Sayfa
+No internet connection.	İnternet bağlantısı yok.
+sound with the screen off: yes	ekran kapalıyken ses: evet
+sound with the screen off: no	ekran kapalıyken ses: hayır
+sound goes on with the screen off. Pause on the lock screen stops it and saves battery.	ses ekran kapalıyken sürer. Kilit ekranındaki duraklat düğmesi sesi durdurur ve pil tasarrufu sağlar.
+sound stops with the screen off.	ekran kapanınca ses durur.
+The log was not copied.	Günlük kopyalanmadı.
+thanks	teşekkürler
+This phone has no interop unlock: the fast JavaScript is off and pages are slower.	Bu telefonda interop kilidi açık değil: hızlı JavaScript kapalı ve sayfalar daha yavaş.
+remove	kaldır
+small	küçük
+medium	orta
+large	büyük
+language of sites	sitelerin dili
+the phone's own	telefonun dili
+find on page	sayfada bul
+save as PDF	PDF olarak kaydet
+choose what to delete	ne silineceğini seç
+history, downloads, cached files or site sign-ins, each on its own	geçmiş, indirilenler, önbellek veya site oturumları, her biri ayrı ayrı
+What do you want to delete?	Neyi silmek istiyorsun?
+history and recents	geçmiş ve son ziyaretler
+the pages you visited	ziyaret ettiğin sayfalar
+downloads list	indirilenler listesi
+the files stay in the Downloads folder	dosyalar İndirilenler klasöründe kalır
+cached pictures and files	önbellekteki resimler ve dosyalar
+you stay signed in to sites	sitelerdeki oturumların açık kalır
+cookies and site data	çerezler ve site verileri
+signs you out of every site	tüm sitelerdeki oturumlarını kapatır
+Almost done: the rest is deleted when you close and reopen the app.	Neredeyse bitti: kalanı uygulamayı kapatıp yeniden açtığında silinir.
+Deleted.	Silindi.
+picture	resim
+open and go to it	aç ve ona git
+copy link	bağlantıyı kopyala
+Link copied.	Bağlantı kopyalandı.
+copy text	metni kopyala
+Text copied.	Metin kopyalandı.
+share link	bağlantıyı paylaş
+save picture	resmi kaydet
+open picture in a tab	resmi sekmede aç
+copy picture address	resim adresini kopyala
+Opened in a new tab.	Yeni sekmede açıldı.
+Tap to see it.	Görmek için dokun.
+Saving the picture...	Resim kaydediliyor...
+The site did not allow saving this picture.	Site bu resmin kaydedilmesine izin vermedi.
+Picture saved in Pictures, in the Metro folder.	Resim, Resimler içindeki Metro klasörüne kaydedildi.
+Tap to open.	Açmak için dokun.
+The picture was not saved:	Resim kaydedilmedi:
+− word	− sözcük
++ word	+ sözcük
+paragraph	paragraf
+all	tümü
+copy	kopyala
+search the web	web'de ara
+Preparing the PDF...	PDF hazırlanıyor...
+The page did not answer. Wait until it has loaded and try again.	Sayfa yanıt vermedi. Yüklenmesini bekleyip yeniden dene.
+This page has no text to save.	Bu sayfada kaydedilecek metin yok.
+The PDF was not saved:	PDF kaydedilmedi:
+The download stopped halfway. Try again.	İndirme yarıda kaldı. Yeniden dene.
+close	kapat
+previous	önceki
+next	sonraki
+file:	dosya:
+Saved to Downloads:	İndirilenler'e kaydedildi:
+This list could not be read now. It was left as it was; try again.	Bu liste şu an okunamadı. Olduğu gibi bırakıldı; yeniden dene.
+I could not go back to the app. Open it yourself and touch sign in again.	Uygulamaya dönülemedi. Kendin aç ve oturum açmaya yeniden dokun.
+save	kaydet
+something failed on the phone	telefonda bir şey başarısız oldu
+It took too long. Try again.	Çok uzun sürdü. Yeniden dene.
+No connection. Check the internet and try again.	Bağlantı yok. İnterneti denetleyip yeniden dene.
+The phone is out of space.	Telefonda yer kalmadı.
+The phone is out of memory. Close other apps.	Telefonun belleği doldu. Diğer uygulamaları kapat.
+The server refused the request.	Sunucu isteği reddetti.
+This is no longer available.	Bu artık yok.
+Too many requests. Wait a little.	Çok fazla istek. Biraz bekle.
+The server has a problem. Try later.	Sunucuda sorun var. Sonra dene.
+The file is no longer there.	Dosya artık orada değil.
+The phone said no. Check this app's permissions.	Telefon izin vermedi. Bu uygulamanın izinlerini denetle.
+try again	yeniden dene
+The newspapers	Gazeteler
+The Windows 10 Mobile community	Windows 10 Mobile topluluğu
+Made by Rocka, not for profit.	Rocka tarafından yapıldı, kâr amacı yok.
+This could not be read now. It was left as it was; try again.	Bu şu an okunamadı. Olduğu gibi bırakıldı; yeniden dene.
+The backup file is damaged or incomplete. Nothing was changed.	Yedek dosyası bozuk veya eksik. Hiçbir şey değiştirilmedi.
+One of the parts changed during the backup. Try again.	Yedekleme sırasında bir bölüm değişti. Yeniden dene.
+This file is not a backup of these apps.	Bu dosya bu uygulamaların yedeği değil.
+This backup was made by a newer version. Update this app first.	Bu yedek daha yeni bir sürümle yapılmış. Önce bu uygulamayı güncelle.
+The password does not open this backup.	Parola bu yedeği açmıyor.
+This was kept by a newer version of this app. Update it first.	Bu, uygulamanın daha yeni bir sürümüyle saklanmış. Önce güncelle.
+The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Önceki geri yüklemenin kaydı bozuk, artık geri alınamaz. Sürdürmek için "it is fine" seçeneğini kullan.
+One part was put back by another version of this app. Update it and try again.	Bir bölüm bu uygulamanın başka bir sürümüyle geri yüklenmiş. Güncelleyip yeniden dene.
+Saved. Open Reddit to finish the post.	Kaydedildi. Gönderiyi tamamlamak için Reddit'i aç.
+The engine stopped.	Motor durdu.
+Tap here to close the app, then open it again.	Uygulamayı kapatmak için buraya dokun, sonra yeniden aç.
+Tap here to try again.	Yeniden denemek için buraya dokun.
+The file is empty.	Dosya boş.
+send	gönder
+files	dosyalar
+Sending	Gönderiliyor
+new folder	yeni klasör
+There is already a folder with that name.	Bu adda bir klasör zaten var.
+save favourites to a file	sık kullanılanları dosyaya kaydet
+bring in favourites from a file	dosyadan sık kullanılanları al
+rename	yeniden adlandır
+Delete the folder?	Klasör silinsin mi?
+The favourites in it go back to the main list.	İçindeki sık kullanılanlar ana listeye döner.
+move up	yukarı taşı
+move down	aşağı taşı
+put in folder	klasöre koy
+out of the folders	klasörlerin dışına
+Favourites saved in	Sık kullanılanlar kaydedildi:
+The favourites were not saved:	Sık kullanılanlar kaydedilmedi:
+This file has no favourites.	Bu dosyada sık kullanılan yok.
+New favourites:	Yeni sık kullanılanlar:
+This file was not read:	Bu dosya okunamadı:
+This folder is empty. On a favourite, tap the three dots and choose "put in folder".	Bu klasör boş. Bir sık kullanılanın üç noktasına dokun ve "klasöre koy"u seç.
+save in:	kaydedilecek yer:
+Download cancelled.	İndirme iptal edildi.
+Downloads	İndirilenler
+This folder does not work. Choose another.	Bu klasör olmuyor. Başka birini seç.
+This video comes in pieces, not as a file, and cannot be saved.	Bu video dosya olarak değil, parça parça geliyor ve kaydedilemez.
+No video found on this page. Start playing it and try again.	Bu sayfada video bulunamadı. Oynatmaya başlat ve yeniden dene.
+Which video do you want to save?	Hangi videoyu kaydetmek istiyorsun?
+The site did not allow saving this video.	Site bu videonun kaydedilmesine izin vermedi.
+The video was not saved:	Video kaydedilmedi:
+download this file?	bu dosya indirilsin mi?
+download	indir
+more	daha fazla
+downloads folder	indirme klasörü
+if you choose the Downloads folder, files go inside it, in "Metro Browser Downloads"	İndirilenler klasörünü seçersen dosyalar onun içinde "Metro Browser Downloads" klasörüne kaydedilir
+ask before downloading	indirmeden önce sor
+do not reload tabs	sekmeleri yeniden yükleme
+tabs stay as you left them. With many open the app may close for lack of memory. Takes effect the next time you open the app	sekmeler bıraktığın gibi kalır. Çok sekme açıkken uygulama bellek yetersizliğinden kapanabilir. Uygulamayı yeniden açtığında geçerli olur
+save the page's video	sayfadaki videoyu kaydet

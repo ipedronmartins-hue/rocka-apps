@@ -214,3 +214,38 @@ Keep this window open until it is done.	Lass dieses Fenster offen, bis es fertig
 The connection stood still.	Die Verbindung stand still.
 It is in Google Photos now.	Jetzt in Google Fotos.
 Sent	Gesendet
+new folder	neuer Ordner
+There is already a folder with that name.	Einen Ordner mit diesem Namen gibt es schon.
+save favourites to a file	Favoriten in einer Datei speichern
+bring in favourites from a file	Favoriten aus einer Datei holen
+rename	umbenennen
+Delete the folder?	Ordner löschen?
+The favourites in it go back to the main list.	Die Favoriten darin kommen zurück in die Hauptliste.
+move up	nach oben
+move down	nach unten
+put in folder	in Ordner legen
+out of the folders	außerhalb der Ordner
+Favourites saved in	Favoriten gespeichert in
+The favourites were not saved:	Die Favoriten wurden nicht gespeichert:
+This file has no favourites.	Diese Datei enthält keine Favoriten.
+New favourites:	Neue Favoriten:
+This file was not read:	Diese Datei wurde nicht gelesen:
+This folder is empty. On a favourite, tap the three dots and choose "put in folder".	Dieser Ordner ist leer. Tippe bei einem Favoriten auf die drei Punkte und wähle „in Ordner legen“.
+save in:	speichern in:
+Download cancelled.	Download abgebrochen.
+Downloads	Downloads
+This folder does not work. Choose another.	Dieser Ordner geht nicht. Wähle einen anderen.
+This video comes in pieces, not as a file, and cannot be saved.	Dieses Video kommt in Stücken, nicht als Datei, und lässt sich nicht speichern.
+No video found on this page. Start playing it and try again.	Auf dieser Seite wurde kein Video gefunden. Starte es und versuch es noch einmal.
+Which video do you want to save?	Welches Video möchtest du speichern?
+The site did not allow saving this video.	Die Website hat das Speichern dieses Videos nicht erlaubt.
+The video was not saved:	Das Video wurde nicht gespeichert:
+download this file?	diese Datei herunterladen?
+download	herunterladen
+more	mehr
+downloads folder	Ordner für Downloads
+if you choose the Downloads folder, files go inside it, in "Metro Browser Downloads"	wählst du den Ordner Downloads, liegen die Dateien darin in „Metro Browser Downloads“
+ask before downloading	vor dem Herunterladen fragen
+do not reload tabs	Tabs nicht neu laden
+tabs stay as you left them. With many open the app may close for lack of memory. Takes effect the next time you open the app	Tabs bleiben, wie du sie verlassen hast. Bei vielen offenen kann die App aus Speichermangel schließen. Gilt ab dem nächsten Öffnen der App
+save the page's video	Video der Seite speichern

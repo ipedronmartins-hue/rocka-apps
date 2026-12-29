@@ -112,6 +112,7 @@ namespace Navegador
 
         private void CloseSheets()
         {
+            _folder = string.Empty;
             HoldShade.Visibility = ReaderSheet.Visibility = SettingsSheet.Visibility = ListSheet.Visibility = MenuShade.Visibility = TabsSheet.Visibility = Visibility.Collapsed;
         }
 
@@ -240,11 +241,18 @@ namespace Navegador
         // "download: address -> path" when one starts, "download: stopped, state 2, reason 20" when one breaks off
         private async void DownloadLine(string line)
         {
-            if (line.StartsWith("download: stopped", StringComparison.Ordinal)) { ShowNotice(Rocka.Lang.L("A transferência parou a meio. Tenta outra vez.")); return; }
+            if (line.StartsWith("download: stopped", StringComparison.Ordinal)) 
+            {
+                if (_awaiting.Count > 0) { _awaiting.RemoveAt(0); return; }   // asked for with the cross
+                _brokenOff = DateTime.UtcNow;
+                ShowNotice(Rocka.Lang.L("A transferência parou a meio. Tenta outra vez."));
+                return;
+            }
             int arrow = line.LastIndexOf(" -> ", StringComparison.Ordinal);
             if (arrow < 0) return;
-            string url = line.Substring(10, arrow - 10), name = Path.GetFileName(line.Substring(arrow + 4));
-            ShowNotice(Rocka.Lang.L("A transferir") + " " + name);
+            string url = line.Substring(10, arrow - 10), path = line.Substring(arrow + 4), name = Path.GetFileName(path);
+            _refused.Remove(path);   // the name of one stopped before, used again
+            if (!AskFirst(path, url)) ShowNotice(Rocka.Lang.L("A transferir") + " " + name);
             Uri u;
             if (!IsWeb(url) || !Uri.TryCreate(url, UriKind.Absolute, out u)) return;
             try
@@ -256,7 +264,7 @@ namespace Navegador
                 {
                     ulong? size = r.Content.Headers.ContentLength;
                     bool aPage = r.Content.Headers.ContentType != null && r.Content.Headers.ContentType.MediaType == "text/html" && !name.EndsWith("html", StringComparison.OrdinalIgnoreCase);   // a sign-in page, not the file
-                    if (r.IsSuccessStatusCode && size.HasValue && size.Value > 0 && !aPage && r.Content.Headers.ContentEncoding.Count == 0) _totals[name] = (long)size.Value;
+                    if (r.IsSuccessStatusCode && size.HasValue && size.Value > 0 && !aPage && r.Content.Headers.ContentEncoding.Count == 0) { _totals[name] = (long)size.Value; AskSize(path, (long)size.Value); }
                 }
             }
             catch (Exception) { }   // then only what has come in is shown
@@ -289,7 +297,10 @@ namespace Navegador
                         _still.TryGetValue(f.Key, out still);
                         _still[f.Key] = still = known && before == f.Value ? still + 1 : 0;
                         if (still >= 30) continue;   // half a minute without a byte: stopped
+                        string path = PathOf(f.Key);
+                        if (_refused.ContainsKey(path)) continue;
                         going++;
+                        if (Asking(path)) continue;   // not on its way for the person yet
                         Incoming x = _going.FirstOrDefault(i => i.File == f.Key);
                         if (x == null) _going.Add(x = new Incoming(f.Key));
                         long whole;
@@ -299,7 +310,7 @@ namespace Navegador
                     for (int i = _going.Count - 1; i >= 0; i--)
                     {
                         string f = _going[i].File;
-                        if (now.ContainsKey(f) && _still[f] < 30) continue;
+                        if (now.ContainsKey(f) && _still[f] < 30 && !_refused.ContainsKey(PathOf(f))) continue;
                         _totals.Remove(_going[i].Name);
                         _going.RemoveAt(i);
                         if (ListSheet.Visibility == Visibility.Visible && _list == Lists.Downloads) FillList();
@@ -363,6 +374,8 @@ namespace Navegador
         private void SaveUnsaved()
         {
             string[] unsaved = Browser.Unsaved;
+            AskAgain();
+            string[] asked = _wanted.Select(w => w.Name).ToArray();
             string dir = Staging;
             var ignore = Task.Run(() =>
             {
@@ -370,7 +383,7 @@ namespace Navegador
                 {
                     if (!Directory.Exists(dir)) return;
                     foreach (string f in Directory.GetFiles(dir))
-                        if (!unsaved.Contains(Path.GetFileName(f)) && File.GetLastWriteTimeUtc(f) < DateTime.UtcNow.AddDays(-2)) File.Delete(f);
+                        if (!unsaved.Contains(Path.GetFileName(f)) && !asked.Contains(Path.GetFileName(f)) && File.GetLastWriteTimeUtc(f) < DateTime.UtcNow.AddDays(-2)) File.Delete(f);
                 }
                 catch (Exception ex) { Log.Write("transferencia: limpeza " + ex.Message); }
             });
@@ -382,6 +395,9 @@ namespace Navegador
 
         private void FillLook()
         {
+            FolderButton.Content = FolderName;
+            AskSwitch.IsOn = Browser.AskDownloads;
+            KeepSwitch.IsOn = Browser.KeepTabs;
             BrowserOnly.Visibility = Browser.IsSite ? Visibility.Collapsed : Visibility.Visible;
             if (ThemeBox.Items.Count == 0) foreach (string t in new[] { "igual às outras apps", "escuro", "claro" }) ThemeBox.Items.Add(Rocka.Lang.L(t));
             ThemeBox.SelectedIndex = Browser.Theme;

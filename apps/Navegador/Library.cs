@@ -14,11 +14,20 @@ namespace Navegador
         public string Title { get; set; }
         public string Url { get; set; }     // a page, or the file's path for a download
         public long Ticks { get; set; }
+        /// <summary>A favourite: the name of the folder it is in, or nothing.</summary>
+        public string Folder { get; set; }
+        /// <summary>A folder of favourites is a row like the others, with this mark and its name for an address: one file, one order, one backup.</summary>
+        public const string FolderMark = "pasta:";
+        public bool IsFolder { get { return Url != null && Url.StartsWith(FolderMark, StringComparison.Ordinal); } }
+        /// <summary>The button at the end of the row: a cross takes it away, the dots open its menu.</summary>
+        public string Glyph { get { return Dots ? "\uE712" : "\uE711"; } }
+        public bool Dots { get; set; }
         public string Host { get { return Browser.Host(Url); } }
-        public string Shown { get { return string.IsNullOrWhiteSpace(Title) ? Host : Title; } }
+        public string Shown { get { return IsFolder ? Title : string.IsNullOrWhiteSpace(Title) ? Host : Title; } }
         public string Sub { get; set; }
-        public string Letter { get { string s = Shown ?? string.Empty; return s.Length == 0 ? "?" : s.Substring(0, 1).ToUpperInvariant(); } }
-        public Brush Fill { get { return new SolidColorBrush(Browser.ColorForHost(Host.Length > 0 ? Host : Shown ?? "?")); } }
+        public string Letter { get { if (IsFolder) return "\uE8B7"; string s = Shown ?? string.Empty; return s.Length == 0 ? "?" : s.Substring(0, 1).ToUpperInvariant(); } }
+        public FontFamily LetterFont { get { return new FontFamily(IsFolder ? "Segoe MDL2 Assets" : "Segoe UI Semibold"); } }
+        public Brush Fill { get { return new SolidColorBrush(IsFolder ? Browser.BrandColor : Browser.ColorForHost(Host.Length > 0 ? Host : Shown ?? "?")); } }
         public DateTime When { get { return new DateTime(Ticks, DateTimeKind.Utc).ToLocalTime(); } }
     }
 
@@ -50,7 +59,7 @@ namespace Navegador
         {
             try
             {
-                List<Entry> read = await Rocka.Guarda.ListAsync(name, o => new Entry { Title = o.GetNamedString("t", string.Empty), Url = o.GetNamedString("u", string.Empty), Ticks = (long)o.GetNamedNumber("w", 0) });
+                List<Entry> read = await Rocka.Guarda.ListAsync(name, o => new Entry { Title = o.GetNamedString("t", string.Empty), Url = o.GetNamedString("u", string.Empty), Ticks = (long)o.GetNamedNumber("w", 0), Folder = o.GetNamedString("p", string.Empty) });
                 into.AddRange(read.Where(r => !into.Any(x => x.Url == r.Url && x.Ticks == r.Ticks)));   // after a failure: what was added meanwhile stays on top
                 Unread.Remove(name);
                 return true;
@@ -94,6 +103,7 @@ namespace Navegador
                     o["t"] = JsonValue.CreateStringValue(e.Title ?? string.Empty);
                     o["u"] = JsonValue.CreateStringValue(e.Url ?? string.Empty);
                     o["w"] = JsonValue.CreateNumberValue(e.Ticks);
+                    if (!string.IsNullOrEmpty(e.Folder)) o["p"] = JsonValue.CreateStringValue(e.Folder);
                     a.Add(o);
                 }
                 await Rocka.Guarda.WriteAsync(name, a.Stringify());
@@ -132,6 +142,84 @@ namespace Navegador
             Favorites.Insert(0, new Entry { Url = url, Title = title, Ticks = DateTime.UtcNow.Ticks });
             SaveFavorites();
             return true;
+        }
+
+        // ---- the folders of the favourites ----
+
+        public static List<string> Folders { get { return Favorites.Where(f => f.IsFolder).Select(f => f.Title).ToList(); } }
+
+        /// <summary>False when there is one with that name already.</summary>
+        public static bool AddFolder(string name)
+        {
+            if (Folders.Contains(name)) return false;
+            Favorites.Insert(Favorites.FindLastIndex(f => f.IsFolder) + 1, new Entry { Title = name, Url = Entry.FolderMark + name, Ticks = DateTime.UtcNow.Ticks });
+            SaveFavorites();
+            return true;
+        }
+
+        public static bool RenameFolder(Entry folder, string name)
+        {
+            if (Folders.Contains(name)) return folder.Title == name;
+            foreach (Entry e in Favorites) if (e.Folder == folder.Title) e.Folder = name;
+            folder.Title = name;
+            folder.Url = Entry.FolderMark + name;
+            SaveFavorites();
+            return true;
+        }
+
+        /// <summary>Only the folder goes: what was in it goes back to the main list.</summary>
+        public static void RemoveFolder(Entry folder)
+        {
+            foreach (Entry e in Favorites) if (e.Folder == folder.Title) e.Folder = string.Empty;
+            Favorites.Remove(folder);
+            SaveFavorites();
+        }
+
+        /// <summary>The rows seen together: the folders, or the pages of one folder, or those of none.</summary>
+        private static bool Together(Entry a, Entry b) { return a.IsFolder == b.IsFolder && (a.IsFolder || In(a) == In(b)); }
+
+        /// <summary>The folder a favourite is seen in; a name with no folder (an old backup put back) counts as none.</summary>
+        public static string In(Entry e) { return !string.IsNullOrEmpty(e.Folder) && Favorites.Any(f => f.IsFolder && f.Title == e.Folder) ? e.Folder : string.Empty; }
+
+        public static bool Move(Entry e, int step)
+        {
+            List<Entry> with = Favorites.Where(x => Together(x, e)).ToList();
+            int to = with.IndexOf(e) + step;
+            if (to < 0 || to >= with.Count) return false;
+            int a = Favorites.IndexOf(e), b = Favorites.IndexOf(with[to]);
+            Favorites[a] = with[to];
+            Favorites[b] = e;
+            SaveFavorites();
+            return true;
+        }
+
+        public static string FavoritesFile()
+        {
+            return Bookmarks.Write(Favorites.Select(f => f.IsFolder ? new Bookmarks.Row { Folder = f.Title } : new Bookmarks.Row { Folder = In(f), Title = f.Shown, Url = f.Url, Seconds = f.Ticks > Epoch ? (f.Ticks - Epoch) / TimeSpan.TicksPerSecond : 0 }));
+        }
+
+        private static readonly long Epoch = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).Ticks;
+
+        /// <summary>Joins another browser's favourites to these; the pages already here stay as they are. How many pages came in, and how many the file has.</summary>
+        public static int[] Bring(string html)
+        {
+            List<Bookmarks.Row> rows = Bookmarks.Read(html);
+            HashSet<string> here = new HashSet<string>(Favorites.Select(f => f.Url)), folders = new HashSet<string>(Folders);
+            int came = 0, pages = 0, at = Favorites.FindLastIndex(f => f.IsFolder) + 1;
+            foreach (Bookmarks.Row r in rows)
+            {
+                if (r.Url == null)
+                {
+                    if (folders.Add(r.Folder)) Favorites.Insert(at++, new Entry { Title = r.Folder, Url = Entry.FolderMark + r.Folder, Ticks = DateTime.UtcNow.Ticks });
+                    continue;
+                }
+                pages++;
+                if (!here.Add(r.Url)) continue;
+                Favorites.Add(new Entry { Title = r.Title, Url = r.Url, Folder = r.Folder, Ticks = r.Seconds > 0 ? Epoch + r.Seconds * TimeSpan.TicksPerSecond : DateTime.UtcNow.Ticks });
+                came++;
+            }
+            SaveFavorites();
+            return new[] { came, pages };
         }
 
         // the same page again within the hour moves to the top instead of a second row

@@ -21,7 +21,7 @@ namespace Navegador
                     Copia.FileList("favoritos", "favoritos.json", o => o.GetNamedString("u", string.Empty), Library.ReadFavoritesAgainAsync),
                     Copia.SettingObjects("sitios", "sites", o => o.GetNamedString("u", string.Empty), Browser.TellSitesPutBack),
                     Copia.SettingWords("com som", "sound", '|'),
-                    Copia.Settings("rsize", "rtheme", "scale", "engine", "theme", "openlast", "desktop", "AdBlock")
+                    Copia.Settings("rsize", "rtheme", "scale", "engine", "theme", "openlast", "desktop", "AdBlock", "askdown", "keeptabs")
                 }
             };
         }

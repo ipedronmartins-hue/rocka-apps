@@ -64,7 +64,7 @@ namespace Navegador
     // one tab of the engine, as the bar and the tab list show it
     public sealed class Tab : INotifyPropertyChanged
     {
-        private string _title = "Novo separador";
+        private string _title = Rocka.Lang.L("Novo separador");
         private string _url = string.Empty;
 
         public int Id;
@@ -88,11 +88,11 @@ namespace Navegador
 
         public bool IsBlank { get { return _url.Length == 0 || _url.StartsWith("about:", StringComparison.OrdinalIgnoreCase); } }
 
-        public string Host { get { return IsBlank ? "início" : Browser.Host(_url); } }
+        public string Host { get { return IsBlank ? Rocka.Lang.L("início") : Browser.Host(_url); } }
 
         // what the tab list shows
-        public string Shown { get { return IsBlank ? "novo separador" : _title; } }
-        public string Sub { get { return _loading ? "a carregar..." : IsBlank ? "página inicial" : Host; } }
+        public string Shown { get { return IsBlank ? Rocka.Lang.L("novo separador") : _title; } }
+        public string Sub { get { return _loading ? Rocka.Lang.L("a carregar...") : IsBlank ? Rocka.Lang.L("página inicial") : Host; } }
         public string Letter { get { string h = Host; return h.Length == 0 ? "?" : h.Substring(0, 1).ToUpperInvariant(); } }
         public Brush Fill { get { return new SolidColorBrush(IsBlank ? Browser.BrandColor : Browser.ColorForHost(Host)); } }
 
@@ -297,6 +297,30 @@ namespace Navegador
             set { ApplicationData.Current.LocalSettings.Values["openlast"] = value; }
         }
 
+        /// <summary>A file is only kept after the person says so.</summary>
+        public static bool AskDownloads
+        {
+            get { object v = ApplicationData.Current.LocalSettings.Values["askdown"]; return !(v is bool) || (bool)v; }
+            set { ApplicationData.Current.LocalSettings.Values["askdown"] = value; }
+        }
+
+        /// <summary>The engine never lets go of the page of a tab behind, whatever is short.</summary>
+        public static bool KeepTabs
+        {
+            get { object v = ApplicationData.Current.LocalSettings.Values["keeptabs"]; return v is bool && (bool)v; }
+            set { ApplicationData.Current.LocalSettings.Values["keeptabs"] = value; }
+        }
+
+        /// <summary>The start page was what the person had in front.</summary>
+        public static bool AtHome
+        {
+            get { object v = ApplicationData.Current.LocalSettings.Values["athome"]; return v is bool && (bool)v; }
+            set { ApplicationData.Current.LocalSettings.Values["athome"] = value; }
+        }
+
+        /// <summary>The phone closed the app behind the person's back: it comes back on the page that was open.</summary>
+        public static bool ClosedByPhone;
+
         /// <summary>Every site in its computer version.</summary>
         public static bool AlwaysDesktop
         {
@@ -333,7 +357,7 @@ namespace Navegador
                 // 1 GB: no page kept alive behind the back button (back still works, it reloads from cache) and no animated scrolling to compute
                 string lean = " --disable-back-forward-cache --disable-smooth-scrolling";
                 // 64 MB of tiles and the page's scripts held to a smaller heap on 1 GB, 192 MB on a roomy phone
-                return (IsLowRam ? " --force-gpu-mem-available-mb=64 --js-flags=--max-old-space-size=128 --vw-diagnostics" + lean + common : " --force-gpu-mem-available-mb=192" + common) + AdBlock;
+                return (IsLowRam ? " --force-gpu-mem-available-mb=64 --js-flags=--max-old-space-size=128 --vw-diagnostics" + lean + common : " --force-gpu-mem-available-mb=192" + common) + (KeepTabs && !IsSite ? " --vw-discard=off" : string.Empty) + AdBlock;
             }
         }
 

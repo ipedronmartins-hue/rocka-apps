@@ -214,3 +214,38 @@ Keep this window open until it is done.	Laisse cette fenêtre ouverte jusqu'à l
 The connection stood still.	La connexion est restée bloquée.
 It is in Google Photos now.	C'est dans Google Photos.
 Sent	Envoyés
+new folder	nouveau dossier
+There is already a folder with that name.	Il y a déjà un dossier de ce nom.
+save favourites to a file	enregistrer les favoris dans un fichier
+bring in favourites from a file	importer des favoris d'un fichier
+rename	renommer
+Delete the folder?	Supprimer le dossier ?
+The favourites in it go back to the main list.	Les favoris qu'il contient reviennent dans la liste principale.
+move up	monter
+move down	descendre
+put in folder	mettre dans le dossier
+out of the folders	hors des dossiers
+Favourites saved in	Favoris enregistrés dans
+The favourites were not saved:	Les favoris n'ont pas été enregistrés :
+This file has no favourites.	Ce fichier ne contient pas de favoris.
+New favourites:	Nouveaux favoris :
+This file was not read:	Ce fichier n'a pas été lu :
+This folder is empty. On a favourite, tap the three dots and choose "put in folder".	Ce dossier est vide. Sur un favori, touche les trois points et choisis « mettre dans le dossier ».
+save in:	enregistrer dans :
+Download cancelled.	Téléchargement annulé.
+Downloads	Téléchargements
+This folder does not work. Choose another.	Ce dossier ne convient pas. Choisis-en un autre.
+This video comes in pieces, not as a file, and cannot be saved.	Cette vidéo arrive par morceaux, pas en fichier, et ne peut pas être enregistrée.
+No video found on this page. Start playing it and try again.	Aucune vidéo trouvée sur cette page. Lance-la et réessaie.
+Which video do you want to save?	Quelle vidéo veux-tu enregistrer ?
+The site did not allow saving this video.	Le site n'a pas permis d'enregistrer cette vidéo.
+The video was not saved:	La vidéo n'a pas été enregistrée :
+download this file?	télécharger ce fichier ?
+download	télécharger
+more	plus
+downloads folder	dossier des téléchargements
+if you choose the Downloads folder, files go inside it, in "Metro Browser Downloads"	si tu choisis le dossier Téléchargements, les fichiers vont dedans, dans « Metro Browser Downloads »
+ask before downloading	demander avant de télécharger
+do not reload tabs	ne pas recharger les onglets
+tabs stay as you left them. With many open the app may close for lack of memory. Takes effect the next time you open the app	les onglets restent comme tu les as laissés. S'il y en a beaucoup, l'app peut se fermer faute de mémoire. Actif à la prochaine ouverture de l'app
+save the page's video	enregistrer la vidéo de la page

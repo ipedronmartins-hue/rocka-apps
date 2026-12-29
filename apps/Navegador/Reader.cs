@@ -15,6 +15,13 @@ namespace Navegador
         public string Kind;     // p, h, q, li, img
         public string Text;     // the words, or the address of the picture
         public string Alt;
+
+        // how it looks on the page, for the PDF (page.js: pieces)
+        public double Size, Wide;     // in the page's own units; a picture's share of the width
+        public bool Bold, Italic, Under, GoesOn;
+        public string Ink, Behind, Side, Mark;
+        public System.Collections.Generic.List<string> Cells;
+        public System.Collections.Generic.List<Piece> Runs;
     }
 
     internal sealed class Article

@@ -83,6 +83,7 @@ namespace Rocka
             {
                 if (!English) return new System.Globalization.CultureInfo("pt-PT");
                 bool ours = _phone == "de" || _phone == "es" || _phone == "fr" || _phone == "it" || _phone == "uk";
+                if (_phone == "tr") { Own("x"); ours = _own != null && _own.Count > 0; }   // only some apps speak Turkish
                 try { return new System.Globalization.CultureInfo(ours ? _phone : "en-GB"); } catch (Exception) { return System.Globalization.CultureInfo.InvariantCulture; }
             }
         }

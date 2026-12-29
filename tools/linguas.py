@@ -11,6 +11,7 @@ import glob, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LANGS = ('de', 'es', 'fr', 'it', 'uk')
+EXTRA = {'Navegador': ('tr',)}   # written by hand in the app's own file; here only what is missing is said
 SKIP = {'Camara', 'Casa', 'Social', 'SiteChatGPT', 'SiteClaude', 'SiteReddit', 'SiteGaleria', 'Trinco', 'Gmail', 'Zap', 'Galeria', 'Insta', 'Costa', 'Marginal', 'Pista'}
 LIT = r'"((?:[^"\\]|\\.)*)"'
 PAIR = re.compile(r'(?<![\w])[TF]\(\s*' + LIT + r'\s*,\s*' + LIT)
@@ -109,6 +110,10 @@ def main():
                 if old and not old.endswith('\n'): old += '\n'
                 with open(p, 'w', encoding='utf-8', newline='\n') as f: f.write(old + '\n'.join(new) + '\n')
             row.append('%s +%d' % (c, len(new)))
+        for c in EXTRA.get(app, ()):
+            mine = lines(os.path.join(ROOT, 'apps', app, 'lang', c + '.txt'))
+            for s in want:
+                if s not in mine and 'Google' not in s: print('  %s has no %s: %s' % (app, c, s[:140]))
         proj = os.path.join(ROOT, 'apps', app, app + '.csproj')
         raw = open(proj, 'rb').read()
         need = [c for c in LANGS if ('lang\\%s.txt"' % c).encode() not in raw]

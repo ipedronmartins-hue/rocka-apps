@@ -86,7 +86,7 @@ namespace Navegador
                 arg = null;
             }
             if (!string.IsNullOrEmpty(arg)) { _pendingUrl = arg; _arriving = arg; _arrivingAt = DateTime.UtcNow; }
-            else if (!Browser.IsSite && Browser.OpenLast && Browser.LastUrl.Length > 0)
+            else if (!Browser.IsSite && (Browser.OpenLast || (Browser.ClosedByPhone && !Browser.AtHome)) && Browser.LastUrl.Length > 0)
             {
                 // the last site, once: cleared until it has loaded again, so a page that kills the app is not reopened forever
                 _pendingUrl = _arriving = Browser.LastUrl;
@@ -134,7 +134,14 @@ namespace Navegador
                 if (MemoryManager.AppMemoryUsageLevel == AppMemoryUsageLevel.OverLimit) Engine.venetium_w10m_memory_pressure(2);
                 else if (MemoryManager.AppMemoryUsageLevel == AppMemoryUsageLevel.High) Engine.venetium_w10m_memory_pressure(1);
             };
-            MemoryManager.AppMemoryUsageLimitChanging += (s, a) => { if (_started && MemoryManager.AppMemoryUsage >= a.NewLimit) Engine.venetium_w10m_memory_pressure(2); };   // smaller in the background
+            MemoryManager.AppMemoryUsageLimitChanging += async (s, a) =>
+            {
+                // smaller in the background. What can be thrown away goes first: a page let go of comes back from the start, and whatever was written in it is lost
+                if (!_started || MemoryManager.AppMemoryUsage < a.NewLimit) return;
+                Engine.venetium_w10m_memory_pressure(1);
+                await Task.Delay(1200);
+                if (_started && !Browser.KeepTabs && MemoryManager.AppMemoryUsage >= MemoryManager.AppMemoryUsageLimit) Engine.venetium_w10m_memory_pressure(2);
+            };
             Application.Current.Suspending += async (s, a) =>
             {
                 if (!_started) return;
@@ -220,7 +227,7 @@ namespace Navegador
                 Clipboard.SetContent(p);
             });
             Engine.OnLine = line => Ui(() => DownloadLine(line));
-            Engine.OnDownloadDone = (path, mime) => Ui(() => SaveDownload(path));
+            Engine.OnDownloadDone = (path, mime) => Ui(() => { if (!HoldFinished(path)) SaveDownload(path); });
             Engine.OnDialog = (id, kind, message, text) => { if (!TakeAnswer(id, kind, message, text)) Ui(() => ShowDialog(id, kind, message, text)); };
             Engine.OnFileChooser = (id, accept, multiple, mode) => Ui(() => ChooseFile(id, multiple, mode));
         }
@@ -410,6 +417,7 @@ namespace Navegador
             if (_current == null) return;
             FollowSound();
             Start.Visibility = _current.IsBlank && _pendingUrl == null && _arriving == null && !Browser.IsSite ? Visibility.Visible : Visibility.Collapsed;
+            if (Browser.AtHome != (Start.Visibility == Visibility.Visible)) Browser.AtHome = !Browser.AtHome;
             if (Start.Visibility == Visibility.Visible) Greeting.Text = GreetingNow();
             BackButton.Opacity = _current.IsBlank ? 0.4 : 1;
             bool fav = !_current.IsBlank && Library.IsFavorite(_current.Url);
@@ -682,7 +690,8 @@ namespace Navegador
                 // a photograph of the Galeria goes where the phone's own photographs are, for every app to see; its .zip and the rest stay in Transferências
                 bool picture = SiteConfig.Name == "Galeria" && (source.ContentType.StartsWith("image/", StringComparison.Ordinal) || source.ContentType.StartsWith("video/", StringComparison.Ordinal)
                     || ".heic .heif .webp .dng .mkv .mov .mp4".Split(' ').Contains(source.FileType.ToLowerInvariant()));   // kinds the phone has no name for
-                StorageFile dest = picture ? await KnownFolders.SavedPictures.CreateFileAsync(source.Name, CreationCollisionOption.GenerateUniqueName)
+                StorageFolder chosen = picture ? null : await ChosenFolderAsync();
+                StorageFile dest = chosen != null ? await chosen.CreateFileAsync(source.Name, CreationCollisionOption.GenerateUniqueName) : picture ? await KnownFolders.SavedPictures.CreateFileAsync(source.Name, CreationCollisionOption.GenerateUniqueName)
                     : await DownloadsFolder.CreateFileAsync(source.Name, CreationCollisionOption.GenerateUniqueName);
                 half = dest;
                 await source.CopyAndReplaceAsync(dest);
@@ -695,7 +704,7 @@ namespace Navegador
                 try { token = Windows.Storage.AccessCache.StorageApplicationPermissions.FutureAccessList.Add(dest); }
                 catch (Exception ex) { Log.Write("transferencia: lista de acesso " + ex.Message); }
                 Library.Downloaded(token != null ? FileMark + token : string.Empty, dest.Name);
-                if (token != null) ShowNotice(Rocka.Lang.L("Transferido: ") + dest.Name + Rocka.Lang.L(" · toca para abrir"), () => OpenDownload(FileMark + token));
+                if (token != null) ShowNotice(Rocka.Lang.L("Transferido: ") + dest.Name + " " + Rocka.Lang.L("· toca para abrir"), () => OpenDownload(FileMark + token));
                 else ShowNotice(Rocka.Lang.L("Transferido: ") + dest.Name);
             }
             catch (Exception ex)
@@ -738,6 +747,7 @@ namespace Navegador
             if (HoldShade.Visibility == Visibility.Visible) { HoldShade.Visibility = Visibility.Collapsed; return true; }
             if (ReaderSheet.Visibility == Visibility.Visible) { ReaderSheet.Visibility = Visibility.Collapsed; return true; }
             if (SettingsSheet.Visibility == Visibility.Visible) { SettingsSheet.Visibility = Visibility.Collapsed; return true; }
+            if (ListSheet.Visibility == Visibility.Visible && _list == Lists.Favorites && _folder.Length > 0) { OpenFolder(string.Empty); return true; }
             if (ListSheet.Visibility == Visibility.Visible) { ListSheet.Visibility = Visibility.Collapsed; return true; }
             if (MenuShade.Visibility == Visibility.Visible) { MenuShade.Visibility = Visibility.Collapsed; return true; }
             if (TabsSheet.Visibility == Visibility.Visible) { TabsSheet.Visibility = Visibility.Collapsed; return true; }
@@ -1079,6 +1089,7 @@ namespace Navegador
             MenuShade.Visibility = Visibility.Collapsed;
             await Library.RetryAsync();
             _list = which;
+            _folder = string.Empty;
             ListTitle.Text = Rocka.Lang.L(which == Lists.Favorites ? "favoritos" : which == Lists.History ? "histórico" : "transferências");
             ListFilter.Text = string.Empty;
             ListFilter.Visibility = which == Lists.Downloads ? Visibility.Collapsed : Visibility.Visible;
@@ -1091,25 +1102,37 @@ namespace Navegador
         {
             string q = (ListFilter.Text ?? string.Empty).Trim();
             List<Entry> all = Source();
-            List<Entry> shown = q.Length == 0 ? all.ToList() : all.Where(x => (x.Title ?? string.Empty).IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0 || (x.Url ?? string.Empty).IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0).ToList();
+            bool fav = _list == Lists.Favorites;
+            if (fav)
+            {
+                if (_folder.Length > 0 && !Library.Folders.Contains(_folder)) _folder = string.Empty;
+                ListTitle.Text = _folder.Length > 0 ? _folder : Rocka.Lang.L("favoritos");
+            }
+            List<Entry> shown = q.Length == 0 && fav ? all.Where(x => x.IsFolder && _folder.Length == 0).Concat(all.Where(x => !x.IsFolder && Library.In(x) == _folder)).ToList()
+                : q.Length == 0 ? all.ToList() : all.Where(x => (x.Title ?? string.Empty).IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0 || (x.Url ?? string.Empty).IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0).ToList();
+            foreach (Entry x in shown) x.Dots = fav;
             foreach (Entry x in shown)
-                x.Sub = _list == Lists.Favorites ? x.Host : Day(x.When) + " · " + x.When.ToString("HH:mm") + (_list == Lists.History ? " · " + x.Host : string.Empty);
+                x.Sub = x.IsFolder ? Items(all.Count(y => !y.IsFolder && y.Folder == x.Title)) : fav ? x.Host + (q.Length > 0 && Library.In(x).Length > 0 ? " · " + x.Folder : string.Empty) : Day(x.When) + " · " + x.When.ToString("HH:mm") + (_list == Lists.History ? " · " + x.Host : string.Empty);
             ListItems.ItemsSource = shown;
-            ListCount.Text = all.Count == 1 ? Rocka.Lang.L("1 item") : all.Count + " " + Rocka.Lang.L("itens");
-            ListClear.Visibility = all.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
+            ListCount.Text = Items(fav && _folder.Length > 0 && q.Length == 0 ? shown.Count : all.Count(x => !x.IsFolder));
+            ListMore.Visibility = fav && !Library.Failed(all) ? Visibility.Visible : Visibility.Collapsed;
+            ListClear.Visibility = fav || all.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
             ListEmpty.Visibility = shown.Count == 0 && !(_list == Lists.Downloads && _going.Count > 0) ? Visibility.Visible : Visibility.Collapsed;
             ListEmpty.Text = q.Length > 0 ? Rocka.Lang.L("Nada encontrado.")
                 : Library.Failed(all) ? Rocka.Lang.L("Não consegui ler esta lista agora. Ficou como estava; tenta outra vez.")
+                : _folder.Length > 0 && fav ? Rocka.Lang.L("Esta pasta está vazia. Num favorito, toca nos três pontos e escolhe «pôr na pasta».")
                 : _list == Lists.Favorites ? Rocka.Lang.L("Sem favoritos. Toca na estrela da barra para guardar a página aberta.")
                 : _list == Lists.History ? Rocka.Lang.L("O histórico está vazio.")
                 : Rocka.Lang.L("Ainda não transferiste nada.");
         }
 
+        private static string Items(int n) { return n == 1 ? Rocka.Lang.L("1 item") : n + " " + Rocka.Lang.L("itens"); }
+
         private static string Day(DateTime d)
         {
             if (d.Date == DateTime.Today) return Rocka.Lang.L("hoje");
             if (d.Date == DateTime.Today.AddDays(-1)) return Rocka.Lang.L("ontem");
-            return d.ToString("d MMM");
+            return d.ToString("d MMM", Rocka.Lang.Dates);
         }
 
         private void ListFilter_TextChanged(object sender, TextChangedEventArgs e) { FillList(); }
@@ -1119,6 +1142,7 @@ namespace Navegador
             Entry x = e.ClickedItem as Entry;
             if (x == null) return;
             if (_list == Lists.Downloads) { OpenDownload(x.Url); return; }
+            if (x.IsFolder) { OpenFolder(x.Title); return; }
             ListSheet.Visibility = Visibility.Collapsed;
             Go(x.Url);
         }
@@ -1152,7 +1176,7 @@ namespace Navegador
             else Library.SaveDownloads();
         }
 
-        private void ListRemove_Click(object sender, RoutedEventArgs e) { Forget((sender as FrameworkElement)?.DataContext as Entry); }
+        private void ListRemove_Click(object sender, RoutedEventArgs e) { if (_list == Lists.Favorites) EntryMenu(sender as FrameworkElement); else Forget((sender as FrameworkElement)?.DataContext as Entry); }
 
         private void ListItem_RightTapped(object sender, RightTappedRoutedEventArgs e) { EntryMenu(sender as FrameworkElement); }
 
@@ -1161,6 +1185,7 @@ namespace Navegador
         {
             Entry x = at?.DataContext as Entry;
             if (x == null) return;
+            if (x.IsFolder) { FolderMenu(at, x); return; }
             MenuFlyout m = new MenuFlyout();
             if (_list != Lists.Downloads)
             {
@@ -1178,6 +1203,7 @@ namespace Navegador
                 copy.Click += (s, a) => CopyText(x.Url);
                 m.Items.Add(copy);
             }
+            if (_list == Lists.Favorites) FavoriteItems(m, x);
             MenuFlyoutItem del = new MenuFlyoutItem { Text = Rocka.Lang.L("apagar") };
             del.Click += (s, a) => Forget(x);
             m.Items.Add(del);
@@ -1190,6 +1216,7 @@ namespace Navegador
             if (await d.ShowAsync() != ContentDialogResult.Primary) return;
             if (_list == Lists.Downloads) foreach (Entry x in Library.Downloads) if (x.Url.StartsWith(FileMark, StringComparison.Ordinal)) try { Windows.Storage.AccessCache.StorageApplicationPermissions.FutureAccessList.Remove(x.Url.Substring(FileMark.Length)); } catch (Exception) { }
             Source().Clear();
+            _folder = string.Empty;
             Save();
             FillList();
             Refresh();

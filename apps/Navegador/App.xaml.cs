@@ -25,6 +25,7 @@ namespace Navegador
         protected override void OnLaunched(LaunchActivatedEventArgs e)
         {
             string arg = e.Arguments ?? string.Empty;
+            Browser.ClosedByPhone = e.PreviousExecutionState == ApplicationExecutionState.Terminated;
             Open(arg.StartsWith("app:", StringComparison.Ordinal) ? string.Empty : arg);   // tiles of 5.0's other interface: just the browser
         }
 
