@@ -35,6 +35,20 @@ There is no server of ours, so nothing is pushed to the phone. Each app looks by
 **Loja** shows which apps have a new version, downloads them and opens the installer; you confirm on the system's screen. It looks only when you open it.
 Without Loja, download the package from the releases and install it **over** the old one.
 
+## The lock screen app (Latch)
+
+Latch replaces the lock screen itself: time, weather, your next appointment, notices (tap for open, answer and dismiss; the list scrolls),
+the Stream player and the video you were watching in Loop. Package name: `Trinco`. Tested on a Mi 4 and a Lumia 950 with 1709 only.
+
+**Installing it is not enough.** With interop unlock, write one value in the registry (Interop Tools or similar; this way of writing it was not tested):
+
+- Key: `HKLM\SOFTWARE\Microsoft\Shell\LockAppSettings`
+- Value: `ModernLockAppAumId` (string)
+- Data: `Rocka.Trinco_dq4cmwdyh1fdt!App`
+
+Then restart. To go back, empty that value (or delete it if you created it) and restart. **Do that before uninstalling Latch.**
+Changing the lock screen can leave the phone hard to use if something goes wrong: at your own risk.
+
 ## The lock screen (Bloqueio)
 
 Windows 10 Mobile does not let an app replace the lock screen. Bloqueio does what is allowed: it **draws a picture with cards** and sets it as
