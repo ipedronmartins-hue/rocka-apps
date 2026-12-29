@@ -14,7 +14,7 @@
                     </Grid>
                     <StackPanel Grid.Column="1" Margin="12,0,8,0" VerticalAlignment="Center">
                         <TextBlock Text="{Binding Name}" Style="{StaticResource RkName}" />
-                        <TextBlock Text="{Binding Description}" Style="{StaticResource RkMeta}" />
+                        <TextBlock Text="{Binding Description}" Style="{StaticResource RkMeta}" TextWrapping="Wrap" MaxLines="4" />
                         <TextBlock Text="{Binding Line}" Style="{StaticResource RkMeta}" />
                         <ProgressBar Value="{Binding Progress}" Maximum="100" Visibility="{Binding BarVisibility}" Margin="0,4,0,0" />
                         <TextBlock Text="{Binding Note}" Visibility="{Binding NoteVisibility}" Style="{StaticResource RkMeta}" TextWrapping="Wrap" MaxLines="4" Foreground="{ThemeResource RkInk}" Margin="0,2,0,0" />
@@ -22,18 +22,22 @@
                     <Button Grid.Column="2" Content="{Binding Action}" IsEnabled="{Binding CanAct}" Style="{StaticResource RkButton}" MinWidth="84" VerticalAlignment="Center" Click="Act_Click" />
                 </Grid>
             </DataTemplate>
-        <!-- the first page: the icon on a square of the theme, three across -->
+        <!-- the first page: the icon, and beside it what the app is; every row is as tall as the others -->
         <DataTemplate x:Key="Tile">
-            <StackPanel Margin="4,0,4,14" Background="Transparent">
-                <Grid Height="96" Background="{ThemeResource RkCard2}">
-                    <Image Width="56" Height="56"><Image.Source><BitmapImage UriSource="{Binding Icon}" DecodePixelType="Logical" DecodePixelWidth="56" /></Image.Source></Image>
-                    <Border Background="{StaticResource Brand}" Width="24" Height="24" HorizontalAlignment="Right" VerticalAlignment="Top" Visibility="{Binding NewVisibility}">
-                        <TextBlock Text="&#xE896;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            <Grid Padding="4,8" Background="Transparent">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                <Grid Width="72" Height="72" Background="{ThemeResource RkCard2}" VerticalAlignment="Top">
+                    <Image Width="44" Height="44"><Image.Source><BitmapImage UriSource="{Binding Icon}" DecodePixelType="Logical" DecodePixelWidth="44" /></Image.Source></Image>
+                    <Border Background="{StaticResource Brand}" Width="22" Height="22" HorizontalAlignment="Right" VerticalAlignment="Top" Visibility="{Binding NewVisibility}">
+                        <TextBlock Text="&#xE896;" FontFamily="Segoe MDL2 Assets" FontSize="11" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
                 </Grid>
-                <TextBlock Text="{Binding Name}" Style="{StaticResource RkName}" Margin="0,6,0,0" />
-                <TextBlock Text="{Binding Line}" Style="{StaticResource RkMeta}" />
-            </StackPanel>
+                <StackPanel Grid.Column="1" Margin="12,0,4,0" VerticalAlignment="Top">
+                    <TextBlock Text="{Binding Name}" Style="{StaticResource RkName}" />
+                    <TextBlock Text="{Binding Description}" Style="{StaticResource RkMeta}" Foreground="{ThemeResource RkInk}" TextWrapping="Wrap" MaxLines="2" />
+                    <TextBlock Text="{Binding Line}" Style="{StaticResource RkMeta}" />
+                </StackPanel>
+            </Grid>
         </DataTemplate>
         <Style x:Key="PlainTile" TargetType="GridViewItem">
             <Setter Property="HorizontalContentAlignment" Value="Stretch" />

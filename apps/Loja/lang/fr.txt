@@ -179,3 +179,39 @@ racing on a road at sunset	course sur une route au coucher du soleil
 A racing game. It works without internet.	Un jeu de course. Il fonctionne sans internet.
 game	jeu
 A game. It works without internet.	Un jeu. Il fonctionne sans internet.
+Your day on one page: weather, agenda, news and voice search	Ta journée sur une page : météo, agenda, actualités et recherche vocale
+Quick notes, and reminders at a set time	Notes rapides et rappels à heure fixe
+Calendar and tasks, from the phone and from Google	Calendrier et tâches, du téléphone et de Google
+Weather forecast, hour by hour and for the next days	Prévisions météo, heure par heure et pour les prochains jours
+News and football results, read without leaving the app	Actualités et résultats de football, à lire sans quitter l'app
+Maps and voice navigation, with OpenStreetMap	Cartes et navigation vocale, avec OpenStreetMap
+Next buses and metros in Porto, Portugal	Prochains bus et métros à Porto, au Portugal
+Puts the weather, agenda and messages on the lock screen	Affiche la météo, l'agenda et les messages sur l'écran de verrouillage
+WhatsApp: chats, groups and status, linked to your main phone	WhatsApp : discussions, groupes et statuts, lié à ton téléphone principal
+Instagram: posts, stories, reels and messages	Instagram : publications, stories, reels et messages
+Only the Instagram messages. Needs Shutter	Seulement les messages d'Instagram. Nécessite Shutter
+X (formerly Twitter): posts, trends and profiles	X (anciennement Twitter) : publications, tendances et profils
+The full Reddit site as an app, on a dark background	Le site complet de Reddit en app, sur fond sombre
+The Bluesky social network, with alerts and a tile	Le réseau social Bluesky, avec alertes et vignette
+The Mastodon social network, on any server	Le réseau social Mastodon, sur n'importe quel serveur
+Web browser that opens today's sites	Navigateur web qui ouvre les sites d'aujourd'hui
+YouTube: watch videos without an account	YouTube : regarder des vidéos sans compte
+Radio, podcasts and music, from the phone and from YouTube	Radio, podcasts et musique, du téléphone et de YouTube
+The photos on the phone, by date, album or folder	Les photos du téléphone, par date, album ou dossier
+Video and photo editor: join, cut and add filters	Éditeur de vidéos et photos : assemble, coupe et filtre
+Makes wallpapers for the start and lock screens	Crée des fonds pour l'écran d'accueil et de verrouillage
+Verification codes for your sign-ins, store cards and a QR reader	Codes de vérification pour tes comptes, cartes de fidélité et lecteur QR
+Keeps your passwords in a locked vault that works with KeePass	Garde tes mots de passe dans un coffre compatible avec KeePass
+Opens PDF, Word, Excel and PowerPoint, and scans paper with the camera	Ouvre PDF, Word, Excel et PowerPoint, et numérise avec l'appareil photo
+Sends files over Wi-Fi between the phone and the PC	Envoie des fichiers par Wi-Fi entre le téléphone et le PC
+Google Drive: sends your files there	Google Drive : y envoie tes fichiers
+Brings the contacts of an Android phone or of Google to this phone	Récupère les contacts d'un Android ou de Google
+Torch, compass, level, and a converter of units and currencies	Lampe, boussole, niveau et convertisseur d'unités et de devises
+This store: installs and updates our apps	Cette boutique : installe et met à jour nos apps
+Car racing game, on circuits and rally	Jeu de course automobile, en circuit et en rallye
+Open-world game, in a city of the 80s	Jeu en monde ouvert, dans une ville des années 80
+Open-city game, with getaways and police chases	Jeu en ville ouverte, avec fuites et courses-poursuites
+Shows the phone's own calendar, with every account you added to Windows, and also your Google calendars and tasks. See the next days or the month, create and change events, and open invitations. For Google you need a Google Cloud client of your own: the app explains how.	Affiche le calendrier du téléphone, avec tous les comptes ajoutés à Windows, ainsi que tes calendriers et tâches Google. Vois les prochains jours ou le mois, crée et modifie des rendez-vous, et ouvre des invitations. Pour Google, il te faut ton propre client Google Cloud : l'app explique comment.
+Brings into People the contacts of an Android phone, from a .vcf file, or those of your Google account. At Google it only reads and never changes anything, and it needs a Google Cloud client of your own: the app explains how.	Ajoute à Contacts ceux d'un Android, depuis un fichier .vcf, ou ceux de ton compte Google. Chez Google elle ne fait que lire et ne change jamais rien ; il te faut ton propre client Google Cloud : l'app explique comment.
+Two-step codes, store cards, and a reader of QR and barcodes. What you keep stays on the phone, and only leaves it encrypted, if you make a backup in Aura.	Codes en deux étapes, cartes de fidélité et lecteur de QR et codes-barres. Ce que tu gardes reste sur le téléphone et n'en sort que chiffré, si tu fais une sauvegarde dans Aura.
+Keeps your passwords in a vault of the KeePass format, on the phone. It only leaves it locked, if you send it or make a backup in Aura. If you forget the master password, nobody can open it.	Garde tes mots de passe dans un coffre au format KeePass, sur le téléphone. Il n'en sort que fermé, si tu l'envoies ou fais une sauvegarde dans Aura. Si tu oublies le mot de passe maître, personne ne peut l'ouvrir.

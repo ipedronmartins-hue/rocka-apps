@@ -131,13 +131,13 @@ namespace Loja
 
         private void Search_TextChanged(object sender, TextChangedEventArgs e) { Filter(); }
 
-        // three across on a phone standing, more when it is wider
+        // one across on a phone standing, two or more when it is wider; 94 fits the name, two lines of what it is and the size
         private void Home_SizeChanged(object sender, SizeChangedEventArgs e)
         {
             ItemsWrapGrid panel = Home.ItemsPanelRoot as ItemsWrapGrid;
             if (panel == null) return;
-            double wide = Home.ActualWidth - 16; int across = Math.Max(3, (int)(wide / 140));
-            panel.ItemWidth = Math.Floor(wide / across);
+            double wide = Home.ActualWidth - 16; int across = Math.Max(1, (int)(wide / 320));
+            panel.ItemWidth = Math.Floor(wide / across); panel.ItemHeight = 94;
         }
 
         private void Say(string text)

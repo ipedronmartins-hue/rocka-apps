@@ -179,3 +179,39 @@ racing on a road at sunset	перегони дорогою на заході с�
 A racing game. It works without internet.	Перегонова гра. Працює без інтернету.
 game	гра
 A game. It works without internet.	Гра. Працює без інтернету.
+Your day on one page: weather, agenda, news and voice search	Твій день на одній сторінці: погода, календар, новини й голосовий пошук
+Quick notes, and reminders at a set time	Швидкі нотатки й нагадування на певний час
+Calendar and tasks, from the phone and from Google	Календар і завдання, з телефону та з Google
+Weather forecast, hour by hour and for the next days	Прогноз погоди, щогодинний і на найближчі дні
+News and football results, read without leaving the app	Новини й футбольні результати, які читаєш у застосунку
+Maps and voice navigation, with OpenStreetMap	Карти й голосова навігація на основі OpenStreetMap
+Next buses and metros in Porto, Portugal	Найближчі автобуси й метро в Порту, Португалія
+Puts the weather, agenda and messages on the lock screen	Показує погоду, календар і повідомлення на екрані блокування
+WhatsApp: chats, groups and status, linked to your main phone	WhatsApp: чати, групи й статуси, пов'язано з твоїм основним телефоном
+Instagram: posts, stories, reels and messages	Instagram: дописи, історії, reels і повідомлення
+Only the Instagram messages. Needs Shutter	Лише повідомлення Instagram. Потрібен Shutter
+X (formerly Twitter): posts, trends and profiles	X (колишній Twitter): дописи, тренди й профілі
+The full Reddit site as an app, on a dark background	Повний сайт Reddit як застосунок, на темному тлі
+The Bluesky social network, with alerts and a tile	Соціальна мережа Bluesky, зі сповіщеннями й плиткою
+The Mastodon social network, on any server	Соціальна мережа Mastodon, на будь-якому сервері
+Web browser that opens today's sites	Веббраузер, що відкриває сучасні сайти
+YouTube: watch videos without an account	YouTube: перегляд відео без облікового запису
+Radio, podcasts and music, from the phone and from YouTube	Радіо, подкасти й музика, з телефону та з YouTube
+The photos on the phone, by date, album or folder	Фотографії з телефону за датою, альбомом або папкою
+Video and photo editor: join, cut and add filters	Редактор відео й фото: з'єднуй, обрізай, додавай фільтри
+Makes wallpapers for the start and lock screens	Створює шпалери для початкового екрана й екрана блокування
+Verification codes for your sign-ins, store cards and a QR reader	Коди підтвердження для входу, картки магазинів і зчитувач QR
+Keeps your passwords in a locked vault that works with KeePass	Зберігає паролі в закритому сховищі, сумісному з KeePass
+Opens PDF, Word, Excel and PowerPoint, and scans paper with the camera	Відкриває PDF, Word, Excel і PowerPoint та сканує папір камерою
+Sends files over Wi-Fi between the phone and the PC	Передає файли через Wi-Fi між телефоном і ПК
+Google Drive: sends your files there	Google Drive: надсилає туди твої файли
+Brings the contacts of an Android phone or of Google to this phone	Переносить на телефон контакти з Android або з Google
+Torch, compass, level, and a converter of units and currencies	Ліхтарик, компас, рівень і конвертер величин та валют
+This store: installs and updates our apps	Цей магазин: встановлює й оновлює наші застосунки
+Car racing game, on circuits and rally	Гоночна гра: кільцеві траси й ралі
+Open-world game, in a city of the 80s	Гра з відкритим світом у місті 80-х
+Open-city game, with getaways and police chases	Гра у відкритому місті: втечі й поліцейські погоні
+Shows the phone's own calendar, with every account you added to Windows, and also your Google calendars and tasks. See the next days or the month, create and change events, and open invitations. For Google you need a Google Cloud client of your own: the app explains how.	Показує календар телефону з усіма обліковими записами Windows, а також календарі й завдання Google. Переглядай найближчі дні або місяць, створюй і змінюй події, відкривай запрошення. Для Google потрібен власний клієнт Google Cloud: застосунок пояснює, як його створити.
+Brings into People the contacts of an Android phone, from a .vcf file, or those of your Google account. At Google it only reads and never changes anything, and it needs a Google Cloud client of your own: the app explains how.	Додає до Контактів контакти з Android із файлу .vcf або з твого облікового запису Google. У Google лише читає і нічого не змінює; потрібен власний клієнт Google Cloud: застосунок пояснює, як його створити.
+Two-step codes, store cards, and a reader of QR and barcodes. What you keep stays on the phone, and only leaves it encrypted, if you make a backup in Aura.	Двоетапні коди, картки магазинів і зчитувач QR та штрихкодів. Збережене лишається на телефоні й залишає його лише зашифрованим, якщо зробиш копію в Aura.
+Keeps your passwords in a vault of the KeePass format, on the phone. It only leaves it locked, if you send it or make a backup in Aura. If you forget the master password, nobody can open it.	Зберігає паролі у сховищі формату KeePass на телефоні. Воно залишає телефон лише закритим, якщо надішлеш його або зробиш копію в Aura. Якщо забудеш головний пароль, ніхто його не відкриє.
