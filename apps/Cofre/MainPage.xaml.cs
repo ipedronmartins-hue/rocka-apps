@@ -34,11 +34,42 @@ namespace Cofre
                 if (await Provas.RealAsync()) return;
 #endif
                 Sessao.Limpar(false); StorageFile f = Sessao.Trazido(); if (f != null) await TakeAsync(f); else await FillAsync(Sessao.Ultimo);
+                MinhaCopia.Mudou = () => { var run = Dispatcher.RunAsync(Windows.UI.Core.CoreDispatcherPriority.Normal, async () => await CameAsync()); };
+                await MinhaCopia.LimparAsync(); await CameAsync();
             }
             catch (Exception ex) { Rocka.Falhas.Write("cofre", ex, "start"); SayText.Text = Rocka.Falhas.Say(ex); }
         }
         protected override void OnNavigatedFrom(NavigationEventArgs e) { if (_work != null) _work.Cancel(); PassBox.Password = AgainBox.Password = ""; }
         internal async void Trazido() { if (_work != null) return; try { StorageFile f = Sessao.Trazido(); if (f != null) await TakeAsync(f); } catch (Exception ex) { Rocka.Falhas.Write("cofre", ex, "came"); SayText.Text = Rocka.Falhas.Say(ex); } }
+
+        // ---- what a backup of Aura brought, still without a place ----
+
+        private MinhaCopia.Veio _came;
+        private async Task CameAsync()
+        {
+            try { _came = (await MinhaCopia.VieramAsync()).FirstOrDefault(); } catch (Exception ex) { Rocka.Falhas.Write("cofre", ex, "came list"); _came = null; }
+            CamePanel.Visibility = _came == null ? Visibility.Collapsed : Visibility.Visible; if (_came == null) return;
+            CameText.Text = string.Format(T("Veio da cópia de segurança o cofre {0}. Escolhe onde fica. Abre com a palavra-passe dele, e com o ficheiro-chave, se tinha um: esse não vem na cópia.", "The backup brought the vault {0}. Choose where it goes. It opens with its own password, and with the key file if it had one: that is not in the backup."), _came.Nome);
+            CameButton.Content = T("escolher onde fica", "choose where it goes"); CameNoButton.Content = T("não preciso dele", "I do not need it");
+        }
+        private async void Came_Click(object sender, RoutedEventArgs e)
+        {
+            MinhaCopia.Veio v = _came; if (_work != null || v == null) return;
+            try
+            {
+                byte[] all = await MinhaCopia.BytesAsync(v); FileSavePicker p = new FileSavePicker { SuggestedStartLocation = PickerLocationId.DocumentsLibrary, SuggestedFileName = Path.GetFileNameWithoutExtension(v.Nome) }; p.FileTypeChoices.Add("KeePass", new List<string> { ".kdbx" }); StorageFile f = await p.PickSaveFileAsync(); if (f == null) return;
+                if ((await f.GetBasicPropertiesAsync()).Size > 0) { await SayAsync(T("Esse ficheiro já tem um cofre. Escolhe outro nome.", "That file already has a vault. Choose another name.")); return; }
+                await FileIO.WriteBytesAsync(f, all); if (!(await Sessao.LerAsync(f)).SequenceEqual(all)) throw new IOException("read back different");
+                await TakeAsync(f); await MinhaCopia.TirarAsync(v); await CameAsync();
+            }
+            catch (Exception ex) { Rocka.Falhas.Write("cofre", ex, "place"); SayText.Text = T("Não consegui pôr o cofre aí. Escolhe outro sítio.", "I could not put the vault there. Choose another place."); }
+        }
+        private async void CameNo_Click(object sender, RoutedEventArgs e)
+        {
+            MinhaCopia.Veio v = _came; if (_work != null || v == null) return;
+            try { MessageDialog d = new MessageDialog(T("O cofre que veio da cópia sai da app. Continua dentro da cópia de segurança.", "The vault the backup brought leaves the app. It is still inside the backup.")); d.Commands.Add(new UICommand(T("tirar", "take off"), null, 1)); d.Commands.Add(new UICommand(T("cancelar", "cancel"), null, 0)); d.CancelCommandIndex = 1; IUICommand c = await d.ShowAsync(); if (c == null || c.Id == null || (int)c.Id != 1) return; await MinhaCopia.TirarAsync(v); await CameAsync(); }
+            catch (Exception ex) { Rocka.Falhas.Write("cofre", ex, "leave"); SayText.Text = Rocka.Falhas.Say(ex); }
+        }
 
         // ---- which vault ----
 

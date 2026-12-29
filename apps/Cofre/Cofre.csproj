@@ -69,7 +69,7 @@
     <Compile Include="..\Common\Falhas.cs"><Link>Shared\Falhas.cs</Link></Compile>
     <Compile Include="App.xaml.cs"><DependentUpon>App.xaml</DependentUpon></Compile>
     <Compile Include="MainPage.xaml.cs"><DependentUpon>MainPage.xaml</DependentUpon></Compile>
-    <Compile Include="Cifras.cs" /><Compile Include="Kdbx.cs" /><Compile Include="Sessao.cs" /><Compile Include="Provas.cs" />
+    <Compile Include="Cifras.cs" /><Compile Include="Kdbx.cs" /><Compile Include="Sessao.cs" /><Compile Include="Provas.cs" /><Compile Include="MinhaCopia.cs" />
     <Compile Include="CofrePage.xaml.cs"><DependentUpon>CofrePage.xaml</DependentUpon></Compile>
     <Compile Include="EntradaPage.xaml.cs"><DependentUpon>EntradaPage.xaml</DependentUpon></Compile>
     <Compile Include="EditarPage.xaml.cs"><DependentUpon>EditarPage.xaml</DependentUpon></Compile>
@@ -128,4 +128,5 @@
   </PropertyGroup>
   <Import Project="$(MSBuildExtensionsPath)\Microsoft\WindowsXaml\v$(VisualStudioVersion)\Microsoft.Windows.UI.Xaml.CSharp.targets" />
   <Import Project="..\Common\Ui\Rocka.Ui.targets" />
+  <Import Project="..\Common\Copia.targets" />
 </Project>

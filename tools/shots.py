@@ -7,6 +7,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 LOCAL = os.environ['LOCALAPPDATA']
 TOURS = {
     'NotasDesenho': ['wait=4500', 'panel=1', 'wait=1200', 'shot=1-row', 'item=NotesList,0', 'wait=1500', 'shot=2-open', 'tap=ViewerEdit', 'wait=800', 'shot=3-edit'],
+ 'CortanaCopia': ['wait=5000', 'tap=MeLink', 'wait=1500', 'tap=cópia de segurança', 'tap=backup', 'wait=1000', 'shot=1-copy', 'scroll=99999', 'wait=700', 'shot=2-drive', 'tap=ligar a cópia automática', 'wait=900', 'shot=3-password', 'tap=voltar', 'wait=700', 'tap=repor do Drive', 'wait=900', 'shot=4-list'],
+ 'ContactosGoogle': ['wait=3000', 'shot=1-start', 'tap=GButton', 'wait=1500', 'shot=2-ask', 'tap=trazer', 'wait=1500', 'shot=3-on'],
  'CortanaDef': ['wait=4000', 'tap=SettingsLink', 'wait=1500', 'shot=11-settings', 'scroll=99999', 'wait=800', 'shot=12-settings', 'page=Cortana.SetupPage', 'wait=2000', 'shot=13-setup'],
  'Cortana': ['wait=5000', 'shot=1-today', 'panel=1', 'wait=2500', 'shot=2-social', 'panel=2', 'wait=4000', 'shot=3-read', 'panel=3', 'wait=2000', 'shot=4-weather', 'panel=0', 'wait=1200', 'scroll=430', 'wait=1200', 'shot=5-suite', 'scroll=-2000', 'wait=600', 'tap=LinksLink', 'wait=2000', 'shot=6-apps',
   'tap=MeLink', 'wait=1500', 'shot=7-me', 'tap=cópia de segurança', 'tap=backup', 'wait=1000', 'shot=8-backup', 'tap=guardar agora', 'tap=keep now', 'wait=800', 'shot=9-password', 'tap=MeLink', 'wait=600', 'tap=testar ligações', 'tap=test connections', 'wait=600', 'tap=testar', 'tap=test', 'wait=9000', 'shot=10-connections', 'tap=DayWaiting', 'wait=1500', 'shot=z-unread'],
@@ -123,7 +125,7 @@ def main():
     if '--theme' in args: i = args.index('--theme'); themes = [int(args[i + 1])]; del args[i:i + 2]
     if '--lang' in args: i = args.index('--lang'); lang = args[i + 1]; del args[i:i + 2]
     for tour in args:
-        app = {'XisNovo': 'Xis', 'XisGrupos': 'Xis', 'XisSondagem': 'Xis', 'XisEscrever': 'Xis', 'CamaraDeitada': 'Camara', 'BlueskyEntrar': 'Bluesky', 'DocumentosMorte': 'Documentos', 'AgendaConvite': 'Agenda', 'AgendaTarefas': 'Agenda', 'GramDirectCalar': 'GramDirect', 'GramRedondo': 'Gram', 'CasaDura': 'Casa', 'CasaPasta': 'Casa', 'CasaLetras': 'Casa', 'CasaDia': 'Casa', 'NoticiasCasa': 'Noticias', 'NotasDesenho': 'Notas', 'CortanaProcura': 'Cortana', 'CortanaDef': 'Cortana'}.get(tour, tour)   # a second tour of the same app
+        app = {'XisNovo': 'Xis', 'XisGrupos': 'Xis', 'XisSondagem': 'Xis', 'XisEscrever': 'Xis', 'CamaraDeitada': 'Camara', 'BlueskyEntrar': 'Bluesky', 'DocumentosMorte': 'Documentos', 'AgendaConvite': 'Agenda', 'AgendaTarefas': 'Agenda', 'GramDirectCalar': 'GramDirect', 'GramRedondo': 'Gram', 'CasaDura': 'Casa', 'CasaPasta': 'Casa', 'CasaLetras': 'Casa', 'CasaDia': 'Casa', 'NoticiasCasa': 'Noticias', 'NotasDesenho': 'Notas', 'CortanaProcura': 'Cortana', 'CortanaDef': 'Cortana', 'CortanaCopia': 'Cortana', 'ContactosGoogle': 'Contactos'}.get(tour, tour)   # a second tour of the same app
         fam = 'Rocka.%s_dq4cmwdyh1fdt' % app
         ps("Get-Process '%s' -ErrorAction SilentlyContinue | Where-Object { $_.Path -like '%s*' } | Stop-Process -Force" % (app, os.path.join(ROOT, 'apps', app)))
         home = layout(app)
@@ -141,7 +143,7 @@ def main():
             from PIL import ImageDraw
             im = Image.new('RGB', (720, 1100), (14, 40, 60)); ImageDraw.Draw(im).line([(90 + i, 500 + (i * 7) % 160) for i in range(0, 540, 20)], fill=(255, 226, 89), width=10)
             im.save(os.path.join(LOCAL, 'Publishers', 'dq4cmwdyh1fdt', 'resumos', 'escrita-prova.jpg'))
-        if app == 'Contactos': cards(state)
+        if tour == 'Contactos': cards(state)
         if app == 'Agenda':   # an invented invitation, only for the tour that shows it
             ics = os.path.join(state, 'prova.ics')
             if os.path.exists(ics): os.remove(ics)

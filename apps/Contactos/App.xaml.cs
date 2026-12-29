@@ -28,7 +28,12 @@ namespace Contactos
 
         protected override void OnLaunched(LaunchActivatedEventArgs e) { Show(null); }
 
-        protected override void OnActivated(IActivatedEventArgs args) { Show(null); }   // rocka-contactos:
+        // rocka-contactos:, or back from Google's page, in Metro
+        protected override void OnActivated(IActivatedEventArgs args)
+        {
+            Show(null);
+            Rocka.EntrarGoogle.Voltou(args, () => { MainPage page = (Window.Current.Content as Frame)?.Content as MainPage; if (page != null) { var go = page.GoOnAsync(); } });
+        }
 
         // a .vcf touched in the file manager or in a message
         protected override void OnFileActivated(FileActivatedEventArgs args) { Show(args.Files.OfType<StorageFile>().FirstOrDefault()); }

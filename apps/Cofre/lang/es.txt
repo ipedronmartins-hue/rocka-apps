@@ -180,3 +180,18 @@ thanks	agradecimientos
 The newspapers	Los periódicos
 The Windows 10 Mobile community	La comunidad de Windows 10 Mobile
 Made by Rocka, not for profit.	Hecho por Rocka, sin ánimo de lucro.
+. Choose where it goes. It opens with its own password, and with the key file if it had one: that is not in the backup.	. Elige dónde queda. Se abre con su contraseña, y con el archivo clave si lo tenía: ese no viene en la copia.
+choose where it goes	elegir dónde va
+I do not need it	no la necesito
+I could not put the vault there. Choose another place.	No pude poner la caja fuerte ahí. Elige otro sitio.
+The vault the backup brought leaves the app. It is still inside the backup.	La caja fuerte que trajo la copia sale de la app. Sigue dentro de la copia.
+This could not be read now. It was left as it was; try again.	No se pudo leer ahora. Quedó como estaba; inténtalo de nuevo.
+The backup file is damaged or incomplete. Nothing was changed.	El archivo de copia está dañado o incompleto. No se cambió nada.
+One of the parts changed during the backup. Try again.	Una de las partes cambió durante la copia. Inténtalo de nuevo.
+This file is not a backup of these apps.	Este archivo no es una copia de estas apps.
+This backup was made by a newer version. Update this app first.	Esta copia la hizo una versión más nueva. Actualiza primero esta app.
+The password does not open this backup.	La contraseña no abre esta copia.
+This was kept by a newer version of this app. Update it first.	Esto lo guardó una versión más nueva de esta app. Actualízala primero.
+The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	El registro de la restauración anterior está dañado y ya no se puede deshacer. Elige «está bien así» para seguir.
+One part was put back by another version of this app. Update it and try again.	Una parte la restauró otra versión de esta app. Actualízala e inténtalo de nuevo.
+The backup brought the vault {0}. Choose where it goes. It opens with its own password, and with the key file if it had one: that is not in the backup.	La copia trajo la caja fuerte {0}. Elige dónde queda. Se abre con su contraseña, y con el archivo clave si lo tenía: ese no viene en la copia.

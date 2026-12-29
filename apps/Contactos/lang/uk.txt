@@ -130,3 +130,91 @@ The newspapers	Газети
 The Windows 10 Mobile community	Спільнота Windows 10 Mobile
 Made by Rocka, not for profit.	Зробив Rocka, без прибутку.
 close	закрити
+Google did not give the whole list. Nothing was changed; try again.	Google не дав усього списку. Нічого не змінено; спробуй ще раз.
+The Google sign-in ended. Sign in again.	Сеанс Google завершився. Увійди ще раз.
+Google's answer came damaged. Try again.	Відповідь Google прийшла пошкодженою. Спробуй ще раз.
+Still to enable in your project, at console.cloud.google.com > APIs & services > Library: the	Ще треба ввімкнути у твоєму проєкті, на console.cloud.google.com > APIs & services > Library:
+The permission is missing. Sign in with Google again and leave everything ticked.	Бракує дозволу. Увійди через Google ще раз і залиш усе позначеним.
+Google asks for a pause. Try again in a few minutes.	Google просить паузу. Спробуй за кілька хвилин.
+Google refused the request (	Google відхилив запит (
+Google contacts	Контакти Google
+remove Google's	прибрати контакти Google
+Google account	обліковий запис Google
+Brings your account's contacts into People. The app only reads them: nothing changes at Google.	Переносить контакти твого облікового запису в «Люди». Застосунок їх лише читає: у Google нічого не змінюється.
+{0} Google contacts in People. They update when you open this app, at most once a day. To change one, change it at Google.	Контактів Google у «Людях»: {0}. Оновлюються, коли відкриваєш застосунок, не частіше ніж раз на день. Щоб змінити контакт, зміни його в Google.
+update now	оновити зараз
+bring from Google	перенести з Google
+Without the Google account there is nothing to update. What already came stays.	Без облікового запису Google оновлювати нічого. Те, що вже є, лишається.
+The Google account is another one now. Touch update to choose.	Обліковий запис Google тепер інший. Торкнись оновлення, щоб вибрати.
+The Google account is another one now. Remove the contacts of the one before from People and bring this one's?	Обліковий запис Google тепер інший. Прибрати з «Людей» контакти попереднього й перенести цього?
+swap	замінити
+Reading Google's contacts	Читаю контакти Google
+updating from Google…	оновлення з Google…
+No contacts	Немає контактів
+This Google account has no contacts saved.	У цьому обліковому записі Google немає контактів.
+{0} contacts that are here are missing at Google. Nothing was changed: touch update to see.	У Google бракує контактів, що є тут: {0}. Нічого не змінено: торкнись оновлення, щоб побачити.
+{0} of the {1} contacts that are here are missing at Google. If you deleted them there, they leave People too.	У Google бракує {0} з {1} контактів, що є тут. Якщо ти видалив їх там, вони зникнуть і з «Людей».
+remove too	прибрати й тут
+Putting in People	Додаю до «Людей»
+removed, as it left Google	прибрано, бо зник із Google
+removed, as they left Google	прибрано, бо зникли з Google
+left out, you had it in another list	пропущено, вже є в іншому списку
+left out, you had them in another list	пропущено, вже є в іншому списку
+without photo, it did not come or the phone refused it	без фото: не надійшло або телефон його відхилив
+without photo, they did not come or the phone refused them	без фото: не надійшли або телефон їх відхилив
+did not go well. It is tried again at the next update	не вдалося. Спробую під час наступного оновлення
+did not go well. They are tried again at the next update	не вдалося. Спробую під час наступного оновлення
+Stopped halfway. What came in stays, and it goes on next time.	Зупинено на півдорозі. Те, що додано, лишається; далі буде наступного разу.
+All was the same already.	Усе вже було однаковим.
+updated at	оновлено о
+Stopped. Nothing was changed.	Зупинено. Нічого не змінено.
+It did not work	Не вдалося
+Google did not answer:	Google не відповів:
+Your account has {0} contacts.	Контактів у твоєму обліковому записі: {0}.
+{0} are already on this phone, with the same name and number. If you bring them too, they may show twice.	{0} уже є на цьому телефоні з тим самим ім'ям і номером. Якщо перенести і їх, вони можуть з'явитися двічі.
+bring the photos (takes longer)	перенести фото (довше)
+also bring those already here	перенести й ті, що вже є
+bring	перенести
+Remove Google's contacts from People? Everything stays at Google, and you can bring them again.	Прибрати контакти Google з «Людей»? У Google все лишається, і їх можна перенести знову.
+If you uninstall this app, Windows takes the contacts it brought out of People. Use "save" to have a copy. No contact leaves the phone.	Якщо видалити застосунок, Windows забере з «Людей» його контакти. «Зберегти» зробить копію. Жоден контакт не залишає телефон.
+Google does not know this client. Check that it is the right file and that the client is of the type "Desktop app". Touch sign in again to choose it again.	Google не знає цього клієнта. Перевір, чи це правильний файл і чи клієнт типу «Desktop app». Торкнись входу ще раз, щоб вибрати його знову.
+Google refused. Most likely your project is in "Testing" and your email is not on its list. In Google Auth Platform > Audience, add it to "Test users" or publish the app. Then try again.	Google відмовив. Мабуть, твій проєкт у стані «Testing», а твоєї пошти немає в списку. У Google Auth Platform > Audience додай її до «Test users» або опублікуй застосунок. Потім спробуй ще раз.
+The code expired or was used already. Touch sign in again for a new one.	Код застарів або вже використаний. Торкнись входу ще раз, щоб отримати новий.
+This client only takes the organisation's accounts. In Google Auth Platform > Audience, choose "External".	Цей клієнт приймає лише облікові записи організації. У Google Auth Platform > Audience вибери «External».
+An administrator's rule on this Google account blocks the app.	Правило адміністратора цього облікового запису Google блокує застосунок.
+Google answered:	Google відповів:
+Google answered something unexpected (	Google дав несподівану відповідь (
+Google accepted, but did not give a lasting sign-in. Try again.	Google погодився, але не дав тривалого входу. Спробуй ще раз.
+Fewer boxes were ticked than before, so the sign-in you had was kept. Sign in again and leave everything ticked. If you do want to remove permissions, sign out first.	Позначено менше, ніж раніше, тому залишився попередній вхід. Увійди ще раз і залиш усе позначеним. Щоб прибрати дозволи, спершу вийди.
+To sign in with your email and password you need our browser, Metro (5.2.2 or newer). Install it and touch sign in again.	Щоб увійти з поштою і паролем, потрібен наш браузер Metro (5.2.2 або новіший). Встанови його і торкнись входу ще раз.
+Sign in on Google's page, open in Metro, with your email and password, and leave everything ticked. At the end you come back here by yourself.	Увійди на сторінці Google, відкритій у Metro, з поштою і паролем, і залиш усе позначеним. Наприкінці ти сам повернешся сюди.
+If Google says it has not verified the app, that is because it is your own project: touch Advanced and go on. If Metro stops at a page that does not open, you need Metro 5.2.2 or newer.	Якщо Google каже, що не перевірив застосунок, це тому, що проєкт твій власний: торкнись «Додатково» і продовжуй. Якщо Metro зупиняється на сторінці, що не відкривається, потрібен Metro 5.2.2 або новіший.
+Sign in with Google	Увійти через Google
+The sign-in did not finish. Try again.	Вхід не завершено. Спробуй ще раз.
+You are in, but without the permission this app needs. Sign in again and leave everything ticked on Google's page.	Ти ввійшов, але без потрібного дозволу. Увійди знову і залиш усе позначеним на сторінці Google.
+not allowed yet	ще не дозволено
+One sign-in for all our Google apps.	Один вхід для всіх наших застосунків Google.
+only what our apps put there	лише те, що додали наші застосунки
+Calendar	Календар
+Tasks	Завдання
+Contacts	Контакти
+Photos	Фото
+sign out in all the apps	вийти в усіх застосунках
+sign in again	увійти ще раз
+Sign out in all?	Вийти в усіх?
+Gmail, Short, Stream and Cloud are left without the Google account. Nothing is deleted at Google.	Gmail, Short, Stream і Хмара залишаться без облікового запису Google. У Google нічого не видаляється.
+sign out	вийти
+stay	залишитися
+The file you gave before is only for YouTube and part of Drive. The rest needs one of the type "Desktop app", which then works for everything.	Попередній файл підходить лише для YouTube і частини Drive. Для решти потрібен файл типу "Desktop app", який підійде для всього.
+Just this once, Google asks for your own client. If you have the .json file, open it here.	Лише цього разу Google просить твій власний клієнт. Якщо маєш файл .json, відкрий його тут.
+open Google's file (.json)	відкрити файл Google (.json)
+Google client	клієнт Google
+next	далі
+that is not the client's. Choose another	це не файл клієнта. Вибери інший
+read: touch next	прочитано: торкнись «далі»
+To get it, on a PC, at console.cloud.google.com:	Щоб отримати його, на ПК, на console.cloud.google.com:
+Scan it with another phone's camera and accept there.	Скануй камерою іншого телефона і підтверди там.
+waiting for you to accept	очікую на підтвердження
+sign in on this phone	увійти на цьому телефоні
+The code is copied: paste it on the page, accept and come back.	Код скопійовано: встав його на сторінці, підтверди і повернись.
+The code expired. Touch sign in again.	Код застарів. Торкнись входу ще раз.

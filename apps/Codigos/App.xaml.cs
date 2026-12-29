@@ -32,6 +32,12 @@ namespace Codigos
             Show(p != null && p.Uri != null && p.Uri.Scheme == "otpauth" ? p.Uri.OriginalString : null);
         }
 
+        protected override void OnBackgroundActivated(BackgroundActivatedEventArgs args)
+        {
+            base.OnBackgroundActivated(args);
+            Rocka.Copia.Serve(args, MinhaCopia.Make);   // the backup, asked by Aura
+        }
+
         private void Show(string account)
         {
             Frame root = Window.Current.Content as Frame;

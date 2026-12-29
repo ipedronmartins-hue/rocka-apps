@@ -22,6 +22,11 @@
         <ScrollViewer Grid.Row="1">
             <StackPanel Margin="12,12">
                 <TextBlock x:Name="IntroText" Style="{ThemeResource RkBody}" MaxLines="0" TextWrapping="Wrap" />
+                <StackPanel x:Name="CamePanel" Visibility="Collapsed" Margin="0,16,0,8">
+                    <TextBlock x:Name="CameText" Style="{ThemeResource RkBody}" MaxLines="0" TextWrapping="Wrap" />
+                    <Button x:Name="CameButton" Style="{StaticResource BrandButton}" MinHeight="48" HorizontalAlignment="Stretch" Margin="0,12,0,0" Click="Came_Click" />
+                    <Button x:Name="CameNoButton" Style="{StaticResource W11Button}" MinHeight="48" HorizontalAlignment="Stretch" Margin="0,8,0,0" Click="CameNo_Click" />
+                </StackPanel>
                 <ComboBox x:Name="Files" HorizontalAlignment="Stretch" Margin="0,8,0,0" SelectionChanged="Files_Changed" />
                 <TextBlock x:Name="KeyText" Style="{StaticResource RkMeta}" MaxLines="0" TextWrapping="Wrap" Margin="0,6,0,0" />
                 <StackPanel x:Name="AskPanel" Margin="0,16,0,0">

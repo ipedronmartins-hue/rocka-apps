@@ -180,3 +180,18 @@ thanks	ringraziamenti
 The newspapers	I giornali
 The Windows 10 Mobile community	La comunità di Windows 10 Mobile
 Made by Rocka, not for profit.	Fatto da Rocka, senza scopo di lucro.
+. Choose where it goes. It opens with its own password, and with the key file if it had one: that is not in the backup.	. Scegli dove metterla. Si apre con la sua password, e con il file chiave se ne aveva uno: quello non è nella copia.
+choose where it goes	scegli dove metterlo
+I do not need it	non mi serve
+I could not put the vault there. Choose another place.	Non sono riuscito a metterla lì. Scegli un altro posto.
+The vault the backup brought leaves the app. It is still inside the backup.	La cassaforte portata dalla copia esce dall'app. Resta dentro la copia.
+This could not be read now. It was left as it was; try again.	Ora non si può leggere. È rimasto com'era; riprova.
+The backup file is damaged or incomplete. Nothing was changed.	Il file di backup è danneggiato o incompleto. Niente è cambiato.
+One of the parts changed during the backup. Try again.	Una parte è cambiata durante il backup. Riprova.
+This file is not a backup of these apps.	Questo file non è un backup di queste app.
+This backup was made by a newer version. Update this app first.	Questo backup viene da una versione più nuova. Prima aggiorna l'app.
+The password does not open this backup.	La password non apre questo backup.
+This was kept by a newer version of this app. Update it first.	Questo è stato salvato da una versione più nuova dell'app. Prima aggiornala.
+The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Il registro del ripristino precedente è danneggiato e non si può più annullare. Scegli "va bene così" per continuare.
+One part was put back by another version of this app. Update it and try again.	Una parte è stata ripristinata da un'altra versione dell'app. Aggiornala e riprova.
+The backup brought the vault {0}. Choose where it goes. It opens with its own password, and with the key file if it had one: that is not in the backup.	La copia ha portato la cassaforte {0}. Scegli dove metterla. Si apre con la sua password, e con il file chiave se ne aveva uno: quello non è nella copia.

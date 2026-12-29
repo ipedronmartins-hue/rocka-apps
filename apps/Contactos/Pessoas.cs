@@ -22,7 +22,7 @@ namespace Contactos
 
         public sealed class Feito { public int Novos, Mudados, Simples, SemFoto; public List<string> Falhados = new List<string>(), PorMudar = new List<string>(); public bool Parado; }
 
-        private static async Task<ContactStore> StoreAsync(ContactStoreAccessType access)
+        internal static async Task<ContactStore> StoreAsync(ContactStoreAccessType access)
         {
             ContactStore store = await ContactManager.RequestStoreAsync(access);
             if (store == null) throw new InvalidOperationException(Rocka.Lingua.T("O telemóvel não deixou esta app chegar aos contactos. Vê em Definições > Privacidade > Contactos.", "The phone did not let this app reach the contacts. See Settings > Privacy > Contacts."));
@@ -43,7 +43,7 @@ namespace Contactos
             return list;
         }
 
-        private static async Task<List<Contact>> AllAsync(ContactReader reader)
+        internal static async Task<List<Contact>> AllAsync(ContactReader reader)
         {
             List<Contact> all = new List<Contact>();
             for (ContactBatch b = await reader.ReadBatchAsync(); b.Contacts.Count > 0; b = await reader.ReadBatchAsync()) all.AddRange(b.Contacts);
@@ -88,7 +88,7 @@ namespace Contactos
         }
 
         /// <summary>The people of the phone's accounts, without this app's nor the WhatsApp list the Relay writes.</summary>
-        public static async Task<List<Cartao>> OutrosAsync()
+        public static async Task<List<Cartao>> OutrosAsync(string google = null)
         {
             List<Cartao> all = new List<Cartao>();
             try
@@ -97,11 +97,12 @@ namespace Contactos
                 ContactStore store = await StoreAsync(ContactStoreAccessType.AllContactsReadOnly);
                 foreach (ContactList l in await store.FindContactListsAsync())
                 {
-                    if ((mine != null && l.Id == mine.Id) || l.DisplayName == "WhatsApp") continue;
-                    try { all.AddRange((await AllAsync(l.GetContactReader())).Select(De)); } catch (Exception) { }   // a list that does not open: the others still count
+                    // asked for Google's sake, the list of the files is another one and Google's own is not
+                    if ((google == null ? mine != null && l.Id == mine.Id : l.DisplayName == google) || l.DisplayName == "WhatsApp") continue;
+                    try { all.AddRange((await AllAsync(l.GetContactReader())).Select(De)); } catch (Exception) when (google == null) { }   // a list that does not open: the others still count
                 }
             }
-            catch (Exception) { }   // only used to leave out who is already there
+            catch (Exception) when (google == null) { }   // only used to leave out who is already there; Google's goes by itself every day, so there it stops instead of doubling people
             return all;
         }
 
@@ -231,7 +232,7 @@ namespace Contactos
         }
 
         /// <summary>Puts in a contact what the card says, and leaves the rest of it as it is.</summary>
-        private static void Somar(Cartao k, Contact c, bool everything)
+        internal static void Somar(Cartao k, Contact c, bool everything)
         {
             if (k.Completo.Length > 0)
             {
@@ -258,7 +259,7 @@ namespace Contactos
             }
         }
 
-        private static async Task<RandomAccessStreamReference> FotoAsync(byte[] b)
+        internal static async Task<RandomAccessStreamReference> FotoAsync(byte[] b)
         {
             InMemoryRandomAccessStream m = new InMemoryRandomAccessStream();
             await m.WriteAsync(b.AsBuffer());

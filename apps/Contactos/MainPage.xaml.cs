@@ -35,12 +35,13 @@ namespace Contactos
             KeepButton.Label = T("guardar", "save");
             RemoveButton.Label = T("tirar os que esta app trouxe", "remove what this app brought");
             LookButton.Label = T("aspeto e agradecimentos", "look and thanks");
+            GoogleTexts();
             StartTitle.Text = T("Trazer os contactos do Android", "Bring the contacts from Android");
             Step1.Text = T("1. No Android, abre Contactos > Corrigir e gerir > Exportar para ficheiro. Num Samsung: Contactos > Gerir contactos > Importar ou exportar.", "1. On the Android phone open Contacts > Fix & manage > Export to file. On a Samsung: Contacts > Manage contacts > Import or export.");
             Step2.Text = T("2. Passa o ficheiro .vcf para este telemóvel, pelo cabo ou por correio.", "2. Move the .vcf file to this phone, by cable or by mail.");
             Step3.Text = T("3. Escolhe-o aqui. Vês primeiro o que vai mudar.", "3. Choose it here. You first see what will change.");
             ChooseButton.Content = T("escolher ficheiro", "choose file");
-            WarnText.Text = T("Se desinstalares esta app, o Windows tira das Pessoas os contactos que ela trouxe. Usa \"guardar\" para teres uma cópia. Nada sai do telemóvel.", "If you uninstall this app, Windows takes the contacts it brought out of People. Use \"save\" to have a copy. Nothing leaves the phone.");
+            WarnText.Text = T("Se desinstalares esta app, o Windows tira das Pessoas os contactos que ela trouxe. Usa \"guardar\" para teres uma cópia. Nenhum contacto sai do telemóvel.", "If you uninstall this app, Windows takes the contacts it brought out of People. Use \"save\" to have a copy. No contact leaves the phone.");
             PhotosBox.Content = T("trazer as fotografias", "bring the photos");
             StopButton.Content = T("parar", "stop");
             PeopleButton.Content = T("abrir as Pessoas", "open People");
@@ -55,7 +56,7 @@ namespace Contactos
         {
             StorageFile file = e.Parameter as StorageFile;
             Show(StartPanel);
-            if (file != null) Open(file); else await CountAsync();
+            if (file != null) Open(file); else { await CountAsync(); await DailyAsync(); }
         }
 
         private void Show(FrameworkElement what)
@@ -71,6 +72,7 @@ namespace Contactos
             HaveText.Text = n == 0 ? string.Empty : n == 1 ? T("Esta app já trouxe 1 contacto.", "This app already brought 1 contact.") : string.Format(T("Esta app já trouxe {0} contactos.", "This app already brought {0} contacts."), n);
             HaveText.Visibility = n == 0 ? Visibility.Collapsed : Visibility.Visible;
             RemoveButton.Visibility = n == 0 ? Visibility.Collapsed : Visibility.Visible;
+            await GoogleShowAsync();
         }
 
         /// <summary>The back key: from the plan or the result to the start. While it works the key does nothing, so that it is not left halfway unseen.</summary>

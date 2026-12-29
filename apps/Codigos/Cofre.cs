@@ -96,6 +96,21 @@ namespace Codigos
             cards = o.GetNamedArray("cartoes").Select(v => Cartao.De(v.GetObject())).ToList();
         }
 
+        /// <summary>Changes the lists as they are at this moment, and writes them: the page and the backup's service may both be at it.</summary>
+        public void Mudar(Action<List<Conta>, List<Cartao>> change)
+        {
+            lock (_one) { List<Conta> a = Contas.ToList(); List<Cartao> c = Cartoes.ToList(); change(a, c); Guardar(a, c); }
+        }
+
+        // a card renamed here and brought back by a copy under its old name would have the same id: deleting one would delete the two
+        private static void Unicos(List<Conta> accounts, List<Cartao> cards)
+        {
+            HashSet<string> seen = new HashSet<string>();
+            foreach (Conta x in accounts) if (string.IsNullOrEmpty(x.Id) || !seen.Add(x.Id)) seen.Add(x.Id = Guid.NewGuid().ToString("N"));
+            seen.Clear();
+            foreach (Cartao x in cards) if (string.IsNullOrEmpty(x.Id) || !seen.Add(x.Id)) seen.Add(x.Id = Guid.NewGuid().ToString("N"));
+        }
+
         /// <summary>Writes both lists. They only become the lists of the app once they are on the disk and open again.</summary>
         public void Guardar(List<Conta> accounts, List<Cartao> cards)
         {
@@ -110,6 +125,7 @@ namespace Codigos
                     if (back == null || !back.SequenceEqual(k)) throw new Aviso("O cofre do telemóvel não guardou a chave. Nada foi guardado.", "The phone's vault did not keep the key. Nothing was saved.");
                     _id = id; _k = k;
                 }
+                Unicos(accounts, cards);
                 byte[] plain = Encoding.UTF8.GetBytes(Json(accounts, cards).Stringify());
                 byte[] all = Magic.Concat(_id).Concat(CopiaCifra.Seal(_k, plain, Nome(_id))).ToArray();
                 using (FileStream f = new FileStream(_new, FileMode.Create, FileAccess.Write)) { f.Write(all, 0, all.Length); f.Flush(true); }

@@ -20,6 +20,12 @@ namespace Cofre
         protected override void OnFileActivated(FileActivatedEventArgs e) { Show(); Windows.Storage.StorageFile f = e.Files.Count > 0 ? e.Files[0] as Windows.Storage.StorageFile : null; if (f != null) Sessao.Chegou(f); }
         protected override void OnActivated(IActivatedEventArgs args) { Show(); }
 
+        protected override void OnBackgroundActivated(BackgroundActivatedEventArgs args)
+        {
+            base.OnBackgroundActivated(args);
+            Rocka.Copia.Serve(args, MinhaCopia.Make);   // the backup, asked by Aura
+        }
+
         private void Show()
         {
             Frame root = Window.Current.Content as Frame;

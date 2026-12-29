@@ -71,6 +71,9 @@
     <Compile Include="Cartao.cs" />
     <Compile Include="Plano.cs" />
     <Compile Include="Pessoas.cs" />
+    <Compile Include="GooglePessoas.cs" />
+    <Compile Include="GoogleContas.cs" />
+    <Compile Include="MainPage.Google.cs"><DependentUpon>MainPage.xaml</DependentUpon></Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Properties\Contactos.rd.xml" />
   </ItemGroup>
@@ -123,4 +126,5 @@
   </PropertyGroup>
   <Import Project="$(MSBuildExtensionsPath)\Microsoft\WindowsXaml\v$(VisualStudioVersion)\Microsoft.Windows.UI.Xaml.CSharp.targets" />
   <Import Project="..\Common\Ui\Rocka.Ui.targets" />
+  <Import Project="..\Common\Google.targets" />
 </Project>

@@ -180,3 +180,18 @@ thanks	подяки
 The newspapers	Газети
 The Windows 10 Mobile community	Спільнота Windows 10 Mobile
 Made by Rocka, not for profit.	Зробив Rocka, без прибутку.
+. Choose where it goes. It opens with its own password, and with the key file if it had one: that is not in the backup.	. Вибери, де його покласти. Воно відкривається власним паролем і файлом-ключем, якщо він був: його в копії немає.
+choose where it goes	обрати місце
+I do not need it	мені це не потрібно
+I could not put the vault there. Choose another place.	Не вдалося покласти сховище туди. Вибери інше місце.
+The vault the backup brought leaves the app. It is still inside the backup.	Сховище з копії зникне із застосунку. У самій копії воно лишиться.
+This could not be read now. It was left as it was; try again.	Зараз це не вдалося прочитати. Усе лишилося як було; спробуй ще раз.
+The backup file is damaged or incomplete. Nothing was changed.	Файл копії пошкоджений або неповний. Нічого не змінено.
+One of the parts changed during the backup. Try again.	Одна з частин змінилася під час копіювання. Спробуй ще раз.
+This file is not a backup of these apps.	Цей файл не є копією цих застосунків.
+This backup was made by a newer version. Update this app first.	Цю копію зробила новіша версія. Спершу онови застосунок.
+The password does not open this backup.	Пароль не відкриває цю копію.
+This was kept by a newer version of this app. Update it first.	Це зберегла новіша версія застосунку. Спершу онови його.
+The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Запис попереднього відновлення пошкоджений, скасувати його вже не можна. Вибери «усе гаразд», щоб продовжити.
+One part was put back by another version of this app. Update it and try again.	Одну частину відновила інша версія застосунку. Онови його і спробуй ще раз.
+The backup brought the vault {0}. Choose where it goes. It opens with its own password, and with the key file if it had one: that is not in the backup.	Копія принесла сховище {0}. Вибери, де його покласти. Воно відкривається власним паролем і файлом-ключем, якщо він був: його в копії немає.

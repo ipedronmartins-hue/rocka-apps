@@ -76,6 +76,12 @@ namespace Cortana
             // rocka-aura:?q=...: a question from another app. From the Casa it was typed by the person, so it is answered; from anywhere
             // else (a link in a page can call it too) the words only wait in the box: some questions keep reminders
             ProtocolActivatedEventArgs link = args as ProtocolActivatedEventArgs;
+            if (link != null && link.Uri.Scheme == "rocka-cortana")   // back from Google's page, in Metro
+            {
+                Open(null);
+                Rocka.EntrarGoogle.Voltou(args, () => { MainPage page = (Window.Current.Content as Frame)?.Content as MainPage; if (page != null) page.OpenCopy(); });
+                return;
+            }
             if (link != null && link.Uri.Scheme != "ms-cortana")
             {
                 foreach (string part in link.Uri.Query.TrimStart('?').Split('&'))

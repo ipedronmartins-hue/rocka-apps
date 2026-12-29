@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using Windows.Security.Cryptography.DataProtection;
+using System.Runtime.InteropServices.WindowsRuntime;
 using System.Threading;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.Activation;
@@ -39,6 +41,10 @@ namespace Rocka
         public List<CopiaSeccao> Sections = new List<CopiaSeccao>();
         /// <summary>Where the files of FileOf are.</summary>
         public Func<Task<StorageFolder>> Files;
+        /// <summary>What it keeps must never be written in the clear: the record for "undo" goes encrypted for this phone's user.</summary>
+        public bool Secret;
+        /// <summary>Why it does not hand its things over now (closed with the PIN), in words for the person; null: it does.</summary>
+        public Func<string> Closed;
     }
 
     /// <summary>
@@ -90,6 +96,8 @@ namespace Rocka
                 byte[] key = m.TryGetValue("chave", out v) ? v as byte[] : null;
                 string file = m.TryGetValue("ficheiro", out v) ? v as string : null;
                 string place = m.TryGetValue("lugar", out v) ? v as string : null;
+                string closed = app.Closed != null && (what == "guardar" || what == "guardar-ficheiro") ? app.Closed() : null;
+                if (closed != null) { r["ok"] = false; r["fechada"] = true; r["erro"] = closed; return r; }
                 switch (what)
                 {
                     case "guardar": await ExportAsync(app, key, r); break;
@@ -156,7 +164,7 @@ namespace Rocka
                     sizes[f] = JsonValue.CreateNumberValue(size);
                 }
                 lists[s.Name] = a;
-                counts[s.Name] = JsonValue.CreateNumberValue(a.Count);
+                counts[s.Name] = JsonValue.CreateNumberValue(a.Count(v => !v.GetObject().ContainsKey("falta")));   // one that could not be read is missing, not kept
             }
             root["v"] = JsonValue.CreateNumberValue(app.Version);
             root["listas"] = lists;
@@ -253,20 +261,20 @@ namespace Rocka
             if (onlyLook || added + replaced == 0) return;
 
             // what is about to change is written down before anything changes: an app closed halfway can still be taken back
-            JsonArray log = await LogAsync();
+            JsonArray log = await LogAsync(app);
             foreach (var w in work)
             {
                 if (w.Value.Add.Count + w.Value.After.Count == 0) continue;
                 JsonObject step = Step(w.Key.Name, w.Value.Add, w.Value.Before, w.Value.After);
                 log.Add(step);
-                await Guarda.WriteAsync(UndoFile, log.Stringify());
+                await KeepLogAsync(app, log);
                 await w.Key.Change(w.Value.Add.Concat(w.Value.After).ToList(), new List<string>());
                 // the items as the app kept them (it may tidy one up): what "undo" compares with
                 Dictionary<string, JsonObject> now = new Dictionary<string, JsonObject>(StringComparer.Ordinal);
                 foreach (JsonObject o in await w.Key.Read()) now[w.Key.Key(o) ?? string.Empty] = o;
                 Func<JsonObject, JsonObject> kept = o => { JsonObject k; return now.TryGetValue(w.Key.Key(o), out k) ? k : o; };
                 log[log.Count - 1] = Step(w.Key.Name, w.Value.Add.Select(kept), w.Value.Before, w.Value.After.Select(kept));
-                await Guarda.WriteAsync(UndoFile, log.Stringify());
+                await KeepLogAsync(app, log);
             }
         }
 
@@ -290,10 +298,19 @@ namespace Rocka
 
         private static List<JsonObject> Unpack(JsonObject step, string name) { return step.GetNamedArray(name, new JsonArray()).Select(x => JsonObject.Parse(x.GetString())).ToList(); }
 
-        private static async Task<JsonArray> LogAsync()
+        private static async Task KeepLogAsync(CopiaApp app, JsonArray log)
+        {
+            string text = log.Stringify();
+            if (app.Secret) text = Convert.ToBase64String((await new DataProtectionProvider("LOCAL=user").ProtectAsync(Encoding.UTF8.GetBytes(text).AsBuffer())).ToArray());
+            await Guarda.WriteAsync(UndoFile, text);
+        }
+
+        private static async Task<JsonArray> LogAsync(CopiaApp app)
         {
             JsonArray a;
             string text = await Guarda.ReadAsync(UndoFile);
+            if (app.Secret && !string.IsNullOrEmpty(text))
+                try { text = Encoding.UTF8.GetString((await new DataProtectionProvider().UnprotectAsync(Convert.FromBase64String(text).AsBuffer())).ToArray()); } catch (Exception) { text = "?"; }   // said below, as damaged
             if (string.IsNullOrEmpty(text)) return new JsonArray();
             if (!JsonArray.TryParse(text, out a)) throw new CopiaErro(Falhas.T("O registo da reposição anterior está estragado, por isso já não a consigo desfazer. Escolhe \"está bem assim\" para continuar.", "The record of the restore before is damaged, so it can no longer be undone. Choose \"it is fine\" to go on."));
             return a;
@@ -337,7 +354,7 @@ namespace Rocka
         /// <summary>Takes back every restore since the last "it is fine", the last one first; what was touched since stays as it is.</summary>
         private static async Task UndoAsync(CopiaApp app)
         {
-            JsonArray log = await LogAsync();
+            JsonArray log = await LogAsync(app);
             await SettleFilesAsync(app, true);   // before the lists: what shows the picture reads it when the list changes
             bool unknown = false;
             for (int i = log.Count - 1; i >= 0; i--)
@@ -352,7 +369,7 @@ namespace Rocka
                     if (put.Count + gone.Count > 0) await s.Change(put, gone);
                 }
                 log.RemoveAt(i);
-                await Guarda.WriteAsync(UndoFile, log.Stringify());
+                await KeepLogAsync(app, log);
             }
             if (unknown) throw new CopiaErro(Falhas.T("Uma parte foi reposta por outra versão desta app. Atualiza-a e tenta outra vez.", "One part was put back by another version of this app. Update it and try again."));
             await ForgetAsync(app);

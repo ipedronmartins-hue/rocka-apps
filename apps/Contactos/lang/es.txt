@@ -130,3 +130,91 @@ The newspapers	Los periódicos
 The Windows 10 Mobile community	La comunidad de Windows 10 Mobile
 Made by Rocka, not for profit.	Hecho por Rocka, sin ánimo de lucro.
 close	cerrar
+Google did not give the whole list. Nothing was changed; try again.	Google no dio la lista entera. No cambié nada; inténtalo de nuevo.
+The Google sign-in ended. Sign in again.	La sesión de Google terminó. Entra otra vez.
+Google's answer came damaged. Try again.	La respuesta de Google llegó dañada. Inténtalo de nuevo.
+Still to enable in your project, at console.cloud.google.com > APIs & services > Library: the	Falta activar en tu proyecto, en console.cloud.google.com > APIs y servicios > Biblioteca:
+The permission is missing. Sign in with Google again and leave everything ticked.	Falta el permiso. Entra otra vez con Google y deja todo marcado.
+Google asks for a pause. Try again in a few minutes.	Google pide una pausa. Inténtalo en unos minutos.
+Google refused the request (	Google rechazó la petición (
+Google contacts	Contactos de Google
+remove Google's	quitar los de Google
+Google account	cuenta de Google
+Brings your account's contacts into People. The app only reads them: nothing changes at Google.	Trae los contactos de tu cuenta a Contactos. La app solo los lee: en Google no cambia nada.
+{0} Google contacts in People. They update when you open this app, at most once a day. To change one, change it at Google.	{0} contactos de Google en Contactos. Se actualizan al abrir esta app, como mucho una vez al día. Para cambiar uno, hazlo en Google.
+update now	actualizar ahora
+bring from Google	traer de Google
+Without the Google account there is nothing to update. What already came stays.	Sin la cuenta de Google no hay nada que actualizar. Lo que ya vino se queda.
+The Google account is another one now. Touch update to choose.	La cuenta de Google ahora es otra. Toca actualizar para elegir.
+The Google account is another one now. Remove the contacts of the one before from People and bring this one's?	La cuenta de Google ahora es otra. ¿Quitar de Contactos los de la anterior y traer los de esta?
+swap	cambiar
+Reading Google's contacts	Leyendo los contactos de Google
+updating from Google…	actualizando desde Google…
+No contacts	Sin contactos
+This Google account has no contacts saved.	Esta cuenta de Google no tiene contactos guardados.
+{0} contacts that are here are missing at Google. Nothing was changed: touch update to see.	Faltan en Google {0} contactos que están aquí. No cambié nada: toca actualizar para verlo.
+{0} of the {1} contacts that are here are missing at Google. If you deleted them there, they leave People too.	Faltan en Google {0} de los {1} contactos que están aquí. Si los borraste allí, salen también de Contactos.
+remove too	quitar también
+Putting in People	Poniendo en Contactos
+removed, as it left Google	quitado, porque salió de Google
+removed, as they left Google	quitados, porque salieron de Google
+left out, you had it in another list	quedó fuera, ya lo tenías en otra lista
+left out, you had them in another list	quedaron fuera, ya los tenías en otra lista
+without photo, it did not come or the phone refused it	sin foto, no vino o el teléfono la rechazó
+without photo, they did not come or the phone refused them	sin foto, no vinieron o el teléfono las rechazó
+did not go well. It is tried again at the next update	no quedó bien. Se intenta otra vez en la próxima actualización
+did not go well. They are tried again at the next update	no quedaron bien. Se intenta otra vez en la próxima actualización
+Stopped halfway. What came in stays, and it goes on next time.	Parado a medias. Lo que entró se queda, y sigue la próxima vez.
+All was the same already.	Ya estaba todo igual.
+updated at	actualizado a las
+Stopped. Nothing was changed.	Parado. No cambié nada.
+It did not work	No pude
+Google did not answer:	Google no respondió:
+Your account has {0} contacts.	Tu cuenta tiene {0} contactos.
+{0} are already on this phone, with the same name and number. If you bring them too, they may show twice.	{0} ya están en este teléfono, con el mismo nombre y número. Si los traes también, pueden salir dobles.
+bring the photos (takes longer)	traer las fotos (tarda más)
+also bring those already here	traer también los que ya están aquí
+bring	traer
+Remove Google's contacts from People? Everything stays at Google, and you can bring them again.	¿Quitar de Contactos los de Google? En Google queda todo, y puedes volver a traerlos.
+If you uninstall this app, Windows takes the contacts it brought out of People. Use "save" to have a copy. No contact leaves the phone.	Si desinstalas esta app, Windows quita de Contactos los que ella trajo. Usa «guardar» para tener una copia. Ningún contacto sale del teléfono.
+Google does not know this client. Check that it is the right file and that the client is of the type "Desktop app". Touch sign in again to choose it again.	Google no conoce este cliente. Comprueba que es el archivo correcto y que el cliente es del tipo «Desktop app». Toca iniciar sesión otra vez para elegirlo de nuevo.
+Google refused. Most likely your project is in "Testing" and your email is not on its list. In Google Auth Platform > Audience, add it to "Test users" or publish the app. Then try again.	Google dijo que no. Lo más probable es que tu proyecto esté en «Testing» y tu correo no esté en la lista. En Google Auth Platform > Público, añádelo a «Test users» o publica la app. Luego inténtalo de nuevo.
+The code expired or was used already. Touch sign in again for a new one.	El código caducó o ya se usó. Toca iniciar sesión otra vez para obtener otro.
+This client only takes the organisation's accounts. In Google Auth Platform > Audience, choose "External".	Este cliente solo acepta cuentas de la organización. En Google Auth Platform > Público, elige «Externo».
+An administrator's rule on this Google account blocks the app.	Una regla del administrador de esta cuenta de Google bloquea la app.
+Google answered:	Google respondió:
+Google answered something unexpected (	Google respondió algo inesperado (
+Google accepted, but did not give a lasting sign-in. Try again.	Google aceptó, pero no dio una sesión duradera. Inténtalo de nuevo.
+Fewer boxes were ticked than before, so the sign-in you had was kept. Sign in again and leave everything ticked. If you do want to remove permissions, sign out first.	Quedó menos marcado que antes, así que mantuve la sesión que tenías. Entra otra vez y deja todo marcado. Si quieres quitar permisos, cierra sesión primero.
+To sign in with your email and password you need our browser, Metro (5.2.2 or newer). Install it and touch sign in again.	Para entrar con tu correo y contraseña necesitas nuestro navegador, Metro (5.2.2 o posterior). Instálalo y toca iniciar sesión otra vez.
+Sign in on Google's page, open in Metro, with your email and password, and leave everything ticked. At the end you come back here by yourself.	Entra en la página de Google, abierta en Metro, con tu correo y contraseña, y deja todo marcado. Al final vuelves aquí solo.
+If Google says it has not verified the app, that is because it is your own project: touch Advanced and go on. If Metro stops at a page that does not open, you need Metro 5.2.2 or newer.	Si Google dice que no ha verificado la app, es porque es tu propio proyecto: toca Avanzado y sigue. Si Metro se para en una página que no se abre, necesitas Metro 5.2.2 o posterior.
+Sign in with Google	Entrar con Google
+The sign-in did not finish. Try again.	El inicio de sesión no terminó. Inténtalo de nuevo.
+You are in, but without the permission this app needs. Sign in again and leave everything ticked on Google's page.	Has entrado, pero sin el permiso que esta app necesita. Entra otra vez y deja todo marcado en la página de Google.
+not allowed yet	falta autorizar
+One sign-in for all our Google apps.	Una sola entrada para todas nuestras apps de Google.
+only what our apps put there	solo lo que nuestras apps pusieron allí
+Calendar	Agenda
+Tasks	Tareas
+Contacts	Contactos
+Photos	Fotos
+sign out in all the apps	cerrar sesión en todas las apps
+sign in again	entrar otra vez
+Sign out in all?	¿Cerrar sesión en todas?
+Gmail, Short, Stream and Cloud are left without the Google account. Nothing is deleted at Google.	Gmail, Short, Stream y Nube quedan sin la cuenta de Google. En Google no se borra nada.
+sign out	cerrar sesión
+stay	quedarse
+The file you gave before is only for YouTube and part of Drive. The rest needs one of the type "Desktop app", which then works for everything.	El archivo que diste solo sirve para YouTube y parte de Drive. Para el resto hace falta uno del tipo "Desktop app", que sirve para todo.
+Just this once, Google asks for your own client. If you have the .json file, open it here.	Solo esta vez, Google pide un cliente tuyo. Si tienes el archivo .json, ábrelo aquí.
+open Google's file (.json)	abrir el archivo de Google (.json)
+Google client	cliente de Google
+next	siguiente
+that is not the client's. Choose another	ese no es el del cliente. Elige otro
+read: touch next	leído: toca siguiente
+To get it, on a PC, at console.cloud.google.com:	Para conseguirlo, en un PC, en console.cloud.google.com:
+Scan it with another phone's camera and accept there.	Escanéalo con la cámara de otro teléfono y acepta allí.
+waiting for you to accept	esperando a que aceptes
+sign in on this phone	entrar en este teléfono
+The code is copied: paste it on the page, accept and come back.	El código está copiado: pégalo en la página, acepta y vuelve.
+The code expired. Touch sign in again.	El código caducó. Toca iniciar sesión otra vez.

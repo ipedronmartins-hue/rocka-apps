@@ -658,3 +658,94 @@ I found {0} things.	Ich habe {0} Treffer gefunden.
 {0}: update the app so I can look there.	{0}: Aktualisiere die App, damit ich dort suchen kann.
 It did not open. Try again.	Es hat sich nicht geöffnet. Versuch es noch einmal.
 (no title)	(ohne Titel)
+Codes	Codes
+A backup is already going on. Wait for it to end.	Es läuft schon eine Sicherung. Warte, bis sie fertig ist.
+two-step accounts	Zwei-Schritte-Konten
+cards	Karten
+vaults	Tresore
+The phone did not keep the key. Try again.	Das Handy hat den Schlüssel nicht behalten. Versuch es noch einmal.
+The key of the backups is no longer on this phone. Turn the automatic backup off and on again.	Der Schlüssel der Sicherungen ist nicht mehr auf diesem Handy. Schalte die automatische Sicherung aus und wieder ein.
+Making today's backup…	Die heutige Sicherung läuft…
+On. None has got to the Drive yet.	Ein. Noch keine ist im Drive angekommen.
+On. The last one got to the Drive today.	Ein. Die letzte kam heute im Drive an.
+On. The last one got to the Drive yesterday.	Ein. Die letzte kam gestern im Drive an.
+On. The last one got to the Drive {0} days ago.	Ein. Die letzte kam vor {0} Tagen im Drive an.
+The Google sign-in ended. Touch "keep now in the Drive" to sign in.	Die Google-Anmeldung ist abgelaufen. Tippe auf „jetzt im Drive sichern“, um dich anzumelden.
+The Google account is another one now. Turn the automatic backup off and on again to use this one.	Das Google-Konto ist jetzt ein anderes. Schalte die automatische Sicherung aus und wieder ein, um dieses zu nutzen.
+sending to the Drive…	wird ins Drive gesendet…
+sending to the Drive: {0}%	wird ins Drive gesendet: {0}%
+The file did not get to the Drive as it was. The backups before it are still there.	Die Datei kam nicht unverändert im Drive an. Die früheren Sicherungen sind noch da.
+It stopped halfway, because Aura left the screen or the network changed. Try again.	Mittendrin gestoppt, weil Aura den Bildschirm verließ oder das Netz wechselte. Versuch es noch einmal.
+bringing from the Drive…	wird aus dem Drive geholt…
+bringing from the Drive: {0}%	wird aus dem Drive geholt: {0}%
+In your Google Drive	In deinem Google Drive
+One backup a day, by itself, when you open Aura on Wi-Fi. It leaves the phone already encrypted: Google cannot read it.	Eine Sicherung am Tag, von selbst, wenn du Aura im WLAN öffnest. Sie verlässt das Handy schon verschlüsselt: Google kann sie nicht lesen.
+turn on the automatic backup	automatische Sicherung einschalten
+keep now in the Drive	jetzt im Drive sichern
+turn off the automatic backup	automatische Sicherung ausschalten
+Turned off. The backups in the Drive stay there.	Ausgeschaltet. Die Sicherungen im Drive bleiben dort.
+put back from the Drive	aus dem Drive zurückholen
+Choose the password of the Drive's backups, {0} characters or more. Four or five words of your choice do well.	Wähle das Passwort der Drive-Sicherungen, mindestens {0} Zeichen. Vier oder fünf Wörter deiner Wahl sind gut.
+Write it on paper: on another phone the backup only opens with it, and nobody can recover it. A key made from it stays on this phone, so that the backup can be made by itself.	Schreib es auf Papier: Auf einem anderen Handy öffnet die Sicherung nur damit, und niemand kann es wiederherstellen. Ein daraus gemachter Schlüssel bleibt auf diesem Handy, damit die Sicherung von selbst läuft.
+turn on and make the first	einschalten und die erste machen
+Putting it together and sending it to the Drive. Stay here until it is done.	Wird zusammengestellt und ins Drive gesendet. Bleib hier, bis es fertig ist.
+It is in the Drive, and checked.	Sie ist im Drive, und geprüft.
+looking at what is in the Drive…	es wird nachgesehen, was im Drive ist…
+There are no backups of Aura in this account. If you see one on Drive's site, download it and use "put back from a file".	In diesem Konto gibt es keine Sicherungen von Aura. Siehst du eine auf der Drive-Website, lade sie herunter und nimm „aus einer Datei zurückholen“.
+Choose the backup. Nothing changes before you see what it brings.	Wähle die Sicherung. Nichts ändert sich, bevor du siehst, was sie bringt.
+folder	Ordner
+someone else's	von jemand anderem
+The Google sign-in ended. Sign in again.	Die Google-Anmeldung ist abgelaufen. Melde dich neu an.
+The "Google Drive API" is not enabled in your project, at console.cloud.google.com > APIs & services > Library.	Die „Google Drive API“ ist in deinem Projekt nicht aktiviert: console.cloud.google.com > APIs & services > Library.
+Your Drive is full.	Dein Drive ist voll.
+This document is too large for Google to give as a PDF. Open it on the site.	Dieses Dokument ist zu groß, um es als PDF zu holen. Öffne es auf der Website.
+Whoever shared this does not let you do that.	Wer das geteilt hat, erlaubt dir das nicht.
+The Drive permission is missing. Sign in with Google again and leave it ticked.	Die Erlaubnis für Drive fehlt. Melde dich noch einmal bei Google an und lass sie angehakt.
+This file is no longer in the Drive.	Diese Datei ist nicht mehr im Drive.
+Google refused the request (	Google hat die Anfrage abgelehnt (
+show more	mehr anzeigen
+Google did not say where to send it.	Google hat nicht gesagt, wohin damit.
+The file changed while it was being sent.	Die Datei hat sich beim Senden geändert.
+Google is not taking the file. Try later.	Google nimmt die Datei nicht an. Versuch es später.
+The file did not come whole. Try again.	Die Datei kam nicht ganz an. Versuch es noch einmal.
+Google does not know this client. Check that it is the right file and that the client is of the type "Desktop app". Touch sign in again to choose it again.	Google kennt diesen Client nicht. Prüfe, ob es die richtige Datei ist und der Client vom Typ „Desktop app“ ist. Tippe noch einmal auf Anmelden, um sie neu zu wählen.
+Google refused. Most likely your project is in "Testing" and your email is not on its list. In Google Auth Platform > Audience, add it to "Test users" or publish the app. Then try again.	Google hat abgelehnt. Wahrscheinlich steht dein Projekt auf „Testing“ und deine E-Mail nicht auf der Liste. Trage sie in Google Auth Platform > Zielgruppe unter „Test users“ ein oder veröffentliche die App. Versuch es dann noch einmal.
+The code expired or was used already. Touch sign in again for a new one.	Der Code ist abgelaufen oder schon benutzt. Tippe noch einmal auf Anmelden.
+This client only takes the organisation's accounts. In Google Auth Platform > Audience, choose "External".	Dieser Client nimmt nur Konten der Organisation. Wähle in Google Auth Platform > Zielgruppe „Extern“.
+An administrator's rule on this Google account blocks the app.	Eine Regel des Administrators blockiert die App in diesem Google-Konto.
+Google answered:	Google antwortete:
+Google answered something unexpected (	Google antwortete etwas Unerwartetes (
+Google accepted, but did not give a lasting sign-in. Try again.	Google hat zugestimmt, aber keine dauerhafte Anmeldung gegeben. Versuch es noch einmal.
+Fewer boxes were ticked than before, so the sign-in you had was kept. Sign in again and leave everything ticked. If you do want to remove permissions, sign out first.	Es war weniger angekreuzt als zuvor, daher blieb deine bisherige Anmeldung. Melde dich noch einmal an und lass alles angekreuzt. Willst du Rechte entfernen, melde dich zuerst ab.
+To sign in with your email and password you need our browser, Metro (5.2.2 or newer). Install it and touch sign in again.	Für die Anmeldung mit E-Mail und Passwort brauchst du unseren Browser Metro (5.2.2 oder neuer). Installiere ihn und tippe noch einmal auf Anmelden.
+Sign in on Google's page, open in Metro, with your email and password, and leave everything ticked. At the end you come back here by yourself.	Melde dich auf der Google-Seite in Metro mit E-Mail und Passwort an und lass alles angehakt. Danach kommst du von selbst hierher zurück.
+If Google says it has not verified the app, that is because it is your own project: touch Advanced and go on. If Metro stops at a page that does not open, you need Metro 5.2.2 or newer.	Sagt Google, dass es die App nicht überprüft hat, liegt das daran, dass es dein eigenes Projekt ist: tippe auf Erweitert und mach weiter. Bleibt Metro auf einer Seite stehen, brauchst du Metro 5.2.2 oder neuer.
+Sign in with Google	Mit Google anmelden
+The sign-in did not finish. Try again.	Die Anmeldung wurde nicht beendet. Versuch es noch einmal.
+You are in, but without the permission this app needs. Sign in again and leave everything ticked on Google's page.	Du bist angemeldet, aber ohne die nötige Erlaubnis. Melde dich noch einmal an und lass auf der Google-Seite alles angehakt.
+not allowed yet	noch nicht erlaubt
+One sign-in for all our Google apps.	Eine Anmeldung für alle unsere Google-Apps.
+only what our apps put there	nur was unsere Apps dort abgelegt haben
+Tasks	Aufgaben
+Photos	Fotos
+sign out in all the apps	in allen Apps abmelden
+Google account	Google-Konto
+sign in again	erneut anmelden
+Sign out in all?	Überall abmelden?
+Gmail, Short, Stream and Cloud are left without the Google account. Nothing is deleted at Google.	Gmail, Short, Stream und Cloud sind dann ohne Google-Konto. Bei Google wird nichts gelöscht.
+stay	bleiben
+The file you gave before is only for YouTube and part of Drive. The rest needs one of the type "Desktop app", which then works for everything.	Die bisherige Datei gilt nur für YouTube und einen Teil von Drive. Für den Rest braucht es eine vom Typ "Desktop app", die dann für alles gilt.
+Just this once, Google asks for your own client. If you have the .json file, open it here.	Nur dieses eine Mal verlangt Google einen eigenen Client. Wenn du die .json-Datei hast, öffne sie hier.
+open Google's file (.json)	Google-Datei öffnen (.json)
+Google client	Google-Client
+that is not the client's. Choose another	das ist nicht die des Clients. Wähle eine andere
+read: touch next	gelesen: tippe auf Weiter
+To get it, on a PC, at console.cloud.google.com:	Um sie zu bekommen, am PC, auf console.cloud.google.com:
+Scan it with another phone's camera and accept there.	Scanne ihn mit der Kamera eines anderen Handys und bestätige dort.
+waiting for you to accept	warte auf deine Zustimmung
+sign in on this phone	auf diesem Handy anmelden
+The code is copied: paste it on the page, accept and come back.	Der Code ist kopiert: füge ihn auf der Seite ein, bestätige und komm zurück.
+The code expired. Touch sign in again.	Der Code ist abgelaufen. Tippe noch einmal auf Anmelden.
+The last try failed: {0}	Der letzte Versuch ist gescheitert: {0}
+Stopping today's backup…	Die heutige Sicherung wird gestoppt…
+It also takes the two-step codes and the vaults. It does not take your sign-ins, chats or the gallery's pictures.	Auch die Zwei-Schritte-Codes und Tresore kommen mit. Anmeldungen, Chats und Galeriebilder nicht.

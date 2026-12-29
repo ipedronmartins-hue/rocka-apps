@@ -659,3 +659,94 @@ I found {0} things.	Знайдено результатів: {0}.
 {0}: update the app so I can look there.	{0}: онови застосунок, щоб я могла там шукати.
 It did not open. Try again.	Не відкрилося. Спробуй ще раз.
 (no title)	(без назви)
+Codes	Коди
+A backup is already going on. Wait for it to end.	Копія вже робиться. Зачекай, доки закінчиться.
+two-step accounts	двоетапних записів
+cards	картки
+vaults	сховищ
+The phone did not keep the key. Try again.	Телефон не зберіг ключ. Спробуй ще раз.
+The key of the backups is no longer on this phone. Turn the automatic backup off and on again.	Ключа копій більше немає на цьому телефоні. Вимкни автоматичну копію й увімкни знову.
+Making today's backup…	Роблю сьогоднішню копію…
+On. None has got to the Drive yet.	Увімкнено. На Drive ще нічого не надійшло.
+On. The last one got to the Drive today.	Увімкнено. Остання надійшла на Drive сьогодні.
+On. The last one got to the Drive yesterday.	Увімкнено. Остання надійшла на Drive вчора.
+On. The last one got to the Drive {0} days ago.	Увімкнено. Остання надійшла на Drive {0} дн. тому.
+The Google sign-in ended. Touch "keep now in the Drive" to sign in.	Вхід у Google закінчився. Торкнись «зберегти зараз на Drive», щоб увійти.
+The Google account is another one now. Turn the automatic backup off and on again to use this one.	Обліковий запис Google тепер інший. Вимкни автоматичну копію й увімкни знову, щоб використати цей.
+sending to the Drive…	надсилаю на Drive…
+sending to the Drive: {0}%	надсилаю на Drive: {0}%
+The file did not get to the Drive as it was. The backups before it are still there.	Файл надійшов на Drive пошкодженим. Попередні копії лишилися там.
+It stopped halfway, because Aura left the screen or the network changed. Try again.	Зупинено на півдорозі: Aura зникла з екрана або змінилася мережа. Спробуй ще раз.
+bringing from the Drive…	беру з Drive…
+bringing from the Drive: {0}%	беру з Drive: {0}%
+In your Google Drive	На твоєму Google Drive
+One backup a day, by itself, when you open Aura on Wi-Fi. It leaves the phone already encrypted: Google cannot read it.	Одна копія на день, сама, коли відкриваєш Aura у Wi-Fi. Вона залишає телефон уже зашифрованою: Google її не прочитає.
+turn on the automatic backup	увімкнути автоматичну копію
+keep now in the Drive	зберегти зараз на Drive
+turn off the automatic backup	вимкнути автоматичну копію
+Turned off. The backups in the Drive stay there.	Вимкнено. Копії на Drive лишаються там.
+put back from the Drive	відновити з Drive
+Choose the password of the Drive's backups, {0} characters or more. Four or five words of your choice do well.	Вибери пароль для копій на Drive, щонайменше {0} символів. Чотири-п'ять слів на твій вибір підійдуть.
+Write it on paper: on another phone the backup only opens with it, and nobody can recover it. A key made from it stays on this phone, so that the backup can be made by itself.	Запиши його на папері: на іншому телефоні копія відкриється лише ним, і ніхто його не відновить. На цьому телефоні лишається зроблений з нього ключ, щоб копія робилася сама.
+turn on and make the first	увімкнути й зробити першу
+Putting it together and sending it to the Drive. Stay here until it is done.	Збираю й надсилаю на Drive. Залишайся тут до кінця.
+It is in the Drive, and checked.	Вона на Drive, перевірена.
+looking at what is in the Drive…	дивлюся, що є на Drive…
+There are no backups of Aura in this account. If you see one on Drive's site, download it and use "put back from a file".	У цьому обліковому записі немає копій Aura. Якщо бачиш її на сайті Drive, завантаж і скористайся «відновити з файлу».
+Choose the backup. Nothing changes before you see what it brings.	Вибери копію. Нічого не зміниться, доки не побачиш, що вона містить.
+folder	папка
+someone else's	чужий
+The Google sign-in ended. Sign in again.	Сеанс Google завершився. Увійди ще раз.
+The "Google Drive API" is not enabled in your project, at console.cloud.google.com > APIs & services > Library.	«Google Drive API» не ввімкнено у твоєму проєкті: console.cloud.google.com > APIs & services > Library.
+Your Drive is full.	Твій Drive заповнений.
+This document is too large for Google to give as a PDF. Open it on the site.	Цей документ завеликий, щоб Google віддав його як PDF. Відкрий його на сайті.
+Whoever shared this does not let you do that.	Той, хто цим поділився, не дозволяє це зробити.
+The Drive permission is missing. Sign in with Google again and leave it ticked.	Бракує дозволу Drive. Увійди через Google ще раз і залиш його позначеним.
+This file is no longer in the Drive.	Цього файлу в Drive більше немає.
+Google refused the request (	Google відхилив запит (
+show more	показати більше
+Google did not say where to send it.	Google не вказав, куди надіслати.
+The file changed while it was being sent.	Файл змінився під час надсилання.
+Google is not taking the file. Try later.	Google не приймає файл. Спробуй пізніше.
+The file did not come whole. Try again.	Файл надійшов не повністю. Спробуй ще раз.
+Google does not know this client. Check that it is the right file and that the client is of the type "Desktop app". Touch sign in again to choose it again.	Google не знає цього клієнта. Перевір, чи це правильний файл і чи клієнт типу «Desktop app». Торкнись входу ще раз, щоб вибрати його знову.
+Google refused. Most likely your project is in "Testing" and your email is not on its list. In Google Auth Platform > Audience, add it to "Test users" or publish the app. Then try again.	Google відмовив. Мабуть, твій проєкт у стані «Testing», а твоєї пошти немає в списку. У Google Auth Platform > Audience додай її до «Test users» або опублікуй застосунок. Потім спробуй ще раз.
+The code expired or was used already. Touch sign in again for a new one.	Код застарів або вже використаний. Торкнись входу ще раз, щоб отримати новий.
+This client only takes the organisation's accounts. In Google Auth Platform > Audience, choose "External".	Цей клієнт приймає лише облікові записи організації. У Google Auth Platform > Audience вибери «External».
+An administrator's rule on this Google account blocks the app.	Правило адміністратора цього облікового запису Google блокує застосунок.
+Google answered:	Google відповів:
+Google answered something unexpected (	Google дав несподівану відповідь (
+Google accepted, but did not give a lasting sign-in. Try again.	Google погодився, але не дав тривалого входу. Спробуй ще раз.
+Fewer boxes were ticked than before, so the sign-in you had was kept. Sign in again and leave everything ticked. If you do want to remove permissions, sign out first.	Позначено менше, ніж раніше, тому залишився попередній вхід. Увійди ще раз і залиш усе позначеним. Щоб прибрати дозволи, спершу вийди.
+To sign in with your email and password you need our browser, Metro (5.2.2 or newer). Install it and touch sign in again.	Щоб увійти з поштою і паролем, потрібен наш браузер Metro (5.2.2 або новіший). Встанови його і торкнись входу ще раз.
+Sign in on Google's page, open in Metro, with your email and password, and leave everything ticked. At the end you come back here by yourself.	Увійди на сторінці Google, відкритій у Metro, з поштою і паролем, і залиш усе позначеним. Наприкінці ти сам повернешся сюди.
+If Google says it has not verified the app, that is because it is your own project: touch Advanced and go on. If Metro stops at a page that does not open, you need Metro 5.2.2 or newer.	Якщо Google каже, що не перевірив застосунок, це тому, що проєкт твій власний: торкнись «Додатково» і продовжуй. Якщо Metro зупиняється на сторінці, що не відкривається, потрібен Metro 5.2.2 або новіший.
+Sign in with Google	Увійти через Google
+The sign-in did not finish. Try again.	Вхід не завершено. Спробуй ще раз.
+You are in, but without the permission this app needs. Sign in again and leave everything ticked on Google's page.	Ти ввійшов, але без потрібного дозволу. Увійди знову і залиш усе позначеним на сторінці Google.
+not allowed yet	ще не дозволено
+One sign-in for all our Google apps.	Один вхід для всіх наших застосунків Google.
+only what our apps put there	лише те, що додали наші застосунки
+Tasks	Завдання
+Photos	Фото
+sign out in all the apps	вийти в усіх застосунках
+Google account	обліковий запис Google
+sign in again	увійти ще раз
+Sign out in all?	Вийти в усіх?
+Gmail, Short, Stream and Cloud are left without the Google account. Nothing is deleted at Google.	Gmail, Short, Stream і Хмара залишаться без облікового запису Google. У Google нічого не видаляється.
+stay	залишитися
+The file you gave before is only for YouTube and part of Drive. The rest needs one of the type "Desktop app", which then works for everything.	Попередній файл підходить лише для YouTube і частини Drive. Для решти потрібен файл типу "Desktop app", який підійде для всього.
+Just this once, Google asks for your own client. If you have the .json file, open it here.	Лише цього разу Google просить твій власний клієнт. Якщо маєш файл .json, відкрий його тут.
+open Google's file (.json)	відкрити файл Google (.json)
+Google client	клієнт Google
+that is not the client's. Choose another	це не файл клієнта. Вибери інший
+read: touch next	прочитано: торкнись «далі»
+To get it, on a PC, at console.cloud.google.com:	Щоб отримати його, на ПК, на console.cloud.google.com:
+Scan it with another phone's camera and accept there.	Скануй камерою іншого телефона і підтверди там.
+waiting for you to accept	очікую на підтвердження
+sign in on this phone	увійти на цьому телефоні
+The code is copied: paste it on the page, accept and come back.	Код скопійовано: встав його на сторінці, підтверди і повернись.
+The code expired. Touch sign in again.	Код застарів. Торкнись входу ще раз.
+The last try failed: {0}	Остання спроба не вдалася: {0}
+Stopping today's backup…	Зупиняю сьогоднішню копію…
+It also takes the two-step codes and the vaults. It does not take your sign-ins, chats or the gallery's pictures.	Бере також двоетапні коди й сховища. Не бере входи в облікові записи, розмови й фото з галереї.

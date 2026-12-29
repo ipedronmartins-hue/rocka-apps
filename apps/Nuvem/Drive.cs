@@ -167,14 +167,14 @@ namespace Nuvem
 
         // the folder for what other apps share here: the one used before while it is there, else one of the person's own with that name. Never one somebody
         // else shared under the same name. It is asked each time, as the person may have thrown it away
-        private static async Task<string> FolderAsync()
+        public static async Task<string> FolderAsync(string folderName = FolderName, CancellationToken stop = default(CancellationToken))
         {
             var kept = ApplicationData.Current.LocalSettings.Values;
-            string key = "pasta-lumia", who = Rocka.ContaGoogle.Which, was = kept.ContainsKey(key) ? kept[key] as string : null;
+            string key = "pasta-" + folderName.ToLowerInvariant(), who = Rocka.ContaGoogle.Which, was = kept.ContainsKey(key) ? kept[key] as string : null;
             if (was != null && was.StartsWith(who + "|", StringComparison.Ordinal))
             {
                 string id = was.Substring(who.Length + 1);
-                using (HttpResponseMessage r = await SendAsync(Get, () => new HttpRequestMessage(HttpMethod.Get, new Uri(Root + "files/" + Uri.EscapeDataString(id) + "?fields=trashed"))))
+                using (HttpResponseMessage r = await SendAsync(Get, () => new HttpRequestMessage(HttpMethod.Get, new Uri(Root + "files/" + Uri.EscapeDataString(id) + "?fields=trashed")), HttpCompletionOption.ResponseContentRead, stop))
                 {
                     if (r.StatusCode != HttpStatusCode.NotFound)
                     {
@@ -184,14 +184,15 @@ namespace Nuvem
                     }
                 }
             }
-            JsonObject root = await JsonAsync(HttpMethod.Get, "files?spaces=drive&pageSize=1&orderBy=createdTime&fields=" + Uri.EscapeDataString("files(id)") + "&q=" + Uri.EscapeDataString("trashed = false and 'me' in owners and mimeType = '" + FolderType + "' and name = '" + FolderName + "'"));
+            stop.ThrowIfCancellationRequested();
+            JsonObject root = await JsonAsync(HttpMethod.Get, "files?spaces=drive&pageSize=1&orderBy=createdTime&fields=" + Uri.EscapeDataString("files(id)") + "&q=" + Uri.EscapeDataString("trashed = false and 'me' in owners and mimeType = '" + FolderType + "' and name = " + Quoted(folderName)));
             JsonArray found = root.GetNamedArray("files", new JsonArray());
             string got;
             if (found.Count > 0) got = S(found.GetObjectAt(0), "id");
             else
             {
                 JsonObject o = new JsonObject();
-                o["name"] = JsonValue.CreateStringValue(FolderName);
+                o["name"] = JsonValue.CreateStringValue(folderName);
                 o["mimeType"] = JsonValue.CreateStringValue(FolderType);
                 got = S(await JsonAsync(HttpMethod.Post, "files?fields=id", o), "id");
             }
@@ -200,27 +201,31 @@ namespace Nuvem
         }
 
         /// <summary>Sends a file in pieces: a line that falls goes on from the last piece Google has, not from the start.</summary>
-        public static async Task SendAsync(StorageFile file, string folder, IProgress<double> progress, CancellationToken stop)
+        /// <param name="name">Another name than the file has here.</param>
+        /// <param name="marks">Words only our own client sees on it (appProperties).</param>
+        /// <returns>What Google says it has now: id, size, md5Checksum.</returns>
+        public static async Task<JsonObject> SendAsync(StorageFile file, string folder, IProgress<double> progress, CancellationToken stop, string name = null, JsonObject marks = null)
         {
-            if (folder == null) folder = await FolderAsync();
+            if (folder == null) folder = await FolderAsync(FolderName, stop);
             using (IRandomAccessStreamWithContentType source = await file.OpenReadAsync())
             {
                 ulong size = source.Size;
                 string type = string.IsNullOrEmpty(file.ContentType) ? "application/octet-stream" : file.ContentType;
                 JsonObject meta = new JsonObject();
-                meta["name"] = JsonValue.CreateStringValue(file.Name);
+                meta["name"] = JsonValue.CreateStringValue(name ?? file.Name);
                 JsonArray parents = new JsonArray();
                 parents.Add(JsonValue.CreateStringValue(folder));
                 meta["parents"] = parents;
+                if (marks != null) meta["appProperties"] = marks;
                 Uri place;
                 using (HttpResponseMessage r = await SendAsync(Http, () =>
                 {
-                    HttpRequestMessage m = new HttpRequestMessage(HttpMethod.Post, new Uri("https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&supportsAllDrives=true&fields=id"));
+                    HttpRequestMessage m = new HttpRequestMessage(HttpMethod.Post, new Uri("https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&supportsAllDrives=true&fields=id,size,md5Checksum"));
                     m.Headers["X-Upload-Content-Type"] = type;
                     m.Headers["X-Upload-Content-Length"] = size.ToString();
                     m.Content = new HttpStringContent(meta.Stringify(), UnicodeEncoding.Utf8, "application/json");
                     return m;
-                }))
+                }, HttpCompletionOption.ResponseContentRead, stop))
                 {
                     if (!r.IsSuccessStatusCode) throw await WhyAsync(r);
                     place = r.Headers.Location;
@@ -252,7 +257,12 @@ namespace Nuvem
                         }, HttpCompletionOption.ResponseContentRead, stop))
                         {
                             int code = (int)r.StatusCode;
-                            if (r.IsSuccessStatusCode) { progress?.Report(1); return; }
+                            if (r.IsSuccessStatusCode)
+                            {
+                                progress?.Report(1);
+                                JsonObject o;
+                                return JsonObject.TryParse(await r.Content.ReadAsStringAsync(), out o) ? o : new JsonObject();
+                            }
                             if (code == 308)
                             {
                                 at = Have(r);
@@ -272,6 +282,22 @@ namespace Nuvem
                     await Task.Delay(1500 * failed, stop);
                 }
             }
+        }
+
+        /// <summary>Everything of ours that carries this mark, in whatever folder it is: id, name, size, createdTime, appProperties.</summary>
+        public static async Task<List<JsonObject>> MarkedAsync(string mark)
+        {
+            List<JsonObject> all = new List<JsonObject>();
+            string page = string.Empty;
+            do
+            {
+                JsonObject root = await JsonAsync(HttpMethod.Get, "files?spaces=drive&pageSize=200&orderBy=createdTime%20desc&q=" + Uri.EscapeDataString("trashed = false and appProperties has { key=" + Quoted(mark) + " and value='1' }")
+                    + "&fields=" + Uri.EscapeDataString("nextPageToken,files(id,name,size,createdTime,appProperties,mimeType)") + (page.Length == 0 ? string.Empty : "&pageToken=" + Uri.EscapeDataString(page)));
+                foreach (IJsonValue v in root.GetNamedArray("files", new JsonArray())) if (v.ValueType == JsonValueType.Object) all.Add(v.GetObject());
+                page = S(root, "nextPageToken");
+            }
+            while (page.Length > 0 && all.Count < 2000);
+            return all;
         }
 
         // "Range: bytes=0-1048575": the last byte Google has; no header means none yet

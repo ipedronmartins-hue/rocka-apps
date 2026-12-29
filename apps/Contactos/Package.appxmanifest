@@ -5,7 +5,7 @@
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   IgnorableNamespaces="uap mp">
 
-  <Identity Name="Rocka.Contactos" Publisher="CN=Rocka" Version="1.0.7.0" />
+  <Identity Name="Rocka.Contactos" Publisher="CN=Rocka" Version="1.0.8.0" />
   <mp:PhoneIdentity PhoneProductId="271efb21-26f7-4c39-9bfc-fff0330ad0ef" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 
   <Properties>
@@ -41,6 +41,7 @@
   </Applications>
 
   <Capabilities>
+    <Capability Name="internetClient" />
     <uap:Capability Name="contacts" />
   </Capabilities>
   <Extensions>

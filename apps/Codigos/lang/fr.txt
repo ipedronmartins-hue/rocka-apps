@@ -196,3 +196,16 @@ The newspapers	Les journaux
 The Windows 10 Mobile community	La communauté Windows 10 Mobile
 Made by Rocka, not for profit.	Fait par Rocka, sans but lucratif.
 close	fermer
+leave Aura's backup	sortir de la sauvegarde d'Aura
+join Aura's backup	entrer dans la sauvegarde d'Aura
+Touch a code to copy it.\n\nUninstalling the app deletes these accounts. Save a copy here or in Aura, and keep each site's recovery codes too.	Touche un code pour le copier.\n\nDésinstaller l'app efface ces comptes. Garde une copie ici ou dans Aura, et aussi les codes de récupération de chaque site.
+The codes no longer go in Aura's backup.	Les codes ne vont plus dans la sauvegarde d'Aura.
+Join Aura's backup?	Entrer dans la sauvegarde d'Aura ?
+The accounts and cards go in Aura's backup, closed with the password you chose there. The PIN is not asked again to make it.	Les comptes et cartes vont dans la sauvegarde d'Aura, fermée avec le mot de passe choisi là-bas. Le PIN n'est plus demandé pour la faire.
+join	rejoindre
+The codes go in Aura's backup from now on.	Les codes vont désormais dans la sauvegarde d'Aura.
+they are locked with the PIN. To take them, open Codes and choose "join Aura's backup" in the menu.	ils sont fermés avec le PIN. Pour les prendre, ouvre Codes et choisis « entrer dans la sauvegarde d'Aura » dans le menu.
+This could not be read now. It was left as it was; try again.	Impossible de lire ceci maintenant. Rien n'a changé ; réessaie.
+This was kept by a newer version of this app. Update it first.	Ceci vient d'une version plus récente de cette app. Mets-la d'abord à jour.
+The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Le relevé de la restauration précédente est abîmé, elle ne peut plus être annulée. Choisis « c'est bon » pour continuer.
+One part was put back by another version of this app. Update it and try again.	Une partie a été restaurée par une autre version de l'app. Mets-la à jour et réessaie.

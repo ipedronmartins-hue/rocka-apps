@@ -58,6 +58,7 @@ namespace Cortana
             BuildDetail();
             BuildMePage();
             var tidy = CopiaCentro.CleanOnceAsync();   // loose parts of a backup that was cut short
+            CopiaDrive.Watch();
 #if DEBUG
             var proof = Prova.RunAsync();
 #endif
@@ -353,7 +354,7 @@ namespace Cortana
             settings.Click += (o, e) => OpenDetail("avisos");
             top.Children.Add(settings);
             Button copy = MeAction("\uE74E", L.T("cópia de segurança", "backup"));
-            copy.Click += (o, e) => OpenCustom(L.T("cópia de segurança", "backup"), CopiaPage.Get().Root);
+            copy.Click += (o, e) => OpenCopy();
             top.Children.Add(copy);
             _copyLine = new TextBlock { Style = (Style)Application.Current.Resources["RkMeta"], Margin = new Thickness(26, -8, 0, 6) };
             top.Children.Add(_copyLine);
@@ -380,6 +381,8 @@ namespace Cortana
             Windows.UI.Xaml.Automation.AutomationProperties.SetName(b, text);
             return b;
         }
+
+        internal void OpenCopy() { OpenCustom(L.T("cópia de segurança", "backup"), CopiaPage.Get().Root); }
 
         private UIElement PageFor(string key)
         {

@@ -180,3 +180,18 @@ thanks	remerciements
 The newspapers	Les journaux
 The Windows 10 Mobile community	La communauté Windows 10 Mobile
 Made by Rocka, not for profit.	Fait par Rocka, sans but lucratif.
+. Choose where it goes. It opens with its own password, and with the key file if it had one: that is not in the backup.	. Choisis où il va. Il s'ouvre avec son mot de passe, et avec le fichier clé s'il en avait un : celui-ci n'est pas dans la sauvegarde.
+choose where it goes	choisir où le mettre
+I do not need it	je n'en ai pas besoin
+I could not put the vault there. Choose another place.	Impossible de mettre le coffre là. Choisis un autre endroit.
+The vault the backup brought leaves the app. It is still inside the backup.	Le coffre apporté par la sauvegarde quitte l'app. Il reste dans la sauvegarde.
+This could not be read now. It was left as it was; try again.	Impossible de lire ceci maintenant. Rien n'a changé ; réessaie.
+The backup file is damaged or incomplete. Nothing was changed.	Le fichier de sauvegarde est abîmé ou incomplet. Rien n'a changé.
+One of the parts changed during the backup. Try again.	Une partie a changé pendant la sauvegarde. Réessaie.
+This file is not a backup of these apps.	Ce fichier n'est pas une sauvegarde de ces apps.
+This backup was made by a newer version. Update this app first.	Cette sauvegarde vient d'une version plus récente. Mets d'abord cette app à jour.
+The password does not open this backup.	Le mot de passe n'ouvre pas cette sauvegarde.
+This was kept by a newer version of this app. Update it first.	Ceci vient d'une version plus récente de cette app. Mets-la d'abord à jour.
+The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Le relevé de la restauration précédente est abîmé, elle ne peut plus être annulée. Choisis « c'est bon » pour continuer.
+One part was put back by another version of this app. Update it and try again.	Une partie a été restaurée par une autre version de l'app. Mets-la à jour et réessaie.
+The backup brought the vault {0}. Choose where it goes. It opens with its own password, and with the key file if it had one: that is not in the backup.	La sauvegarde a apporté le coffre {0}. Choisis où il va. Il s'ouvre avec son mot de passe, et avec le fichier clé s'il en avait un : celui-ci n'est pas dans la sauvegarde.

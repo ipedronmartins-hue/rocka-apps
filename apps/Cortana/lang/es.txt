@@ -658,3 +658,94 @@ I found {0} things.	He encontrado {0} cosas.
 {0}: update the app so I can look there.	{0}: actualiza la app para que pueda buscar ahí.
 It did not open. Try again.	No se ha abierto. Inténtalo de nuevo.
 (no title)	(sin título)
+Codes	Códigos
+A backup is already going on. Wait for it to end.	Ya hay una copia en marcha. Espera a que acabe.
+two-step accounts	cuentas de dos pasos
+cards	tarjetas
+vaults	cajas fuertes
+The phone did not keep the key. Try again.	El teléfono no guardó la clave. Inténtalo otra vez.
+The key of the backups is no longer on this phone. Turn the automatic backup off and on again.	La clave de las copias ya no está en este teléfono. Apaga la copia automática y enciéndela otra vez.
+Making today's backup…	Haciendo la copia de hoy…
+On. None has got to the Drive yet.	Encendida. Aún no llegó ninguna al Drive.
+On. The last one got to the Drive today.	Encendida. La última llegó al Drive hoy.
+On. The last one got to the Drive yesterday.	Encendida. La última llegó al Drive ayer.
+On. The last one got to the Drive {0} days ago.	Encendida. La última llegó al Drive hace {0} días.
+The Google sign-in ended. Touch "keep now in the Drive" to sign in.	La sesión de Google acabó. Toca «guardar ahora en el Drive» para entrar.
+The Google account is another one now. Turn the automatic backup off and on again to use this one.	La cuenta de Google ahora es otra. Apaga la copia automática y enciéndela otra vez para usar esta.
+sending to the Drive…	enviando al Drive…
+sending to the Drive: {0}%	enviando al Drive: {0}%
+The file did not get to the Drive as it was. The backups before it are still there.	El archivo no llegó igual al Drive. Las copias anteriores siguen allí.
+It stopped halfway, because Aura left the screen or the network changed. Try again.	Paró a medias, porque Aura salió de la pantalla o cambió la red. Inténtalo otra vez.
+bringing from the Drive…	trayendo del Drive…
+bringing from the Drive: {0}%	trayendo del Drive: {0}%
+In your Google Drive	En tu Google Drive
+One backup a day, by itself, when you open Aura on Wi-Fi. It leaves the phone already encrypted: Google cannot read it.	Una copia al día, sola, cuando abres Aura con Wi-Fi. Sale del teléfono ya cifrada: Google no puede leerla.
+turn on the automatic backup	encender la copia automática
+keep now in the Drive	guardar ahora en el Drive
+turn off the automatic backup	apagar la copia automática
+Turned off. The backups in the Drive stay there.	Apagada. Las copias del Drive se quedan allí.
+put back from the Drive	reponer desde el Drive
+Choose the password of the Drive's backups, {0} characters or more. Four or five words of your choice do well.	Elige la contraseña de las copias del Drive, con {0} caracteres o más. Cuatro o cinco palabras a tu gusto van bien.
+Write it on paper: on another phone the backup only opens with it, and nobody can recover it. A key made from it stays on this phone, so that the backup can be made by itself.	Escríbela en un papel: en otro teléfono la copia solo se abre con ella, y nadie puede recuperarla. En este queda una clave hecha a partir de ella, para que la copia se haga sola.
+turn on and make the first	encender y hacer la primera
+Putting it together and sending it to the Drive. Stay here until it is done.	Juntando y enviando al Drive. No salgas de aquí hasta que acabe.
+It is in the Drive, and checked.	Está en el Drive, y verificada.
+looking at what is in the Drive…	viendo qué hay en el Drive…
+There are no backups of Aura in this account. If you see one on Drive's site, download it and use "put back from a file".	No hay copias de Aura en esta cuenta. Si ves una en el sitio del Drive, descárgala y usa «reponer desde un archivo».
+Choose the backup. Nothing changes before you see what it brings.	Elige la copia. No cambia nada antes de que veas lo que trae.
+folder	carpeta
+someone else's	de otra persona
+The Google sign-in ended. Sign in again.	La sesión de Google terminó. Entra otra vez.
+The "Google Drive API" is not enabled in your project, at console.cloud.google.com > APIs & services > Library.	La «Google Drive API» no está activada en tu proyecto: console.cloud.google.com > APIs & services > Library.
+Your Drive is full.	Tu Drive está lleno.
+This document is too large for Google to give as a PDF. Open it on the site.	Este documento es demasiado grande para que Google lo dé en PDF. Ábrelo en el sitio.
+Whoever shared this does not let you do that.	Quien compartió esto no te deja hacerlo.
+The Drive permission is missing. Sign in with Google again and leave it ticked.	Falta el permiso de Drive. Entra otra vez con Google y déjalo marcado.
+This file is no longer in the Drive.	Este archivo ya no está en Drive.
+Google refused the request (	Google rechazó la petición (
+show more	mostrar más
+Google did not say where to send it.	Google no dijo dónde enviarlo.
+The file changed while it was being sent.	El archivo cambió mientras se enviaba.
+Google is not taking the file. Try later.	Google no acepta el archivo. Inténtalo más tarde.
+The file did not come whole. Try again.	El archivo no llegó entero. Inténtalo de nuevo.
+Google does not know this client. Check that it is the right file and that the client is of the type "Desktop app". Touch sign in again to choose it again.	Google no conoce este cliente. Comprueba que es el archivo correcto y que el cliente es del tipo «Desktop app». Toca iniciar sesión otra vez para elegirlo de nuevo.
+Google refused. Most likely your project is in "Testing" and your email is not on its list. In Google Auth Platform > Audience, add it to "Test users" or publish the app. Then try again.	Google dijo que no. Lo más probable es que tu proyecto esté en «Testing» y tu correo no esté en la lista. En Google Auth Platform > Público, añádelo a «Test users» o publica la app. Luego inténtalo de nuevo.
+The code expired or was used already. Touch sign in again for a new one.	El código caducó o ya se usó. Toca iniciar sesión otra vez para obtener otro.
+This client only takes the organisation's accounts. In Google Auth Platform > Audience, choose "External".	Este cliente solo acepta cuentas de la organización. En Google Auth Platform > Público, elige «Externo».
+An administrator's rule on this Google account blocks the app.	Una regla del administrador de esta cuenta de Google bloquea la app.
+Google answered:	Google respondió:
+Google answered something unexpected (	Google respondió algo inesperado (
+Google accepted, but did not give a lasting sign-in. Try again.	Google aceptó, pero no dio una sesión duradera. Inténtalo de nuevo.
+Fewer boxes were ticked than before, so the sign-in you had was kept. Sign in again and leave everything ticked. If you do want to remove permissions, sign out first.	Quedó menos marcado que antes, así que mantuve la sesión que tenías. Entra otra vez y deja todo marcado. Si quieres quitar permisos, cierra sesión primero.
+To sign in with your email and password you need our browser, Metro (5.2.2 or newer). Install it and touch sign in again.	Para entrar con tu correo y contraseña necesitas nuestro navegador, Metro (5.2.2 o posterior). Instálalo y toca iniciar sesión otra vez.
+Sign in on Google's page, open in Metro, with your email and password, and leave everything ticked. At the end you come back here by yourself.	Entra en la página de Google, abierta en Metro, con tu correo y contraseña, y deja todo marcado. Al final vuelves aquí solo.
+If Google says it has not verified the app, that is because it is your own project: touch Advanced and go on. If Metro stops at a page that does not open, you need Metro 5.2.2 or newer.	Si Google dice que no ha verificado la app, es porque es tu propio proyecto: toca Avanzado y sigue. Si Metro se para en una página que no se abre, necesitas Metro 5.2.2 o posterior.
+Sign in with Google	Entrar con Google
+The sign-in did not finish. Try again.	El inicio de sesión no terminó. Inténtalo de nuevo.
+You are in, but without the permission this app needs. Sign in again and leave everything ticked on Google's page.	Has entrado, pero sin el permiso que esta app necesita. Entra otra vez y deja todo marcado en la página de Google.
+not allowed yet	falta autorizar
+One sign-in for all our Google apps.	Una sola entrada para todas nuestras apps de Google.
+only what our apps put there	solo lo que nuestras apps pusieron allí
+Tasks	Tareas
+Photos	Fotos
+sign out in all the apps	cerrar sesión en todas las apps
+Google account	cuenta de Google
+sign in again	entrar otra vez
+Sign out in all?	¿Cerrar sesión en todas?
+Gmail, Short, Stream and Cloud are left without the Google account. Nothing is deleted at Google.	Gmail, Short, Stream y Nube quedan sin la cuenta de Google. En Google no se borra nada.
+stay	quedarse
+The file you gave before is only for YouTube and part of Drive. The rest needs one of the type "Desktop app", which then works for everything.	El archivo que diste solo sirve para YouTube y parte de Drive. Para el resto hace falta uno del tipo "Desktop app", que sirve para todo.
+Just this once, Google asks for your own client. If you have the .json file, open it here.	Solo esta vez, Google pide un cliente tuyo. Si tienes el archivo .json, ábrelo aquí.
+open Google's file (.json)	abrir el archivo de Google (.json)
+Google client	cliente de Google
+that is not the client's. Choose another	ese no es el del cliente. Elige otro
+read: touch next	leído: toca siguiente
+To get it, on a PC, at console.cloud.google.com:	Para conseguirlo, en un PC, en console.cloud.google.com:
+Scan it with another phone's camera and accept there.	Escanéalo con la cámara de otro teléfono y acepta allí.
+waiting for you to accept	esperando a que aceptes
+sign in on this phone	entrar en este teléfono
+The code is copied: paste it on the page, accept and come back.	El código está copiado: pégalo en la página, acepta y vuelve.
+The code expired. Touch sign in again.	El código caducó. Toca iniciar sesión otra vez.
+The last try failed: {0}	El último intento falló: {0}
+Stopping today's backup…	Parando la copia de hoy…
+It also takes the two-step codes and the vaults. It does not take your sign-ins, chats or the gallery's pictures.	Lleva también los códigos de dos pasos y las cajas fuertes. No lleva los inicios de sesión, los chats ni las fotos de la galería.

@@ -122,12 +122,13 @@ namespace Codigos
 
         private async Task StartAsync()
         {
-            string folder = Path.Combine(ApplicationData.Current.LocalCacheFolder.Path, "cofre");
-            _safe = new Cofre(folder, Chaves.Ler, Chaves.Guardar);
+            // the same one the backup's service uses: two would write over each other
+            _safe = Demo ? MinhaCopia.Novo() : MinhaCopia.Cofre;
 #if DEBUG
             if (Demo) Pretend(); else
 #endif
             await Task.Run(() => _safe.Abrir());
+            MinhaCopia.Mudou = () => { var run = Dispatcher.RunAsync(Windows.UI.Core.CoreDispatcherPriority.Normal, () => { Fill(); Show(); }); };
             try { bool can = await UserConsentVerifier.CheckAvailabilityAsync() == UserConsentVerifierAvailability.Available; LockButton.Visibility = can || Locks ? Visibility.Visible : Visibility.Collapsed; } catch (Exception) { }
             Fill(); Show();
             if (_safe.Antigo) Say(T("O último ficheiro não abriu: isto é o que havia antes da última mudança.", "The last file did not open: this is what there was before the last change."));
@@ -151,13 +152,14 @@ namespace Codigos
             if (_safe == null) return;
             bool closed = Locks && !_open;
             LockButton.Label = Locks ? T("deixar de pedir o PIN", "stop asking for the PIN") : T("pedir o PIN para ver os códigos", "ask for the PIN to see the codes");
+            InButton.Visibility = Locks ? Visibility.Visible : Visibility.Collapsed; InButton.Label = MinhaCopia.Entra ? T("sair da cópia da Aura", "leave Aura's backup") : T("entrar na cópia da Aura", "join Aura's backup");
             LockPanel.Visibility = closed ? Visibility.Visible : Visibility.Collapsed; CodeList.Visibility = closed ? Visibility.Collapsed : Visibility.Visible;
             if (closed && !_asking) LockText.Text = T("Os códigos estão fechados.", "The codes are locked.");
             string wrong = _safe.Problema;
             CodeFoot.Text = wrong ?? (_codes.Count == 0 ? T("Ainda não tens contas.\n\nNo site, liga a verificação em dois passos com uma app de autenticação. Depois carrega na câmara e aponta para o código que ele mostra.", "You have no accounts yet.\n\nOn the site, turn on two-step verification with an authenticator app. Then press the camera and point at the code it shows.")
                 : (Hora.Desvio != null && Math.Abs(Hora.Desvio.Value) > 20 ? T("O relógio do telemóvel está errado (", "The phone's clock is wrong (") + Math.Abs(Hora.Desvio.Value).ToString("0") + T(" s). Os códigos já usam a hora certa.\n\n", " s). The codes already use the right time.\n\n") : string.Empty)
                 + (Hora.SemResposta ? T("Não consegui confirmar a hora na internet. Se um site recusar o código, vê o relógio do telemóvel.\n\n", "I could not check the time on the internet. If a site refuses a code, look at the phone's clock.\n\n") : string.Empty)
-                + T("Toca num código para o copiar.\n\nDesinstalar a app apaga estas contas. Guarda uma cópia, e guarda também os códigos de recuperação de cada site.", "Touch a code to copy it.\n\nUninstalling the app deletes these accounts. Save a copy, and keep each site's recovery codes too."));
+                + T("Toca num código para o copiar.\n\nDesinstalar a app apaga estas contas. Guarda uma cópia aqui ou na Aura, e guarda também os códigos de recuperação de cada site.", "Touch a code to copy it.\n\nUninstalling the app deletes these accounts. Save a copy here or in Aura, and keep each site's recovery codes too."));
             CardFoot.Text = wrong ?? (_cards.Count == 0 ? T("Ainda não tens cartões.\n\nCarrega na câmara e aponta para o código de barras do cartão da loja.", "You have no cards yet.\n\nPress the camera and point at the barcode of the shop's card.") : T("Experimenta cada cartão uma vez na loja antes de o deixares em casa.", "Try each card once at the shop before leaving it at home."));
             bool panel = CardPanel.Visibility == Visibility.Visible || FormPanel.Visibility == Visibility.Visible;
             Main.Visibility = panel ? Visibility.Collapsed : Visibility.Visible; Bar.Visibility = panel ? Visibility.Collapsed : Visibility.Visible;
@@ -208,9 +210,9 @@ namespace Codigos
         }
         private void Late() { string t = _late; _late = null; if (t != null) Chegou(t); }
 
-        private async Task KeepAsync(List<Conta> accounts, List<Cartao> cards)
+        private async Task KeepAsync(Action<List<Conta>, List<Cartao>> change)
         {
-            await Task.Run(() => _safe.Guardar(accounts, cards));
+            await Task.Run(() => _safe.Mudar(change));
             Fill(); Show();
         }
 
@@ -239,8 +241,19 @@ namespace Codigos
             {
                 if (Locks) { if (await UnlockAsync()) Set.Remove("fecho"); return; }
                 _asking = _pin = true;
-                try { if (await UserConsentVerifier.RequestVerificationAsync(T("Passar a pedir o PIN", "Start asking for the PIN")) == UserConsentVerificationResult.Verified) { Set["fecho"] = true; _open = true; } }
+                try { if (await UserConsentVerifier.RequestVerificationAsync(T("Passar a pedir o PIN", "Start asking for the PIN")) == UserConsentVerificationResult.Verified) { Set["fecho"] = true; MinhaCopia.Entra = false; _open = true; } }
                 finally { _asking = _pin = false; }
+            });
+        }
+
+        // with the PIN on, the codes only go in Aura's backup after it was given here once: whoever holds the open phone cannot take them out that way
+        private async void In_Click(object sender, RoutedEventArgs e)
+        {
+            await DoAsync(async () =>
+            {
+                if (MinhaCopia.Entra) { MinhaCopia.Entra = false; Say(T("Os códigos deixam de ir na cópia da Aura.", "The codes no longer go in Aura's backup.")); return; }
+                if (!await UnlockAsync() || !await AskAsync(T("Entrar na cópia da Aura?", "Join Aura's backup?"), T("As contas e os cartões passam a ir na cópia de segurança da Aura, fechada com a palavra-passe que escolheste lá. Para a fazer ninguém volta a pedir o PIN.", "The accounts and cards go in Aura's backup, closed with the password you chose there. The PIN is not asked again to make it."), T("entrar", "join"))) return;
+                MinhaCopia.Entra = true; Say(T("Os códigos passam a ir na cópia da Aura.", "The codes go in Aura's backup from now on."));
             });
         }
 
@@ -268,7 +281,7 @@ namespace Codigos
             add(T("apagar", "delete"), async () =>
             {
                 if (!await UnlockAsync() || !await AskAsync(T("Apagar ", "Delete ") + l.Titulo + "?", T("Sem esta conta podes ficar sem conseguir entrar no site. Desliga primeiro os dois passos no site, ou garante que tens os códigos de recuperação.", "Without this account you may be unable to sign in to the site. Turn off two-step on the site first, or make sure you have the recovery codes."), T("apagar", "delete"))) return;
-                await KeepAsync(_safe.Contas.Where(c => c.Id != l.C.Id).ToList(), _safe.Cartoes);
+                await KeepAsync((a, k) => a.RemoveAll(c => c.Id == l.C.Id));
             });
             m.ShowAt((FrameworkElement)sender);
         }
@@ -293,9 +306,8 @@ namespace Codigos
             if (t.Fora.Count > 0) list += "\n\n" + T("Não podem vir:\n", "Cannot come:\n") + string.Join("\n", t.Fora.Take(30)) + More(t.Fora.Count);
             if (t.Contas.Count == had) { await TellAsync(list); return; }
             if (!await AskAsync(t.Contas.Count == 1 ? T("Juntar esta conta?", "Add this account?") : T("Juntar estas contas?", "Add these accounts?"), list, T("juntar", "add"))) return;
-            List<Conta> mine = _safe.Contas.ToList();
-            int n = Cofre.Juntar(mine, t.Contas, c => c.Marca);
-            await KeepAsync(mine, _safe.Cartoes);
+            int n = 0;
+            await KeepAsync((a, k) => n = Cofre.Juntar(a, t.Contas, c => c.Marca));
             Tabs.SelectedIndex = 0;
             Say(T("Contas novas: ", "New accounts: ") + n + "." + (t.Partes > 1 ? T(" Este era o código ", " This was code ") + t.Parte + T(" de ", " of ") + t.Partes + T(": lê também os outros.", ": read the others too.") : string.Empty));
         }
@@ -451,7 +463,7 @@ namespace Codigos
             {
                 Cartao c = _card;
                 if (c == null || !await AskAsync(T("Apagar ", "Delete ") + c.Nome + "?", T("O cartão sai do telemóvel.", "The card leaves the phone."), T("apagar", "delete"))) return;
-                await KeepAsync(_safe.Contas, _safe.Cartoes.Where(x => x.Id != c.Id).ToList()); CloseCard();
+                await KeepAsync((a, k) => k.RemoveAll(x => x.Id == c.Id)); CloseCard();
             });
         }
 
@@ -520,11 +532,10 @@ namespace Codigos
         {
             string name = Conta.Limpa(NameBox.Text);
             if (name.Length == 0) throw new Aviso("Escreve o nome do site.", "Write the name of the site.");
-            List<Conta> all = _safe.Contas.ToList(); Conta c;
+            Conta c; bool change = _change != null;
             if (_change != null)
             {
                 c = Conta.De(_change.Json()); c.Servico = name; c.Nome = UserBox.Text; c.Certa();
-                int at = all.FindIndex(x => x.Id == c.Id); if (at >= 0) all[at] = c;
             }
             else
             {
@@ -532,9 +543,9 @@ namespace Codigos
                 c = Trazer.Serve(key) ? Trazer.Ler(key).Contas.FirstOrDefault() : new Conta { Segredo = Base32.Ler(key) };
                 if (c == null) throw new Aviso("Este endereço não traz uma conta que a app saiba fazer.", "This address brings no account the app can make.");
                 c.Servico = name; if (UserBox.Text.Trim().Length > 0) c.Nome = UserBox.Text; c.Certa();
-                if (Cofre.Juntar(all, new[] { c }, x => x.Marca) == 0) throw new Aviso("Esta conta já cá está.", "This account is already here.");
+                if (_safe.Contas.Any(x => x.Marca == c.Marca)) throw new Aviso("Esta conta já cá está.", "This account is already here.");
             }
-            await KeepAsync(all, _safe.Cartoes); CloseForm();
+            await KeepAsync((a, k) => { int at = change ? a.FindIndex(x => x.Id == c.Id) : -1; if (at >= 0) a[at] = c; else if (!change) Cofre.Juntar(a, new[] { c }, x => x.Marca); }); CloseForm();
         }
 
         private async Task SaveCardAsync()
@@ -553,9 +564,7 @@ namespace Codigos
                 if (!await Task.Run(() => Desenho.Confere(code, format))) throw new Aviso("Desenhei este código e ele não se lê igual. Confirma o número e o tipo.", "I drew this code and it does not read the same. Check the number and the kind.");
             }
             Cartao c = new Cartao { Id = was.Id, Nome = name, Codigo = code, Formato = format, Nota = note, Numero = code == was.Codigo ? was.Numero : string.Empty, Cor = color };
-            List<Cartao> all = _safe.Cartoes.ToList(); int at = all.FindIndex(x => x.Id == c.Id);
-            if (at >= 0) all[at] = c; else all.Add(c);
-            await KeepAsync(_safe.Contas, all);
+            await KeepAsync((a, k) => { int at = k.FindIndex(x => x.Id == c.Id); if (at >= 0) k[at] = c; else k.Add(c); });
             CloseForm(); Tabs.SelectedIndex = 1;
         }
 
@@ -581,11 +590,11 @@ namespace Codigos
                 string text = Text(await BytesAsync(f));
                 if (text.IndexOf("cardid", StringComparison.Ordinal) >= 0 && !text.TrimStart('\uFEFF', ' ').StartsWith("{"))
                 {
-                    int left = 0; List<Cartao> cards = await Task.Run(() => Desenho.Catima(text, out left)), mine = _safe.Cartoes.ToList();
+                    int left = 0; List<Cartao> cards = await Task.Run(() => Desenho.Catima(text, out left));
                     if (cards.Count > 1000) throw new Aviso("São cartões a mais para um ficheiro destes.", "Too many cards for such a file.");
                     if (!await AskAsync(T("Juntar estes cartões?", "Add these cards?"), string.Join("\n", cards.Take(30).Select(c => "• " + c.Nome)) + More(cards.Count) + (left > 0 ? "\n\n" + T("Sem código que se possa desenhar: ", "Without a code that can be drawn: ") + left : string.Empty), T("juntar", "add"))) return;
-                    int n = Cofre.Juntar(mine, cards, c => c.Marca);
-                    await KeepAsync(_safe.Contas, mine); Tabs.SelectedIndex = 1; Say(T("Cartões novos: ", "New cards: ") + n);
+                    int n = 0;
+                    await KeepAsync((a, k) => n = Cofre.Juntar(k, cards, c => c.Marca)); Tabs.SelectedIndex = 1; Say(T("Cartões novos: ", "New cards: ") + n);
                     return;
                 }
                 int before = _safe.Contas.Count;
@@ -676,9 +685,8 @@ namespace Codigos
                     await TellAsync(T("Contas: ", "Accounts: ") + a.Count + "\n" + T("Cartões: ", "Cards: ") + c.Count);
                     return;
                 }
-                List<Conta> mine = _safe.Contas.ToList(); List<Cartao> cards = _safe.Cartoes.ToList();
-                int n = Cofre.Juntar(mine, a, x => x.Marca), k = Cofre.Juntar(cards, c, x => x.Marca);
-                if (n + k > 0) await KeepAsync(mine, cards);
+                int n = 0, k = 0;
+                await KeepAsync((mine, cards) => { n = Cofre.Juntar(mine, a, x => x.Marca); k = Cofre.Juntar(cards, c, x => x.Marca); });
                 await TellAsync(T("Contas novas: ", "New accounts: ") + n + "\n" + T("Cartões novos: ", "New cards: ") + k);
             });
         }

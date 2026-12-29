@@ -10,6 +10,7 @@
             <AppBarButton x:Name="KeepButton" Icon="Save" Click="Keep_Click" />
             <CommandBar.SecondaryCommands>
                 <AppBarButton x:Name="RemoveButton" Click="Remove_Click" />
+                <AppBarButton x:Name="AccountButton" Click="Account_Click" />
                 <AppBarButton x:Name="LookButton" Click="Aspeto_Click" />
             </CommandBar.SecondaryCommands>
         </CommandBar>
@@ -24,7 +25,12 @@
         <!-- how to bring them -->
         <ScrollViewer x:Name="StartPanel" Grid.Row="1">
             <StackPanel Margin="12,12,12,24">
-                <TextBlock x:Name="StartTitle" Style="{ThemeResource RkTitle}" TextWrapping="Wrap" />
+                <TextBlock x:Name="GTitle" Style="{ThemeResource RkTitle}" TextWrapping="Wrap" />
+                <TextBlock x:Name="GText" Style="{ThemeResource RkBody}" MaxLines="0" Margin="0,8,0,0" />
+                <Button x:Name="GButton" Style="{StaticResource BrandButton}" Margin="0,16,0,0" MinHeight="48" HorizontalAlignment="Stretch" Click="Google_Click" />
+                <Button x:Name="GRemove" Style="{StaticResource W11Button}" Margin="0,8,0,0" MinHeight="48" HorizontalAlignment="Stretch" Click="GRemove_Click" />
+                <TextBlock x:Name="GStatus" Style="{ThemeResource RkMeta}" MaxLines="0" TextWrapping="Wrap" Margin="0,8,0,0" AutomationProperties.LiveSetting="Polite" />
+                <TextBlock x:Name="StartTitle" Margin="0,32,0,0" Style="{ThemeResource RkTitle}" TextWrapping="Wrap" />
                 <TextBlock x:Name="Step1" Style="{ThemeResource RkBody}" Margin="0,16,0,0" />
                 <TextBlock x:Name="Step2" Style="{ThemeResource RkBody}" Margin="0,12,0,0" />
                 <TextBlock x:Name="Step3" Style="{ThemeResource RkBody}" Margin="0,12,0,0" />

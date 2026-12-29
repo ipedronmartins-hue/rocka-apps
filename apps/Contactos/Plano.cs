@@ -138,6 +138,13 @@ namespace Contactos
 
         private static List<T> Ver<T>(Dictionary<string, List<T>> d, string k) { List<T> l; return d.TryGetValue(k, out l) ? l : new List<T>(); }
 
+        /// <summary>Those the phone already has in another list, with the same name and the same numbers and addresses.</summary>
+        public static HashSet<Cartao> NoutroLado(List<Cartao> cards, List<Cartao> others)
+        {
+            var index = Indice(others, Pares);
+            return new HashSet<Cartao>(cards.Where(c => { List<string> p = Pares(c).ToList(); return p.Count > 0 && p.All(k => Ver(index, k).Count > 0); }));
+        }
+
         public static List<Linha> Fazer(List<Cartao> cards, List<Guardado> own, List<Cartao> others)
         {
             List<Linha> plan = new List<Linha>();

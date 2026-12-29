@@ -71,7 +71,8 @@
     <Compile Include="..\Common\Procura.cs"><Link>Common\Procura.cs</Link></Compile>
     <Compile Include="..\Common\Lang.cs"><Link>Common\Lang.cs</Link></Compile>
     <Compile Include="..\Common\Falhas.cs"><Link>Shared\Falhas.cs</Link></Compile>
-    <Compile Include="MinhaCopia.cs" /><Compile Include="CopiaCentro.cs" /><Compile Include="CopiaPage.cs" /><Compile Include="Testar.cs" /><Compile Include="Prova.cs" />
+    <Compile Include="MinhaCopia.cs" /><Compile Include="CopiaCentro.cs" /><Compile Include="CopiaPage.cs" /><Compile Include="CopiaDrive.cs" />
+    <Compile Include="..\Nuvem\Drive.cs"><Link>Google\Drive.cs</Link></Compile><Compile Include="Testar.cs" /><Compile Include="Prova.cs" />
     <Compile Include="App.xaml.cs"><DependentUpon>App.xaml</DependentUpon></Compile>
     <Compile Include="MainPage.xaml.cs"><DependentUpon>MainPage.xaml</DependentUpon></Compile>
     <Compile Include="Data.cs" />
@@ -130,5 +131,6 @@
   </PropertyGroup>
   <Import Project="..\Common\Ui\Rocka.Ui.targets" />
   <Import Project="..\Common\Copia.targets" />
+  <Import Project="..\Common\Google.targets" />
   <Import Project="$(MSBuildExtensionsPath)\Microsoft\WindowsXaml\v$(VisualStudioVersion)\Microsoft.Windows.UI.Xaml.CSharp.targets" />
 </Project>

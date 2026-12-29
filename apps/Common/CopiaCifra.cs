@@ -120,6 +120,46 @@ namespace Rocka
         }
     }
 
+    /// <summary>What closes a backup: the key made from the password, with the salt and the turns that make it again. The password cannot be had back from it.</summary>
+    public sealed class CopiaFecho
+    {
+        public byte[] Salt, Key;
+        public int Turns;
+        public static CopiaFecho From(string password, int turns)
+        {
+            byte[] salt = CopiaCifra.Random(16);
+            return new CopiaFecho { Salt = salt, Turns = turns, Key = CopiaCifra.FromPassword(password, salt, turns) };
+        }
+    }
+
+    /// <summary>One backup in the Drive, as the tidying sees it.</summary>
+    public sealed class CopiaLa
+    {
+        public string Id;
+        public DateTimeOffset When;
+        public bool Whole;     // no app failed
+        public int Items;
+    }
+
+    /// <summary>Which backups stay. No internet: tested on the PC.</summary>
+    public static class CopiaArrumar
+    {
+        /// <summary>
+        /// The ones to throw away. Stay: the 7 newest whole ones, the newest whole one of each of the 6 months before, the 5 newest that are
+        /// not whole, and always the one with the most in it: a phone that lost its things must not push out the backup that still has them.
+        /// </summary>
+        public static List<CopiaLa> Fora(IEnumerable<CopiaLa> all, DateTimeOffset now)
+        {
+            List<CopiaLa> list = all.OrderByDescending(c => c.When).ToList(), whole = list.Where(c => c.Whole).ToList();
+            HashSet<CopiaLa> stay = new HashSet<CopiaLa>(whole.Take(7));
+            foreach (var month in whole.Where(c => c.When > now.AddMonths(-6)).GroupBy(c => c.When.Year * 12 + c.When.Month)) stay.Add(month.First());
+            foreach (CopiaLa c in list.Where(c => !c.Whole).Take(5)) stay.Add(c);
+            CopiaLa most = list.OrderByDescending(c => c.Items).FirstOrDefault();   // of two with the same, the newest
+            if (most != null) stay.Add(most);
+            return list.Where(c => !stay.Contains(c)).ToList();
+        }
+    }
+
     /// <summary>One sealed part of the backup: what an app gave (file "dados") or one of its files.</summary>
     public sealed class CopiaParte
     {
@@ -145,12 +185,16 @@ namespace Rocka
 
         public static void Write(Stream to, string password, int turns, byte[] master, JsonObject index, IList<CopiaParte> parts, Func<CopiaParte, Stream> open)
         {
-            byte[] salt = CopiaCifra.Random(16);
+            Write(to, CopiaFecho.From(password, turns), master, index, parts, open);
+        }
+
+        public static void Write(Stream to, CopiaFecho with, byte[] master, JsonObject index, IList<CopiaParte> parts, Func<CopiaParte, Stream> open)
+        {
             JsonObject head = new JsonObject();
             head["v"] = JsonValue.CreateNumberValue(Version);
-            head["sal"] = JsonValue.CreateStringValue(Convert.ToBase64String(salt));
-            head["voltas"] = JsonValue.CreateNumberValue(turns);
-            head["chave"] = JsonValue.CreateStringValue(Convert.ToBase64String(CopiaCifra.Seal(CopiaCifra.FromPassword(password, salt, turns), master, "chave")));
+            head["sal"] = JsonValue.CreateStringValue(Convert.ToBase64String(with.Salt));
+            head["voltas"] = JsonValue.CreateNumberValue(with.Turns);
+            head["chave"] = JsonValue.CreateStringValue(Convert.ToBase64String(CopiaCifra.Seal(with.Key, master, "chave")));
             string headText = head.Stringify();
             JsonArray list = new JsonArray();
             foreach (CopiaParte p in parts)
@@ -178,7 +222,12 @@ namespace Rocka
         }
 
         /// <summary>Opens the file with the password. Nothing of the parts is read yet: see VerifyAll.</summary>
-        public static CopiaFicheiro Read(Stream from, string password)
+        public static CopiaFicheiro Read(Stream from, string password) { return Read(from, (salt, turns) => CopiaCifra.FromPassword(password, salt, turns)); }
+
+        /// <summary>The same with the key at hand: what a backup made without the person is checked with.</summary>
+        public static CopiaFicheiro Read(Stream from, CopiaFecho with) { return Read(from, (salt, turns) => with.Key); }
+
+        private static CopiaFicheiro Read(Stream from, Func<byte[], int, byte[]> key)
         {
             byte[] magic = new byte[Magic.Length];
             int n = 0;
@@ -194,7 +243,7 @@ namespace Rocka
             catch (FormatException) { throw CopiaCifra.Damaged(); }
             if (salt.Length != 16 || turns < LeastTurns || turns > MostTurns) throw CopiaCifra.Damaged();
             CopiaFicheiro c = new CopiaFicheiro { _from = from };
-            c.Master = CopiaCifra.Open(CopiaCifra.FromPassword(password, salt, (int)turns), wrapped, "chave");
+            c.Master = CopiaCifra.Open(key(salt, (int)turns), wrapped, "chave");
             if (c.Master == null || c.Master.Length != 32) throw new CopiaErro(Falhas.T("A palavra-passe não abre esta cópia.", "The password does not open this backup.")) { Password = true };
             byte[] index = CopiaCifra.Open(CopiaCifra.KeyFor(c.Master, "indice"), ReadBlock(from, 4 * 1024 * 1024), headText);
             JsonObject root;

@@ -196,3 +196,16 @@ The newspapers	Газети
 The Windows 10 Mobile community	Спільнота Windows 10 Mobile
 Made by Rocka, not for profit.	Зробив Rocka, без прибутку.
 close	закрити
+leave Aura's backup	вийти з копії Aura
+join Aura's backup	додати до копії Aura
+Touch a code to copy it.\n\nUninstalling the app deletes these accounts. Save a copy here or in Aura, and keep each site's recovery codes too.	Торкнись коду, щоб скопіювати.\n\nВидалення застосунку стирає ці облікові записи. Збережи копію тут або в Aura, а також коди відновлення кожного сайту.
+The codes no longer go in Aura's backup.	Коди більше не потрапляють до копії Aura.
+Join Aura's backup?	Додати до копії Aura?
+The accounts and cards go in Aura's backup, closed with the password you chose there. The PIN is not asked again to make it.	Облікові записи й картки йдуть до копії Aura, закритої паролем, який ти там вибрав. PIN для цього більше не питається.
+join	приєднатися
+The codes go in Aura's backup from now on.	Відтепер коди йдуть до копії Aura.
+they are locked with the PIN. To take them, open Codes and choose "join Aura's backup" in the menu.	вони закриті PIN-кодом. Щоб узяти їх, відкрий «Коди» й вибери в меню «додати до копії Aura».
+This could not be read now. It was left as it was; try again.	Зараз це не вдалося прочитати. Усе лишилося як було; спробуй ще раз.
+This was kept by a newer version of this app. Update it first.	Це зберегла новіша версія застосунку. Спершу онови його.
+The record of the restore before is damaged, so it can no longer be undone. Choose "it is fine" to go on.	Запис попереднього відновлення пошкоджений, скасувати його вже не можна. Вибери «усе гаразд», щоб продовжити.
+One part was put back by another version of this app. Update it and try again.	Одну частину відновила інша версія застосунку. Онови його і спробуй ще раз.

@@ -24,6 +24,12 @@ namespace Cortana
         public int New, Different, Total;
         /// <summary>Things the app has and could not give, or that did not come back: never called "all".</summary>
         public int Missing;
+        /// <summary>It is not on this phone, or it keeps its things closed by the person's choice: said, but nothing went wrong.</summary>
+        public bool Absent;
+        /// <summary>Absent because the person keeps it locked, not because it is not installed.</summary>
+        public bool Closed;
+        /// <summary>How many things went in.</summary>
+        public int Items;
         /// <summary>The files to put back, and the ones that go over the phone's when the person says to swap.</summary>
         public string[] Files = new string[0], SwapFiles = new string[0];
         public bool Useful { get { return Out == null && New + Different + Files.Length > 0; } }
@@ -37,7 +43,7 @@ namespace Cortana
     internal static class CopiaCentro
     {
         private const string LastKey = "copia.ultima", PendingKey = "copia.repostas";
-        private const string Saved = "copia.rocka", Coming = "repor.rocka";
+        private const string Saved = "copia.rocka", Coming = "repor.rocka", Quiet = "auto.rocka";
         private const int Seconds = 20;
         public static bool Busy { get; private set; }
 
@@ -51,7 +57,8 @@ namespace Cortana
                 new CopiaDe { Name = "mapas", Package = "Mapas", Title = "Mapas" }, new CopiaDe { Name = "fotos", Package = "Fotos", Title = "Fotos" },
                 new CopiaDe { Name = "noticias", Package = "Noticias", Title = "Notícias" }, new CopiaDe { Name = "tempo", Package = "Tempo", Title = "Tempo" },
                 new CopiaDe { Name = "xis", Package = "Xis", Title = "Flock" },
-                new CopiaDe { Name = "gram", Package = "Gram", Title = "Shutter" }, new CopiaDe { Name = "zap", Package = "Zap5", Title = "Relay" }
+                new CopiaDe { Name = "gram", Package = "Gram", Title = "Shutter" }, new CopiaDe { Name = "zap", Package = "Zap5", Title = "Relay" },
+                new CopiaDe { Name = "codigos", Package = "Codigos", Title = L.T("Códigos", "Codes") }, new CopiaDe { Name = "cofre", Package = "Cofre", Title = Rocka.Nomes.De("Cofre", Profile.Lang) }
             };
         }
 
@@ -92,7 +99,7 @@ namespace Cortana
                     try
                     {
                         AppServiceConnectionStatus s = await c.OpenAsync().AsTask(stop.Token);
-                        if (s == AppServiceConnectionStatus.AppNotInstalled) throw new CopiaErro(L.T("não está instalada.", "it is not installed."));
+                        if (s == AppServiceConnectionStatus.AppNotInstalled) { app.Absent = true; throw new CopiaErro(L.T("não está instalada.", "it is not installed.")); }
                         if (s != AppServiceConnectionStatus.Success) throw new CopiaErro(L.T("a versão instalada ainda não sabe fazer a cópia. Atualiza-a.", "the installed version cannot do backups yet. Update it."));
                         AppServiceResponse answer = await c.SendMessageAsync(m).AsTask(stop.Token);
                         if (answer.Status != AppServiceResponseStatus.Success) throw new CopiaErro(late);
@@ -103,6 +110,7 @@ namespace Cortana
             }
             object ok, why;
             if (r.TryGetValue("ok", out ok) && ok is bool && (bool)ok) return r;
+            if (r.ContainsKey("fechada")) app.Absent = app.Closed = true;
             throw new CopiaErro(r.TryGetValue("erro", out why) && why is string ? (string)why : L.T("recusou o pedido.", "it refused the request."));
         }
 
@@ -122,12 +130,12 @@ namespace Cortana
             if (Busy) return;
             _cleaned = true;
             await DropPartsAsync();
-            foreach (string f in new[] { Saved, Coming }) try { File.Delete(Temp(f)); } catch (Exception) { }
+            foreach (string f in new[] { Saved, Coming, Quiet }) try { File.Delete(Temp(f)); } catch (Exception) { }
         }
 
         private static bool _cleaned;
         /// <summary>Only the first time the page is made: later there may be a backup made or open, waiting for the person.</summary>
-        public static Task CleanOnceAsync() { return _cleaned ? Task.FromResult(0) : CleanAsync(); }
+        public static async Task CleanOnceAsync() { if (_cleaned) return; await Nuvem.Drive.TidyAsync(); await CleanAsync(); }
 
         private static async Task DropPartsAsync()
         {
@@ -147,7 +155,23 @@ namespace Cortana
         /// <summary>Makes the backup in this app's temporary folder and reads it all back. An app that fails stays out, with the reason.</summary>
         public static async Task<StorageFile> SaveAsync(string password, List<CopiaDe> apps, Action<CopiaDe> tell)
         {
+            if (Busy) throw Taken();
             await CleanAsync();
+            return await MakeAsync(() => CopiaFecho.From(password, Turns()), f => CopiaFicheiro.Read(f, password), apps, tell, Saved, CancellationToken.None);
+        }
+
+        /// <summary>The same without the person, in a file of its own, closed with what was made from the password when it was turned on.</summary>
+        public static Task<StorageFile> SaveQuietAsync(CopiaFecho with, List<CopiaDe> apps, Action<CopiaDe> tell, CancellationToken stop)
+        {
+            return MakeAsync(() => with, f => CopiaFicheiro.Read(f, with), apps, tell, Quiet, stop);
+        }
+
+        public static CopiaFecho Close(string password) { return CopiaFecho.From(password, Turns()); }
+        private static CopiaErro Taken() { return new CopiaErro(L.T("Já há uma cópia a meio. Espera que acabe.", "A backup is already going on. Wait for it to end.")); }
+
+        private static async Task<StorageFile> MakeAsync(Func<CopiaFecho> with, Func<Stream, CopiaFicheiro> read, List<CopiaDe> apps, Action<CopiaDe> tell, string name, CancellationToken stop)
+        {
+            if (Busy) throw Taken();
             Busy = true;
             try
             {
@@ -158,6 +182,7 @@ namespace Cortana
                 JsonObject said = new JsonObject();
                 foreach (CopiaDe app in apps)
                 {
+                    stop.ThrowIfCancellationRequested();   // between requests only: one already made is waited for, so nothing writes in the folder after
                     tell(app);
                     try
                     {
@@ -170,6 +195,7 @@ namespace Cortana
                         int missing = (int)Number(r, "faltam"), row = 0;
                         for (int i = 0; i < files.Length; i++)
                         {
+                            stop.ThrowIfCancellationRequested();
                             if (row >= 3) { missing += files.Length - i; break; }
                             try
                             {
@@ -187,13 +213,16 @@ namespace Cortana
                         foreach (CopiaParte p in mine) if (new FileInfo(where[p]).Length != p.Size) throw CopiaCifra.Damaged();
                         parts.AddRange(mine);
                         app.Missing = missing;
+                        app.Items = Sum(Text(r, "contas"));
                         app.Said = Counts(Text(r, "contas"), missing > 0);
                         app.Said = app.Said.Length == 0 ? Unread(missing).Substring(2) : app.Said + Unread(missing);
                         said[app.Name] = JsonValue.CreateStringValue(Text(r, "contas"));
                     }
+                    catch (OperationCanceledException) { throw; }
                     catch (Exception ex) { app.Out = Falhas.Say(ex); }
                     tell(app);
                 }
+                stop.ThrowIfCancellationRequested();
                 if (parts.Count == 0) throw new CopiaErro(L.T("Nenhuma app entregou os seus dados. Não fiz a cópia.", "No app gave its data. No backup was made."));
                 await RoomForAsync(parts.Sum(p => p.Size));
                 JsonObject index = new JsonObject();
@@ -201,10 +230,10 @@ namespace Cortana
                 index["contas"] = said;
                 await Task.Run(() =>
                 {
-                    using (FileStream to = File.Create(Temp(Saved))) CopiaFicheiro.Write(to, password, Turns(), master, index, parts, p => File.OpenRead(where[p]));
-                    using (FileStream back = File.OpenRead(Temp(Saved))) CopiaFicheiro.Read(back, password).VerifyAll();
+                    using (FileStream to = File.Create(Temp(name))) CopiaFicheiro.Write(to, with(), master, index, parts, p => File.OpenRead(where[p]));
+                    using (FileStream back = File.OpenRead(Temp(name))) read(back).VerifyAll();
                 });
-                return await ApplicationData.Current.TemporaryFolder.GetFileAsync(Saved);
+                return await ApplicationData.Current.TemporaryFolder.GetFileAsync(name);
             }
             finally
             {
@@ -232,6 +261,8 @@ namespace Cortana
 
         private static string Unread(int n) { return n > 0 ? L.F(". Ficou por copiar o que não se leu: {0}", ". Not copied because it could not be read: {0}", n) : string.Empty; }
 
+        private static int Sum(string json) { JsonObject o; return JsonObject.TryParse(json, out o) ? (int)o.Sum(c => c.Value.GetNumber()) : 0; }
+
         private static string Counts(string json, bool unread)
         {
             JsonObject o;
@@ -247,6 +278,9 @@ namespace Cortana
             {
                 case "definicoes": return L.T("definições", "settings");
                 case "aspeto": return L.T("aspeto", "look");
+                case "contas": return L.T("contas de dois passos", "two-step accounts");
+                case "cartoes": return L.T("cartões", "cards");
+                case "cofres": return L.T("cofres", "vaults");
                 case "notas": return L.T("notas", "notes");
                 case "eventos": return L.T("eventos", "events");
                 case "favoritos": case "favoritas": case "guardadas": return L.T("favoritos", "favourites");
@@ -282,6 +316,7 @@ namespace Cortana
 
         public static async Task<Aberta> OpenAsync(StorageFile file, string password, Action<string> tell)
         {
+            if (Busy) throw Taken();
             await CleanAsync();
             Busy = true;
             FileStream from = null;
@@ -396,6 +431,7 @@ namespace Cortana
         /// <summary>"Desfazer" (undo) or "está bem" (forget what was there before) in every app with a restore pending. Returns the ones that failed.</summary>
         public static async Task<List<CopiaDe>> SettleAsync(bool undo, Action<CopiaDe> tell)
         {
+            if (Busy) throw Taken();
             Busy = true;
             List<CopiaDe> failed = new List<CopiaDe>();
             try

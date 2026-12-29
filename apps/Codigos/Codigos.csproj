@@ -71,7 +71,7 @@
     <Compile Include="MainPage.xaml.cs"><DependentUpon>MainPage.xaml</DependentUpon></Compile>
     <Compile Include="LerPage.xaml.cs"><DependentUpon>LerPage.xaml</DependentUpon></Compile>
     <Compile Include="Contas.cs" /><Compile Include="Cartoes.cs" /><Compile Include="Cofre.cs" /><Compile Include="Hora.cs" />
-    <Compile Include="..\Common\CopiaCifra.cs"><Link>Common\CopiaCifra.cs</Link></Compile>
+    <Compile Include="MinhaCopia.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Properties\Codigos.rd.xml" />
   </ItemGroup>
@@ -126,4 +126,5 @@
   </PropertyGroup>
   <Import Project="$(MSBuildExtensionsPath)\Microsoft\WindowsXaml\v$(VisualStudioVersion)\Microsoft.Windows.UI.Xaml.CSharp.targets" />
   <Import Project="..\Common\Ui\Rocka.Ui.targets" />
+  <Import Project="..\Common\Copia.targets" />
 </Project>

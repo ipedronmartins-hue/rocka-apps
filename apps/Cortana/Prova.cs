@@ -39,7 +39,9 @@ namespace Cortana
                 }
                 else if (what[0] == "repor")
                 {
-                    StorageFile file = await ApplicationData.Current.LocalFolder.GetFileAsync(name);
+                    // from where the ones of the Drive come: a wrong password and the opening itself must leave it there
+                    StorageFolder box = await ApplicationData.Current.TemporaryFolder.CreateFolderAsync("abertos", CreationCollisionOption.OpenIfExists);
+                    StorageFile file = await (await ApplicationData.Current.LocalFolder.GetFileAsync(name)).CopyAsync(box, name, NameCollisionOption.ReplaceExisting);
                     try { (await CopiaCentro.OpenAsync(file, "errada!!", t => { })).Dispose(); log.AppendLine("ERRO: abriu com a palavra-passe errada"); }
                     catch (CopiaErro ex) { log.AppendLine("errada recusada: " + ex.Password); }
                     var open = await CopiaCentro.OpenAsync(file, Password, t => { });

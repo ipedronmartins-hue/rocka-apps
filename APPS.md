@@ -84,6 +84,8 @@ While Bloqueio is on, a lock screen picture set by another app, such as Fundos, 
 **Aura**: the page of your day. Weather, news, your next event, your club, reminders, and what is waiting in the other apps. Ask by voice or by
 typing. Say or type *search* and a word (`procura` in Portuguese), and it looks in your contacts, agenda, Notas, Relay chats, the videos and channels of
 Short, and your reading list, all on the phone. It is not an AI chat: it answers from rules, from the other apps and from public services. No account.
+Its backup puts what every app keeps in one file closed with your password. With a Google Cloud client of your own, as in Nuvem, it can also send one a day, already encrypted, to
+your own Google Drive, and put it back on another phone. Sign-ins and chats are never in it.
 
 ## Internet
 
@@ -131,6 +133,7 @@ own; the app explains how.
 **Transportes**: public transport of the Porto area, Portugal only.
 
 **Contactos**: brings the contacts of an Android phone into People. Export them on Android as a .vcf file, copy it to the phone and open it.
+It can also bring the contacts of your Google account, with the same client of your own as Nuvem (enable the People API in it). It only reads them there, keeps them in a list of their own, and updates them once a day when opened.
 
 ## Tools
 
@@ -139,7 +142,8 @@ needs no account.
 
 **Passar**: sends files between phone, PC and other phones on the same Wi-Fi, with LocalSend or a browser.
 
-**Codigos**: two-step codes, store cards, QR and barcodes. **Cofre**: password vault in the KeePass format. In both, what you keep stays on the phone.
+**Codigos**: two-step codes, store cards, QR and barcodes. **Cofre**: password vault in the KeePass format. In both, what you keep stays on the
+phone, unless you make a backup in Aura: there it goes encrypted. With the PIN lock on, Codigos only joins the backup if you say so in the app.
 If you forget the master password of Cofre, nobody can open the vault, not even us. Codigos asks Google for the time, to keep the codes right.
 
 **Documentos**: reads PDF, Word, Excel, PowerPoint and text, and scans paper to PDF.

@@ -182,6 +182,28 @@ internal static class Program
         CopiaJuntar.Undo(new List<JsonObject>(), j.Add, j.Before, j.After, id, put, gone);
         Check("desfazer não ressuscita o apagado", gone.Count == 0 && put.Count == 0);
         Check("a ordem dos nomes não conta", CopiaJuntar.Canon(O("{\"b\":[1,{\"y\":2,\"x\":\"é\"}],\"a\":null}")) == CopiaJuntar.Canon(O("{\"a\":null,\"b\":[1,{\"x\":\"é\",\"y\":2}]}")));
+        // ---- the one that makes itself: a key kept, and the same file as with the password ----
+        CopiaFecho with = CopiaFecho.From("quatro palavras à sorte", CopiaFicheiro.LeastTurns);
+        JsonObject ix = new JsonObject(); ix["feita"] = JsonValue.CreateStringValue("hoje");
+        System.IO.MemoryStream one = new System.IO.MemoryStream(), two = new System.IO.MemoryStream();
+        CopiaFicheiro.Write(one, with, CopiaCifra.Random(32), ix, new List<CopiaParte>(), null); ix = new JsonObject(); ix["feita"] = JsonValue.CreateStringValue("hoje");
+        CopiaFicheiro.Write(two, with, CopiaCifra.Random(32), ix, new List<CopiaParte>(), null);
+        Check("abre com a palavra-passe", CopiaFicheiro.Read(new System.IO.MemoryStream(one.ToArray()), "quatro palavras à sorte").Index.GetNamedString("feita") == "hoje");
+        Check("e com a chave guardada", CopiaFicheiro.Read(new System.IO.MemoryStream(two.ToArray()), with).Index.GetNamedString("feita") == "hoje");
+        Check("duas seguidas não são iguais", !one.ToArray().SequenceEqual(two.ToArray()));
+        bool shut = false; try { CopiaFicheiro.Read(new System.IO.MemoryStream(one.ToArray()), "outra palavra qualquer"); } catch (CopiaErro ex) { shut = ex.Password; }
+        Check("com outra não abre", shut);
+        // ---- which stay in the Drive ----
+        DateTimeOffset now = new DateTimeOffset(2026, 12, 28, 12, 0, 0, TimeSpan.Zero);
+        Func<int, bool, int, CopiaLa> la = (days, whole, items) => new CopiaLa { Id = days.ToString(), When = now.AddDays(-days), Whole = whole, Items = items };
+        List<CopiaLa> year = Enumerable.Range(0, 300).Select(d => la(d, true, 100)).ToList();
+        List<CopiaLa> stay = year.Except(CopiaArrumar.Fora(year, now)).ToList();
+        Check("7 dias e uma por mês", stay.Count >= 12 && stay.Count <= 14 && Enumerable.Range(0, 7).All(d => stay.Any(c => c.Id == d.ToString())) && stay.Select(c => c.When.Month).Distinct().Count() >= 6);
+        List<CopiaLa> some = Enumerable.Range(0, 30).Select(d => la(d, true, 3)).Concat(new[] { la(200, true, 900) }).ToList();
+        Check("a que tem mais nunca sai", CopiaArrumar.Fora(some, now).All(c => c.Items == 3));
+        List<CopiaLa> half = Enumerable.Range(0, 20).Select(d => la(d, false, 5)).Concat(new[] { la(40, true, 5) }).ToList();
+        Check("as incompletas não empurram a inteira", !CopiaArrumar.Fora(half, now).Any(c => c.Whole) && CopiaArrumar.Fora(half, now).Count == 15);
+        Check("poucas ficam todas", CopiaArrumar.Fora(year.Take(5), now).Count == 0 && CopiaArrumar.Fora(new CopiaLa[0], now).Count == 0);
         Check("conteúdo diferente conta", CopiaJuntar.Canon(O("{\"a\":1}")) != CopiaJuntar.Canon(O("{\"a\":\"1\"}")));
     }
 }

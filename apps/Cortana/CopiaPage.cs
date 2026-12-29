@@ -36,11 +36,15 @@ namespace Cortana
 
         public static CopiaPage Get() { return _working ?? _kept ?? new CopiaPage(); }
 
+        /// <summary>It works, or holds a file made or open: a backup by itself would take what it needs away.</summary>
+        public static bool Held { get { return _working != null || _kept != null; } }
+
         /// <summary>"Última cópia há X dias", for the line in "eu". Late: more than thirty days.</summary>
         public static string LastLine(out bool late)
         {
-            int days = CopiaCentro.DaysSince;
-            late = days > 30;
+            int days = CopiaCentro.DaysSince, up = CopiaDrive.DaysSince;
+            if (up >= 0 && (days < 0 || up < days)) days = up;
+            late = days > 30 || CopiaDrive.Late;
             return days < 0 ? L.T("ainda sem nenhuma cópia", "no backup yet") : days == 0 ? L.T("última cópia hoje", "last backup today") : days == 1 ? L.T("última cópia ontem", "last backup yesterday") : L.F("última cópia há {0} dias", "last backup {0} days ago", days);
         }
 
@@ -68,7 +72,7 @@ namespace Cortana
             if (_working != null) return;
             _working = this;
             try { _awake.RequestActive(); } catch (Exception) { }
-            try { await work(); }
+            try { await CopiaDrive.StopAsync(); await work(); }
             catch (Exception ex) { Falhas.Write("copia de seguranca", ex, null); Clear(); Say(Falhas.Say(ex)); Back(); }
             finally
             {
@@ -105,13 +109,15 @@ namespace Cortana
         {
             if (_open != null) _open.Dispose();
             _open = null;
+            _told = null;
             _kept = null;
+            var gone = Nuvem.Drive.TidyAsync();   // one brought from the Drive, not needed any more
             Clear();
             bool late;
             string last = LastLine(out late);
             Say(L.T("Junta num só ficheiro as tuas notas, eventos deste telemóvel, favoritos, listas e definições de todas as apps. Fechado com uma palavra-passe tua.",
                 "Puts your notes, this phone's events, favourites, lists and settings from every app in one file. Closed with a password of yours."));
-            Say(L.T("Não leva contas, conversas nem fotografias da galeria.", "It does not take accounts, chats or the gallery's pictures."), "RkMeta");
+            Say(L.T("Leva também os códigos de dois passos e os cofres. Não leva as entradas nas contas, as conversas nem as fotografias da galeria.", "It also takes the two-step codes and the vaults. It does not take your sign-ins, chats or the gallery's pictures."), "RkMeta");
             TextBlock when = Say(last, "RkName");
             if (late) when.Foreground = (Brush)Application.Current.Resources["RkError"];
             if (CopiaCentro.Pending.Count > 0)
@@ -122,6 +128,100 @@ namespace Cortana
             }
             Do(L.T("guardar agora", "keep now"), () => { AskNew(); return Task.FromResult(0); });
             Do(L.T("repor de um ficheiro", "put back from a file"), PickAsync);
+            StartDrive();
+        }
+
+        // ---- by itself, in the person's Drive ----
+
+        private TextBlock _told;
+
+        private void StartDrive()
+        {
+            TextBlock title = Say(L.T("No teu Google Drive", "In your Google Drive"), "RkName");
+            title.Margin = new Thickness(0, 24, 0, 6);
+            if (!CopiaDrive.On)
+            {
+                Say(L.T("Uma cópia por dia, sozinha, quando abres a Aura em Wi-Fi. Vai já cifrada do telemóvel: a Google não a consegue ler.", "One backup a day, by itself, when you open Aura on Wi-Fi. It leaves the phone already encrypted: Google cannot read it."));
+                Do(L.T("ligar a cópia automática", "turn on the automatic backup"), async () => { if (await CopiaDrive.SignInAsync()) AskAuto(); });
+            }
+            else
+            {
+                _told = Say(string.Empty);
+                Told();
+                Do(L.T("guardar agora no Drive", "keep now in the Drive"), DriveNowAsync);
+                Do(L.T("desligar a cópia automática", "turn off the automatic backup"), async () =>
+                {
+                    await CopiaDrive.OffAsync();
+                    Start();
+                    Say(L.T("Desligada. As cópias que estão no Drive ficam lá.", "Turned off. The backups in the Drive stay there."), "RkMeta");
+                });
+            }
+            Do(L.T("repor do Drive", "put back from the Drive"), ListAsync);
+        }
+
+        /// <summary>The line of the automatic one, written again when it goes on or ends.</summary>
+        public static void Refresh() { CopiaPage p = _last; if (p != null && p._told != null) p.Told(); }
+        private static CopiaPage _last;
+
+        private void Told()
+        {
+            _last = this;
+            bool wrong;
+            _told.Text = CopiaDrive.Line(out wrong);
+            if (wrong) _told.Foreground = (Brush)Application.Current.Resources["RkError"]; else _told.ClearValue(TextBlock.ForegroundProperty);
+        }
+
+        private void AskAuto()
+        {
+            Clear();
+            Say(L.F("Escolhe a palavra-passe das cópias do Drive, com {0} letras ou mais. Quatro ou cinco palavras à tua escolha servem bem.", "Choose the password of the Drive's backups, {0} characters or more. Four or five words of your choice do well.", CopiaDrive.Least));
+            Say(L.T("Escreve-a num papel: noutro telemóvel, só abres a cópia com ela, e ninguém a pode recuperar. Neste telemóvel fica uma chave feita a partir dela, para a cópia se fazer sozinha.", "Write it on paper: on another phone the backup only opens with it, and nobody can recover it. A key made from it stays on this phone, so that the backup can be made by itself."));
+            PasswordBox one = Secret(L.T("palavra-passe", "password")), two = Secret(L.T("outra vez", "again"));
+            TextBlock wrong = Say(string.Empty, "RkMeta");
+            wrong.Foreground = (Brush)Application.Current.Resources["RkError"];
+            Do(L.T("ligar e fazer a primeira", "turn on and make the first"), async () =>
+            {
+                if (one.Password.Length < CopiaDrive.Least) { wrong.Text = L.T("É curta demais.", "It is too short."); return; }
+                if (one.Password != two.Password) { wrong.Text = L.T("As duas não são iguais.", "The two are not the same."); return; }
+                string password = one.Password;
+                Clear();
+                await CopiaDrive.TurnOnAsync(password);
+                await DriveNowAsync();
+            });
+            Back();
+        }
+
+        private async Task DriveNowAsync()
+        {
+            if (!await CopiaDrive.SignInAsync()) { Start(); return; }
+            Clear();
+            Say(L.T("A juntar e a enviar para o Drive. Não saias daqui até acabar.", "Putting it together and sending it to the Drive. Stay here until it is done."));
+            TextBlock now = Say(string.Empty, "RkName");
+            List<CopiaDe> apps = await CopiaDrive.MakeAsync(t => now.Text = t);
+            now.Text = L.T("Está no Drive, e verificada.", "It is in the Drive, and checked.");
+            foreach (CopiaDe a in apps) Row(a);
+            Back();
+        }
+
+        private async Task ListAsync()
+        {
+            if (!await CopiaDrive.SignInAsync()) return;
+            Clear();
+            TextBlock now = Say(L.T("a ver o que há no Drive…", "looking at what is in the Drive…"));
+            List<CopiaNoDrive> all = await CopiaDrive.ListAsync();
+            now.Text = all.Count == 0 ? L.T("Não há cópias da Aura nesta conta. Se vês uma no site do Drive, descarrega-a e usa \"repor de um ficheiro\".", "There are no backups of Aura in this account. If you see one on Drive's site, download it and use \"put back from a file\".")
+                : L.T("Escolhe a cópia. Nada muda antes de veres o que ela traz.", "Choose the backup. Nothing changes before you see what it brings.");
+            foreach (CopiaNoDrive c in all.Take(30))
+            {
+                CopiaNoDrive one = c;
+                Do(one.When.ToLocalTime().ToString("g") + "\n" + one.Phone + " · " + one.Size, async () =>
+                {
+                    Clear();
+                    TextBlock t = Say(string.Empty);
+                    AskOld(await CopiaDrive.BringAsync(one, x => t.Text = x), null);
+                });
+            }
+            Back();
         }
 
         private async Task SettleAsync(bool undo)
