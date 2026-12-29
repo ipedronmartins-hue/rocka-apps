@@ -285,3 +285,5 @@ To see comments, add your Google key in "..." on the main screen.	Щоб бач�
 video	відео
 like	вподобання
 reply	відповідь
+next: 	далі: 
+Skipped a video in the list that does not play here.	Пропущено відео зі списку, яке тут не відтворюється.

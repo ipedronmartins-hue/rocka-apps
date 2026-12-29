@@ -71,6 +71,17 @@ namespace Rocka
             catch (Exception) { return null; }
         }
 
+        /// <summary>The video (not an advert before or after it) played to its end.</summary>
+        public static async Task<bool> EndedAsync(WebView web)
+        {
+            try
+            {
+                return await web.InvokeScriptAsync("eval", new[] { "(function(){var p=document.querySelector('.html5-video-player'),v=document.querySelector('video');if(!p||!v||/ad-showing/.test(p.className))return '';" +
+                    "return v.ended||/ended-mode/.test(p.className)?'yes':''})()" }) == "yes";
+            }
+            catch (Exception) { return false; }
+        }
+
         /// <summary>As StateAsync, but "loading" while the player still has the video before this one.</summary>
         public static async Task<string> StateAsync(WebView web, string id)
         {

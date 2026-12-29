@@ -63,19 +63,56 @@ namespace Tubo
             Fit();
         }
 
-        protected override async void OnNavigatedTo(NavigationEventArgs e)
+        /// <summary>The playlist the video was opened from, played in its order; null from anywhere else.</summary>
+        public static System.Collections.Generic.IList<Video> Queue;
+
+        /// <summary>Where in the list: by place and not by id, or a video twice in it would go round for ever.</summary>
+        public static int Place;
+        private bool _auto, _seen;     // the video came by itself; it has been seen playing
+        private int _skips;            // in a row, videos of a list that would not play
+
+        private Video Following()
+        {
+            if (Queue == null || Place < 0 || Place + 1 >= Queue.Count || Queue[Place].Id != _id) return null;
+            return Queue[Place + 1];
+        }
+
+        private void Advance(Video next, bool auto)
+        {
+            Place++;
+            _auto = auto;
+            Show(next, next.Id);
+        }
+
+        private void Next_Click(object sender, RoutedEventArgs e)
+        {
+            Video next = Following();
+            if (next != null) { _skips = 0; Advance(next, false); }
+        }
+
+        protected override void OnNavigatedTo(NavigationEventArgs e)
         {
             Video v = e.Parameter as Video;
-            string id = v != null ? v.Id : e.Parameter as string;
+            _auto = false; _skips = 0;
+            Show(v, v != null ? v.Id : e.Parameter as string);
+        }
+
+        private async void Show(Video v, string id)
+        {
+            _now.Stop();
+            _seen = false;
             if (string.IsNullOrEmpty(id)) { Note.Text = "Esta ligação não é de um vídeo."; return; }
             _video = v ?? new Video { Id = id };
             ForgetComments();
             TitleText.Text = _video.Title ?? string.Empty;
             MetaText.Text = _video.Meta;
-            PlayerBox.Height = Math.Round(Window.Current.Bounds.Width * 9 / 16);
+            if (!Web.ContainsFullScreenElement) PlayerBox.Height = Math.Round(Window.Current.Bounds.Width * 9 / 16);
             RefreshFollow();
 
             _id = id;
+            Video after = Following();
+            NextLink.Visibility = after == null ? Visibility.Collapsed : Visibility.Visible;
+            if (after != null) NextLink.Content = Rocka.Lang.L("a seguir: ") + after.Title;
             _handedOff = false;
             int turn = ++_turn;
             // the page is the one of the video before: nothing of it stays
@@ -183,7 +220,7 @@ namespace Tubo
                 try { string t = await Web.InvokeScriptAsync("eval", new[] { "(function(){var v=document.querySelector('video');if(!v)return '-';v.muted=true;return v.currentTime.toFixed(1)+' '+v.videoWidth+'x'+v.videoHeight})()" }); System.IO.File.AppendAllText(Windows.Storage.ApplicationData.Current.LocalFolder.Path + "\\player.txt", id + " " + i + "s " + state + " | " + t + "\n"); } catch (Exception) { }
                 if (turn != _turn) return;
 #endif
-                if (state == "playing" || (state == "ready" && i > 4)) { _warm = true; Loading.IsActive = false; _still = 0; _now.Start(); return; }
+                if (state == "playing" || (state == "ready" && i > 4)) { _warm = true; _skips = 0; Loading.IsActive = false; _still = 0; _now.Start(); return; }
                 // the kept player did not take it: the whole page again, once
                 if (kept && (i >= 10 || state != null && state.StartsWith("error", StringComparison.Ordinal))) { _warm = false; Rocka.YouTubePlayer.Open(Web, id, "rocka.tubo", null, _start); return; }
                 if (state != null && state.StartsWith("error", StringComparison.Ordinal)) break;
@@ -192,6 +229,15 @@ namespace Tubo
             Loading.IsActive = false;
             _warm = false;
             if (_handedOff || Frame == null || Frame.Content != this) return;
+            // nobody asked for this one: a list goes past what will not play here, and does not send it to Metro
+            Video next = _auto && _skips < 3 ? Following() : null;
+            if (next != null)
+            {
+                _skips++;
+                Advance(next, true);
+                Note.Text = Rocka.Lang.L("Passei um vídeo da lista que não toca aqui.");
+                return;
+            }
             int colon = state == null ? -1 : state.IndexOf(": ", StringComparison.Ordinal);
             string why = colon > 0 ? state.Substring(colon + 2) : string.Empty;
             if (await HasMetroAsync())
@@ -214,6 +260,15 @@ namespace Tubo
             string id = _id;
             int? at = await Rocka.YouTubePlayer.WhereAsync(Web);
             if (at == null || turn != _turn || !Window.Current.Visible) return;
+            // in a playlist, the next one comes by itself
+            if (at >= 0) _seen = true;
+            // only after it was seen playing: the end of an advert before it must not count
+            Video next = at < 0 && _seen ? Following() : null;
+            if (next != null && await Rocka.YouTubePlayer.EndedAsync(Web))
+            {
+                if (turn == _turn && Frame != null && Frame.Content == this) Advance(next, true);
+                return;
+            }
             if (at >= 0) { _still = 0; await Rocka.VideoAgora.DeixarAsync(new Rocka.VideoAgora { Id = id, Titulo = _video.Title, Segundo = at.Value }); }
             else if (++_still == 2) await Rocka.VideoAgora.DeixarAsync(null);
         }

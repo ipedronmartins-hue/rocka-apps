@@ -197,3 +197,5 @@ Para ver comentários, põe a tua chave da Google em \"...\" no ecrã principal.
 vídeo = video
 gosto = like
 resposta = reply
+a seguir:  = next: 
+Passei um vídeo da lista que não toca aqui. = Skipped a video in the list that does not play here.

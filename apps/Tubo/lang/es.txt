@@ -285,3 +285,5 @@ To see comments, add your Google key in "..." on the main screen.	Para ver comen
 video	vídeo
 like	me gusta
 reply	respuesta
+next: 	a continuación: 
+Skipped a video in the list that does not play here.	He saltado un vídeo de la lista que no se reproduce aquí.

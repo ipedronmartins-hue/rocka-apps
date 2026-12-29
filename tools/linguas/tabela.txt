@@ -1811,3 +1811,5 @@ This video has comments turned off.	Für dieses Video sind Kommentare deaktivier
 To see comments, add your Google key in "..." on the main screen.	Für Kommentare trage deinen Google-Schlüssel unter "..." auf dem Hauptbildschirm ein.	Para ver comentarios, pon tu clave de Google en "..." en la pantalla principal.	Pour voir les commentaires, ajoute ta clé Google dans "..." sur l’écran principal.	Per vedere i commenti, inserisci la tua chiave Google in "..." nella schermata principale.	Щоб бачити коментарі, додай свій ключ Google у "..." на головному екрані.
 like	Like	me gusta	j’aime	mi piace	вподобання
 reply	Antwort	respuesta	réponse	risposta	відповідь
+next: 	als Nächstes: 	a continuación: 	à suivre : 	a seguire: 	далі: 
+Skipped a video in the list that does not play here.	Ein Video der Liste, das hier nicht läuft, wurde übersprungen.	He saltado un vídeo de la lista que no se reproduce aquí.	J’ai passé une vidéo de la liste qui ne se lit pas ici.	Ho saltato un video della lista che qui non va.	Пропущено відео зі списку, яке тут не відтворюється.

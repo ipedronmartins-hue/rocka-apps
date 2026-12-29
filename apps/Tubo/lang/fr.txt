@@ -285,3 +285,5 @@ To see comments, add your Google key in "..." on the main screen.	Pour voir les 
 video	vidéo
 like	j’aime
 reply	réponse
+next: 	à suivre : 
+Skipped a video in the list that does not play here.	J’ai passé une vidéo de la liste qui ne se lit pas ici.

@@ -284,3 +284,5 @@ To see comments, add your Google key in "..." on the main screen.	Per vedere i c
 video	video
 like	mi piace
 reply	risposta
+next: 	a seguire: 
+Skipped a video in the list that does not play here.	Ho saltato un video della lista che qui non va.

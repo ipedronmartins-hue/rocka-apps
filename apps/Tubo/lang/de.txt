@@ -285,3 +285,5 @@ To see comments, add your Google key in "..." on the main screen.	Für Kommentar
 video	Video
 like	Like
 reply	Antwort
+next: 	als Nächstes: 
+Skipped a video in the list that does not play here.	Ein Video der Liste, das hier nicht läuft, wurde übersprungen.

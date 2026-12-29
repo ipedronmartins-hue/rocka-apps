@@ -37,6 +37,9 @@
                         <TextBlock x:Name="DescMore" Text="mais" Style="{StaticResource W11BodyStrong}" Foreground="{StaticResource Brand}" Margin="0,6,0,0" Padding="0,4,16,4" Tapped="Desc_Tapped" />
                     </StackPanel>
                 </Border>
+                <HyperlinkButton x:Name="NextLink" Visibility="Collapsed" Click="Next_Click" Padding="0,10" FontSize="15" Foreground="{StaticResource Brand}">
+                    <HyperlinkButton.ContentTemplate><DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap" /></DataTemplate></HyperlinkButton.ContentTemplate>
+                </HyperlinkButton>
                 <TextBlock x:Name="Note" Style="{StaticResource W11Caption}" Margin="0,12,0,0" />
                 <TextBlock Text="Comentários" Style="{StaticResource W11BodyStrong}" Margin="0,16,0,0" />
                 <StackPanel x:Name="CommentList" />

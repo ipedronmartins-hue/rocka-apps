@@ -307,7 +307,10 @@ namespace Tubo
         private async void Video_Click(object sender, ItemClickEventArgs e)
         {
             Video v = e.ClickedItem as Video;
-            if (v != null) Frame.Navigate(typeof(PlayerPage), v);
+            if (v == null) return;
+            PlayerPage.Queue = sender == PlayVideos ? PlayVideos.ItemsSource as System.Collections.Generic.IList<Video> : null;
+            PlayerPage.Place = PlayerPage.Queue == null ? -1 : PlayerPage.Queue.IndexOf(v);
+            Frame.Navigate(typeof(PlayerPage), v);
         }
 
         private void Video_Holding(object sender, HoldingRoutedEventArgs e)
