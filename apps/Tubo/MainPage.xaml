@@ -95,6 +95,27 @@
                     <TextBlock x:Name="LaterStatus" Style="{StaticResource Caption}" FontSize="15" Margin="16,16,16,0" VerticalAlignment="Top" TextWrapping="Wrap" IsHitTestVisible="False" />
                 </Grid>
             </PivotItem>
+            <PivotItem Header="listas" Margin="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <HyperlinkButton x:Name="ListBack" Visibility="Collapsed" Click="ListBack_Click" Padding="16,8" FontSize="17" />
+                    <ListView x:Name="PlayList" Grid.Row="1" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Playlist_Click" ItemContainerStyle="{StaticResource Row}">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="16,10" Background="Transparent">
+                                    <TextBlock Text="{Binding Name}" FontFamily="Segoe UI" FontSize="20" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding Meta}" Style="{StaticResource Caption}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                    <ListView x:Name="PlayVideos" Grid.Row="1" Visibility="Collapsed" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Video_Click" ItemTemplate="{StaticResource VideoTemplate}" ItemContainerStyle="{StaticResource Row}" />
+                    <TextBlock x:Name="ListStatus" Grid.Row="1" Style="{StaticResource Caption}" FontSize="15" Margin="16,16,16,0" VerticalAlignment="Top" TextWrapping="Wrap" IsHitTestVisible="False" />
+                </Grid>
+            </PivotItem>
         </Pivot>
         <ProgressBar x:Name="Busy" Grid.RowSpan="2" IsIndeterminate="True" Visibility="Collapsed" VerticalAlignment="Top" Foreground="{StaticResource Accent}" />
     </Grid>

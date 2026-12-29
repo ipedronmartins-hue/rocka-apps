@@ -270,3 +270,18 @@ sign in again	увійти ще раз
 Sign out in all?	Вийти в усіх?
 Gmail, Short, Stream and Cloud are left without the Google account. Nothing is deleted at Google.	Gmail, Short, Stream і Хмара залишаться без облікового запису Google. У Google нічого не видаляється.
 The file you gave before is only for YouTube and part of Drive. The rest needs one of the type "Desktop app", which then works for everything.	Попередній файл підходить лише для YouTube і частини Drive. Для решти потрібен файл типу "Desktop app", який підійде для всього.
+Comments	Коментарі
+see comments	переглянути коментарі
+more comments	більше коментарів
+No comments yet.	Коментарів ще немає.
+likes	вподобань
+replies	відповідей
+playlists	списки
+videos	відео
+Your account has no playlists yet.	У твоєму обліковому записі ще немає списків відтворення.
+This playlist has no videos to watch.	У цьому списку немає відео.
+This video has comments turned off.	Для цього відео коментарі вимкнено.
+To see comments, add your Google key in "..." on the main screen.	Щоб бачити коментарі, додай свій ключ Google у "..." на головному екрані.
+video	відео
+like	вподобання
+reply	відповідь

@@ -2,5 +2,5 @@ using System.Reflection;
 
 [assembly: AssemblyTitle("Tubo")]
 [assembly: AssemblyProduct("Tubo")]
-[assembly: AssemblyVersion("1.0.51.0")]
+[assembly: AssemblyVersion("1.0.52.0")]
 [assembly: AssemblyFileVersion("1.0.1.0")]

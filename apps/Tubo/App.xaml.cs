@@ -60,7 +60,9 @@ namespace Tubo
                 Rocka.Lang.Attach(root);
                 SystemNavigationManager.GetForCurrentView().BackRequested += (s, a) =>
                 {
-                    if (root.CanGoBack) { root.GoBack(); a.Handled = true; }
+                    MainPage top = root.Content as MainPage;
+                    if (top != null && top.TryCloseList()) a.Handled = true;
+                    else if (root.CanGoBack) { root.GoBack(); a.Handled = true; }
                 };
             }
             if (root.Content == null) root.Navigate(typeof(MainPage));
@@ -102,7 +104,9 @@ namespace Tubo
                 Rocka.Lang.Attach(root);
                 SystemNavigationManager.GetForCurrentView().BackRequested += (s, a) =>
                 {
-                    if (root.CanGoBack) { root.GoBack(); a.Handled = true; }
+                    MainPage top = root.Content as MainPage;
+                    if (top != null && top.TryCloseList()) a.Handled = true;
+                    else if (root.CanGoBack) { root.GoBack(); a.Handled = true; }
                 };
             }
             if (root.Content == null) root.Navigate(typeof(MainPage));

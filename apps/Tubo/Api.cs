@@ -62,7 +62,7 @@ namespace Tubo
 
     // The official YouTube Data API, with a key the person makes in their own Google Cloud project (free, 10 000 units a day: a search
     // costs 100, every other request here costs 1). Nothing is read from the website and no account is signed in.
-    internal static class Api
+    internal static partial class Api
     {
         private const string Root = "https://www.googleapis.com/youtube/v3/";
         private const string Vault = "RockaTubo";
@@ -86,13 +86,16 @@ namespace Tubo
             }
         }
 
-        private static async Task<JsonObject> GetAsync(string pathAndQuery, HttpMethod method = null, bool again = false)
+        private static async Task<JsonObject> GetAsync(string pathAndQuery, HttpMethod method = null, bool again = false, bool account = false)
         {
             // signed in: the person's own token (their subscriptions and likes); otherwise the plain key, as before
-            bool mine = method != null || pathAndQuery.Contains("mine=true");   // only the account can do these
-            string token = mine || !_off ? await TokenAsync() : null;
+            bool mine = account || method != null || pathAndQuery.Contains("mine=true");   // only the account can do these
+            // comments ask more of a token than our sign-in has: the key, when there is one, reads them
+            string token = !mine && pathAndQuery.StartsWith("commentThreads", StringComparison.Ordinal) && !string.IsNullOrEmpty(Key) ? null : mine || !_off ? await TokenAsync() : null;
             string key = Key;
             if (token == null && mine) throw new ApiException("Entra primeiro com a Google e deixa a permissão do YouTube marcada.");
+            if (token == null && string.IsNullOrEmpty(key) && pathAndQuery.StartsWith("commentThreads", StringComparison.Ordinal))
+                throw new ApiException("Para ver comentários, põe a tua chave da Google em \"...\" no ecrã principal.");
             if (token == null && string.IsNullOrEmpty(key)) throw new ApiException("Falta a chave da Google. Toca em \"...\" e em \"chave da Google\".", true);
             Uri uri = new Uri(Root + pathAndQuery + (token == null ? "&key=" + Uri.EscapeDataString(key) : string.Empty));
             HttpRequestMessage request = new HttpRequestMessage(method ?? HttpMethod.Get, uri);
@@ -107,7 +110,7 @@ namespace Tubo
             if (response.StatusCode == HttpStatusCode.Unauthorized && token != null && !again)
             {
                 Rocka.ContaGoogle.Stale();   // ended before its time: a new one, once
-                return await GetAsync(pathAndQuery, method, true);
+                return await GetAsync(pathAndQuery, method, true, account);
             }
             if (response.StatusCode == HttpStatusCode.NoContent) return new JsonObject();   // a like answers with nothing
             string body = await response.Content.ReadAsStringAsync();
@@ -117,6 +120,11 @@ namespace Tubo
             {
                 string why = root.GetNamedObject("error", new JsonObject()).GetNamedString("message", string.Empty);
                 string low = why.ToLowerInvariant();
+                if (pathAndQuery.StartsWith("commentThreads", StringComparison.Ordinal))
+                {
+                    if (low.Contains("disabled comments")) throw new ApiException("Este vídeo não aceita comentários.");
+                    if (low.Contains("insufficient")) throw new ApiException("Para ver comentários, põe a tua chave da Google em \"...\" no ecrã principal.");
+                }
                 if (low.Contains("quota")) throw new ApiException("O limite diário da tua chave acabou. Volta amanhã (o contador repõe-se às 8h de Lisboa).");
                 if (low.Contains("api key not valid") || low.Contains("api_key_invalid")) throw new ApiException("A chave não é válida. Confirma-a em \"chave da Google\".", true);
                 if (token != null && (low.Contains("has not been used") || low.Contains("disabled")))

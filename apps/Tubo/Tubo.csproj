@@ -82,6 +82,7 @@
     <Compile Include="..\Common\YouTubeWeb.cs"><Link>Common\YouTubeWeb.cs</Link></Compile>
     
     <Compile Include="Api.cs" />
+    <Compile Include="Listas.cs" />
     <Compile Include="PlayerPage.xaml.cs"><DependentUpon>PlayerPage.xaml</DependentUpon></Compile>
     <Compile Include="..\Common\Links.cs"><Link>Common\Links.cs</Link></Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />

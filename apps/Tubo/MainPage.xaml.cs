@@ -28,7 +28,7 @@ namespace Tubo
                 if (_hiddenAt == DateTime.MinValue || (DateTime.UtcNow - _hiddenAt).TotalMinutes < 30 || !(Frame != null && Frame.Content == this)) return;
                 _hiddenAt = DateTime.MinValue;
                 _channelsLoaded = false;
-                if (Tabs.SelectedIndex == 2) LoadChannels(); else LoadTrending();
+                if (Tabs.SelectedIndex == 2) LoadChannels(); else if (Tabs.SelectedIndex == 5) ReloadLists(); else LoadTrending();
             };
         }
 
@@ -146,6 +146,97 @@ namespace Tubo
             else if (Tabs.SelectedIndex == 2 && !_channelsLoaded) LoadChannels();
             else if (Tabs.SelectedIndex == 3) LoadHistory();
             else if (Tabs.SelectedIndex == 4) LoadLater();
+            else if (Tabs.SelectedIndex == 5) LoadPlaylists();
+            ShowBack();
+        }
+
+        private string _listsOf;   // whose lists are on the page
+
+        // the account may have changed in another of our apps: what was another's leaves the page
+        private async void LoadPlaylists()
+        {
+            await Rocka.ContaGoogle.ReadAsync();
+            if (_listsOf != Rocka.ContaGoogle.Which)
+            {
+                _listsOf = Rocka.ContaGoogle.Which;
+                PlayList.ItemsSource = null;
+                PlayVideos.ItemsSource = null;
+                if (PlayVideos.Visibility == Visibility.Visible) { CloseList(); return; }
+            }
+            if (PlayVideos.Visibility == Visibility.Visible) { if (PlayVideos.ItemsSource == null) LoadOpenList(); return; }
+            string who = _listsOf;
+            await RunAsync(ListStatus, async () =>
+            {
+                List<Playlist> list = await Api.PlaylistsAsync();
+                if (who != Rocka.ContaGoogle.Which) return;
+                PlayList.ItemsSource = list;
+                if (list.Count == 0 && PlayVideos.Visibility == Visibility.Collapsed) ListStatus.Text = Rocka.Lang.L("Ainda não tens listas de reprodução na tua conta.");
+            }, true);
+        }
+
+        private void ReloadLists()
+        {
+            if (PlayVideos.Visibility == Visibility.Visible) PlayVideos.ItemsSource = null;
+            LoadPlaylists();
+        }
+
+        private string _openList;
+
+        private void Playlist_Click(object sender, ItemClickEventArgs e)
+        {
+            Playlist p = e.ClickedItem as Playlist;
+            if (p == null) return;
+            _openList = p.Id;
+            ListBack.Content = "\u2039  " + p.Name;
+            ListBack.Visibility = PlayVideos.Visibility = Visibility.Visible;
+            PlayList.Visibility = Visibility.Collapsed;
+            PlayVideos.ItemsSource = null;
+            ShowBack();
+            LoadOpenList();
+        }
+
+        private async void LoadOpenList()
+        {
+            string id = _openList;
+            await RunAsync(ListStatus, async () =>
+            {
+                List<Video> list;
+                try { list = await Api.PlaylistVideosAsync(id); }
+                catch (Exception) when (_openList != id) { return; }   // closed meanwhile: its trouble goes with it
+                if (_openList != id) return;
+                PlayVideos.ItemsSource = list;
+                if (list.Count == 0) ListStatus.Text = Rocka.Lang.L("Esta lista não tem vídeos para ver.");
+            }, true);
+        }
+
+        private void ListBack_Click(object sender, RoutedEventArgs e) { CloseList(); }
+
+        private void CloseList()
+        {
+            _openList = null;
+            ListStatus.Text = string.Empty;
+            ListBack.Visibility = PlayVideos.Visibility = Visibility.Collapsed;
+            PlayList.Visibility = Visibility.Visible;
+            ShowBack();
+            if (PlayList.ItemsSource == null) LoadPlaylists();
+        }
+
+        private bool ListOpen { get { return Tabs.SelectedIndex == 5 && PlayVideos.Visibility == Visibility.Visible; } }
+
+        // the title bar's arrow on the PC; on the phone the back key is there anyway
+        private void ShowBack()
+        {
+            if (Frame == null || Frame.Content != this) return;
+            Windows.UI.Core.SystemNavigationManager.GetForCurrentView().AppViewBackButtonVisibility =
+                ListOpen || Frame.CanGoBack ? Windows.UI.Core.AppViewBackButtonVisibility.Visible : Windows.UI.Core.AppViewBackButtonVisibility.Collapsed;
+        }
+
+        /// <summary>Back with a playlist open closes it, before anything else does.</summary>
+        public bool TryCloseList()
+        {
+            if (!ListOpen) return false;
+            CloseList();
+            return true;
         }
 
         private async void LoadLater()
@@ -178,6 +269,7 @@ namespace Tubo
         {
             if (Tabs.SelectedIndex == 0) LoadTrending();
             else if (Tabs.SelectedIndex == 2) LoadChannels();
+            else if (Tabs.SelectedIndex == 5) ReloadLists();
         }
 
         // a search is asked for with Enter, not while typing: each one costs a hundredth of the day's allowance
@@ -307,6 +399,7 @@ namespace Tubo
             bool there = await Rocka.EntrarGoogle.AbrirAsync(Rocka.ContaGoogle.YouTube);
             try
             {
+                if (Tabs.SelectedIndex == 5) ReloadLists();
                 int n = await Api.FollowAccountAsync();
                 if (n < 0) return;
                 _channelsLoaded = false;

@@ -60,7 +60,7 @@ TOURS = {
  'Gmail': ['wait=5000', 'shot=1-inbox', 'tap=FolderButton', 'wait=1200', 'shot=2-folders', 'tap=FolderButton', 'wait=600', 'item=List,0', 'wait=3500', 'shot=3-message', 'back', 'wait=1000', 'item=List,1', 'wait=3500', 'shot=4-html', 'tap=ReplyButton', 'wait=2500', 'shot=5-reply'],
  'TuboPlay': ['wait=3000', 'page=Tubo.PlayerPage,aqz-KE-bpKQ', 'wait=22000', 'back', 'wait=1500', 'page=Tubo.PlayerPage,jNQXAC9IVRw', 'wait=14000'],
  'RedditWeb': ['wait=2500', 'page=Reddit.WebLoginPage', 'wait=24000'],
- 'Tubo': ['wait=4000', 'shot=1-popular', 'panel=1', 'wait=1500', 'shot=2', 'panel=2', 'wait=1500', 'shot=3', 'panel=3', 'wait=1500', 'shot=4'],
+ 'Tubo': ['wait=4000', 'shot=1-popular', 'panel=1', 'wait=1500', 'shot=2', 'panel=2', 'wait=1500', 'shot=3', 'panel=3', 'wait=1500', 'shot=4', 'panel=5', 'wait=1500', 'shot=5'],
 }
 
 def ps(cmd):

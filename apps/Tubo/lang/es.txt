@@ -270,3 +270,18 @@ sign in again	entrar otra vez
 Sign out in all?	¿Cerrar sesión en todas?
 Gmail, Short, Stream and Cloud are left without the Google account. Nothing is deleted at Google.	Gmail, Short, Stream y Nube quedan sin la cuenta de Google. En Google no se borra nada.
 The file you gave before is only for YouTube and part of Drive. The rest needs one of the type "Desktop app", which then works for everything.	El archivo que diste solo sirve para YouTube y parte de Drive. Para el resto hace falta uno del tipo "Desktop app", que sirve para todo.
+Comments	Comentarios
+see comments	ver comentarios
+more comments	más comentarios
+No comments yet.	Todavía no hay comentarios.
+likes	me gusta
+replies	respuestas
+playlists	listas
+videos	vídeos
+Your account has no playlists yet.	Tu cuenta todavía no tiene listas.
+This playlist has no videos to watch.	Esta lista no tiene vídeos para ver.
+This video has comments turned off.	Este vídeo tiene los comentarios desactivados.
+To see comments, add your Google key in "..." on the main screen.	Para ver comentarios, pon tu clave de Google en "..." en la pantalla principal.
+video	vídeo
+like	me gusta
+reply	respuesta

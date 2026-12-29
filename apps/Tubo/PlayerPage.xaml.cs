@@ -69,6 +69,7 @@ namespace Tubo
             string id = v != null ? v.Id : e.Parameter as string;
             if (string.IsNullOrEmpty(id)) { Note.Text = "Esta ligação não é de um vídeo."; return; }
             _video = v ?? new Video { Id = id };
+            ForgetComments();
             TitleText.Text = _video.Title ?? string.Empty;
             MetaText.Text = _video.Meta;
             PlayerBox.Height = Math.Round(Window.Current.Bounds.Width * 9 / 16);
@@ -241,6 +242,49 @@ namespace Tubo
         {
             if (_video == null) return;
             Rocka.Share.Menu(sender as FrameworkElement, _video.Title, "https://youtu.be/" + _video.Id, text => Note.Text = text);
+        }
+
+        private string _commentPage = string.Empty;
+        private int _commentTurn;
+
+        private void ForgetComments()
+        {
+            _commentTurn++;
+            _commentPage = string.Empty;
+            CommentList.Children.Clear();
+            CommentNote.Text = string.Empty;
+            CommentMore.Content = Rocka.Lang.L("ver comentários");
+            CommentMore.Visibility = Visibility.Visible;
+            CommentMore.IsEnabled = true;
+        }
+
+        // asked for by hand: each page costs a unit of the person's daily quota
+        private async void Comments_Click(object sender, RoutedEventArgs e)
+        {
+            if (_video == null) return;
+            int turn = _commentTurn;
+            CommentMore.IsEnabled = false;
+            CommentNote.Text = string.Empty;
+            try
+            {
+                CommentPage page = await Api.CommentsAsync(_video.Id, _commentPage);
+                if (turn != _commentTurn) return;
+                foreach (Comment c in page.Comments)
+                {
+                    var box = new StackPanel { Margin = new Thickness(0, 12, 0, 0) };
+                    box.Children.Add(new TextBlock { Text = c.Who, Style = (Style)Application.Current.Resources["W11Caption"] });
+                    box.Children.Add(new TextBlock { Text = c.Text, Style = (Style)Application.Current.Resources["W11Body"], TextWrapping = TextWrapping.Wrap });
+                    if (c.Meta.Length > 0) box.Children.Add(new TextBlock { Text = c.Meta, Style = (Style)Application.Current.Resources["W11Caption"] });
+                    CommentList.Children.Add(box);
+                }
+                _commentPage = page.Next;
+                if (CommentList.Children.Count == 0) CommentNote.Text = Rocka.Lang.L("Ainda não há comentários.");
+                CommentMore.Content = Rocka.Lang.L("mais comentários");
+                CommentMore.Visibility = page.Next.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+            }
+            catch (ApiException ex) { if (turn == _commentTurn) CommentNote.Text = Rocka.Lang.L(ex.Message); }
+            catch (Exception ex) { if (turn == _commentTurn) CommentNote.Text = Rocka.Falhas.Say(ex); }
+            if (turn == _commentTurn) CommentMore.IsEnabled = true;
         }
 
         private void RefreshFollow()

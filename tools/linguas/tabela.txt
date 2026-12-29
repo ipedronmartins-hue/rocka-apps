@@ -1797,3 +1797,17 @@ ask before downloading	vor dem Herunterladen fragen	preguntar antes de descargar
 do not reload tabs	Tabs nicht neu laden	no recargar las pestañas	ne pas recharger les onglets	non ricaricare le schede	не перезавантажувати вкладки
 tabs stay as you left them. With many open the app may close for lack of memory. Takes effect the next time you open the app	Tabs bleiben, wie du sie verlassen hast. Bei vielen offenen kann die App aus Speichermangel schließen. Gilt ab dem nächsten Öffnen der App	las pestañas quedan como las dejaste. Con muchas abiertas la app puede cerrarse por falta de memoria. Se activa al abrir la app de nuevo	les onglets restent comme tu les as laissés. S'il y en a beaucoup, l'app peut se fermer faute de mémoire. Actif à la prochaine ouverture de l'app	le schede restano come le hai lasciate. Con molte aperte l'app può chiudersi per mancanza di memoria. Attivo alla prossima apertura dell'app	вкладки лишаються такими, як були. Якщо їх багато, застосунок може закритися через брак пам'яті. Діє з наступного запуску
 save the page's video	Video der Seite speichern	guardar el vídeo de la página	enregistrer la vidéo de la page	salva il video della pagina	зберегти відео зі сторінки
+Comments	Kommentare	Comentarios	Commentaires	Commenti	Коментарі
+see comments	Kommentare anzeigen	ver comentarios	voir les commentaires	vedi i commenti	переглянути коментарі
+more comments	mehr Kommentare	más comentarios	plus de commentaires	altri commenti	більше коментарів
+No comments yet.	Noch keine Kommentare.	Todavía no hay comentarios.	Pas encore de commentaires.	Ancora nessun commento.	Коментарів ще немає.
+likes	Likes	me gusta	j’aime	mi piace	вподобань
+replies	Antworten	respuestas	réponses	risposte	відповідей
+playlists	Playlists	listas	listes	playlist	списки
+videos	Videos	vídeos	vidéos	video	відео
+Your account has no playlists yet.	Dein Konto hat noch keine Playlists.	Tu cuenta todavía no tiene listas.	Ton compte n’a pas encore de listes de lecture.	Il tuo account non ha ancora playlist.	У твоєму обліковому записі ще немає списків відтворення.
+This playlist has no videos to watch.	Diese Playlist hat keine Videos.	Esta lista no tiene vídeos para ver.	Cette liste n’a pas de vidéos à regarder.	Questa playlist non ha video da guardare.	У цьому списку немає відео.
+This video has comments turned off.	Für dieses Video sind Kommentare deaktiviert.	Este vídeo tiene los comentarios desactivados.	Les commentaires sont désactivés pour cette vidéo.	I commenti sono disattivati per questo video.	Для цього відео коментарі вимкнено.
+To see comments, add your Google key in "..." on the main screen.	Für Kommentare trage deinen Google-Schlüssel unter "..." auf dem Hauptbildschirm ein.	Para ver comentarios, pon tu clave de Google en "..." en la pantalla principal.	Pour voir les commentaires, ajoute ta clé Google dans "..." sur l’écran principal.	Per vedere i commenti, inserisci la tua chiave Google in "..." nella schermata principale.	Щоб бачити коментарі, додай свій ключ Google у "..." на головному екрані.
+like	Like	me gusta	j’aime	mi piace	вподобання
+reply	Antwort	respuesta	réponse	risposta	відповідь

@@ -270,3 +270,18 @@ sign in again	se reconnecter
 Sign out in all?	Se déconnecter partout ?
 Gmail, Short, Stream and Cloud are left without the Google account. Nothing is deleted at Google.	Gmail, Short, Stream et Cloud restent sans le compte Google. Rien n'est supprimé chez Google.
 The file you gave before is only for YouTube and part of Drive. The rest needs one of the type "Desktop app", which then works for everything.	Le fichier donné ne sert que pour YouTube et une partie de Drive. Le reste demande un fichier de type "Desktop app", valable pour tout.
+Comments	Commentaires
+see comments	voir les commentaires
+more comments	plus de commentaires
+No comments yet.	Pas encore de commentaires.
+likes	j’aime
+replies	réponses
+playlists	listes
+videos	vidéos
+Your account has no playlists yet.	Ton compte n’a pas encore de listes de lecture.
+This playlist has no videos to watch.	Cette liste n’a pas de vidéos à regarder.
+This video has comments turned off.	Les commentaires sont désactivés pour cette vidéo.
+To see comments, add your Google key in "..." on the main screen.	Pour voir les commentaires, ajoute ta clé Google dans "..." sur l’écran principal.
+video	vidéo
+like	j’aime
+reply	réponse
