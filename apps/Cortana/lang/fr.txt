@@ -732,7 +732,7 @@ sign out in all the apps	se déconnecter de toutes les apps
 Google account	compte Google
 sign in again	se reconnecter
 Sign out in all?	Se déconnecter partout ?
-Gmail, Short, Stream and Cloud are left without the Google account. Nothing is deleted at Google.	Gmail, Short, Stream et Cloud restent sans le compte Google. Rien n'est supprimé chez Google.
+Gmail, Loop, Stream and Cloud are left without the Google account. Nothing is deleted at Google.	Gmail, Loop, Stream et Cloud restent sans le compte Google. Rien n'est supprimé chez Google.
 stay	rester
 The file you gave before is only for YouTube and part of Drive. The rest needs one of the type "Desktop app", which then works for everything.	Le fichier donné ne sert que pour YouTube et une partie de Drive. Le reste demande un fichier de type "Desktop app", valable pour tout.
 Just this once, Google asks for your own client. If you have the .json file, open it here.	Juste cette fois, Google demande ton propre client. Si tu as le fichier .json, ouvre-le ici.

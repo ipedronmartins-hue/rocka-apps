@@ -733,7 +733,7 @@ sign out in all the apps	вийти в усіх застосунках
 Google account	обліковий запис Google
 sign in again	увійти ще раз
 Sign out in all?	Вийти в усіх?
-Gmail, Short, Stream and Cloud are left without the Google account. Nothing is deleted at Google.	Gmail, Short, Stream і Хмара залишаться без облікового запису Google. У Google нічого не видаляється.
+Gmail, Loop, Stream and Cloud are left without the Google account. Nothing is deleted at Google.	Gmail, Loop, Stream і Хмара залишаться без облікового запису Google. У Google нічого не видаляється.
 stay	залишитися
 The file you gave before is only for YouTube and part of Drive. The rest needs one of the type "Desktop app", which then works for everything.	Попередній файл підходить лише для YouTube і частини Drive. Для решти потрібен файл типу "Desktop app", який підійде для всього.
 Just this once, Google asks for your own client. If you have the .json file, open it here.	Лише цього разу Google просить твій власний клієнт. Якщо маєш файл .json, відкрий його тут.

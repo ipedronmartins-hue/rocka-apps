@@ -32,7 +32,7 @@ namespace Tubo
                 // &t=<second>: it goes on from where the lock screen left it
                 int at;
                 // a link is a video on its own; with &t= it is the lock screen going on with what was playing
-                if (!string.IsNullOrEmpty(id) && Rocka.Pedido.Ler(p)["t"] == null) PlayerPage.Queue = null;
+                if (!string.IsNullOrEmpty(id) && Rocka.Pedido.Ler(p)["t"] == null) { PlayerPage.Queue = null; PlayerPage.Vertical = false; }
                 if (!string.IsNullOrEmpty(id)) root.Navigate(typeof(PlayerPage), int.TryParse(Rocka.Pedido.Ler(p)["t"], out at) && at > 0 ? (object)new Video { Id = id, Start = at } : id);
                 // rocka-tubo:?procurar=<words>, from the Cortana
                 foreach (string part in (p.Uri.Query ?? string.Empty).TrimStart('?').Split('&'))

@@ -204,5 +204,5 @@ Photos	Фото
 sign out in all the apps	вийти в усіх застосунках
 sign in again	увійти ще раз
 Sign out in all?	Вийти в усіх?
-Gmail, Short, Stream and Cloud are left without the Google account. Nothing is deleted at Google.	Gmail, Short, Stream і Хмара залишаться без облікового запису Google. У Google нічого не видаляється.
+Gmail, Loop, Stream and Cloud are left without the Google account. Nothing is deleted at Google.	Gmail, Loop, Stream і Хмара залишаться без облікового запису Google. У Google нічого не видаляється.
 The file you gave before is only for YouTube and part of Drive. The rest needs one of the type "Desktop app", which then works for everything.	Попередній файл підходить лише для YouTube і частини Drive. Для решти потрібен файл типу "Desktop app", який підійде для всього.

@@ -43,9 +43,15 @@ namespace Tubo
             Web.ContainsFullScreenElementChanged += (s, e) => Whole(Web.ContainsFullScreenElement);
         }
 
+        // 16:9 at the width of the screen; a Short takes the page, less a strip for its buttons
+        private static double Height16(double width, double height)
+        {
+            return Vertical && Queue != null ? Math.Max(Math.Min(320, height - 96), height - 132) : Math.Round(width * 9 / 16);
+        }
+
         private void Fit()
         {
-            PlayerBox.Height = Web.ContainsFullScreenElement ? ActualHeight : Math.Round(ActualWidth * 9 / 16);
+            PlayerBox.Height = Web.ContainsFullScreenElement ? ActualHeight : Height16(ActualWidth, ActualHeight);
         }
 
         private void Whole(bool on)
@@ -54,7 +60,8 @@ namespace Tubo
             try
             {
                 Windows.Graphics.Display.DisplayInformation.AutoRotationPreferences = on
-                    ? Windows.Graphics.Display.DisplayOrientations.Landscape | Windows.Graphics.Display.DisplayOrientations.LandscapeFlipped
+                    ? (Vertical && Queue != null ? Windows.Graphics.Display.DisplayOrientations.Portrait
+                        : Windows.Graphics.Display.DisplayOrientations.Landscape | Windows.Graphics.Display.DisplayOrientations.LandscapeFlipped)
                     : Windows.Graphics.Display.DisplayOrientations.None;
                 if (on) view.TryEnterFullScreenMode(); else view.ExitFullScreenMode();
             }
@@ -68,6 +75,8 @@ namespace Tubo
 
         /// <summary>Where in the list: by place and not by id, or a video twice in it would go round for ever.</summary>
         public static int Place;
+        /// <summary>A Short: the player stands tall and the list is walked with two buttons.</summary>
+        public static bool Vertical;
         private bool _auto, _seen;     // the video came by itself; it has been seen playing
         private int _skips;            // in a row, videos of a list that would not play
 
@@ -87,13 +96,30 @@ namespace Tubo
         private void Next_Click(object sender, RoutedEventArgs e)
         {
             Video next = Following();
-            if (next != null) { _skips = 0; Advance(next, false); }
+            if (next != null) { _skips = 0; Advance(next, Vertical); }
+        }
+
+        private void Prev_Click(object sender, RoutedEventArgs e)
+        {
+            if (Queue == null || Place <= 0 || Place >= Queue.Count) return;
+            Video before = Queue[Place - 1];
+            Place--;
+            _auto = false; _skips = 0;
+            Show(before, before.Id);
         }
 
         protected override void OnNavigatedTo(NavigationEventArgs e)
         {
             Video v = e.Parameter as Video;
             _auto = false; _skips = 0;
+            // back to a video the list has moved on from: its place again, or no list at all
+            string opened = v != null ? v.Id : e.Parameter as string;
+            if (Queue != null && (Place < 0 || Place >= Queue.Count || Queue[Place].Id != opened))
+            {
+                Place = -1;
+                for (int i = 0; i < Queue.Count; i++) if (Queue[i].Id == opened) { Place = i; break; }
+                if (Place < 0) { Queue = null; Vertical = false; }
+            }
             Show(v, v != null ? v.Id : e.Parameter as string);
         }
 
@@ -106,12 +132,16 @@ namespace Tubo
             ForgetComments();
             TitleText.Text = _video.Title ?? string.Empty;
             MetaText.Text = _video.Meta;
-            if (!Web.ContainsFullScreenElement) PlayerBox.Height = Math.Round(Window.Current.Bounds.Width * 9 / 16);
+            if (!Web.ContainsFullScreenElement) PlayerBox.Height = Height16(Window.Current.Bounds.Width, Window.Current.Bounds.Height - 40);
+            ShortBar.Visibility = Vertical && Queue != null ? Visibility.Visible : Visibility.Collapsed;
+            PrevButton.IsEnabled = Place > 0;
+            Below.ChangeView(null, 0, null, true);
             RefreshFollow();
 
             _id = id;
             Video after = Following();
-            NextLink.Visibility = after == null ? Visibility.Collapsed : Visibility.Visible;
+            NextButton.IsEnabled = after != null;
+            NextLink.Visibility = after == null || Vertical ? Visibility.Collapsed : Visibility.Visible;
             if (after != null) NextLink.Content = Rocka.Lang.L("a seguir: ") + after.Title;
             _handedOff = false;
             int turn = ++_turn;

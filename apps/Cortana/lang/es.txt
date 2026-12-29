@@ -732,7 +732,7 @@ sign out in all the apps	cerrar sesión en todas las apps
 Google account	cuenta de Google
 sign in again	entrar otra vez
 Sign out in all?	¿Cerrar sesión en todas?
-Gmail, Short, Stream and Cloud are left without the Google account. Nothing is deleted at Google.	Gmail, Short, Stream y Nube quedan sin la cuenta de Google. En Google no se borra nada.
+Gmail, Loop, Stream and Cloud are left without the Google account. Nothing is deleted at Google.	Gmail, Loop, Stream y Nube quedan sin la cuenta de Google. En Google no se borra nada.
 stay	quedarse
 The file you gave before is only for YouTube and part of Drive. The rest needs one of the type "Desktop app", which then works for everything.	El archivo que diste solo sirve para YouTube y parte de Drive. Para el resto hace falta uno del tipo "Desktop app", que sirve para todo.
 Just this once, Google asks for your own client. If you have the .json file, open it here.	Solo esta vez, Google pide un cliente tuyo. Si tienes el archivo .json, ábrelo aquí.

@@ -732,7 +732,7 @@ sign out in all the apps	in allen Apps abmelden
 Google account	Google-Konto
 sign in again	erneut anmelden
 Sign out in all?	Überall abmelden?
-Gmail, Short, Stream and Cloud are left without the Google account. Nothing is deleted at Google.	Gmail, Short, Stream und Cloud sind dann ohne Google-Konto. Bei Google wird nichts gelöscht.
+Gmail, Loop, Stream and Cloud are left without the Google account. Nothing is deleted at Google.	Gmail, Loop, Stream und Cloud sind dann ohne Google-Konto. Bei Google wird nichts gelöscht.
 stay	bleiben
 The file you gave before is only for YouTube and part of Drive. The rest needs one of the type "Desktop app", which then works for everything.	Die bisherige Datei gilt nur für YouTube und einen Teil von Drive. Für den Rest braucht es eine vom Typ "Desktop app", die dann für alles gilt.
 Just this once, Google asks for your own client. If you have the .json file, open it here.	Nur dieses eine Mal verlangt Google einen eigenen Client. Wenn du die .json-Datei hast, öffne sie hier.

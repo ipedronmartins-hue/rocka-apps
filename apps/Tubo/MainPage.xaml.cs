@@ -27,8 +27,9 @@ namespace Tubo
                 if (!a.Visible) { _hiddenAt = DateTime.UtcNow; return; }
                 if (_hiddenAt == DateTime.MinValue || (DateTime.UtcNow - _hiddenAt).TotalMinutes < 30 || !(Frame != null && Frame.Content == this)) return;
                 _hiddenAt = DateTime.MinValue;
-                _channelsLoaded = false;
-                if (Tabs.SelectedIndex == 2) LoadChannels(); else if (Tabs.SelectedIndex == 5) ReloadLists(); else LoadTrending();
+                _channelsLoaded = _shortsLoaded = false;
+                _shortsLoaded = false;
+                if (Tabs.SelectedIndex == 2) LoadChannels(); else if (Tabs.SelectedIndex == 5) ReloadLists(); else if (Tabs.SelectedIndex == 6) LoadShorts(); else LoadTrending();
             };
         }
 
@@ -137,7 +138,7 @@ namespace Tubo
                 }).Where(x => x.Time > 0).ToList()); }   // an empty answer does not wipe what the Cortana shows
                 if (list.Count == 0) ChannelStatus.Text = "Os canais que segues não têm vídeos recentes.";
             }, true);   // a channel just followed, while the list was still coming, counts
-            if (!ok) _channelsLoaded = false;
+            if (!ok) _channelsLoaded = _shortsLoaded = false;
         }
 
         private void Tabs_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -147,7 +148,24 @@ namespace Tubo
             else if (Tabs.SelectedIndex == 3) LoadHistory();
             else if (Tabs.SelectedIndex == 4) LoadLater();
             else if (Tabs.SelectedIndex == 5) LoadPlaylists();
+            else if (Tabs.SelectedIndex == 6 && !_shortsLoaded) LoadShorts();
             ShowBack();
+        }
+
+        private bool _shortsLoaded;
+
+        private async void LoadShorts()
+        {
+            _shortsLoaded = true;
+            bool ok = await RunAsync(ShortStatus, async () =>
+            {
+                List<Video> list = await Api.ShortsAsync();
+                ShortList.ItemsSource = list;
+                if (list.Count == 0) ShortStatus.Text = Rocka.Lang.L("Não encontrei Shorts. Segue canais para veres os deles aqui.");
+            }, true);
+            if (ok) return;
+            _shortsLoaded = false;
+            if (ShortList.ItemsSource != null) ShortStatus.Text = string.Empty;   // the list there was stays
         }
 
         private string _listsOf;   // whose lists are on the page
@@ -258,7 +276,7 @@ namespace Tubo
                 Windows.Storage.StorageFile f = await pick.PickSingleFileAsync();
                 if (f == null) return;
                 int n = Api.ImportCsv(await Windows.Storage.FileIO.ReadTextAsync(f));
-                _channelsLoaded = false;
+                _channelsLoaded = _shortsLoaded = false;
                 await new Windows.UI.Popups.MessageDialog(n > 0 ? Rocka.Lang.L("Canais novos seguidos: ") + n : Rocka.Lang.L("Não encontrei canais novos nesse ficheiro. É o subscriptions.csv do Google Takeout?")).ShowAsync();
                 if (Tabs.SelectedIndex == 2) LoadChannels();
             }
@@ -270,6 +288,7 @@ namespace Tubo
             if (Tabs.SelectedIndex == 0) LoadTrending();
             else if (Tabs.SelectedIndex == 2) LoadChannels();
             else if (Tabs.SelectedIndex == 5) ReloadLists();
+            else if (Tabs.SelectedIndex == 6) LoadShorts();
         }
 
         // a search is asked for with Enter, not while typing: each one costs a hundredth of the day's allowance
@@ -308,7 +327,9 @@ namespace Tubo
         {
             Video v = e.ClickedItem as Video;
             if (v == null) return;
-            PlayerPage.Queue = sender == PlayVideos ? PlayVideos.ItemsSource as System.Collections.Generic.IList<Video> : null;
+            PlayerPage.Vertical = sender == ShortList;
+            PlayerPage.Queue = sender == PlayVideos ? PlayVideos.ItemsSource as System.Collections.Generic.IList<Video>
+                : sender == ShortList ? ShortList.ItemsSource as System.Collections.Generic.IList<Video> : null;
             PlayerPage.Place = PlayerPage.Queue == null ? -1 : PlayerPage.Queue.IndexOf(v);
             Frame.Navigate(typeof(PlayerPage), v);
         }
@@ -333,7 +354,7 @@ namespace Tubo
             {
                 bool follows = Api.Follows(v.ChannelId);
                 MenuFlyoutItem follow = new MenuFlyoutItem { Text = (follows ? "deixar de seguir " : "seguir o canal ") + v.Channel };
-                follow.Click += (s, a) => { Api.SetFollow(v.ChannelId, v.Channel, !follows); _channelsLoaded = false; };
+                follow.Click += (s, a) => { Api.SetFollow(v.ChannelId, v.Channel, !follows); _channelsLoaded = _shortsLoaded = false; };
                 menu.Items.Add(follow);
             }
             MenuFlyoutItem later = new MenuFlyoutItem { Text = Tabs.SelectedIndex == 4 ? Rocka.Lang.L("tirar de ver depois") : Rocka.Lang.L("ver depois") };
@@ -375,7 +396,7 @@ namespace Tubo
             string text = box.Text.Trim();
             if (text.Length == 0 || text.StartsWith("(", StringComparison.Ordinal)) return;
             Api.Key = text;
-            _trendLoaded = _channelsLoaded = false;
+            _trendLoaded = _channelsLoaded = _shortsLoaded = false;
             if (Tabs.SelectedIndex == 0) LoadTrending(); else if (Tabs.SelectedIndex == 2) LoadChannels();
         }
 
@@ -405,7 +426,7 @@ namespace Tubo
                 if (Tabs.SelectedIndex == 5) ReloadLists();
                 int n = await Api.FollowAccountAsync();
                 if (n < 0) return;
-                _channelsLoaded = false;
+                _channelsLoaded = _shortsLoaded = false;
                 if (!there) { if (Tabs.SelectedIndex == 2) LoadChannels(); return; }
                 await new Windows.UI.Popups.MessageDialog("Entraste. " + n + " subscrições passaram para \"canais\"; o gosto no vídeo vai para a tua conta.").ShowAsync();
                 if (Tabs.SelectedIndex == 2) LoadChannels();

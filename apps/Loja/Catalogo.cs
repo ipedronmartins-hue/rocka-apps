@@ -73,7 +73,7 @@ namespace Loja
             new Ficha("Metro", "Navegador", "Metro", "#1565A8", "ver", 0,
                 "Navegador de internet que abre os sites de hoje",
                 "Navegador com o motor Chromium do Venetium, que abre os sites de hoje. As ligações das outras apps abrem aqui. Ocupa mais de 100 MB."),
-            new Ficha("Short", "Tubo", "Short", "#B01E1E", "ver", 1,
+            new Ficha("Short", "Tubo", "Loop", "#B01E1E", "ver", 1,
                 "YouTube: ver vídeos sem precisar de conta",
                 "Vídeos do YouTube sem precisares de conta. Alguns vídeos abrem no Metro, por isso instala-o também."),
             new Ficha("Stream", "Som", "Stream", "#B4501E", "ver", 0,

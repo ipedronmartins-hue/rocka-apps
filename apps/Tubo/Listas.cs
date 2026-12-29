@@ -72,6 +72,57 @@ namespace Tubo
 #endif
         }
 
+        /// <summary>
+        /// Shorts: the newest of the followed channels, from their public feeds (no key, no quota). With few of those, a search
+        /// fills the list: a hundred units with the official API, none without.
+        /// </summary>
+        public static async Task<List<Video>> ShortsAsync()
+        {
+#if DEBUG
+            return await Task.FromResult(Demo());
+#else
+            var all = new List<Video>();
+            var six = new System.Threading.SemaphoreSlim(6);
+            var asks = Channels.Keys.Where(c => c.StartsWith("UC", StringComparison.Ordinal)).Take(60).Select(async c =>
+            {
+                await six.WaitAsync();
+                try { return await Rocka.YouTubeWeb.ChannelFeedAsync(c, true); }
+                catch (Exception) { return new List<Rocka.YtItem>(); }
+                finally { six.Release(); }
+            }).ToList();
+            foreach (List<Rocka.YtItem> got in await Task.WhenAll(asks)) all.AddRange(got.Take(5).Select(Of));
+            all = all.OrderByDescending(v => v.When).Take(60).ToList();
+            if (all.Count >= 6) return all;
+            List<Video> more;
+            try
+            {
+                if (await OfficialAsync())
+                {
+                    more = new List<Video>();
+                    JsonObject root = await GetAsync("search?part=snippet&type=video&videoDuration=short&maxResults=30&q=%23shorts&regionCode=" + Rocka.YouTubeWeb.Region);
+                    foreach (IJsonValue v in root.GetNamedArray("items", new JsonArray()))
+                    {
+                        JsonObject o = v.GetObject();
+                        Video item = FromSnippet(Str(Obj(o, "id"), "videoId"), Obj(o, "snippet"));
+                        if (!string.IsNullOrEmpty(item.Id)) more.Add(item);
+                    }
+                }
+                else more = (await WebAsync(() => Rocka.YouTubeWeb.SearchAsync("#shorts"))).Where(v => Brief(v.Length)).ToList();
+            }
+            catch (Exception) when (all.Count > 0) { return all; }
+            all.AddRange(more.Where(v => all.All(x => x.Id != v.Id)));
+            return all;
+#endif
+        }
+
+        // "0:45" or "2:10": three minutes at most, as a Short
+        private static bool Brief(string length)
+        {
+            string[] p = (length ?? string.Empty).Split(':');
+            int m;
+            return p.Length == 2 && int.TryParse(p[0], out m) && m < 3;
+        }
+
         /// <summary>Twenty comments, the most relevant first. One unit.</summary>
         public static async Task<CommentPage> CommentsAsync(string videoId, string page)
         {

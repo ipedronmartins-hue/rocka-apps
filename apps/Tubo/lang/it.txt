@@ -267,7 +267,7 @@ Photos	Foto
 sign out in all the apps	esci da tutte le app
 sign in again	accedi di nuovo
 Sign out in all?	Uscire da tutte?
-Gmail, Short, Stream and Cloud are left without the Google account. Nothing is deleted at Google.	Gmail, Short, Stream e Nuvola restano senza l'account Google. Su Google non si cancella nulla.
+Gmail, Loop, Stream and Cloud are left without the Google account. Nothing is deleted at Google.	Gmail, Loop, Stream e Nuvola restano senza l'account Google. Su Google non si cancella nulla.
 The file you gave before is only for YouTube and part of Drive. The rest needs one of the type "Desktop app", which then works for everything.	Il file dato vale solo per YouTube e parte di Drive. Per il resto ne serve uno di tipo "Desktop app", che vale per tutto.
 Comments	Commenti
 see comments	vedi i commenti
@@ -286,3 +286,5 @@ like	mi piace
 reply	risposta
 next: 	a seguire: 
 Skipped a video in the list that does not play here.	Ho saltato un video della lista che qui non va.
+previous	precedente
+No Shorts found. Follow channels to see theirs here.	Nessuno Short trovato. Segui dei canali per vedere i loro qui.

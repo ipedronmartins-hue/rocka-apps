@@ -144,7 +144,7 @@ namespace Rocka
                 ContentDialog sure = new ContentDialog
                 {
                     Title = Lingua.T("Sair em todas?", "Sign out in all?"),
-                    Content = Line(Lingua.T("O Gmail, o Short, o Stream e a Nuvem ficam sem a conta Google. No teu Google nada é apagado.", "Gmail, Short, Stream and Cloud are left without the Google account. Nothing is deleted at Google.")),
+                    Content = Line(Lingua.T("O Gmail, o Loop, o Stream e a Nuvem ficam sem a conta Google. No teu Google nada é apagado.", "Gmail, Loop, Stream and Cloud are left without the Google account. Nothing is deleted at Google.")),
                     PrimaryButtonText = Lingua.T("sair", "sign out"), SecondaryButtonText = Lingua.T("ficar", "stay")
                 };
                 if (await sure.ShowAsync() != ContentDialogResult.Primary) return true;

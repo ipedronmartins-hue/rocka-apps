@@ -42,7 +42,7 @@ namespace Cortana
             new SuiteApp { Package = "Gram", Name = "Shutter", Pt = "Instagram", En = "Instagram", Open = "rocka-gram:", Color = "#D80073", Offered = true },
             new SuiteApp { Package = "Xis", Name = "Flock", Pt = "X", En = "X", Open = "rocka-x:", Color = "#1477B8", Summary = "x", Offered = true },
             new SuiteApp { Package = "Reddit", Name = "Reddit", Pt = "comunidades e comentários", En = "communities and comments", Open = "rocka-reddit:", Color = "#D13A00", Summary = "reddit", Offered = true },
-            new SuiteApp { Package = "Tubo", Name = "Short", Pt = "vídeos do YouTube", En = "YouTube videos", Open = "rocka-tubo:", Color = "#A20025", Offered = true },
+            new SuiteApp { Package = "Tubo", Name = "Loop", Pt = "vídeos do YouTube", En = "YouTube videos", Open = "rocka-tubo:", Color = "#A20025", Offered = true },
             new SuiteApp { Package = "Notas", Name = "Notas", Pt = "notas e lembretes", En = "notes and reminders", Open = "rocka-notas:", Color = "#A66A00", Offered = true },
             new SuiteApp { Package = "Agenda", Name = "Agenda", Pt = "eventos e calendário", En = "events and calendar", Open = "rocka-agenda:", Color = "#C43501", Offered = true },
             // the rest of the set, shown where it is installed

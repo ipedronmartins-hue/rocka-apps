@@ -42,7 +42,7 @@ namespace Cortana
                 own(Procurar.CalendarAsync(words), 1, L.T("Agenda", "Calendar")),
                 app("Notas", 2, Rocka.Nomes.De("Notas", Profile.Lang), 8000),
                 app("Zap5", 3, "Relay", 20000),   // it has to wake up and open what is encrypted; the others do not wait for it
-                app("Tubo", 4, "Short", 8000),
+                app("Tubo", 4, "Loop", 8000),
                 own(Procurar.LaterAsync(words, h => Frame.Navigate(typeof(ReadPage), Data.Pack(new List<Headline> { h }))), 5, L.T("Ler mais tarde", "Read later")));
             if (!Mine(turn)) return;
 

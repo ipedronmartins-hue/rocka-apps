@@ -160,7 +160,7 @@ namespace Rocka
         }
 
         /// <summary>A channel's newest videos, from its public feed (no key, 15 at most).</summary>
-        public static async Task<List<YtItem>> ChannelFeedAsync(string channelId)
+        public static async Task<List<YtItem>> ChannelFeedAsync(string channelId, bool shorts = false)
         {
             List<YtItem> list = new List<YtItem>();
             string xml = await Rocka.Prazo.Within(Http.GetStringAsync(new Uri("https://www.youtube.com/feeds/videos.xml?channel_id=" + Uri.EscapeDataString(channelId))), 20);
@@ -179,9 +179,11 @@ namespace Rocka
                 }
                 if (string.IsNullOrEmpty(it.Id)) continue;
                 it.Thumb = "https://i.ytimg.com/vi/" + it.Id + "/mqdefault.jpg";
-                // the Shorts come in the feed too; they are left out by their link
-                string xmlOf = e.GetXml();
-                if (xmlOf.Contains("/shorts/")) continue;
+                // the Shorts come in the feed too, told apart by their link
+                bool isShort = false;
+                foreach (Windows.Data.Xml.Dom.IXmlNode c in e.ChildNodes)
+                    if (c.NodeName == "link") { Windows.Data.Xml.Dom.IXmlNode href = c.Attributes.GetNamedItem("href"); isShort = href != null && href.InnerText.Contains("/shorts/"); }
+                if (isShort != shorts) continue;
                 list.Add(it);
             }
             return list;

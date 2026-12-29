@@ -268,7 +268,7 @@ Photos	Photos
 sign out in all the apps	se déconnecter de toutes les apps
 sign in again	se reconnecter
 Sign out in all?	Se déconnecter partout ?
-Gmail, Short, Stream and Cloud are left without the Google account. Nothing is deleted at Google.	Gmail, Short, Stream et Cloud restent sans le compte Google. Rien n'est supprimé chez Google.
+Gmail, Loop, Stream and Cloud are left without the Google account. Nothing is deleted at Google.	Gmail, Loop, Stream et Cloud restent sans le compte Google. Rien n'est supprimé chez Google.
 The file you gave before is only for YouTube and part of Drive. The rest needs one of the type "Desktop app", which then works for everything.	Le fichier donné ne sert que pour YouTube et une partie de Drive. Le reste demande un fichier de type "Desktop app", valable pour tout.
 Comments	Commentaires
 see comments	voir les commentaires
@@ -287,3 +287,5 @@ like	j’aime
 reply	réponse
 next: 	à suivre : 
 Skipped a video in the list that does not play here.	J’ai passé une vidéo de la liste qui ne se lit pas ici.
+previous	précédent
+No Shorts found. Follow channels to see theirs here.	Aucun Short trouvé. Suis des chaînes pour voir les leurs ici.
