@@ -656,7 +656,7 @@ namespace Zap.Host
         {
             string id = messageId ?? MessageContent.GenerateMessageId(MyJid ?? string.Empty);
             Exception last = null;
-            int refusals = 0, closes = _closes;
+            int refusals = 0, noDevice = 0, closes = _closes;
             bool flying = false, unsure = false;   // a try with no answer may have reached the server
             bool away = false;   // one left the phone whole and was never answered
             try
@@ -698,7 +698,9 @@ namespace Zap.Host
                         string refused = ack.Task.Result;
                         if (refused.Length == 0) return sent;
                         flying = false;
-                        last = new InvalidOperationException("o WhatsApp recusou a mensagem (erro " + refused + ")");
+                        last = new InvalidOperationException(refused == "463"
+                            ? "o WhatsApp não te deixa agora escrever primeiro a esta pessoa (erro 463). Se ela te escrever, já deve dar."
+                            : "o WhatsApp recusou a mensagem (erro " + refused + ")");
                         if (++refusals >= 2) break;
                         // a stale member list or key is the usual cause: both renewed before the one resend
                         if (jid.EndsWith("@g.us", StringComparison.Ordinal))
@@ -706,6 +708,7 @@ namespace Zap.Host
                             try { RequireMessages().GroupMetadata.Invalidate(jid); } catch (Exception) { }
                             RenewGroupKey(jid, "o servidor recusou");
                         }
+                        else try { RequireMessages().Devices.InvalidateUser(jid); } catch (Exception) { }   // their list of devices is asked for again
                         await Task.Delay(1000).ConfigureAwait(false);
                         continue;
                     }
@@ -715,6 +718,13 @@ namespace Zap.Host
                     Task again = ReopenUnlessLeftAsync(closes);
                 }
                 catch (Unison.Socket.UseCases.Messages.RelayMessageUseCase.NobodyToReceiveException) { throw new InvalidOperationException("Não consegui preparar o estado para ninguém; tenta outra vez."); }
+                catch (Unison.Socket.UseCases.Messages.RelayMessageUseCase.NoDeviceException ex)
+                {
+                    flying = false;
+                    last = ex;
+                    _log.Warn("envio: o WhatsApp nao deu nenhum aparelho desta pessoa");
+                    if (++noDevice >= 2) throw new SendRefusedException("O WhatsApp não encontra nenhum aparelho desta pessoa. Vê se o número ainda tem WhatsApp.");
+                }
                 catch (OperationCanceledException) when (stop.IsCancellationRequested) { throw; }   // an upload that took too long comes as one too: that is a failed try
                 catch (Exception ex)
                 {
@@ -1224,6 +1234,9 @@ namespace Zap.Host
                 media.Downloader,
                 _lid,
                 new NullMessageLookup());
+
+            // some people take messages only with the token WhatsApp gave us for them: without it the server refuses, for them alone
+            module.Relay.GetTrustedContactToken = TokenBytesAsync;
 
             module.Attach();
             media.Attach(module);

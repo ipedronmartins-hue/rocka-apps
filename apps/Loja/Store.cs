@@ -236,6 +236,7 @@ namespace Loja
             var tokens = new List<string>(); foreach (AccessListEntry t in mine.Entries) tokens.Add(t.Token);
             foreach (string t in tokens)
             {
+                if (t == FolderToken) continue;
                 try
                 {
                     StorageFile f = await mine.GetFileAsync(t);
@@ -248,6 +249,47 @@ namespace Loja
             }
         }
 
+        private const string FolderToken = "transferencias";
+
+        // The system only lets an app write by itself in a folder of its own inside Downloads, and from there the phone's installer refuses
+        // some packages ("access is denied"). The Downloads folder itself has to be shown by the person, once.
+        private static async Task<StorageFolder> FolderAsync()
+        {
+            try { if (StorageApplicationPermissions.FutureAccessList.ContainsItem(FolderToken)) return await StorageApplicationPermissions.FutureAccessList.GetFolderAsync(FolderToken); }
+            catch (Exception) { }
+            return null;
+        }
+
+        private static async Task AskFolderAsync()
+        {
+            try
+            {
+                if (await FolderAsync() != null) return;
+                await new Windows.UI.Popups.MessageDialog(Rocka.Lang.L("No ecrã seguinte escolhe a pasta Transferências (Downloads) do telemóvel e confirma. É só desta vez: sem isso, o Windows recusa instalar algumas apps."), Rocka.Lang.L("Pasta das instalações")).ShowAsync();
+                var picker = new Windows.Storage.Pickers.FolderPicker { SuggestedStartLocation = Windows.Storage.Pickers.PickerLocationId.Downloads };
+                picker.FileTypeFilter.Add("*");
+                StorageFolder folder = await picker.PickSingleFolderAsync();
+                if (folder == null) return;   // the old way, and asked again next time
+                string leaf = (folder.Path ?? string.Empty).TrimEnd('\\');
+                if (!leaf.EndsWith("\\Downloads", StringComparison.OrdinalIgnoreCase))
+                {
+                    await new Windows.UI.Popups.MessageDialog(Rocka.Lang.L("Essa não é a pasta Transferências. Volto a perguntar na próxima instalação.")).ShowAsync();
+                    return;
+                }
+                StorageApplicationPermissions.FutureAccessList.AddOrReplace(FolderToken, folder);
+            }
+            catch (Exception ex) { Rocka.Falhas.Write("loja", ex, "pasta"); }
+        }
+
+        private static async Task<StorageFile> NewFileAsync(string name)
+        {
+            StorageFolder folder = await FolderAsync();
+            if (folder != null)
+                try { return await folder.CreateFileAsync(name, CreationCollisionOption.GenerateUniqueName); }
+                catch (Exception ex) { Rocka.Falhas.Write("loja", ex, "pasta"); }
+            return await DownloadsFolder.CreateFileAsync(name, CreationCollisionOption.GenerateUniqueName);
+        }
+
         /// <summary>Downloads the package, checks it is the one that was published, and hands it to the system's installer.</summary>
         private static async Task<bool> FetchAsync(Entry e)
         {
@@ -255,8 +297,7 @@ namespace Loja
             StorageFile file = null; bool handed = false;
             try
             {
-                // in Downloads: from other folders the phone's installer answers "access is denied"
-                file = await DownloadsFolder.CreateFileAsync(e.File, CreationCollisionOption.GenerateUniqueName);
+                file = await NewFileAsync(e.File);
                 StorageApplicationPermissions.FutureAccessList.Add(file);
                 CryptographicHash hash = HashAlgorithmProvider.OpenAlgorithm(HashAlgorithmNames.Sha256).CreateHash();
                 // no second copy in the system's own cache: some packages take more than 100 MB
@@ -316,6 +357,9 @@ namespace Loja
         {
             if (_running) return;
             _running = true; _stop = false; int failed = 0;
+#if !DEBUG
+            await AskFolderAsync();
+#endif
             // this app goes last: to update it, the system closes it
             Entry self = list.Find(x => x.Id == "Rocka.Loja");
             if (self != null) { list.Remove(self); list.Add(self); }

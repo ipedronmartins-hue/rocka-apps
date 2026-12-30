@@ -142,6 +142,29 @@ namespace Zap.Host
             catch (Exception) { return null; }
         }
 
+        private const long TokenSeconds = 28 * 24 * 3600;   // WhatsApp's own life for them: an old one is not sent
+
+        // the token may be kept under the person's number or under their hidden address
+        private async Task<byte[]> TokenBytesAsync(string jid)
+        {
+            try
+            {
+                TcTokenData token = await TokenAsync(jid).ConfigureAwait(false);
+                if (!Good(token) && _lid != null && jid != null)
+                {
+                    string other = jid.EndsWith("@lid", StringComparison.Ordinal) ? await _lid.GetPnForLidAsync(jid).ConfigureAwait(false) : await _lid.GetLidForPnAsync(jid).ConfigureAwait(false);
+                    if (!string.IsNullOrEmpty(other)) token = await _keyStore.GetTcTokenAsync(Unison.Socket.WABinary.JidUtils.NormalizedUser(other)).ConfigureAwait(false);
+                }
+                return Good(token) ? token.Token : null;
+            }
+            catch (Exception ex) { _log.Warn("envio: sem a chave do contacto", ex); return null; }
+        }
+
+        private static bool Good(TcTokenData t)
+        {
+            return t != null && t.Token != null && t.Token.Length > 0 && (!t.Timestamp.HasValue || t.Timestamp.Value <= 0 || NowSeconds() - t.Timestamp.Value < TokenSeconds);
+        }
+
         private void KeepToken(string jid, byte[] token, long at)
         {
             Task kept = Task.Run(async () =>

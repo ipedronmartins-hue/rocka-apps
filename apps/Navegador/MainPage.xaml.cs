@@ -548,13 +548,13 @@ namespace Navegador
             // for the address bar the system's own move is what lifts the bar above the keyboard
             pane.Showing += (s, e) =>
             {
-                e.EnsuredFocusedElementInView = FocusManager.GetFocusedElement() == Sink;
+                e.EnsuredFocusedElementInView = Browser.IsSite || FocusManager.GetFocusedElement() == Sink;
                 double height = e.OccludedRect.Height;
                 Ui(() => ReportKeyboard(height));
             };
             pane.Hiding += (s, e) =>
             {
-                e.EnsuredFocusedElementInView = _typing;
+                e.EnsuredFocusedElementInView = Browser.IsSite || _typing;
                 Ui(() => ReportKeyboard(0));
             };
         }
@@ -562,6 +562,17 @@ namespace Navegador
         private void ReportKeyboard(double height)
         {
             if (!_started) return;
+            if (Browser.IsSite)
+            {
+                // the page itself gets shorter: the engine's inset only covers its foot, and a site that keeps its box there
+                // (Claude, ChatGPT) left it under the keyboard
+                Room.UpdateLayout();   // the height must be the one that goes with the margin it has now
+                double foot = Room.TransformToVisual(null).TransformPoint(new Windows.Foundation.Point(0, 0)).Y + Room.ActualHeight + Room.Margin.Bottom;
+                double taken = height > 0 ? Math.Max(0, foot - (Window.Current.Bounds.Height - height)) : 0;
+                if (Math.Abs(Room.Margin.Bottom - taken) > 0.5) Room.Margin = new Thickness(0, 0, 0, taken);
+                if (taken > 0) WatchKeyboard();
+                return;
+            }
             int pixels = 0;
             if (height > 0 && FocusManager.GetFocusedElement() == Sink)
             {
@@ -570,6 +581,32 @@ namespace Navegador
                 pixels = (int)(Math.Max(0, bottom - top) * _raw + 0.5);
             }
             Engine.venetium_w10m_set_keyboard_inset(pixels);
+        }
+
+        private DispatcherTimer _keyboardTimer;
+        private int _keyboardAway;
+        private bool _keyboardSeen;
+
+        // the phone does not always say that the keyboard left (screen off, another app, a picker): while the page is short, it looks for
+        // itself. "None" is believed at once only from a phone that did say it took room; otherwise only when nothing is being typed.
+        private void WatchKeyboard()
+        {
+            if (_keyboardTimer == null)
+            {
+                _keyboardTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(400) };
+                _keyboardTimer.Tick += (s, e) =>
+                {
+                    if (Room.Margin.Bottom == 0) { _keyboardTimer.Stop(); return; }
+                    if (InputPane.GetForCurrentView().OccludedRect.Height >= 1) { _keyboardSeen = true; _keyboardAway = 0; return; }
+                    _keyboardAway++;
+                    if (_keyboardSeen ? _keyboardAway < 2 : _keyboardAway < 5 || _typing) return;
+                    _keyboardTimer.Stop();
+                    Room.Margin = new Thickness(0);
+                };
+            }
+            _keyboardAway = 0;
+            _keyboardSeen = false;
+            _keyboardTimer.Start();
         }
 
         private bool TextInputChanged(uint state)

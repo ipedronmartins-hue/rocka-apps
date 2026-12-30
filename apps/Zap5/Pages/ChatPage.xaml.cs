@@ -295,6 +295,8 @@ namespace Zap
             if (c == null) return;
             if (!e.Visible) { Task quiet = c.TypingAsync(_jid, false); }
             Task told = c.WatchAsync(e.Visible && _visible ? _jid : null);
+            // back on the screen with no keyboard: its room is not left empty
+            if (e.Visible && Room.Margin.Bottom > 0 && Windows.UI.ViewManagement.InputPane.GetForCurrentView().OccludedRect.Height < 1) GiveRoomBack();
             if (e.Visible && _visible) Rebuild(false);   // what came meanwhile is read now
         }
 
@@ -304,7 +306,9 @@ namespace Zap
         private void OnKeyboard(Windows.UI.ViewManagement.InputPane pane, Windows.UI.ViewManagement.InputPaneVisibilityEventArgs e)
         {
             object focused = FocusManager.GetFocusedElement();
-            if (focused != Input && focused != SearchBox) return;   // a box in a dialog: the system's own way
+            // a box in a dialog: the system's own way. Anything else is this page's, even when the focus is still on its way to the box:
+            // left to the system, it pushed the page up and never brought it back
+            if (focused is TextBox && focused != Input && focused != SearchBox) return;
             try
             {
                 double bottom = TransformToVisual(null).TransformPoint(new Windows.Foundation.Point(0, 0)).Y + ActualHeight;
@@ -320,12 +324,12 @@ namespace Zap
         private void OnKeyboardGone(Windows.UI.ViewManagement.InputPane pane, Windows.UI.ViewManagement.InputPaneVisibilityEventArgs e)
         {
             if (Room.Margin.Bottom == 0) return;
-            GiveRoomBack();
-            e.EnsuredFocusedElementInView = true;
+            GiveRoomBack();   // not said as handled: if the system had moved the page too, it must put it back
         }
 
         private DispatcherTimer _keyboardTimer;
         private int _keyboardAway;
+        private bool _keyboardSeen;   // the phone did say, by asking, that this keyboard takes room: only then is "none" believed
 
         // the phone does not always say that the keyboard left (screen off, another app, a picker): while its room
         // is taken, the page looks for itself, so no black hole is left where the keyboard was
@@ -339,11 +343,17 @@ namespace Zap
                     if (Room.Margin.Bottom == 0) { _keyboardTimer.Stop(); return; }
                     bool gone = Windows.UI.ViewManagement.InputPane.GetForCurrentView().OccludedRect.Height < 1;
                     // twice in a row: while it is still coming up it may say it takes no room
-                    if (!gone) _keyboardAway = 0;
-                    else if (++_keyboardAway >= 2) GiveRoomBack();
+                    if (!gone) { _keyboardSeen = true; _keyboardAway = 0; }
+                    else
+                    {
+                        _keyboardAway++;
+                        object focused = FocusManager.GetFocusedElement();
+                        if (_keyboardSeen ? _keyboardAway >= 2 : _keyboardAway >= 5 && focused != Input && focused != SearchBox) GiveRoomBack();
+                    }
                 };
             }
             _keyboardAway = 0;
+            _keyboardSeen = false;
             _keyboardTimer.Start();
         }
 
@@ -474,7 +484,7 @@ namespace Zap
                 }
                 Older.Visibility = older ? Visibility.Visible : Visibility.Collapsed;
                 LoadThumbs();
-                if (Window.Current.Visible) client.MarkChatRead(jid);   // with the screen off nobody read it
+                if (Window.Current.Visible) { Task read = Task.Run(() => client.MarkChatRead(jid)); }   // with the screen off nobody read it; it goes through the whole conversation, so not on the screen's thread
 
                 if (_rows.Count > 0)
                 {
@@ -550,6 +560,7 @@ namespace Zap
                         _thumbs[b.Source.Id] = sharp;
                         _sharp.Add(b.Source.Id);
                         b.Image = sharp;
+                        foreach (Bubble now in _rows.Where(r => r.Source != null && r.Source.Id == b.Source.Id).ToList()) now.Image = sharp;   // the row may have been drawn again meanwhile
                     }
                     catch (Exception) { }
                 }

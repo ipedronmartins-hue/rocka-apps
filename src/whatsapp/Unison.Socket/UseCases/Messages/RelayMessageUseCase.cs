@@ -75,6 +75,12 @@ namespace Unison.Socket.UseCases.Messages
             public NobodyToReceiveException() : base("Cannot publish a status without anyone to receive it") { }
         }
 
+        /// <summary>WhatsApp names no device of the person: nothing left the phone.</summary>
+        public sealed class NoDeviceException : InvalidOperationException
+        {
+            public NoDeviceException() : base("No device found for the recipient") { }
+        }
+
         private static bool SameUser(string device, string me)
         {
             if (string.IsNullOrEmpty(device) || string.IsNullOrEmpty(me)) return false;
@@ -715,6 +721,14 @@ namespace Unison.Socket.UseCases.Messages
                 {
                     theirs.Add(deviceJid);
                 }
+            }
+
+            // Sealed only for our own devices, the server takes it and the person never gets it: a failure, tried again with a fresh list.
+            if (_devices != null && category != "peer" && theirs.Count == 0 &&
+                !SameAddress(targetUser, mePnUser) && !SameAddress(targetUser, meLidUser))
+            {
+                _devices.InvalidateUser(jid);
+                throw new NoDeviceException();
             }
 
             if (mine.Count == 0 && theirs.Count == 0)

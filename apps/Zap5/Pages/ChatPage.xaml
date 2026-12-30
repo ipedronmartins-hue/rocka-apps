@@ -44,7 +44,7 @@
         </Grid>
 
         <ListView x:Name="List" Grid.Row="2" SelectionMode="None" IsItemClickEnabled="False" ItemContainerStyle="{StaticResource RowItem}" Padding="10,4,10,8" ContainerContentChanging="List_ContainerContentChanging">
-            <ListView.ItemsPanel><ItemsPanelTemplate><ItemsStackPanel ItemsUpdatingScrollMode="KeepLastItemInView" VerticalAlignment="Bottom" /></ItemsPanelTemplate></ListView.ItemsPanel>
+            <ListView.ItemsPanel><ItemsPanelTemplate><ItemsStackPanel ItemsUpdatingScrollMode="KeepLastItemInView" VerticalAlignment="Bottom" CacheLength="1" /></ItemsPanelTemplate></ListView.ItemsPanel>
             <ListView.Header>
                 <Border x:Name="Older" Visibility="Collapsed" HorizontalAlignment="Center" Background="{ThemeResource SystemControlBackgroundChromeMediumBrush}" CornerRadius="0" Padding="14,6" Margin="0,8" Tapped="Older_Tapped">
                     <TextBlock Text="mensagens anteriores" FontFamily="Segoe UI" FontSize="13" Foreground="{StaticResource ZapGreenDarkBrush}" />
@@ -134,7 +134,8 @@
                 </Border>
                 <Grid Grid.Column="1" Width="48" Height="48" Margin="4,0,0,0" VerticalAlignment="Bottom">
                     <Rectangle Width="48" Height="48" Fill="{StaticResource ZapGreenDarkBrush}" />
-                    <Button x:Name="ActionButton" Style="{StaticResource IconButton}" Width="48" Height="48" Foreground="White" Content="&#xE720;" AutomationProperties.Name="microfone" Click="Action_Click" />
+                    <!-- it does not take the focus: the keyboard stays open after sending -->
+                    <Button x:Name="ActionButton" AllowFocusOnInteraction="False" Style="{StaticResource IconButton}" Width="48" Height="48" Foreground="White" Content="&#xE720;" AutomationProperties.Name="microfone" Click="Action_Click" />
                 </Grid>
             </Grid>
         </StackPanel>
