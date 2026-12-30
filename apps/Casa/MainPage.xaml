@@ -1,0 +1,101 @@
+<Page
+    x:Class="Casa.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Casa">
+    <Page.Resources>
+        <CollectionViewSource x:Name="Letters" IsSourceGrouped="True" />
+        <DataTemplate x:Key="App">
+            <StackPanel Orientation="Horizontal" Padding="0,4" Background="Transparent"><Border Width="48" Height="48" CornerRadius="12" Background="{Binding Fundo}"><Image Source="{Binding Icone}" Width="36" Height="36" /></Border><StackPanel VerticalAlignment="Center" Margin="14,0,0,0" MaxWidth="270"><TextBlock Text="{Binding Titulo}" FontFamily="Segoe UI" FontSize="17" TextTrimming="CharacterEllipsis" Foreground="{ThemeResource RkInk}" /><TextBlock Text="{Binding Por}" Visibility="{Binding PorVista}" FontFamily="Segoe UI" FontSize="14" TextTrimming="CharacterEllipsis" Foreground="{ThemeResource CasaMuted}" /></StackPanel></StackPanel>
+        </DataTemplate>
+        <Style x:Key="Larga" TargetType="ListViewItem"><Setter Property="HorizontalContentAlignment" Value="Stretch" /><Setter Property="Padding" Value="0" /><Setter Property="Margin" Value="0" /></Style>
+        <Style x:Key="Lado" TargetType="FlipViewItem"><Setter Property="HorizontalContentAlignment" Value="Stretch" /><Setter Property="VerticalContentAlignment" Value="Stretch" /></Style>
+    </Page.Resources>
+    <Grid x:Name="Root">
+        <!-- the start in the middle, the Aura to one side and every app to the other; it does not go round -->
+        <FlipView x:Name="Panels" Background="Transparent" SelectedIndex="1" SelectionChanged="Panels_Changed">
+            <FlipView.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate></FlipView.ItemsPanel>
+            <FlipViewItem x:Name="AuraSide" Style="{StaticResource Lado}">
+                <ScrollViewer VerticalScrollBarVisibility="Hidden">
+                    <StackPanel Margin="16,8,16,24">
+                        <Grid><StackPanel Margin="0,0,56,0"><TextBlock x:Name="Weekday" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="34" TextTrimming="CharacterEllipsis" Foreground="{ThemeResource RkInk}" />
+                            <TextBlock x:Name="Today" FontFamily="Segoe UI" FontSize="16" Foreground="{ThemeResource CasaMuted}" /></StackPanel>
+                            <Button x:Name="AgainButton" Click="Again_Click" Style="{StaticResource Cartao}" Width="48" Height="48" HorizontalAlignment="Right" VerticalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Background="{ThemeResource CasaCard}"><Grid><FontIcon x:Name="AgainSign" FontFamily="Segoe MDL2 Assets" Glyph="&#xE72C;" FontSize="18" Foreground="{ThemeResource RkInk}" /><ProgressRing x:Name="AgainRing" Width="24" Height="24" Foreground="{ThemeResource RkInk}" /></Grid></Button></Grid>
+                        <Grid Margin="0,14,0,10"><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="48" /></Grid.ColumnDefinitions>
+                            <TextBox x:Name="Ask" KeyDown="Ask_KeyDown" FontSize="18" MinHeight="44" />
+                            <Button x:Name="AuraButton" Grid.Column="1" Click="Aura_Click" Background="Transparent" BorderThickness="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Padding="0"><Image x:Name="Ring" Width="32" Height="32" /></Button></Grid>
+                        <!-- what is done all the time, by one touch, as in the lock -->
+                        <Grid x:Name="Orders" Margin="0,0,0,8"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions><Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions></Grid>
+                        <StackPanel x:Name="Day" />
+                    </StackPanel>
+                </ScrollViewer>
+            </FlipViewItem>
+            <FlipViewItem Style="{StaticResource Lado}">
+                <Grid>
+                    <local:Paisagem x:Name="Land" />
+                    <!-- behind the hour when there is a photo: white words are read on any sky -->
+                    <Border x:Name="Shade" Height="240" VerticalAlignment="Top" Visibility="Collapsed" IsHitTestVisible="False"><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#8C000000" /><GradientStop Color="#73000000" Offset=".55" /><GradientStop Color="#00000000" Offset="1" /></LinearGradientBrush></Border.Background></Border>
+                    <!-- pulled down past its top, the start opens the action center: the strip above the hour is only seen while it is pulled -->
+                    <ScrollViewer x:Name="HomeScroll" VerticalScrollBarVisibility="Hidden" SizeChanged="Home_Sized" DirectManipulationStarted="Home_Touched" ViewChanged="Home_Moved">
+                        <Grid x:Name="HomeAll" Background="Transparent" Tapped="Home_Tapped">
+                            <Grid.RowDefinitions><RowDefinition Height="72" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                            <TextBlock x:Name="PullText" FontFamily="Segoe UI" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,14" />
+                            <Grid Grid.Row="1" MinHeight="184">
+                                <Button x:Name="HourButton" Click="Hour_Click" Style="{StaticResource Cartao}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="8,10,64,0" Padding="12,2,12,8"><StackPanel><TextBlock x:Name="Hour" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="54" LineHeight="62" LineStackingStrategy="BlockLineHeight" /><TextBlock x:Name="Sky" FontFamily="Segoe UI" FontSize="16" TextTrimming="CharacterEllipsis" /><TextBlock x:Name="Date" FontFamily="Segoe UI" FontSize="14" TextTrimming="CharacterEllipsis" /></StackPanel></Button>
+                                <Button x:Name="CentreButton" Click="Centre_Click" Style="{StaticResource Cartao}" MinWidth="48" Height="48" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,14,10,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"><StackPanel Orientation="Horizontal" Margin="12,0"><TextBlock x:Name="CentreSign" Text="&#xEA8F;" FontFamily="Segoe MDL2 Assets" FontSize="20" VerticalAlignment="Center" /><TextBlock x:Name="CentreCount" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="15" VerticalAlignment="Center" /></StackPanel></Button>
+                            </Grid>
+                            <Border x:Name="Sheet" Grid.Row="2" CornerRadius="24,24,0,0"><StackPanel Margin="0,16,0,92">
+                                <StackPanel x:Name="GoOn" Margin="16,0,16,14" Visibility="Collapsed"><TextBlock x:Name="GoOnHead" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="15" Margin="2,0,0,8" Foreground="{ThemeResource RkInk}" /><Grid x:Name="GoOnCards"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions></Grid></StackPanel>
+                                <TextBlock x:Name="YoursHead" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="15" Margin="18,0,0,4" Foreground="{ThemeResource RkInk}" />
+                                <Canvas x:Name="Tiles" HorizontalAlignment="Center"><Canvas.ChildrenTransitions><TransitionCollection><EntranceThemeTransition FromHorizontalOffset="0" FromVerticalOffset="20" IsStaggeringEnabled="True" /></TransitionCollection></Canvas.ChildrenTransitions></Canvas>
+                            </StackPanel></Border>
+                        </Grid>
+                    </ScrollViewer>
+                    <!-- what is used all the time, by the thumb: every app, the search, the last ones opened -->
+                    <Border x:Name="Dock" VerticalAlignment="Bottom" Margin="12,0,12,12" Height="60" CornerRadius="18" Background="{ThemeResource CasaCard}" BorderBrush="{ThemeResource CasaKey}" BorderThickness="1"><Grid Margin="4,0"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <Button x:Name="AllButton" Click="All_Click" Style="{StaticResource Cartao}" Width="48" Height="48" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"><Path Width="20" Height="20" Data="M0,0 H9 V9 H0 Z M11,0 H20 V9 H11 Z M0,11 H9 V20 H0 Z M11,11 H20 V20 H11 Z" Fill="{ThemeResource SystemControlForegroundAccentBrush}" /></Button>
+                        <Button x:Name="SearchButton" Grid.Column="1" Click="Search_Click" Style="{StaticResource Cartao}" Height="44" Margin="2,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Background="{ThemeResource CasaKey}"><StackPanel Orientation="Horizontal" Margin="12,0"><TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Foreground="{ThemeResource CasaMuted}" /><TextBlock x:Name="SearchText" FontFamily="Segoe UI" FontSize="15" Margin="10,0,0,1" VerticalAlignment="Center" Foreground="{ThemeResource CasaMuted}" /></StackPanel></Button>
+                        <StackPanel x:Name="Last" Grid.Column="2" Orientation="Horizontal" />
+                    </Grid></Border>
+                </Grid>
+            </FlipViewItem>
+            <FlipViewItem x:Name="AppsSide" Style="{StaticResource Lado}">
+                <Grid Margin="12,12,12,0">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                    <Grid Margin="4,0,0,8"><TextBlock x:Name="AppsHead" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="30" VerticalAlignment="Center" Foreground="{ThemeResource RkInk}" /><Button x:Name="OrderButton" Click="Order_Click" Style="{StaticResource Cartao}" Height="44" HorizontalAlignment="Right" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Padding="14,0" Background="{ThemeResource CasaKey}" FontFamily="Segoe UI" FontSize="15" /></Grid>
+                    <TextBox x:Name="Find" Grid.Row="1" TextChanged="Find_Changed" KeyDown="Find_KeyDown" Margin="0,0,0,8" FontSize="18" MinHeight="44" />
+                    <ScrollViewer x:Name="ByGroup" Grid.Row="2" VerticalScrollBarVisibility="Hidden"><StackPanel x:Name="Groups" Margin="0,0,0,24" /></ScrollViewer>
+                    <SemanticZoom x:Name="Zoom" Grid.Row="2" Visibility="Collapsed" IsZoomOutButtonEnabled="False">
+                        <SemanticZoom.ZoomedInView>
+                            <ListView x:Name="AppList" ItemsSource="{Binding Source={StaticResource Letters}}" ItemTemplate="{StaticResource App}" ItemContainerStyle="{StaticResource Larga}" SelectionMode="None" IsItemClickEnabled="True" ItemClick="App_Click" Holding="App_Holding" RightTapped="App_Right">
+                                <ListView.GroupStyle><GroupStyle HidesIfEmpty="True">
+                                    <GroupStyle.HeaderTemplate><DataTemplate><TextBlock Text="{Binding Letra}" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="20" Foreground="{ThemeResource RkInk}" /></DataTemplate></GroupStyle.HeaderTemplate>
+                                    <GroupStyle.HeaderContainerStyle><Style TargetType="ListViewHeaderItem"><Setter Property="Padding" Value="0" /><Setter Property="Margin" Value="0" /><Setter Property="MinHeight" Value="44" /><Setter Property="Background" Value="Transparent" /><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListViewHeaderItem"><Border Background="Transparent" MinHeight="56"><Border Width="44" Height="44" CornerRadius="12" HorizontalAlignment="Left" Background="{ThemeResource CasaKey}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" /></Border></Border></ControlTemplate></Setter.Value></Setter></Style></GroupStyle.HeaderContainerStyle>
+                                </GroupStyle></ListView.GroupStyle>
+                            </ListView>
+                        </SemanticZoom.ZoomedInView>
+                        <SemanticZoom.ZoomedOutView>
+                            <GridView x:Name="Jump" SelectionMode="None" HorizontalAlignment="Center">
+                                <GridView.ItemTemplate><DataTemplate><Border Width="76" Height="68" CornerRadius="14" Background="{ThemeResource CasaKey}" Opacity="{Binding Group.Forca}"><TextBlock Text="{Binding Group.Letra}" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="26" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="{ThemeResource RkInk}" /></Border></DataTemplate></GridView.ItemTemplate>
+                                <GridView.ItemContainerStyle><Style TargetType="GridViewItem"><Setter Property="Margin" Value="0,0,6,6" /><Setter Property="Padding" Value="0" /><Setter Property="MinWidth" Value="0" /><Setter Property="MinHeight" Value="0" /></Style></GridView.ItemContainerStyle>
+                            </GridView>
+                        </SemanticZoom.ZoomedOutView>
+                    </SemanticZoom>
+                    <ListView x:Name="Found" Grid.Row="2" Visibility="Collapsed" ItemTemplate="{StaticResource App}" ItemContainerStyle="{StaticResource Larga}" SelectionMode="None" IsItemClickEnabled="True" ItemClick="App_Click" Holding="App_Holding" RightTapped="App_Right" />
+                </Grid>
+            </FlipViewItem>
+        </FlipView>
+        <!-- a folder open: over the start, any touch outside closes it -->
+        <Grid x:Name="FolderBox" Visibility="Collapsed" Background="#99000000" Tapped="Folder_Out">
+            <Border x:Name="FolderPanel" VerticalAlignment="Center" MaxWidth="496" Margin="12" CornerRadius="24" Background="{ThemeResource CasaPanel}" Tapped="Folder_In">
+                <Border.Transitions><TransitionCollection><EntranceThemeTransition FromHorizontalOffset="0" FromVerticalOffset="28" /></TransitionCollection></Border.Transitions>
+                <Grid Margin="12,16,12,12"><Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                    <TextBox x:Name="FolderName" MaxLength="30" FontSize="18" MinHeight="44" Margin="3,0,3,9" KeyDown="Folder_Key" LostFocus="Folder_Named" />
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Hidden"><VariableSizedWrapGrid x:Name="FolderTiles" Orientation="Horizontal" MaximumRowsOrColumns="3" HorizontalAlignment="Center" /></ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+        <Border x:Name="SayBox" VerticalAlignment="Bottom" Margin="12,0,12,80" CornerRadius="14" BorderThickness="1" BorderBrush="{ThemeResource CasaKey}" Background="{ThemeResource CasaCard}" Visibility="Collapsed" Tapped="Say_Tapped"><TextBlock x:Name="Say" Style="{ThemeResource RkBody}" MaxLines="0" TextWrapping="Wrap" Margin="14,12" AutomationProperties.LiveSetting="Polite" /></Border>
+        <local:Centro x:Name="Centre" Visibility="Collapsed" />
+    </Grid>
+</Page>

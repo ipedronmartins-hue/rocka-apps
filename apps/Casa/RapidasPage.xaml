@@ -1,0 +1,31 @@
+<Page
+    x:Class="Casa.RapidasPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="{ThemeResource CasaPanel}">
+    <Page.Resources>
+        <Style x:Key="Pilula" TargetType="Button">
+            <Setter Property="HorizontalAlignment" Value="Stretch" /><Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+                <Grid x:Name="All" Background="{TemplateBinding Background}" CornerRadius="14">
+                    <VisualStateManager.VisualStateGroups><VisualStateGroup x:Name="CommonStates"><VisualState x:Name="Normal"><Storyboard><PointerUpThemeAnimation Storyboard.TargetName="All" /></Storyboard></VisualState><VisualState x:Name="PointerOver"><Storyboard><PointerUpThemeAnimation Storyboard.TargetName="All" /></Storyboard></VisualState><VisualState x:Name="Pressed"><Storyboard><PointerDownThemeAnimation Storyboard.TargetName="All" /></Storyboard></VisualState><VisualState x:Name="Disabled" /></VisualStateGroup></VisualStateManager.VisualStateGroups>
+                    <ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" FontFamily="Segoe MDL2 Assets" FontSize="22" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="13,14,0,0" />
+                    <TextBlock Text="{TemplateBinding Tag}" Foreground="{TemplateBinding Foreground}" FontFamily="Segoe UI" FontSize="14" VerticalAlignment="Bottom" TextTrimming="CharacterEllipsis" Margin="13,0,4,10" />
+                </Grid>
+            </ControlTemplate></Setter.Value></Setter>
+        </Style>
+    </Page.Resources>
+    <ScrollViewer>
+        <StackPanel Margin="10,12,10,12">
+            <TextBlock x:Name="Head" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="30" Margin="2,0,0,14" Foreground="{ThemeResource RkInk}" />
+            <VariableSizedWrapGrid x:Name="Tiles" Orientation="Horizontal" MaximumRowsOrColumns="3" HorizontalAlignment="Left" />
+            <TextBlock x:Name="Say" Style="{ThemeResource RkBody}" MaxLines="0" TextWrapping="Wrap" Margin="2,8" Visibility="Collapsed" AutomationProperties.LiveSetting="Polite" />
+            <TextBlock x:Name="PhotoHead" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="15" Margin="2,16,0,8" Foreground="{ThemeResource RkInk}" />
+            <Grid><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
+                <Button x:Name="PhotoPick" Click="Photo_Click" Style="{StaticResource Cartao}" Height="48" Margin="2" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Background="{ThemeResource CasaKey}" />
+                <Button x:Name="PhotoOff" Grid.Column="1" Click="Off_Click" Style="{StaticResource Cartao}" Height="48" Margin="2" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Background="{ThemeResource CasaKey}" /></Grid>
+            <Slider x:Name="Glass" Minimum="0" Maximum="70" StepFrequency="10" Margin="2,10,2,0" ValueChanged="Glass_Changed" />
+            <StackPanel x:Name="Rows" Margin="0,8,0,0" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

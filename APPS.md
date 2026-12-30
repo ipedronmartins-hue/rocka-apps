@@ -35,6 +35,12 @@ There is no server of ours, so nothing is pushed to the phone. Each app looks by
 **Loja** shows which apps have a new version, downloads them and opens the installer; you confirm on the system's screen. It looks only when you open it.
 Without Loja, download the package from the releases and install it **over** the old one.
 
+## Home
+
+A start screen of our own: tiles in groups and folders, today, what is waiting in our other apps, the last apps opened and a search for apps and
+settings. Package name: `Casa`. It opens like any other app and **does not replace the Windows start screen**. To read other apps' notices and to
+list the installed apps it asks for those permissions. In Portuguese and English. Tested on a Mi 4 and a Lumia 950 with 1709 only.
+
 ## The lock screen app (Latch)
 
 Latch replaces the lock screen itself: time, weather, your next appointment, notices (tap for open, answer and dismiss; the list scrolls),
