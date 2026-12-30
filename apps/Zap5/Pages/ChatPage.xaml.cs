@@ -224,6 +224,7 @@ namespace Zap
             pane.Showing -= OnKeyboard;
             pane.Hiding -= OnKeyboardGone;
             _settle++;
+            GiveRoomBack();
             if (_goneTimer != null) _goneTimer.Stop();
             if (_typeTimer != null) _typeTimer.Stop();
             App.BackHandler = null;
@@ -311,6 +312,7 @@ namespace Zap
                 Room.Margin = new Thickness(0, 0, 0, Math.Max(0, bottom - e.OccludedRect.Top));
                 e.EnsuredFocusedElementInView = true;
                 if (end) { List.UpdateLayout(); ToEnd(); }
+                WatchKeyboard();
             }
             catch (Exception ex) { AppCore.Log.Warn("conversa: teclado", ex); }
         }
@@ -318,8 +320,37 @@ namespace Zap
         private void OnKeyboardGone(Windows.UI.ViewManagement.InputPane pane, Windows.UI.ViewManagement.InputPaneVisibilityEventArgs e)
         {
             if (Room.Margin.Bottom == 0) return;
-            Room.Margin = new Thickness(0);
+            GiveRoomBack();
             e.EnsuredFocusedElementInView = true;
+        }
+
+        private DispatcherTimer _keyboardTimer;
+        private int _keyboardAway;
+
+        // the phone does not always say that the keyboard left (screen off, another app, a picker): while its room
+        // is taken, the page looks for itself, so no black hole is left where the keyboard was
+        private void WatchKeyboard()
+        {
+            if (_keyboardTimer == null)
+            {
+                _keyboardTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(400) };
+                _keyboardTimer.Tick += (s, a) =>
+                {
+                    if (Room.Margin.Bottom == 0) { _keyboardTimer.Stop(); return; }
+                    bool gone = Windows.UI.ViewManagement.InputPane.GetForCurrentView().OccludedRect.Height < 1;
+                    // twice in a row: while it is still coming up it may say it takes no room
+                    if (!gone) _keyboardAway = 0;
+                    else if (++_keyboardAway >= 2) GiveRoomBack();
+                };
+            }
+            _keyboardAway = 0;
+            _keyboardTimer.Start();
+        }
+
+        private void GiveRoomBack()
+        {
+            if (_keyboardTimer != null) _keyboardTimer.Stop();
+            Room.Margin = new Thickness(0);
         }
 
         private void Head_Tapped(object sender, TappedRoutedEventArgs e)
@@ -335,7 +366,22 @@ namespace Zap
         {
             if (_changed) return;
             _changed = true;
-            Task.Delay(250).ContinueWith(t => OnUi(() => { _changed = false; if (_visible) Rebuild(false); }));
+            Task.Delay(250).ContinueWith(t => OnUi(() => RebuildBetweenKeys(0)));
+        }
+
+        private DateTime _lastKey;
+
+        // drawing the list while a word is being typed makes the letters lag behind: it waits for a short pause, 3 s at most
+        private async void RebuildBetweenKeys(int waited)
+        {
+            if (waited < 3000 && (DateTime.UtcNow - _lastKey).TotalMilliseconds < 700)
+            {
+                await Task.Delay(300);
+                RebuildBetweenKeys(waited + 300);
+                return;
+            }
+            _changed = false;
+            if (_visible) Rebuild(false);
         }
 
         private async void Rebuild(bool toEnd)
@@ -480,6 +526,7 @@ namespace Zap
         }
 
         private bool _prefetching;
+        private readonly HashSet<string> _sharp = new HashSet<string>();
 
         // The last photos of the conversation, fetched behind (one at a time, newest first) and shown sharp in their bubble, small:
         // a touch then opens at once, as in WhatsApp. Only six, so a long chat does not fill the phone.
@@ -490,7 +537,8 @@ namespace Zap
             _prefetching = true;
             try
             {
-                List<Bubble> photos = _rows.Where(b => b.Source != null && b.Source.Media != null && b.Source.Media.Kind == "image" && !b.Source.Deleted && !_unsent.Contains(b.Source.Id)).Reverse().Take(6).ToList();
+                // the ones already sharp are not decoded again at every new message
+                List<Bubble> photos = _rows.Where(b => b.Source != null && b.Source.Media != null && b.Source.Media.Kind == "image" && !b.Source.Deleted && !_unsent.Contains(b.Source.Id)).Reverse().Take(6).Where(b => !_sharp.Contains(b.Source.Id)).ToList();
                 foreach (Bubble b in photos)
                 {
                     if (!client.IsSocketConnected) break;
@@ -500,6 +548,7 @@ namespace Zap
                         BitmapImage sharp = new BitmapImage { DecodePixelWidth = 460, DecodePixelType = DecodePixelType.Physical };
                         using (IRandomAccessStream s = await file.OpenReadAsync()) await sharp.SetSourceAsync(s);
                         _thumbs[b.Source.Id] = sharp;
+                        _sharp.Add(b.Source.Id);
                         b.Image = sharp;
                     }
                     catch (Exception) { }
@@ -656,6 +705,7 @@ namespace Zap
 
         private void Input_TextChanged(object sender, TextChangedEventArgs e)
         {
+            _lastKey = DateTime.UtcNow;
             ShowAction();
             ShowNames();
             ZapClient writing = AppCore.Client;
@@ -668,7 +718,8 @@ namespace Zap
                 }
                 _typeTimer.Stop();
                 bool on = Input.Text.Trim().Length > 0;
-                Task told = writing.TypingAsync(_jid, on);
+                string to = _jid;
+                Task told = Task.Run(() => writing.TypingAsync(to, on));   // the sending is prepared off the screen's thread
                 if (on) _typeTimer.Start();
             }
             // the draft is written a second after the last key, so closing the app in a conversation keeps it too

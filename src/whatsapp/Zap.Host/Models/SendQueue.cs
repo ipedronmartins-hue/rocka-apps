@@ -273,7 +273,7 @@ namespace Zap.Host.Models
                     _drafts[chatJid] = text;
                 }
             }
-            return SaveAsync();
+            return Task.Run(() => SaveAsync());   // the whole file is written: not on the thread that is being typed on
         }
 
         public async Task ClearAsync()
