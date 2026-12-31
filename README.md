@@ -9,6 +9,8 @@ French, Italian and Ukrainian (long set-up guides, the games and the camera prob
 
 **[What we changed in the phone itself](CHANGES.md)** and **[the navigation bar icons](NAVBAR.md)**.
 
+**[Shell tools](shell-tools/README.md)**: read and change the pages of the original Start, Action Center and navigation bar.
+
 | App | Folder | What it is |
 | --- | --- | --- |
 | Aura | `apps/Cortana` | the centre of the suite: weather, news, matches, agenda, reminders by voice, one search for all the apps, cards from the other apps, backup |
